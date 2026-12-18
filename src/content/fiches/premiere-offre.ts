@@ -1,0 +1,342 @@
+import type { Diapo, Fiche, Geste } from '../types';
+
+/**
+ * Fiche 10, négocier, pendant : agrandir avant de partager, et la première offre.
+ *
+ * Sources ouvertes le 18 décembre 2026 :
+ * - Petrowsky et coll. (2025) : résumé lu sur le site de l'université (90 études, 374 effets, 16 334 personnes ;
+ *   avantage du premier g = 0,42 ; offre ambitieuse g = 1,14 ; ruptures g = -0,42 ; valeur ressentie par l'autre g = -0,40).
+ * - Orr et Guthrie (2006) : texte lu, recherche/01-negociation-science.md (corrélation d'environ 0,5).
+ * - Galinsky et Mussweiler (2001) : résumé lu par PubMed, déjà dans la fiche 7.
+ * Ouvrir quand le terrain est inconnu, et la retenue en famille : avis, noté D.
+ */
+
+const gestes: Geste[] = [
+  {
+    id: 'tout-sur-la-table',
+    texte:
+      'Avant de discuter un chiffre, faire la liste de tous les sujets. Délais, qualité, garanties, horaires. Plus il y a de sujets, plus il y a d’échanges possibles.',
+    court: 'Tous les sujets sur la table, avant les chiffres.',
+    preuve: 'D',
+    sources: ['fisher-ury-patton-2011'],
+  },
+  {
+    id: 'ouvrir',
+    texte:
+      'Quand vous connaissez bien le terrain, faire la première offre. Ambitieuse, et défendable par une raison. En moyenne, la personne qui ouvre obtient plus.',
+    court: 'Terrain connu : ouvrir, ambitieux et défendable.',
+    preuve: 'A',
+    sources: ['petrowsky-2025', 'orr-guthrie-2006'],
+  },
+  {
+    id: 'contre-repere',
+    texte:
+      'Face au premier chiffre de l’autre, ne pas répondre dans son cadre. Revenir à votre but, et à ce que l’autre fera sans accord. Y penser annule l’avantage de son ouverture.',
+    court: 'Son chiffre : revenir à mon but.',
+    preuve: 'B',
+    sources: ['galinsky-mussweiler-2001'],
+  },
+  {
+    id: 'pas-extreme',
+    texte:
+      'Éviter l’offre extrême. Une offre trop ambitieuse augmente les ruptures. L’autre se sent moins bien traité. En famille ou avec un patient, encore moins.',
+    court: 'Pas d’offre extrême : ruptures et rancœur.',
+    preuve: 'A',
+    sources: ['petrowsky-2025'],
+  },
+  {
+    id: 'terrain-inconnu',
+    texte:
+      'Si vous connaissez mal le terrain, poser des questions avant d’ouvrir. Un premier chiffre mal placé vous enferme.',
+    court: 'Terrain inconnu : questions d’abord.',
+    preuve: 'D',
+    sources: ['orr-guthrie-2006'],
+    vitesse: 'complet',
+  },
+  {
+    id: 'sur-quoi',
+    texte:
+      'Demander sur quoi repose le chiffre de l’autre. « Qu’est-ce qui est compris dans ce prix ? » La réponse ouvre souvent d’autres sujets.',
+    court: '« Sur quoi repose ce chiffre ? »',
+    preuve: 'D',
+    sources: ['fisher-ury-patton-2011'],
+    vitesse: 'complet',
+  },
+];
+
+const parId = Object.fromEntries(gestes.map((g) => [g.id, g]));
+
+/** Puce de diapositive tirée du geste : rien n'est écrit deux fois. */
+const puce = (id: string) => `${parId[id].court} Preuve ${parId[id].preuve}.`;
+
+const diapos: Diapo[] = [
+  {
+    id: 'titre',
+    gabarit: 'titre',
+    titre: 'Agrandir avant de partager, et la première offre',
+    puces: ['Négocier, pendant la rencontre.'],
+    notes:
+      'D’abord chercher tout ce qui peut entrer dans l’accord. Ensuite seulement, discuter les chiffres. Et savoir quoi faire du premier chiffre posé sur la table.',
+  },
+  {
+    id: 'idee',
+    gabarit: 'idee',
+    titre: 'Le premier chiffre tire le résultat',
+    puces: ['Agrandir avant de partager.', 'Le premier chiffre sert de repère : le préparer, ou s’en défendre.'],
+    etapes: 2,
+    notes:
+      'Une méta-analyse de 2025 réunit 90 études et plus de 16 000 personnes. En moyenne, la personne qui fait la première offre obtient plus. Ce premier chiffre sert de repère pour toute la suite.',
+  },
+  {
+    id: 'gestes',
+    gabarit: 'liste',
+    titre: 'Pendant la rencontre',
+    puces: [puce('tout-sur-la-table'), puce('ouvrir'), puce('contre-repere'), puce('pas-extreme')],
+    etapes: 4,
+    notes:
+      'Premier geste : lister tous les sujets avant de parler chiffres. Deuxième : si vous connaissez le terrain, ouvrir, avec une offre ambitieuse et défendable. Troisième : face au chiffre de l’autre, revenir à votre but et à ce qu’il fera sans accord. Trois expériences montrent que cela annule l’avantage de son ouverture. Quatrième : pas d’offre extrême. Elle augmente les ruptures, et l’autre se sent moins bien traité.',
+  },
+  {
+    id: 'schema',
+    gabarit: 'schema',
+    titre: 'Le devis de la plateforme',
+    media: { type: 'illustration', ref: 'face-au-premier-chiffre' },
+    notes:
+      'Cas fictif. Une plateforme d’analyses propose un devis de 40 000 euros. Ana ne répond pas dans ce cadre. Elle revient à son but, 25 000 euros, et à son autre option : une plateforme à 30 000 euros. Elle demande ce qui est compris dans le devis. L’accord se fait à 28 000 euros, pour un périmètre ajusté.',
+  },
+  {
+    id: 'complet',
+    gabarit: 'liste',
+    titre: 'Pour un accord important',
+    puces: [puce('terrain-inconnu'), puce('sur-quoi')],
+    etapes: 2,
+    notes:
+      'Si vous connaissez mal le terrain, posez des questions avant d’ouvrir : l’effet du premier chiffre diminue quand l’information augmente. Et demandez sur quoi repose le chiffre de l’autre. La réponse ouvre souvent d’autres sujets à échanger.',
+  },
+  {
+    id: 'cas',
+    gabarit: 'cas',
+    titre: 'L’argent de poche',
+    puces: [
+      'Lou demande 60 € par mois.',
+      'Contre-offre à 10 € : dispute.',
+      'Question : « À quoi servira cet argent ? »',
+      'Accord : 30 €, plus le pass de bus.',
+    ],
+    etapes: 4,
+    notes:
+      'Cas fictif. Lou, 16 ans, demande 60 euros par mois. Première version : Alix répond 10 euros, par principe. La dispute éclate. Seconde version : Alix demande à quoi servira cet argent. Le bus pour le lycée, et les sorties. Alix propose 30 euros pour les sorties, et paie le pass de bus.',
+  },
+  {
+    id: 'faire-eviter',
+    gabarit: 'compare',
+    titre: 'À faire, à éviter',
+    colonnes: ['À faire', 'À éviter'],
+    puces: [
+      'Lister les sujets d’abord.',
+      'Ouvrir quand je connais le terrain.',
+      'Revenir à mon but face à son chiffre.',
+      'Discuter le prix seul, tout de suite.',
+      'Une offre extrême.',
+      'Couper la poire en deux avec son chiffre.',
+    ],
+    notes:
+      'À faire : lister tous les sujets avant les chiffres. Ouvrir quand vous connaissez le terrain. Revenir à votre but face au chiffre de l’autre. À éviter : discuter le prix seul, tout de suite. Une offre extrême, qui fâche. Couper la poire en deux à partir de son chiffre : vous acceptez son repère.',
+  },
+];
+
+export const fichePremiereOffre: Fiche = {
+  id: 'agrandir-et-premiere-offre',
+  titre: 'Agrandir avant de partager, et la première offre',
+  court: 'Première offre',
+  volet: 'negociation',
+  phase: 'pendant',
+  essentiel: {
+    idee: ['D’abord agrandir ce qui peut se partager.', 'Le premier chiffre sert de repère : le préparer, ou s’en défendre.'],
+    gestes,
+  },
+  illustration: {
+    id: 'face-au-premier-chiffre',
+    src: 'art/face-au-premier-chiffre.svg',
+    alt: 'Cas fictif. Sur un axe des prix, le devis d’une plateforme d’analyses à 40 000 euros. Ana revient à deux repères. Son but : 25 000 euros. Une autre plateforme : 30 000 euros. Elle demande ce que comprend le devis. Accord à 28 000 euros, pour un périmètre ajusté.',
+    legende: 'Cas fictif. Galinsky et Mussweiler, 2001. Petrowsky et coll., 2025.',
+    conclusion: 'Face au premier chiffre, revenir à son but et à ses options.',
+  },
+  lecture: [
+    {
+      id: 'agrandir',
+      titre: 'Agrandir avant de partager',
+      resume: 'Tous les sujets sur la table, avant le premier chiffre.',
+      lines: [
+        'Parler tout de suite du prix réduit la discussion à un seul sujet.',
+        'Chaque euro gagné par l’un est perdu par l’autre.',
+        'Avec plusieurs sujets, les échanges deviennent possibles.',
+        'Délais, qualité, garanties, horaires, reconnaissance.',
+        'Listez-les ensemble, avant de chiffrer.',
+        'Puis cherchez ce qui compte pour chacun.',
+        'Ce conseil vient de [[praticien|praticiens]]. La recherche montre que les points communs passent souvent inaperçus.',
+      ],
+      sources: ['fisher-ury-patton-2011', 'thompson-hrebec-1996'],
+    },
+    {
+      id: 'premiere-offre',
+      titre: 'La première offre, un repère qui tire',
+      resume: 'Un avantage net, et deux coûts.',
+      lines: [
+        'Le premier chiffre posé sur la table sert de repère à toute la suite.',
+        '**Ce que montrent les études**',
+        'Une [[meta-analyse]] de 2025 réunit 90 études et plus de 16 000 personnes.',
+        'En moyenne, la personne qui ouvre obtient plus.',
+        'Plus son offre est ambitieuse, plus le résultat l’est.',
+        'Deux coûts : plus de ruptures, et l’autre se sent moins bien traité.',
+        'Ces effets diminuent quand les sujets sont nombreux.',
+        'Une méta-analyse plus ancienne montre aussi un lien fort entre premier chiffre et résultat.',
+        'Ce lien diminue quand les personnes sont bien informées.',
+        'Les études portent surtout sur des simulations.',
+      ],
+      sources: ['petrowsky-2025', 'orr-guthrie-2006'],
+    },
+    {
+      id: 'se-defendre',
+      titre: 'Face au premier chiffre de l’autre',
+      resume: 'Ne pas répondre dans son cadre.',
+      lines: [
+        'L’autre ouvre avec un chiffre loin de votre but.',
+        'Le réflexe : proposer un chiffre en face, puis couper la poire en deux.',
+        'Le résultat se fait alors autour de son repère.',
+        '**Ce que montrent les études**',
+        'Dans trois expériences, la personne qui ouvre obtient plus.',
+        'L’avantage disparaît quand l’autre pense à autre chose que ce chiffre.',
+        'Au plan sans accord de celui qui a ouvert. Ou à son prix limite. Ou à son propre but.',
+        '**En pratique**',
+        'Prendre un temps : « Je note votre chiffre. »',
+        'Demander sur quoi il repose.',
+        'Revenir à votre but, avec sa raison.',
+      ],
+      sources: ['galinsky-mussweiler-2001'],
+    },
+    {
+      id: 'relation',
+      titre: 'En famille, avec un patient',
+      resume: 'Pas d’ouverture extrême quand la relation dure.',
+      lines: [
+        'Dans une relation qui dure, une offre extrême laisse une trace.',
+        'L’autre se sent moins bien traité, et s’en souvient.',
+        'En famille ou avec un patient, une proposition juste et expliquée préserve le lien.',
+        'La méta-analyse ne porte pas sur ces situations. Ce conseil reste un avis.',
+      ],
+      sources: ['petrowsky-2025'],
+    },
+  ],
+  exemples: [
+    {
+      id: 'devis',
+      contexte: 'recherche',
+      titre: 'Le devis de la plateforme',
+      situation: [
+        'Ana a besoin d’analyses pour une étude.',
+        'Une plateforme envoie un devis : 40 000 euros.',
+        'Le budget prévu est de 25 000 euros.',
+      ],
+      maladroit: {
+        lines: [
+          'Ana répond : « C’est trop. Pouvez-vous faire 32 000 ? »',
+          'La plateforme : « Coupons la poire en deux, 36 000. »',
+          'Ana accepte.',
+        ],
+        suite: ['Il faut retirer 11 000 euros ailleurs dans le budget.', 'Une partie de l’étude est abandonnée.'],
+      },
+      reussi: {
+        lines: [
+          'Avant, Ana demande un autre devis : 30 000 euros, ailleurs.',
+          'Ana : « Je note votre chiffre. Qu’est-ce qui est compris ? »',
+          'La plateforme détaille : analyses, stockage cinq ans, rapport complet.',
+          'Ana : « Le stockage, mon laboratoire l’a déjà. Mon budget est de 25 000 euros. »',
+          'Ils retirent le stockage et allègent le rapport.',
+        ],
+        suite: ['Accord à 28 000 euros.', 'Toutes les analyses prévues sont faites.'],
+      },
+      debrief: [
+        'Répondre par un chiffre a gardé le devis comme repère.',
+        'La question sur le contenu a ouvert d’autres sujets.',
+        'Le but et l’autre devis ont servi de contre-repères.',
+      ],
+    },
+    {
+      id: 'prestation',
+      contexte: 'startup',
+      titre: 'Le prix d’une formation',
+      situation: [
+        'Noa crée une entreprise de formation.',
+        'Une clinique veut une formation pour ses équipes.',
+        'Noa connaît bien les prix du marché : de 1 500 à 2 500 euros la journée.',
+      ],
+      maladroit: {
+        lines: [
+          'Noa : « Quel est votre budget ? »',
+          'La clinique : « 1 000 euros la journée. »',
+          'Noa négocie autour de ce chiffre, et accepte 1 200.',
+        ],
+        suite: ['La formation ne couvre pas ses frais.', 'Ce prix sert ensuite de référence pour la clinique.'],
+      },
+      reussi: {
+        lines: [
+          'Noa ouvre : « Pour deux jours, avec un suivi à un mois : 4 400 euros. »',
+          '« C’est le prix d’une formation avec suivi, dans la région. »',
+          'La clinique : « C’est au-dessus de notre budget. »',
+          'Noa : « Sans le suivi à un mois, 3 800 euros. »',
+        ],
+        suite: ['Accord à 4 000 euros, avec un suivi à distance.', 'Le prix couvre les frais.'],
+      },
+      debrief: [
+        'Demander le budget a laissé l’autre poser le repère.',
+        'Noa connaissait le terrain : ouvrir avec une raison a fixé un repère juste.',
+        'L’offre était ambitieuse, pas extrême : la discussion a continué.',
+      ],
+    },
+    {
+      id: 'argent-de-poche',
+      contexte: 'famille',
+      titre: 'L’argent de poche',
+      situation: ['Lou a 16 ans.', 'Lou demande 60 euros d’argent de poche par mois.', 'Alix, son parent, trouve cela beaucoup.'],
+      maladroit: {
+        lines: ['Alix : « 10 euros, et c’est déjà bien. »', 'Lou : « Tu ne comprends rien ! »'],
+        suite: ['La dispute éclate.', 'Le sujet revient chaque semaine.'],
+      },
+      reussi: {
+        lines: [
+          'Alix : « À quoi servira cet argent ? »',
+          'Lou : « Le bus pour le lycée, et les sorties avec mes amis. »',
+          'Alix : « Le pass de bus, je le paie. Pour les sorties, 30 euros par mois. »',
+          'Lou : « 35 ? » Alix : « 30, et ce sera à revoir à la rentrée. »',
+        ],
+        suite: ['Lou accepte.', 'Le sujet revient à la rentrée, calmement.'],
+      },
+      debrief: [
+        'Répondre 10 euros était une contre-offre extrême.',
+        'La question a séparé deux sujets : le transport et les sorties.',
+        'Un sujet de plus, le pass de bus, a rendu l’accord facile.',
+      ],
+    },
+  ],
+  faireEviter: {
+    lignes: [
+      {
+        situation: 'Avant les chiffres',
+        faire: ['Lister tous les sujets ensemble.'],
+        eviter: ['Discuter le prix seul, tout de suite.'],
+      },
+      {
+        situation: 'Quand vous connaissez le terrain',
+        faire: ['Ouvrir, avec une offre ambitieuse et sa raison.'],
+        eviter: ['Demander le budget de l’autre et négocier autour.', 'Une offre extrême, qui fâche.'],
+      },
+      {
+        situation: 'Face au chiffre de l’autre',
+        faire: ['Demander sur quoi il repose.', 'Revenir à votre but et à vos autres options.'],
+        eviter: ['Répondre par un chiffre dans son cadre.', 'Couper la poire en deux.'],
+      },
+    ],
+  },
+  diapos,
+};

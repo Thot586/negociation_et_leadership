@@ -38,8 +38,8 @@ const gestes: Geste[] = [
   {
     id: 'ferme-souple',
     texte:
-      'Rester ferme sur vos buts, et souple sur les moyens. Le souci de l’autre améliore l’accord pour les deux, si vos objectifs tiennent.',
-    court: 'Ferme sur le but, souple sur les moyens.',
+      'Vous soucier du résultat de l’autre, et tenir vos objectifs. Ensemble, ils mènent à de meilleurs accords pour les deux.',
+    court: 'Souci de l’autre, objectifs tenus.',
     preuve: 'A',
     sources: ['de-dreu-2000'],
   },
@@ -93,7 +93,7 @@ const diapos: Diapo[] = [
     puces: [puce('priorites'), puce('echanger'), puce('trois-offres'), puce('ferme-souple')],
     etapes: 4,
     notes:
-      'Premier geste : classer vos sujets, puis demander ceux de l’autre. Deux expériences montrent que chercher ces informations mène à de meilleurs accords communs. Deuxième : céder ce qui compte peu pour vous, contre ce qui compte beaucoup. Troisième : proposer deux ou trois offres de même valeur pour vous. Six expériences appuient ce geste. Quatrième : rester ferme sur le but, souple sur les moyens. Une méta-analyse le soutient.',
+      'Premier geste : classer vos sujets, puis demander ceux de l’autre. Deux expériences montrent que chercher ces informations mène à de meilleurs accords communs. Deuxième : céder ce qui compte peu pour vous, contre ce qui compte beaucoup. Troisième : proposer deux ou trois offres de même valeur pour vous. Six expériences appuient ce geste. Quatrième : vous soucier du résultat de l’autre, et tenir vos objectifs. Une méta-analyse le soutient.',
   },
   {
     id: 'trois-offres',
@@ -117,14 +117,14 @@ const diapos: Diapo[] = [
     gabarit: 'cas',
     titre: 'Les gardes de janvier',
     puces: [
-      'Deux infirmières veulent toutes deux moins de gardes.',
+      'Inès et Malo veulent moins de gardes.',
       'Tout partager en deux : aucune n’est contente.',
-      'Classer : week-ends pour l’une, mardis pour l’autre.',
-      'Échange : chacune garde ce qui compte pour elle.',
+      'Classer : Inès tient à ses week-ends, Malo à ses mardis.',
+      'Échange : chacun garde ce qui compte pour lui.',
     ],
     etapes: 4,
     notes:
-      'Cas fictif. Deux infirmières négocient leurs gardes de janvier. Première version : elles coupent tout en deux, et aucune n’est satisfaite. Seconde version : elles classent leurs priorités. L’une tient aux week-ends, pour la garde de ses enfants. L’autre tient aux mardis, pour sa formation. Elles échangent, et chacune obtient ce qui compte pour elle.',
+      'Cas fictif. Deux soignants, Inès et Malo, négocient leurs gardes de janvier. Première version : ils coupent tout en deux, et personne n’est satisfait. Seconde version : ils classent leurs priorités. Inès tient aux week-ends, pour la garde de ses enfants. Malo tient aux mardis, pour sa formation. Ils échangent, et chacun obtient ce qui compte pour lui.',
   },
   {
     id: 'faire-eviter',
@@ -186,7 +186,7 @@ export const ficheEchanger: Fiche = {
       titre: 'Deux ou trois offres en même temps',
       resume: 'Même valeur pour vous, un choix qui renseigne.',
       lines: [
-        'Préparez deux ou trois offres qui ont la même valeur pour vous.',
+        'Préparez deux ou trois offres qui ont vraiment la même valeur pour vous.',
         'Elles diffèrent sur les sujets.',
         'Plus cher et plus rapide, ou moins cher et plus lent.',
         'Présentez-les ensemble, et laissez l’autre choisir.',
@@ -211,7 +211,7 @@ export const ficheEchanger: Fiche = {
         'L’autre pourrait viser juste au-dessus.',
         'Deux expériences montrent un risque.',
         'Sur un seul sujet, comme un prix, révéler ses préférences coûte.',
-        'Les négociateurs expérimentés en profitent.',
+        'Les négociateurs expérimentés y obtiennent nettement plus que les novices.',
         'Avec plusieurs sujets, partager l’information aide davantage les deux.',
         'En pratique : dire vos priorités pas à pas.',
         'Vérifier que l’autre partage aussi les siennes.',
@@ -239,14 +239,14 @@ export const ficheEchanger: Fiche = {
       contexte: 'equipe-soignante',
       titre: 'Les gardes de janvier',
       situation: [
-        'Deux infirmières, Inès et Malo, doivent se répartir les gardes de janvier.',
-        'Chacune voudrait en faire moins.',
+        'Inès et Malo, infirmiers dans le même service, doivent se répartir les gardes de janvier.',
+        'Chacun voudrait en faire moins.',
         'La cadre leur demande de s’entendre.',
       ],
       maladroit: {
         lines: [
           'Inès : « Coupons en deux, c’est le plus juste. »',
-          'Elles partagent chaque semaine moitié, moitié.',
+          'Ils partagent chaque semaine moitié, moitié.',
         ],
         suite: ['Inès travaille deux week-ends sur quatre, sans voir ses enfants.', 'Malo rate deux mardis de formation.'],
       },
@@ -255,12 +255,12 @@ export const ficheEchanger: Fiche = {
           'Inès : « Qu’est-ce qui compte le plus pour toi, en janvier ? »',
           'Malo : « Mes mardis : j’ai une formation. Le reste m’est égal. »',
           'Inès : « Pour moi, ce sont les week-ends : j’ai mes enfants. »',
-          'Elles échangent : Inès prend les mardis, Malo les week-ends.',
+          'Ils échangent : Inès prend les mardis, Malo les week-ends.',
         ],
-        suite: ['Chacune garde ce qui compte pour elle.', 'La cadre valide en deux minutes.'],
+        suite: ['Chacun garde ce qui compte pour lui.', 'La cadre valide en deux minutes.'],
       },
       debrief: [
-        'Couper en deux semblait juste, mais laissait les deux perdantes.',
+        'Couper en deux semblait juste, mais laissait les deux perdants.',
         'Une question a révélé des priorités différentes.',
         'L’échange a créé un accord meilleur pour les deux.',
       ],
@@ -270,28 +270,28 @@ export const ficheEchanger: Fiche = {
       contexte: 'startup',
       titre: 'Le premier client',
       situation: [
-        'Alix vend un logiciel à un premier client, une clinique.',
+        'Sam vend un logiciel à un premier client, une clinique.',
         'Le client trouve le prix trop élevé.',
         'Le prix, le délai de livraison et l’assistance sont à discuter.',
       ],
       maladroit: {
-        lines: ['Alix baisse le prix de 20 %, sans rien demander.', 'Le client demande alors une livraison plus rapide.'],
-        suite: ['Alix accepte encore.', 'Le contrat ne couvre plus les coûts.'],
+        lines: ['Sam baisse le prix de 20 %, sans rien demander.', 'Le client demande alors une livraison plus rapide.'],
+        suite: ['Sam accepte encore.', 'Le contrat ne couvre plus les coûts.'],
       },
       reussi: {
         lines: [
-          'Alix prépare trois offres de même valeur pour l’entreprise.',
+          'Sam prépare trois offres de même valeur pour l’entreprise.',
           'A : 12 000 euros, livré en 2 mois. B : 10 000 euros, livré en 4 mois. C : 14 000 euros, avec un an d’assistance.',
           'Le client choisit B : le prix compte plus que le délai.',
-          'Alix : « Avec B, est-il possible de citer votre clinique comme référence ? »',
+          'Sam : « Avec B, est-il possible de citer votre clinique comme référence ? »',
           'Le client accepte.',
         ],
-        suite: ['Le contrat couvre les coûts.', 'Alix obtient une référence utile pour les clients suivants.'],
+        suite: ['Le contrat couvre les coûts.', 'Sam obtient une référence utile pour les clients suivants.'],
       },
       debrief: [
         'Céder sans échange a appelé d’autres demandes.',
         'Le choix entre trois offres a montré la priorité du client.',
-        'La référence comptait peu pour le client et beaucoup pour Alix.',
+        'La référence comptait peu pour le client et beaucoup pour Sam.',
       ],
     },
     {

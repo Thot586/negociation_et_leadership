@@ -9,10 +9,11 @@ import { ficheMonBut } from './fiches/mon-but';
 import { ficheSansAccord } from './fiches/sans-accord';
 import { ficheLAutre } from './fiches/l-autre';
 import { ficheEchanger } from './fiches/echanger';
+import { fichePremiereOffre } from './fiches/premiere-offre';
 export { vraiFaux } from './vrai-faux';
 
 /** Toutes les fiches, dans l'ordre de lecture. */
-export const fiches = [fichePostureDepart, ficheStress, ficheEcouterVerifier, ficheEmotions, ficheEmpathieAffirmation, ficheMonBut, ficheSansAccord, ficheLAutre, ficheEchanger];
+export const fiches = [fichePostureDepart, ficheStress, ficheEcouterVerifier, ficheEmotions, ficheEmpathieAffirmation, ficheMonBut, ficheSansAccord, ficheLAutre, ficheEchanger, fichePremiereOffre];
 
 export const tousLesTermes = glossaire;
 export const toutesLesSources = sources;

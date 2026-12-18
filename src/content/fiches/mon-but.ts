@@ -14,7 +14,7 @@ const gestes: Geste[] = [
   {
     id: 'mon-etat',
     texte:
-      'Avant la rencontre, repérer votre état. Trop agité, prêt à réfléchir, ou éteint ? Si besoin, d’abord redescendre ou vous relancer. La [[fenetre-de-tolerance|fenêtre de tolérance]] aide à se repérer.',
+      'Avant la rencontre, repérer votre état. Trop agité, prêt à réfléchir, ou éteint ? Si besoin, d’abord redescendre ou vous relancer. La [[fenetre-de-tolerance|fenêtre de tolérance]], une image venue de la clinique, aide à se repérer.',
     court: 'Repérer mon état avant d’entrer.',
     preuve: 'D',
     sources: ['nordanger-braarud-2014'],
@@ -22,7 +22,7 @@ const gestes: Geste[] = [
   {
     id: 'viser-haut',
     texte:
-      'Fixer un but ambitieux et réaliste, par écrit. Un but ambitieux rapporte plus qu’un but facile. Il augmente votre part, sans agrandir ce que les deux obtiennent ensemble.',
+      'Fixer un but ambitieux et réaliste, par écrit. Un but ambitieux rapporte plus qu’un but facile.',
     court: 'Un but ambitieux et réaliste, par écrit.',
     preuve: 'A',
     sources: ['zetik-stuhlmacher-2002', 'hossiep-2020'],
@@ -101,7 +101,7 @@ const diapos: Diapo[] = [
     titre: 'Trois lignes sur une feuille',
     media: { type: 'illustration', ref: 'trois-reperes' },
     notes:
-      'Un exemple fictif. Camille négocie son salaire dans une jeune entreprise. Son but : 48 000 euros par an. Son seuil : 44 000 euros. Sans accord, elle garde son poste actuel, à 42 000 euros, loin de chez elle. Le seuil se place au-dessus de la solution de rechange, car le nouveau poste a d’autres atouts.',
+      'Un exemple fictif. Yaël négocie son salaire dans une jeune entreprise. Son but : 48 000 euros par an. Son seuil : 44 000 euros. Sans accord, elle garde son poste actuel, à 42 000 euros, loin de chez elle. Le seuil se place au-dessus de la solution de rechange, car le nouveau poste a d’autres atouts.',
   },
   {
     id: 'pendant-apres',
@@ -115,16 +115,16 @@ const diapos: Diapo[] = [
   {
     id: 'cas',
     gabarit: 'cas',
-    titre: 'Le salaire de Camille',
+    titre: 'Le salaire de Yaël',
     puces: [
       'But : 48 000 €. Seuil : 44 000 €.',
-      'Accord à 46 000 € : Camille est déçue.',
+      'Accord à 46 000 € : Yaël est déçue.',
       'Elle relit son seuil : 2 000 € au-dessus.',
-      'Elle signe, contente.',
+      'Elle signe, satisfaite.',
     ],
     etapes: 4,
     notes:
-      'Cas fictif. Camille obtient 46 000 euros. Elle pensait à son but, 48 000, et se sent déçue. Elle relit sa feuille. Son seuil était 44 000 euros. Elle a 2 000 euros de plus que son minimum. Elle signe, satisfaite.',
+      'Cas fictif. Yaël obtient 46 000 euros. Elle pensait à son but, 48 000, et se sent déçue. Elle relit sa feuille. Son seuil était 44 000 euros. Elle a 2 000 euros de plus que son minimum. Elle signe, satisfaite.',
   },
   {
     id: 'faire-eviter',
@@ -178,7 +178,7 @@ export const ficheMonBut: Fiche = {
         'Un autre poste, un autre partenaire, un autre financeur.',
         'Votre seuil se place au-dessus de ce que donne cette solution.',
         '**Un exemple fictif**',
-        'Camille négocie son salaire dans une jeune entreprise.',
+        'Yaël négocie son salaire dans une jeune entreprise.',
         'But : 48 000 euros par an. Seuil : 44 000 euros.',
         'Sans accord, elle garde son poste actuel, à 42 000 euros.',
         'Ce poste est à une heure de chez elle.',
@@ -192,7 +192,7 @@ export const ficheMonBut: Fiche = {
       resume: 'Un but ambitieux augmente votre part. La part commune reste la même.',
       lines: [
         'Une [[meta-analyse]] de 2002 réunit 22 rapports de recherche.',
-        'Un but précis et difficile rapporte plus qu’un but facile ou flou.',
+        'Les négociateurs qui ont un but précis et difficile obtiennent plus qu’avec un but facile ou flou.',
         'Une méta-analyse plus récente réunit 32 études.',
         'Elle confirme l’effet d’un but ambitieux sur votre part.',
         'Elle ne trouve pas d’effet d’un but précis.',
@@ -253,31 +253,31 @@ export const ficheMonBut: Fiche = {
     {
       id: 'salaire',
       contexte: 'startup',
-      titre: 'Le salaire de Camille',
+      titre: 'Le salaire de Yaël',
       situation: [
-        'Camille reçoit une offre d’une jeune entreprise.',
+        'Yaël reçoit une offre d’une jeune entreprise.',
         'Elle gagne aujourd’hui 42 000 euros par an.',
         'Son poste actuel est à une heure de chez elle.',
         'L’entretien sur le salaire a lieu demain.',
       ],
       maladroit: {
         lines: [
-          'Camille n’écrit rien.',
+          'Yaël n’écrit rien.',
           'La fondatrice propose 43 000 euros.',
-          'Camille pense : « C’est plus que maintenant. » Elle accepte.',
+          'Yaël pense : « C’est plus que maintenant. » Elle accepte.',
         ],
         suite: ['Un mois plus tard, elle parle avec un collègue au même poste.', 'Il gagne 47 000 euros. Elle se sent piégée.'],
       },
       reussi: {
         lines: [
-          'La veille, Camille écrit trois lignes.',
+          'La veille, Yaël écrit trois lignes.',
           'But : 48 000 euros. Seuil : 44 000 euros. Sans accord : elle garde son poste.',
           'La fondatrice propose 43 000 euros.',
-          'Camille : « C’est sous ce que je peux accepter. Je vise 48 000 euros, voici pourquoi. »',
+          'Yaël : « C’est sous ce que je peux accepter. Je vise 48 000 euros, voici pourquoi. »',
           'Elles concluent à 46 000 euros.',
-          'Camille est d’abord déçue. Puis elle relit sa feuille : 2 000 euros au-dessus de son seuil.',
+          'Yaël est d’abord déçue. Puis elle relit sa feuille : 2 000 euros au-dessus de son seuil.',
         ],
-        suite: ['Camille signe, contente.', 'Elle commence sans rancœur.'],
+        suite: ['Elle signe, satisfaite.', 'Elle commence sans rancœur.'],
       },
       debrief: [
         'Sans seuil écrit, le premier chiffre est devenu le repère.',

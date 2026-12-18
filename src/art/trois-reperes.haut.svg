@@ -3,7 +3,7 @@
 <desc>Cas fictif. Sur une feuille, trois lignes écrites avant de négocier un salaire : mon but, 48 000 euros, ambitieux et défendable ; mon seuil, 44 000 euros, en dessous je refuse ; sans accord, 42 000 euros, je garde mon poste, à une heure de chez moi. Sur un axe des salaires, la zone acceptable va du seuil au but. L'accord tombe à 46 000 euros : il déçoit face au but, il réussit face au seuil. Le seuil se place au-dessus de ce que donne la solution de rechange.</desc>
 <text x="24.0" y="50.0" font-family="Atkinson Hyperlegible Next Variable, Atkinson Hyperlegible Next, Arial, sans-serif" font-size="32" font-weight="800" text-anchor="start" class="encre">Trois repères écrits avant</text>
 <text x="24.0" y="89.0" font-family="Atkinson Hyperlegible Next Variable, Atkinson Hyperlegible Next, Arial, sans-serif" font-size="32" font-weight="800" text-anchor="start" class="encre">de négocier un salaire</text>
-<text x="24.0" y="140.0" font-family="Atkinson Hyperlegible Next Variable, Atkinson Hyperlegible Next, Arial, sans-serif" font-size="21" font-weight="500" text-anchor="start" class="encre">Cas fictif : Camille, embauchée</text>
+<text x="24.0" y="140.0" font-family="Atkinson Hyperlegible Next Variable, Atkinson Hyperlegible Next, Arial, sans-serif" font-size="21" font-weight="500" text-anchor="start" class="encre">Cas fictif : Yaël, embauchée</text>
 <text x="24.0" y="165.6" font-family="Atkinson Hyperlegible Next Variable, Atkinson Hyperlegible Next, Arial, sans-serif" font-size="21" font-weight="500" text-anchor="start" class="encre">par une jeune entreprise.</text>
 <path d="M24 200l518 0 34 34 0 266 -552 0z" class="papier"/>
 <path d="M27 202.2l518 0 34 34 0 266 -552 0z" class="aplat-sable"/>

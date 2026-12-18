@@ -47,7 +47,7 @@ def regle(t, x0, x1, y, taille, valeurs=(41, 49), haut=True):
     """Axe des salaires, avec les repères et l'accord."""
     v0, v1 = valeurs
     X = lambda v: x0 + (v - v0) / (v1 - v0) * (x1 - x0)  # noqa: E731
-    # zone d'accord possible pour Camille : du seuil au but
+    # zone d'accord possible pour Yaël : du seuil au but
     boite(t, X(44), y - 26, X(48), y + 26, "sauge", w=2.2)
     t.trait([(x0, y), (x1, y)], w=3, lisse=False)
     t.trait([(x1 - 14, y - 10), (x1 + 2, y), (x1 - 14, y + 10)], w=3, lisse=False)
@@ -71,7 +71,7 @@ def reperes_large():
     W, H = 1100, 640
     t = Toile(W, H, seed=41)
     texte(t, 30, 50, "Trois repères écrits avant de négocier un salaire", 30, 800)
-    texte(t, 30, 84, "Cas fictif : Camille, embauchée par une jeune entreprise.", 19, 500)
+    texte(t, 30, 84, "Cas fictif : Yaël, embauchée par une jeune entreprise.", 19, 500)
     feuille(t, 30, 120, 420, 420)
     contenu_feuille(t, 56, 176, 88, 21)
     regle(t, 490, 1060, 300, 20)
@@ -86,7 +86,7 @@ def reperes_haute():
     W, H = 600, 1160
     t = Toile(W, H, seed=42)
     lignes(t, 24, 50, ["Trois repères écrits avant", "de négocier un salaire"], 32, 800)
-    lignes(t, 24, 140, ["Cas fictif : Camille, embauchée", "par une jeune entreprise."], 21, 500)
+    lignes(t, 24, 140, ["Cas fictif : Yaël, embauchée", "par une jeune entreprise."], 21, 500)
     feuille(t, 24, 200, 576, 500)
     REPERES_H = [("Mon but", "48 000 €", "ambitieux, défendable"), ("Mon seuil", "44 000 €", "en dessous, je refuse"),
                  ("Sans accord", "42 000 €", "mon poste, à 1 h de chez moi")]
@@ -139,16 +139,16 @@ def colonne(t, x0, y0, larg, titre, couleur, pistes, survie, part, taille):
 
 
 AVANT = [("ciel", "Le fonds A")]
-APRES = [("ciel", "Le fonds A"), ("sauge", "Prêt d'honneur : 30 000 €"), ("jaune", "Fonds B et C contactés")]
+APRES = [("ciel", "Le fonds A"), ("sauge", "Prêt d'honneur : 50 000 €"), ("jaune", "Fonds B et C contactés")]
 
 
 def plan_large():
     W, H = 1100, 720
     t = Toile(W, H, seed=51)
     texte(t, 30, 50, "Avant de négocier, améliorer son plan sans accord", 30, 800)
-    texte(t, 30, 84, "Cas fictif : Alix, une jeune entreprise de quatre personnes, un seul fonds intéressé.", 19, 500)
+    texte(t, 30, 84, "Cas fictif : Sam dirige une jeune entreprise de quatre personnes. Un seul fonds est intéressé.", 19, 500)
     colonne(t, 30, 120, 470, "Au départ", "gris", AVANT, "l'entreprise ferme dans 4 mois", 0.06, 20)
-    colonne(t, 600, 120, 470, "Un mois plus tard", "sauge", APRES, "l'entreprise tient 10 mois", 0.75, 20)
+    colonne(t, 600, 120, 470, "Un mois plus tard", "sauge", APRES, "l'entreprise tient 7 mois", 0.75, 20)
     # flèche entre les colonnes
     t.trait([(514, 152), (584, 152)], w=3, lisse=False)
     t.trait([(570, 142), (586, 152), (570, 162)], w=3, lisse=False)
@@ -162,19 +162,19 @@ def plan_haute():
     W, H = 600, 1300
     t = Toile(W, H, seed=52)
     lignes(t, 24, 50, ["Avant de négocier,", "améliorer son plan sans accord"], 32, 800)
-    lignes(t, 24, 140, ["Cas fictif : Alix, une jeune entreprise,", "un seul fonds intéressé."], 21, 500)
+    lignes(t, 24, 140, ["Cas fictif : Sam, une jeune entreprise,", "un seul fonds intéressé."], 21, 500)
     colonne(t, 24, 190, 552, "Au départ", "gris", AVANT, "l'entreprise ferme dans 4 mois", 0.06, 24)
-    colonne(t, 24, 690, 552, "Un mois plus tard", "sauge", APRES, "l'entreprise tient 10 mois", 0.75, 24)
+    colonne(t, 24, 690, 552, "Un mois plus tard", "sauge", APRES, "l'entreprise tient 7 mois", 0.75, 24)
     bande(t, 24, 1170, 576, 1280, "gris")
     lignes(t, 44, 1206, ["Un meilleur plan sans accord", "permet de dire non, sans menacer."], 22, 700)
     texte(t, 44, 1266, "Brett et coll., 1996. Magee et coll., 2007.", 20, 500)
     return t
 
 
-DESC_PLAN = ("Cas fictif, avant et après. Au départ, Alix n'a qu'une piste de financement, le fonds A. Sans accord, "
+DESC_PLAN = ("Cas fictif, avant et après. Au départ, Sam n'a qu'une piste de financement, le fonds A. Sans accord, "
              "l'entreprise ferme dans 4 mois : refuser une clause injuste est presque impossible. Un mois plus tard, "
-             "Alix a le fonds A, un prêt d'honneur de 30 000 euros, et les fonds B et C contactés. Sans accord, "
-             "l'entreprise tient 10 mois : refuser devient possible. Un meilleur plan sans accord permet de dire non, sans menacer.")
+             "Sam a le fonds A, un prêt d'honneur de 50 000 euros, et les fonds B et C contactés. Sans accord, "
+             "l'entreprise tient 7 mois : refuser devient possible. Un meilleur plan sans accord permet de dire non, sans menacer.")
 
 
 # ------------------------------------------------------------------ fiche 8 : la demande, le besoin, qui décide
@@ -315,6 +315,73 @@ DESC_OFFRES = ("Cas fictif. Une jeune entreprise propose trois offres de même v
                "il tient au prix, moins au délai. La suite de la discussion peut porter sur le délai.")
 
 
+# ------------------------------------------------------------------ fiche 10 : face au premier chiffre
+
+def axe_devis(t, x0, x1, y, taille, haute=False):
+    """Axe des prix de 20 000 à 44 000 : le devis, les deux contre-repères, l'accord."""
+    v0, v1 = 22, 43
+    X = lambda v: x0 + (v - v0) / (v1 - v0) * (x1 - x0)  # noqa: E731
+    t.trait([(x0, y), (x1, y)], w=3, lisse=False)
+    t.trait([(x1 - 14, y - 10), (x1 + 2, y), (x1 - 14, y + 10)], w=3, lisse=False)
+    for v in range(24, 43, 2):
+        t.trait([(X(v), y - 7), (X(v), y + 7)], w=2, lisse=False)
+    # le devis : repère de l'autre, en gris, au-dessus
+    marques = [(40, "gris", "Devis", "40 000", -1), (25, "ciel", "Mon but", "25 000", 1),
+               (30, "peche", "Autre plateforme", "30 000", -1 if haute else 1)]
+    for v, coul, nom, somme, cote in marques:
+        t.piece(ellipse(X(v), y, 12, 12), coul, w=2.2, lisse=False)
+        if cote < 0:
+            texte(t, X(v), y - 56, nom, taille, 800, "middle")
+            texte(t, X(v), y - 28, somme, taille * 0.9, 600, "middle")
+        else:
+            texte(t, X(v), y + 44, somme, taille * 0.9, 600, "middle")
+            texte(t, X(v), y + 44 + taille * 1.2, nom, taille, 800, "middle")
+    # flèche de retour : du devis vers les contre-repères
+    ya = y - 96
+    t.trait([(X(39.5), ya), (X(29), ya)], w=3, lisse=False)
+    t.trait([(X(29) + 14, ya - 10), (X(29) - 2, ya), (X(29) + 14, ya + 10)], w=3, lisse=False)
+    texte(t, (X(39.5) + X(29)) / 2, ya - 14, "revenir à mes repères", taille * 0.9, 700, "middle")
+    # l'accord
+    xa = X(28)
+    boite(t, xa - 6, y - 26, xa + 6, y + 26, "sauge", w=2.2)
+    texte(t, xa, y + 44 + taille * 2.6 + 8, "Accord : 28 000", taille, 800, "middle")
+    texte(t, x0, y + 44 + taille * 4.2 + 8, "en euros", taille * 0.85, 500)
+
+
+def devis_large():
+    W, H = 1100, 640
+    t = Toile(W, H, seed=81)
+    texte(t, 30, 50, "Face au premier chiffre : revenir à son but et à ses options", 30, 800)
+    texte(t, 30, 84, "Cas fictif : une plateforme d'analyses envoie un devis à Ana, chercheuse.", 19, 500)
+    axe_devis(t, 60, 1050, 290, 20)
+    boite(t, 30, 440, 1070, 500, "sable", w=2.2)
+    texte(t, 50, 478, "Ana demande : « Qu'est-ce qui est compris ? » Le stockage, elle l'a déjà : il sort du devis.", 19, 600)
+    bande(t, 30, 520, 1070, 618, "gris")
+    texte(t, 50, 556, "Dans la version maladroite du cas, répondre dans le cadre du devis finit à 36 000.", 21, 700)
+    texte(t, 50, 596, "Galinsky et Mussweiler, 2001 : trois expériences. Preuve B.", 17, 500)
+    return t
+
+
+def devis_haute():
+    W, H = 600, 1060
+    t = Toile(W, H, seed=82)
+    lignes(t, 24, 50, ["Face au premier chiffre :", "revenir à son but", "et à ses options"], 32, 800)
+    lignes(t, 24, 180, ["Cas fictif : une plateforme", "d'analyses envoie un devis à Ana."], 21, 500)
+    axe_devis(t, 40, 560, 440, 21, haute=True)
+    boite(t, 24, 640, 576, 760, "sable", w=2.2)
+    lignes(t, 44, 676, ["Ana demande ce qui est compris.", "Le stockage, elle l'a déjà :", "il sort du devis."], 21, 600)
+    bande(t, 24, 790, 576, 1040, "gris")
+    lignes(t, 44, 828, ["Version maladroite du cas :", "répondre dans le cadre", "du devis finit à 36 000."], 22, 700)
+    lignes(t, 44, 960, ["Galinsky et Mussweiler, 2001.", "Trois expériences. Preuve B."], 20, 500)
+    return t
+
+
+DESC_DEVIS = ("Cas fictif. Sur un axe des prix, le devis d'une plateforme d'analyses : 40 000 euros. Une flèche revient vers "
+              "les repères d'Ana : son but, 25 000 euros, et une autre plateforme, 30 000 euros. Ana demande ce qui est compris ; "
+              "le stockage, qu'elle a déjà, sort du devis. Accord à 28 000 euros. Dans la version maladroite du cas, répondre dans le "
+              "cadre du devis finit à 36 000 euros.")
+
+
 if __name__ == "__main__":
     exporter(reperes_large(), "trois-reperes", "Trois repères écrits avant de négocier un salaire", DESC_REPERES)
     exporter(reperes_haute(), "trois-reperes.haut", "Trois repères écrits avant de négocier un salaire", DESC_REPERES)
@@ -324,4 +391,6 @@ if __name__ == "__main__":
     exporter(autre_haute(), "demande-et-decideurs.haut", "Derrière la demande, un besoin. Derrière celle qui parle, qui décide.", DESC_AUTRE)
     exporter(offres_large(), "trois-offres", "Trois offres de même valeur, un choix qui renseigne", DESC_OFFRES)
     exporter(offres_haute(), "trois-offres.haut", "Trois offres de même valeur, un choix qui renseigne", DESC_OFFRES)
+    exporter(devis_large(), "face-au-premier-chiffre", "Face au premier chiffre : revenir à son but et à ses options", DESC_DEVIS)
+    exporter(devis_haute(), "face-au-premier-chiffre.haut", "Face au premier chiffre : revenir à son but et à ses options", DESC_DEVIS)
     print("ok")

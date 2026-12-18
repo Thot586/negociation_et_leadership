@@ -11,10 +11,28 @@ import type { Source } from './types';
 export const sources: Source[] = [
   // A
   {
+    id: 'petrowsky-2025',
+    texte:
+      'Petrowsky, H. M., Boecker, L., Escher, Y. A., Frech, M.-L., Friese, M., Galinsky, A. D., Gunia, B., Lee, A. J., Schaerer, M., Schweinsberg, M., Soliman, M., Swaab, R., Troll, E. S., Weber, M., & Loschelder, D. D. (2025). The power and peril of first offers in negotiations: A conceptual, meta-analytic, and experimental synthesis. Organizational Behavior and Human Decision Processes, 191, Article 104448. https://doi.org/10.1016/j.obhdp.2025.104448',
+    // Résumé lu (université de Leuphana) : 90 études, 374 effets, 16 334 personnes, méta-analyse préenregistrée.
+    type: 'meta-analyse',
+    niveau: 'A',
+    doi: '10.1016/j.obhdp.2025.104448',
+  },
+  {
+    id: 'orr-guthrie-2006',
+    texte:
+      'Orr, D., & Guthrie, C. (2006). Anchoring, information, expertise, and negotiation: New insights from meta-analysis. Ohio State Journal on Dispute Resolution, 21(3), 597. https://ir.vanderbilt.edu/handle/1803/7415',
+    // Texte lu : 16 articles, 19 résultats, corrélation d'environ 0,5, plus faible avec plus d'information.
+    type: 'meta-analyse',
+    niveau: 'A',
+    url: 'https://ir.vanderbilt.edu/handle/1803/7415',
+  },
+  {
     id: 'thompson-hrebec-1996',
     texte:
       'Thompson, L., & Hrebec, D. (1996). Lose-lose agreements in interdependent decision making. Psychological Bulletin, 120(3), 396–409. https://doi.org/10.1037/0033-2909.120.3.396',
-    // Résumé lu (page de l'université) : revue méta-analytique de 32 expériences.
+    // Résumé lu (université) : 32 expériences ; intérêts compatibles souvent manqués, accords « perdant-perdant », parfois même quand la compatibilité est vue.
     type: 'meta-analyse',
     niveau: 'A',
     doi: '10.1037/0033-2909.120.3.396',
@@ -23,6 +41,7 @@ export const sources: Source[] = [
     id: 'zetik-stuhlmacher-2002',
     texte:
       'Zetik, D. C., & Stuhlmacher, A. F. (2002). Goal setting and negotiation performance: A meta-analysis. Group Processes & Intergroup Relations, 5(1), 35–52. https://doi.org/10.1177/1368430202005001537',
+    // Résumé lu (recherche/01) : 22 rapports ; un but précis et difficile rapporte plus qu'un but vague ou facile.
     type: 'meta-analyse',
     niveau: 'A',
     doi: '10.1177/1368430202005001537',
@@ -39,6 +58,7 @@ export const sources: Source[] = [
     id: 'de-dreu-2000',
     texte:
       'De Dreu, C. K. W., Weingart, L. R., & Kwon, S. (2000). Influence of social motives on integrative negotiation: A meta-analytic review and test of two theories. Journal of Personality and Social Psychology, 78(5), 889–905. https://doi.org/10.1037/0022-3514.78.5.889',
+    // Résumé lu (recherche/01) : 28 études ; le souci de l'autre améliore le résultat commun seulement avec une forte résistance à céder.
     type: 'meta-analyse',
     niveau: 'A',
     doi: '10.1037/0022-3514.78.5.889',
@@ -117,7 +137,7 @@ export const sources: Source[] = [
     id: 'leonardelli-2019',
     texte:
       'Leonardelli, G. J., Gu, J., McRuer, G., Medvec, V. H., & Galinsky, A. D. (2019). Multiple equivalent simultaneous offers (MESOs) reduce the negotiator dilemma: How a choice of first offers increases economic and relational outcomes. Organizational Behavior and Human Decision Processes, 152, 64–83. https://doi.org/10.1016/j.obhdp.2019.01.007',
-    // Résumé lu : six expériences, en laboratoire.
+    // Résumé lu (recherche/01) : six expériences en laboratoire ; repère aussi fort, offres jugées plus sincères, option attractive plus probable, réputation de coopération.
     type: 'etude',
     niveau: 'B',
     doi: '10.1016/j.obhdp.2019.01.007',
@@ -135,7 +155,7 @@ export const sources: Source[] = [
     id: 'schaerer-2015',
     texte:
       'Schaerer, M., Swaab, R. I., & Galinsky, A. D. (2015). Anchors weigh more than power: Why absolute powerlessness liberates negotiators to achieve better outcomes. Psychological Science, 26(2), 170–181. https://doi.org/10.1177/0956797614558718',
-    // Résumé lu par PubMed (PMID 25502144) : plusieurs expériences, nombre non précisé dans le résumé.
+    // Résumé lu par PubMed (PMID 25502144) : un plan faible baisse la première offre ; l'effet disparaît avec un contre-repère ; nombre d'expériences non précisé.
     type: 'etude',
     niveau: 'B',
     doi: '10.1177/0956797614558718',
@@ -153,7 +173,7 @@ export const sources: Source[] = [
     id: 'brett-pinkley-jackofsky-1996',
     texte:
       'Brett, J. F., Pinkley, R. L., & Jackofsky, E. F. (1996). Alternatives to having a BATNA in dyadic negotiation: The influence of goals, self-efficacy, and alternatives on negotiated outcomes. International Journal of Conflict Management, 7(2), 121–138. https://doi.org/10.1108/eb022778',
-    // Résumé seul, lu chez l'éditeur. Résultats sans effectifs ni tailles d'effet.
+    // Résumé seul, lu chez l'éditeur : avec une solution de rechange, plus de gain et une plus grande part ; avec un but ou la confiance en soi, plus de ruptures.
     type: 'etude',
     niveau: 'C',
     doi: '10.1108/eb022778',
@@ -288,16 +308,16 @@ export const sources: Source[] = [
     id: 'murnighan-1999',
     texte:
       'Murnighan, J. K., Babcock, L., Thompson, L., & Pillutla, M. (1999). The information dilemma in negotiations: Effects of experience, incentives, and integrative potential. International Journal of Conflict Management, 10(4), 313–339. https://doi.org/10.1108/eb022828',
-    // Résumé lu chez l'éditeur : 2 expériences, une petite et une grande.
+    // Résumé lu chez l'éditeur : 2 expériences ; révéler ses préférences coûte en tâche distributive ; les expérimentés font nettement mieux que les novices.
     type: 'etude',
-    niveau: 'C',
+    niveau: 'B',
     doi: '10.1108/eb022828',
   },
   {
     id: 'amit-2020',
     texte:
       'Amit, A. (2020). Value from control: Subjective valuations of negotiations by principals and agents. Negotiation and Conflict Management Research, 13(4), 326–342. https://doi.org/10.1111/ncmr.12171',
-    // Résumé lu chez l'éditeur : 4 études en simulation, en ligne en 2019.
+    // Résumé lu chez l'éditeur : 4 études en simulation ; représentants plus en contrôle ; renforcer le contrôle en expérience change la valeur ressentie des représentés.
     type: 'etude',
     niveau: 'C',
     doi: '10.1111/ncmr.12171',

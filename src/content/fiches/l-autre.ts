@@ -36,7 +36,7 @@ const gestes: Geste[] = [
   {
     id: 'consequences',
     texte:
-      'Vérifier que l’autre voit ce que sa demande change pour lui. « Avec cette solution, que se passe-t-il pour votre équipe ? »',
+      'Vérifier que l’autre voit ce que sa demande change pour lui. « Avec cette solution, que se passe-t-il pour votre équipe ? » Pour comprendre, jamais pour faire peur.',
     court: 'Ce que sa demande change pour lui.',
     preuve: 'D',
     sources: ['fisher-ury-patton-2011'],
@@ -100,7 +100,7 @@ const diapos: Diapo[] = [
     puces: [puce('consequences'), puce('mandat')],
     etapes: 2,
     notes:
-      'Vérifier que l’autre voit ce que sa demande change pour lui. Et si quelqu’un négocie pour vous, fixer ensemble les limites, le seuil et un point d’étape. Dans quatre études en simulation, les personnes représentées se sentent moins maîtres de l’accord. Elles en sont moins satisfaites. Leur rendre du contrôle augmente leur satisfaction.',
+      'Vérifier que l’autre voit ce que sa demande change pour lui. Et si quelqu’un négocie pour vous, fixer ensemble les limites, le seuil et un point d’étape. Dans quatre études en simulation, les personnes représentées se sentent moins maîtres de l’accord. Elles en sont moins satisfaites. Renforcer leur sentiment de contrôle relève leur satisfaction.',
   },
   {
     id: 'cas',
@@ -215,11 +215,12 @@ export const ficheLAutre: Fiche = {
         'Quatre études en simulation ont comparé les deux rôles.',
         'Les représentants se sentent plus maîtres de l’accord que les personnes représentées.',
         'Ce sentiment va avec plus de satisfaction.',
-        'Rendre du contrôle aux personnes représentées augmente leur satisfaction.',
+        'En expérience, renforcer leur sentiment de contrôle relève leur satisfaction.',
         '**En pratique**',
         'Avant : fixer ensemble les limites et le seuil.',
         'Dire aussi ce qui ne se décide pas sans en reparler.',
         'Pendant : un point d’étape, avant de conclure.',
+        'Ce point d’étape est un conseil de praticiens.',
         'Vous représentez d’autres personnes ? Annoncer d’avance ce que vous ne pouvez pas décider seul.',
       ],
       sources: ['amit-2020'],
@@ -264,28 +265,28 @@ export const ficheLAutre: Fiche = {
       contexte: 'startup',
       titre: 'L’associé du fonds',
       situation: [
-        'Alix rencontre un associé d’un fonds d’investissement.',
+        'Sam rencontre un associé d’un fonds d’investissement.',
         'L’entretien est chaleureux. L’associé dit : « Pour moi, c’est oui. »',
         'Le comité du fonds doit encore voter.',
       ],
       maladroit: {
-        lines: ['Alix croit l’affaire faite.', 'Alix arrête de discuter avec les deux autres fonds.'],
-        suite: ['Trois semaines plus tard, le comité refuse.', 'Alix repart de zéro.'],
+        lines: ['Sam croit l’affaire faite.', 'Sam arrête de discuter avec les deux autres fonds.'],
+        suite: ['Trois semaines plus tard, le comité refuse.', 'Sam repart de zéro.'],
       },
       reussi: {
         lines: [
-          'Alix : « Merci. Qui d’autre doit être d’accord ? »',
+          'Sam : « Merci. Qui d’autre doit être d’accord ? »',
           'L’associé : « Le comité. Il regarde surtout le nombre de clients. »',
-          'Alix : « Qu’est-ce qui l’aidera à dire oui ? »',
+          'Sam : « Qu’est-ce qui l’aidera à dire oui ? »',
           'L’associé : « Trois lettres de clients prêts à payer. »',
-          'Alix prépare les lettres, et garde le contact avec les autres fonds.',
+          'Sam prépare les lettres, et garde le contact avec les autres fonds.',
         ],
-        suite: ['Le comité vote oui.', 'Alix n’a perdu aucune autre piste.'],
+        suite: ['Le comité vote oui.', 'Sam n’a perdu aucune autre piste.'],
       },
       debrief: [
         'L’associé parlait, le comité décidait.',
         'Deux questions ont montré ce que le décideur attendait.',
-        'Garder les autres pistes a protégé Alix jusqu’à la vraie décision.',
+        'Garder les autres pistes a protégé Sam jusqu’à la vraie décision.',
       ],
     },
     {
@@ -306,6 +307,8 @@ export const ficheLAutre: Fiche = {
       },
       reussi: {
         lines: [
+          'Le psychiatre demande d’abord à la patiente : « Et vous, qu’en pensez-vous ? »',
+          'La patiente : « Je veux voir le guérisseur. Je ne veux pas rechuter non plus. »',
           'Le psychiatre : « Qui a pris cette décision, dans la famille ? »',
           'La sœur : « Notre oncle, l’aîné. »',
           'Le psychiatre : « Qu’est-ce qui compte pour lui ? »',
@@ -318,7 +321,8 @@ export const ficheLAutre: Fiche = {
       debrief: [
         'La sœur portait le message, l’oncle décidait.',
         'Son besoin était compatible avec le traitement : voir sa nièce guérir, dans le respect de la tradition.',
-        'Dans beaucoup de familles, une décision de santé se prend à plusieurs.',
+        'La patiente, consultée d’abord, voulait les deux.',
+        'Dans certaines familles, une décision de santé se prend à plusieurs.',
       ],
     },
   ],
