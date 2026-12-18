@@ -161,6 +161,8 @@ export type Diapo = {
   puces?: string[];
   /** Nombre de révélations progressives : la diapositive montre `puces.slice(0, etape)`. */
   etapes?: number;
+  /** Gabarit `liste` : puces numérotées à partir de ce nombre (vrai ou faux sur plusieurs diapositives). */
+  numeroDepart?: number;
   /**
    * Gabarit `compare` : titres des deux colonnes. Les puces se répartissent en deux moitiés égales,
    * la première à gauche, la seconde à droite.
@@ -214,4 +216,29 @@ export type Source = {
   niveau: Preuve;
   doi?: string;
   url?: string;
+};
+
+/** Une affirmation du vrai ou faux de fin de partie. */
+export type QuestionVF = {
+  id: string;
+  /** L'affirmation, en FALC. */
+  affirmation: string;
+  vrai: boolean;
+  /** Version télégraphique pour la diapositive de réponse, 12 mots au plus. */
+  court: string;
+  /** La réponse expliquée, une phrase par ligne. */
+  explication: string[];
+  /** Fiche où le lecteur retrouve le sujet. */
+  fiche: string;
+  sources: string[];
+};
+
+/** Vrai ou faux en fin de partie : les questions d'abord, les réponses ensuite. Vrais et faux mêlés. */
+export type VraiFaux = {
+  id: string;
+  volet: VoletId;
+  phase: Phase;
+  titre: string;
+  court: string;
+  questions: QuestionVF[];
 };

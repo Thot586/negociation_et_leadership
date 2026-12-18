@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { fiches } from './content';
+import { fiches, vraiFaux } from './content';
 import { fr } from './lib/text';
 import { useRouter } from './hooks/useRouter';
 import { neighbours, type Route } from './routes';
 import { NavBar } from './components/NavBar';
 import { Accueil } from './components/Accueil';
 import { FicheView } from './components/Fiche';
+import { VraiFauxView } from './components/VraiFaux';
 import type { OpenMap } from './components/Accordion';
 import { GlossaireView } from './components/Glossaire';
 import { pageDown, pageUp } from './lib/paging';
@@ -100,6 +101,7 @@ function Lecture() {
   }, [route.view, go]);
 
   const fiche = fiches.find((f) => f.id === route.view);
+  const quiz = vraiFaux.find((q) => q.id === route.view);
 
   return (
     <>
@@ -111,6 +113,7 @@ function Lecture() {
         <main id="contenu" className="wrap">
           {route.view === 'accueil' && <Accueil visited={visited} reprise={reprise} go={go} />}
           {fiche && <FicheView key={fiche.id} fiche={fiche} open={open} setOpen={setOpen} />}
+          {quiz && <VraiFauxView key={quiz.id} quiz={quiz} open={open} setOpen={setOpen} />}
           {route.view === 'glossaire' && <GlossaireView target={route.target} />}
         </main>
 

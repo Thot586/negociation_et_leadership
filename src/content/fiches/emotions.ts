@@ -282,8 +282,11 @@ export const ficheEmotions: Fiche = {
         'Des bras croisés peuvent dire le froid, la fatigue ou le confort.',
         'Pour connaître l’émotion de l’autre, une question vaut mieux qu’une supposition.',
         '« Vous avez l’air contrarié. Je me trompe ? »',
+        'Même chose pour le mensonge.',
+        'En regardant quelqu’un parler, une personne repère le vrai du faux 54 fois sur 100.',
+        'Le hasard donne 50.',
       ],
-      sources: ['sharma-2020', 'adam-2010'],
+      sources: ['sharma-2020', 'adam-2010', 'bond-depaulo-2006'],
     },
   ],
   exemples: [

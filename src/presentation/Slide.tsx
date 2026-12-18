@@ -101,7 +101,7 @@ function Figure({ media, imprimer }: { media: Media; imprimer: boolean }) {
   );
 }
 
-function Puces({ puces, etape, etapes, numerotees }: { puces: string[]; etape: number; etapes: number; numerotees?: boolean }) {
+function Puces({ puces, etape, etapes, numerotees, depart = 1 }: { puces: string[]; etape: number; etapes: number; numerotees?: boolean; depart?: number }) {
   const tout = !etapes || etape >= etapes;
   return (
     <ul className="slide__list" data-num={numerotees ? '' : undefined}>
@@ -110,7 +110,7 @@ function Puces({ puces, etape, etapes, numerotees }: { puces: string[]; etape: n
         return (
           <li key={i} data-vu={vu} aria-hidden={vu ? undefined : true}>
             <span className="slide__mark" aria-hidden="true">
-              {numerotees ? i + 1 : ''}
+              {numerotees ? depart + i : ''}
             </span>
             <span>
               <Texte s={p} />
@@ -259,7 +259,15 @@ export function SlideView({
       );
       break;
     case 'liste':
-      corps = <Puces puces={puces} etape={etape} etapes={etapes} numerotees={etapes > 0 && puces.length <= 6} />;
+      corps = (
+        <Puces
+          puces={puces}
+          etape={etape}
+          etapes={etapes}
+          numerotees={d.numeroDepart !== undefined || (etapes > 0 && puces.length <= 6)}
+          depart={d.numeroDepart}
+        />
+      );
       break;
     case 'compare': {
       const cols: [string, string[], number][] = [

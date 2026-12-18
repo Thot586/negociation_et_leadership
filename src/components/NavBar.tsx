@@ -111,7 +111,7 @@ function BrandMark() {
 function StepNum({ v, done, fresh = false }: { v: View; done: boolean; fresh?: boolean }) {
   return (
     <span className="step-num" style={{ '--tone': v.tone } as React.CSSProperties}>
-      {v.num}
+      {v.kind === 'vrai-faux' ? '?' : v.num}
       {done && (
         <span className={`step-num__done${fresh ? ' is-fresh' : ''}`}>
           <Icon name="check" />
@@ -370,7 +370,7 @@ export function NavBar({
             </button>
             {pick && (
               <ul className="pick__menu" id="pick-menu" onKeyDown={menuKeys}>
-                {VIEWS.filter((v) => v.kind === 'fiche').map((s, i, all) => (
+                {VIEWS.filter((v) => v.kind === 'fiche' || v.kind === 'vrai-faux').map((s, i, all) => (
                   <li key={s.id} className={i > 0 && all[i - 1].volet !== s.volet ? 'pick__sep' : undefined}>
                     <a href={`#${s.id}`} aria-current={s.id === view.id ? 'page' : undefined} autoFocus={s.id === view.id}>
                       <StepNum v={s} done={visited.has(s.id) && s.id !== view.id} />

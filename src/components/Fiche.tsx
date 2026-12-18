@@ -32,7 +32,7 @@ function phrases(texte: string): string[] {
 }
 
 /** « Huang et coll., 2017 » à partir de la référence complète. */
-function citationCourte(ref: string): string {
+export function citationCourte(ref: string): string {
   const auteurs = ref.split('(')[0];
   const annee = /\((\d{4})/.exec(ref)?.[1] ?? '';
   const noms = [...auteurs.matchAll(/([A-ZÀ-Ü][\p{L}’'-]+(?: [A-ZÀ-Ü][\p{L}’'-]+)*), (?:[A-ZÀ-Ü]\.[ -]?)+/gu)].map((m) => m[1]);

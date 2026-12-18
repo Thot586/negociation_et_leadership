@@ -2,12 +2,82 @@
  * Données du mode présentation : modules, séance, diapositives, adresses, mémoire sur l'appareil.
  * Tout se calcule à partir des fiches : rien n'est écrit deux fois.
  */
-import { fiches as fichesGuide } from '../content';
-import type { Diapo, Fiche } from '../content/types';
+import { fiches as fichesGuide, vraiFaux } from '../content';
+import type { Diapo, Fiche, VraiFaux } from '../content/types';
 import { demoFiches } from './demo';
 
+/** Par diapositive : 4 affirmations au plus, pour tenir à tous les formats d'écran. */
+const PAR_DIAPO = 4;
+
+/** Découpe en paquets de taille voisine : 10 donne 4, 3, 3. */
+function paquets<T>(xs: T[]): T[][] {
+  const n = Math.max(1, Math.ceil(xs.length / PAR_DIAPO));
+  const out: T[][] = [];
+  let i = 0;
+  for (let k = 0; k < n; k++) {
+    const t = Math.ceil((xs.length - i) / (n - k));
+    out.push(xs.slice(i, i + t));
+    i += t;
+  }
+  return out;
+}
+
+/**
+ * Le vrai ou faux d'une partie, en diapositives : toutes les affirmations d'abord, puis les réponses.
+ * Une affirmation garde son numéro d'un bout à l'autre. L'explication complète va dans les notes.
+ */
+export function ficheDeVraiFaux(q: VraiFaux): Fiche {
+  const num = (i: number) => `${i + 1}.`;
+  const lots = paquets(q.questions.map((x, i) => ({ x, i })));
+  const suite = (k: number) => (lots.length > 1 ? ` (${k + 1} sur ${lots.length})` : '');
+  const diapos: Diapo[] = [
+    {
+      id: 'titre',
+      gabarit: 'titre',
+      titre: q.titre,
+      puces: [`${q.questions.length} affirmations, puis les réponses.`],
+      notes: 'Chacun note vrai ou faux pour chaque affirmation. Les réponses viennent après toutes les affirmations.',
+    },
+    ...lots.map(
+      (lot, k): Diapo => ({
+        id: `questions-${k + 1}`,
+        gabarit: 'liste',
+        titre: `Vrai ou faux ?${suite(k)}`,
+        puces: lot.map(({ x }) => x.affirmation),
+        numeroDepart: lot[0].i + 1,
+        notes: lot.map(({ x, i }) => `${num(i)} ${x.affirmation}`).join(' '),
+      }),
+    ),
+    ...lots.map(
+      (lot, k): Diapo => ({
+        id: `reponses-${k + 1}`,
+        gabarit: 'liste',
+        titre: `Les réponses${suite(k)}`,
+        puces: lot.map(({ x }) => x.court),
+        numeroDepart: lot[0].i + 1,
+        etapes: lot.length,
+        notes: lot.map(({ x, i }) => `${num(i)} ${x.vrai ? 'Vrai' : 'Faux'}. ${x.explication.join(' ')}`).join(' '),
+      }),
+    ),
+  ];
+  return {
+    id: q.id,
+    titre: q.titre,
+    court: q.court,
+    volet: q.volet,
+    phase: q.phase,
+    essentiel: { idee: [], gestes: [] },
+    lecture: [],
+    exemples: [],
+    diapos,
+  };
+}
+
+/** Les fiches du guide, chaque partie suivie de son vrai ou faux. */
+const guide: Fiche[] = [...fichesGuide, ...vraiFaux.map(ficheDeVraiFaux)];
+
 /** En développement, des fiches d'essai complètent les fiches du guide pour vérifier tous les gabarits. */
-export const fichesPresentables: Fiche[] = import.meta.env.DEV ? [...fichesGuide, ...demoFiches] : fichesGuide;
+export const fichesPresentables: Fiche[] = import.meta.env.DEV ? [...guide, ...demoFiches] : guide;
 
 export const ficheParId = (id: string) => fichesPresentables.find((f) => f.id === id);
 

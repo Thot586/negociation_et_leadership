@@ -1,4 +1,4 @@
-import { fiches } from './content';
+import { fiches, vraiFaux } from './content';
 import type { VoletId } from './content/types';
 
 /**
@@ -13,7 +13,7 @@ export type ViewId = string;
 
 export type View = {
   id: ViewId;
-  kind: 'accueil' | 'fiche' | 'glossaire';
+  kind: 'accueil' | 'fiche' | 'vrai-faux' | 'glossaire';
   volet?: VoletId;
   /** Position dans le volet, à partir de 1. */
   num?: number;
@@ -34,20 +34,27 @@ export const voletParId = Object.fromEntries(VOLETS.map((v) => [v.id, v])) as Re
 
 const fichesTriees = VOLETS.flatMap((v) => fiches.filter((f) => f.volet === v.id));
 
+/** Les vues d'un volet : ses fiches, puis son vrai ou faux. */
+const vuesDuVolet = (v: VoletId): View[] => {
+  const fs = fichesTriees.filter((f) => f.volet === v);
+  return [
+    ...fs.map((f, i): View => ({ id: f.id, kind: 'fiche', volet: v, num: i + 1, title: f.titre, short: f.court, tone: `var(--tone-${v})` })),
+    ...vraiFaux
+      .filter((q) => q.volet === v && fs.length > 0)
+      .map((q): View => ({ id: q.id, kind: 'vrai-faux', volet: v, num: fs.length + 1, title: q.titre, short: q.court, tone: `var(--tone-${v})` })),
+  ];
+};
+
 export const VIEWS: View[] = [
   { id: 'accueil', kind: 'accueil', title: 'Accueil', short: 'Accueil', tone: 'var(--ink)' },
-  ...VOLETS.flatMap((v) =>
-    fichesTriees
-      .filter((f) => f.volet === v.id)
-      .map((f, i): View => ({ id: f.id, kind: 'fiche', volet: v.id, num: i + 1, title: f.titre, short: f.court, tone: `var(--tone-${v.id})` })),
-  ),
+  ...VOLETS.flatMap((v) => vuesDuVolet(v.id)),
   { id: 'glossaire', kind: 'glossaire', title: 'Glossaire et sources', short: 'Glossaire', tone: 'var(--warn)' },
 ];
 
 export const viewById: Record<string, View> = Object.fromEntries(VIEWS.map((v) => [v.id, v]));
 
-/** Ordre de lecture : les fiches des volets, puis le glossaire. */
-export const ORDER: ViewId[] = fichesTriees.map((f) => f.id);
+/** Ordre de lecture : les fiches des volets avec leur vrai ou faux, puis le glossaire. */
+export const ORDER: ViewId[] = VIEWS.filter((v) => v.kind === 'fiche' || v.kind === 'vrai-faux').map((v) => v.id);
 
 export const SEP = '--';
 

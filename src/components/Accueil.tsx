@@ -23,7 +23,7 @@ export function Accueil({
         <p className="home__sub">{fr('Un guide pratique pour négocier et diriger au quotidien. Il s’appuie sur la recherche et sur l’expérience de terrain.')}</p>
       </header>
 
-      {reprise && vue?.kind === 'fiche' && (
+      {reprise && (vue?.kind === 'fiche' || vue?.kind === 'vrai-faux') && (
         <a
           className="resume"
           href={`#${reprise.section ?? vue.id}`}
@@ -54,7 +54,7 @@ export function Accueil({
                   {vues.map((x) => (
                     <a className="toc-card" key={x.id} href={`#${x.id}`} style={{ '--tone': x.tone } as React.CSSProperties}>
                       <span className="toc-card__kicker">
-                        {fr(`Fiche ${x.num}`)}
+                        {fr(x.kind === 'vrai-faux' ? 'Pour finir' : `Fiche ${x.num}`)}
                         {visited.has(x.id) && (
                           <span className="toc-card__seen">
                             <Icon name="check" />

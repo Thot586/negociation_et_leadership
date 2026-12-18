@@ -11,6 +11,14 @@ import type { Source } from './types';
 export const sources: Source[] = [
   // A
   {
+    id: 'bond-depaulo-2006',
+    texte:
+      'Bond, C. F., Jr., & DePaulo, B. M. (2006). Accuracy of deception judgments. Personality and Social Psychology Review, 10(3), 214–234. https://doi.org/10.1207/s15327957pspr1003_2',
+    type: 'meta-analyse',
+    niveau: 'A',
+    doi: '10.1207/s15327957pspr1003_2',
+  },
+  {
     id: 'de-dreu-2000',
     texte:
       'De Dreu, C. K. W., Weingart, L. R., & Kwon, S. (2000). Influence of social motives on integrative negotiation: A meta-analytic review and test of two theories. Journal of Personality and Social Psychology, 78(5), 889–905. https://doi.org/10.1037/0022-3514.78.5.889',

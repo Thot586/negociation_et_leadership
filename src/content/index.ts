@@ -5,6 +5,7 @@ import { fichePostureDepart } from './fiches/posture-depart';
 import { ficheStress } from './fiches/stress';
 import { ficheEmotions } from './fiches/emotions';
 import { ficheEmpathieAffirmation } from './fiches/empathie-affirmation';
+export { vraiFaux } from './vrai-faux';
 
 /** Toutes les fiches, dans l'ordre de lecture. */
 export const fiches = [fichePostureDepart, ficheStress, ficheEcouterVerifier, ficheEmotions, ficheEmpathieAffirmation];
