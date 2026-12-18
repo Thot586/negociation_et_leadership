@@ -439,6 +439,78 @@ DESC_ROLES = ("Cas fictif aux urgences : un patient exige de sortir tout de suit
               "puis explique sa décision. La pression ne pèse plus sur une seule personne ; devoir consulter quelqu'un donne du temps.")
 
 
+# ------------------------------------------------------------------ fiche 12 : la confiance après un mensonge
+
+def courbes_confiance(t, x0, y0, larg, haut, taille):
+    """Deux courbes schématiques : erreur seule, erreur cachée par un mensonge."""
+    X = lambda u: x0 + u * larg  # noqa: E731
+    Y = lambda v: y0 + haut - v * haut  # noqa: E731
+    # axes
+    t.trait([(X(0), Y(0)), (X(0), Y(1.05))], w=3, lisse=False)
+    t.trait([(X(0), Y(0)), (X(1.02), Y(0))], w=3, lisse=False)
+    t.trait([(X(1.02) - 14, Y(0) - 10), (X(1.02) + 2, Y(0)), (X(1.02) - 14, Y(0) + 10)], w=3, lisse=False)
+    texte(t, X(0), Y(1.05) - 14, "confiance", taille * 0.9, 700)
+    texte(t, X(1.02), Y(0) + 36, "le temps", taille * 0.9, 600, "end")
+    # niveau de départ, en pointillé
+    u = 0.0
+    while u < 1.0:
+        t.trait([(X(u), Y(0.82)), (X(min(u + 0.02, 1.0)), Y(0.82))], w=1.8, lisse=False)
+        u += 0.04
+    texte(t, X(0.02), Y(0.82) - 12, "niveau de départ", taille * 0.8, 600)
+    # moments
+    for u, nom in ((0.2, "l'erreur"), (0.36, "la promesse"), (0.36, "")):
+        if nom:
+            t.trait([(X(u), Y(0.02)), (X(u), Y(0.95))], w=1.6, lisse=False)
+            texte(t, X(u) + 6, Y(0.98), nom, taille * 0.8, 600)
+    texte(t, X(0.7), Y(0.06), "des actes fiables, semaine après semaine", taille * 0.8, 600, "middle")
+    # courbe erreur seule (ciel)
+    a = [(0, 0.82), (0.06, 0.82), (0.12, 0.82), (0.17, 0.82), (0.19, 0.74), (0.21, 0.52), (0.24, 0.48), (0.3, 0.5), (0.45, 0.64), (0.62, 0.76), (0.8, 0.81), (1.0, 0.82)]
+    b = [(0.17, 0.82), (0.19, 0.7), (0.21, 0.36), (0.24, 0.3), (0.3, 0.32), (0.45, 0.42), (0.62, 0.52), (0.8, 0.57), (1.0, 0.59)]
+    t.trait([(X(u), Y(v) - 3) for u, v in a], w=5)
+    t.trait([(X(u), Y(v)) for u, v in b], w=5)
+    # étiquettes au bout des courbes
+    t.piece(ellipse(X(1.0), Y(0.82) - 3, 9, 9), "ciel", w=2.2, lisse=False)
+    t.piece(ellipse(X(1.0), Y(0.59), 9, 9), "peche", w=2.2, lisse=False)
+    return X, Y
+
+
+def confiance_large():
+    W, H = 1100, 660
+    t = Toile(W, H, seed=101)
+    texte(t, 30, 50, "La confiance après une erreur, et après un mensonge", 30, 800)
+    texte(t, 30, 84, "Schéma : le sens de l'effet, pas des mesures. Une expérience, 262 personnes.", 19, 500)
+    X, Y = courbes_confiance(t, 80, 140, 700, 340, 20)
+    boite(t, 820, 170, 1070, 270, "ciel", w=2.4)
+    lignes(t, 840, 206, ["Une erreur seule :", "la confiance revient."], 19, 700)
+    boite(t, 820, 300, 1070, 420, "peche", w=2.4)
+    lignes(t, 840, 336, ["Une erreur cachée", "par un mensonge :", "elle reste plus basse."], 19, 700)
+    bande(t, 30, 530, 1070, 640, "gris")
+    texte(t, 50, 568, "Même avec une promesse, des excuses et des actes fiables, la confiance trompée ne revient pas en entier.", 19, 700)
+    texte(t, 50, 612, "Schweitzer, Hershey et Bradlow, 2006. Preuve C : une seule expérience, en laboratoire.", 17, 500)
+    return t
+
+
+def confiance_haute():
+    W, H = 600, 1180
+    t = Toile(W, H, seed=102)
+    lignes(t, 24, 50, ["La confiance après une erreur,", "et après un mensonge"], 30, 800)
+    lignes(t, 24, 136, ["Schéma : le sens de l'effet,", "pas des mesures."], 21, 500)
+    courbes_confiance(t, 60, 240, 480, 380, 21)
+    boite(t, 24, 700, 576, 790, "ciel", w=2.4)
+    lignes(t, 44, 736, ["Une erreur seule :", "la confiance revient."], 21, 700)
+    boite(t, 24, 810, 576, 930, "peche", w=2.4)
+    lignes(t, 44, 846, ["Une erreur cachée par un mensonge :", "elle reste plus basse."], 21, 700)
+    bande(t, 24, 960, 576, 1156, "gris")
+    lignes(t, 44, 998, ["Même avec une promesse et des", "actes fiables, la confiance trompée", "ne revient pas en entier."], 21, 700)
+    lignes(t, 44, 1104, ["Schweitzer et coll., 2006.", "Une expérience. Preuve C."], 20, 500)
+    return t
+
+
+DESC_CONFIANCE = ("Schéma de deux courbes de confiance dans le temps, sans mesures. Après une erreur, la confiance baisse puis "
+                  "remonte avec des actes fiables jusqu'au niveau de départ. Après une erreur cachée par un mensonge, elle baisse "
+                  "plus et remonte sans revenir au niveau de départ, même après une promesse. Une expérience, 262 personnes.")
+
+
 if __name__ == "__main__":
     exporter(reperes_large(), "trois-reperes", "Trois repères écrits avant de négocier un salaire", DESC_REPERES)
     exporter(reperes_haute(), "trois-reperes.haut", "Trois repères écrits avant de négocier un salaire", DESC_REPERES)
@@ -452,4 +524,6 @@ if __name__ == "__main__":
     exporter(devis_haute(), "face-au-premier-chiffre.haut", "Face au premier chiffre : revenir à son but et à ses options", DESC_DEVIS)
     exporter(roles_large(), "qui-parle-qui-decide", "Une personne parle, une autre décide", DESC_ROLES)
     exporter(roles_haute(), "qui-parle-qui-decide.haut", "Une personne parle, une autre décide", DESC_ROLES)
+    exporter(confiance_large(), "confiance-mensonge", "La confiance après une erreur, et après un mensonge", DESC_CONFIANCE)
+    exporter(confiance_haute(), "confiance-mensonge.haut", "La confiance après une erreur, et après un mensonge", DESC_CONFIANCE)
     print("ok")

@@ -1,0 +1,349 @@
+import type { Diapo, Fiche, Geste } from '../types';
+
+/**
+ * Fiche 12, négocier, pendant : honnêteté, confiance et filtre éthique.
+ *
+ * Sources ouvertes le 18 décembre 2026 (résumés) :
+ * - Schweitzer, Hershey et Bradlow (2006) : une expérience, 262 personnes ; confiance rétablie après des actes peu fiables,
+ *   jamais complètement après un mensonge ; la promesse accélère, moins après un mensonge ; l'excuse compte peu.
+ * - Rogers et coll. (2017), PubMed : 2 études pilotes et 6 expériences sur le « paltering » ; article non rétracté d'après PubMed.
+ * - Schweitzer et Croson (1999) : 2 études ; questions directes.
+ * - Minson, VanEpps, Yip et Schweitzer (2018) : 4 études ; questions qui supposent un problème.
+ * - Bond et DePaulo (2006) : 54 % de bonnes réponses pour repérer un mensonge.
+ * Le test « suis-je prêt à ce qu'il dise non ? » vient de praticiens : D.
+ */
+
+const gestes: Geste[] = [
+  {
+    id: 'pas-mentir',
+    texte:
+      'Ne pas mentir, ni sur un fait, ni sur vos options. Après un mensonge découvert, la confiance ne revient jamais complètement, même avec une promesse et des actes fiables.',
+    court: 'Ne pas mentir : la confiance ne revient pas.',
+    preuve: 'C',
+    sources: ['schweitzer-2006'],
+  },
+  {
+    id: 'demi-verite',
+    texte:
+      'Éviter aussi les vérités qui trompent : dire vrai pour laisser croire faux. Elles rapportent un peu, mais augmentent les ruptures et abîment la réputation.',
+    court: 'Pas de vérité qui trompe.',
+    preuve: 'B',
+    sources: ['rogers-2017'],
+  },
+  {
+    id: 'je-ne-peux-pas-dire',
+    texte:
+      'Si vous ne pouvez pas répondre, le dire : « Je ne peux pas vous le dire. » Une réponse vraie qui trompe, face à une question directe, est jugée aussi grave qu’un mensonge.',
+    court: '« Je ne peux pas le dire », plutôt qu’une ruse.',
+    preuve: 'B',
+    sources: ['rogers-2017'],
+  },
+  {
+    id: 'verifier',
+    texte:
+      'Vérifier les faits, sans deviner. Personne ne lit le mensonge sur un visage : 54 bonnes réponses sur 100. Poser des questions précises, et recouper.',
+    court: 'Vérifier les faits, ne pas lire le visage.',
+    preuve: 'A',
+    sources: ['bond-depaulo-2006', 'schweitzer-croson-1999'],
+  },
+  {
+    id: 'question-probleme',
+    texte:
+      'Pour obtenir une information gênante, poser une question qui suppose un problème. « Quels problèmes avez-vous eus avec ce matériel ? » Une question comme « Tout va bien ? » obtient moins.',
+    court: '« Quels problèmes avez-vous eus ? »',
+    preuve: 'B',
+    sources: ['minson-2018'],
+    vitesse: 'complet',
+  },
+  {
+    id: 'test-non',
+    texte:
+      'Avant d’utiliser une tactique, se demander : « Accepterais-je qu’elle soit utilisée contre moi ? » et « Suis-je prêt à ce que l’autre dise non ? » Si la réponse est non, c’est une manipulation.',
+    court: 'Le test : l’accepterais-je contre moi ?',
+    preuve: 'D',
+    sources: ['fisher-ury-patton-2011'],
+    vitesse: 'complet',
+  },
+];
+
+const parId = Object.fromEntries(gestes.map((g) => [g.id, g]));
+
+/** Puce de diapositive tirée du geste : rien n'est écrit deux fois. */
+const puce = (id: string) => `${parId[id].court} Preuve ${parId[id].preuve}.`;
+
+const diapos: Diapo[] = [
+  {
+    id: 'titre',
+    gabarit: 'titre',
+    titre: 'Honnêteté, confiance et filtre éthique',
+    puces: ['Négocier, à chaque étape.'],
+    notes:
+      'Ce guide refuse la manipulation. Ce n’est pas seulement une question de morale : un mensonge coûte cher, et longtemps.',
+  },
+  {
+    id: 'idee',
+    gabarit: 'idee',
+    titre: 'Un mensonge coûte longtemps',
+    puces: ['La confiance se répare après une erreur.', 'Après un mensonge, elle ne revient pas en entier.'],
+    etapes: 2,
+    notes:
+      'Dans une expérience de 262 personnes, la confiance abîmée par des actes peu fiables revient avec des actes fiables. Mais si un mensonge s’ajoute, elle ne revient jamais complètement. Même avec une promesse, des excuses, et des actes fiables ensuite.',
+  },
+  {
+    id: 'gestes',
+    gabarit: 'liste',
+    titre: 'À chaque étape',
+    puces: [puce('pas-mentir'), puce('demi-verite'), puce('je-ne-peux-pas-dire'), puce('verifier')],
+    etapes: 4,
+    notes:
+      'Premier geste : ne pas mentir. Deuxième : éviter les vérités qui trompent. Huit études montrent qu’elles rapportent un peu, mais augmentent les ruptures et abîment la réputation. Troisième : si vous ne pouvez pas répondre, le dire. Quatrième : vérifier les faits, sans deviner. Repérer un mensonge en regardant quelqu’un donne 54 bonnes réponses sur 100.',
+  },
+  {
+    id: 'confiance',
+    gabarit: 'schema',
+    titre: 'La confiance après une erreur, et après un mensonge',
+    media: { type: 'illustration', ref: 'confiance-mensonge' },
+    notes:
+      'Le dessin compare deux histoires, de façon schématique. Après une erreur, des actes fiables font remonter la confiance. Après une erreur cachée par un mensonge, la confiance remonte aussi, mais elle reste en dessous. Une seule expérience, en laboratoire : les courbes montrent le sens de l’effet, pas des mesures.',
+  },
+  {
+    id: 'complet',
+    gabarit: 'liste',
+    titre: 'Pour un accord important',
+    puces: [puce('question-probleme'), puce('test-non')],
+    etapes: 2,
+    notes:
+      'Une question qui suppose un problème obtient plus d’informations gênantes. Quatre études le montrent. Mais si le problème est rare, celui qui pose la question paraît moins aimable. Et avant toute tactique, le test : l’accepterais-je si elle était utilisée contre moi ?',
+  },
+  {
+    id: 'cas',
+    gabarit: 'cas',
+    titre: 'Le retard caché',
+    puces: [
+      'Le prototype a un mois de retard.',
+      'Taire le retard : le client l’apprend seul.',
+      'Le dire tôt, avec un nouveau calendrier.',
+      'Le client reste, et le dit à d’autres.',
+    ],
+    etapes: 4,
+    notes:
+      'Cas fictif. Sam sait que le prototype aura un mois de retard. Première version : Sam dit que tout va bien. Le client l’apprend par un technicien, et rompt le contrat. Seconde version : Sam prévient tôt, explique la cause, et propose un nouveau calendrier. Le client reste.',
+  },
+  {
+    id: 'faire-eviter',
+    gabarit: 'compare',
+    titre: 'À faire, à éviter',
+    colonnes: ['À faire', 'À éviter'],
+    puces: [
+      'Dire vrai, même quand c’est gênant.',
+      '« Je ne peux pas le dire. »',
+      'Vérifier les faits.',
+      'Une vérité qui trompe.',
+      'Lire le mensonge sur un visage.',
+      'Une fausse urgence, des « oui » en série.',
+    ],
+    notes:
+      'À faire : dire vrai, même quand c’est gênant. Dire « je ne peux pas le dire » quand c’est le cas. Vérifier les faits. À éviter : les vérités qui trompent. Croire lire le mensonge sur un visage. Les tactiques de pression, comme une fausse urgence ou une série de petits « oui » pour piéger.',
+  },
+];
+
+export const ficheHonnetete: Fiche = {
+  id: 'honnetete-et-confiance',
+  titre: 'Honnêteté, confiance et filtre éthique',
+  court: 'Honnêteté',
+  volet: 'negociation',
+  phase: 'transversal',
+  essentiel: {
+    idee: ['Un mensonge coûte cher, et longtemps.', 'Vérifier les faits, sans deviner sur un visage.'],
+    gestes,
+  },
+  illustration: {
+    id: 'confiance-mensonge',
+    src: 'art/confiance-mensonge.svg',
+    alt: 'Schéma de deux courbes de confiance dans le temps. Après une erreur, la confiance baisse, puis remonte avec des actes fiables, jusqu’à son niveau de départ. Après une erreur cachée par un mensonge, elle baisse plus, puis remonte sans jamais revenir au niveau de départ, même après une promesse. Les courbes montrent le sens de l’effet, pas des mesures.',
+    legende: 'Schweitzer, Hershey et Bradlow, 2006 : une expérience, 262 personnes. Courbes schématiques.',
+    conclusion: 'Après un mensonge, la confiance ne revient pas en entier.',
+  },
+  lecture: [
+    {
+      id: 'mensonge',
+      titre: 'Ce que coûte un mensonge',
+      resume: 'La confiance se répare après une erreur, pas après un mensonge.',
+      lines: [
+        'Une expérience a suivi 262 personnes dans un jeu d’argent répété.',
+        'Leur partenaire les déçoit plusieurs fois.',
+        'Quand il a seulement manqué de fiabilité, la confiance revient avec des actes fiables.',
+        'Quand il a aussi menti, elle ne revient jamais complètement.',
+        'Même après une promesse, des excuses, et une série d’actes fiables.',
+        'Une promesse de changer accélère le retour de la confiance.',
+        'Après un mensonge, la promesse aide moins.',
+        'Une seule expérience, en laboratoire. Le sens du résultat reste clair.',
+      ],
+      sources: ['schweitzer-2006'],
+    },
+    {
+      id: 'demi-verite',
+      titre: 'Les vérités qui trompent',
+      resume: 'Courantes, rentables un moment, coûteuses ensuite.',
+      lines: [
+        'Dire uniquement des choses vraies, pour laisser croire une chose fausse.',
+        'Par exemple : « Trois autres acheteurs ont visité » quand aucun n’a fait d’offre.',
+        'Huit études montrent que c’est courant en négociation.',
+        'Beaucoup de négociateurs préfèrent cela à un mensonge direct.',
+        'Celui qui le fait pense : « J’ai dit vrai. » L’autre pense : « J’ai été trompé. »',
+        'Cela rapporte un peu plus, mais augmente les ruptures et abîme la réputation.',
+        'Face à une question directe, c’est jugé particulièrement grave.',
+        'Si vous ne pouvez pas répondre, dites-le : « Je ne peux pas vous le dire. »',
+      ],
+      sources: ['rogers-2017'],
+    },
+    {
+      id: 'verifier',
+      titre: 'Vérifier, sans deviner',
+      resume: 'Le corps ne trahit pas le mensonge. Les faits, si.',
+      lines: [
+        'En regardant quelqu’un parler, une personne repère le vrai du faux 54 fois sur 100.',
+        'Le hasard donne 50. Ce résultat vient d’une méta-analyse de 206 travaux.',
+        'Ni les gestes, ni le regard, ni les mains ne trahissent un mensonge de façon fiable.',
+        '**Ce qui aide**',
+        'Des questions précises, sur des faits qui se vérifient.',
+        'Deux études montrent que les questions directes réduisent les silences trompeurs.',
+        'Elles peuvent aussi pousser certains à mentir franchement : recouper reste utile.',
+        'Une question qui suppose un problème obtient plus d’aveux gênants.',
+        '« Quels problèmes avez-vous eus avec ce matériel ? »',
+        'Avec un patient, traiter quelqu’un de menteur abîme l’alliance. Vérifier avec lui la préserve.',
+      ],
+      sources: ['bond-depaulo-2006', 'schweitzer-croson-1999', 'minson-2018'],
+    },
+    {
+      id: 'filtre',
+      titre: 'Le filtre éthique, à chaque étape',
+      resume: 'Deux questions avant toute tactique.',
+      lines: [
+        'Ce guide refuse la manipulation, même efficace.',
+        'Avant une tactique, deux questions.',
+        '« Accepterais-je qu’elle soit utilisée contre moi ? »',
+        '« Suis-je prêt à ce que l’autre dise non ? »',
+        'Si une tactique ne marche que si l’autre ne la voit pas, c’est une manipulation.',
+        'Sont écartées : la fausse urgence, le bluff sur un plan inexistant, la colère jouée.',
+        'Et la série de petits « oui » pour piéger l’autre vers un grand « oui ».',
+        'Ce filtre vient de [[praticien|praticiens]]. C’est un choix de valeurs, sans mesure à l’appui.',
+      ],
+      sources: ['fisher-ury-patton-2011'],
+    },
+  ],
+  exemples: [
+    {
+      id: 'retard',
+      contexte: 'startup',
+      titre: 'Le retard caché',
+      situation: [
+        'Sam doit livrer un prototype à une clinique dans un mois.',
+        'Un composant manque : le prototype aura un mois de retard.',
+        'La clinique appelle pour savoir si tout va bien.',
+      ],
+      maladroit: {
+        lines: ['Sam : « Tout avance comme prévu. »', 'Sam espère rattraper le retard.'],
+        suite: ['Un technicien de la clinique apprend le retard par le fournisseur.', 'La clinique rompt le contrat : « Impossible de vous croire maintenant. »'],
+      },
+      reussi: {
+        lines: [
+          'Sam : « J’ai une mauvaise nouvelle. Un composant manque, le prototype aura un mois de retard. »',
+          '« Voici le nouveau calendrier. Je vous appelle chaque vendredi pour le point. »',
+          'Sam appelle chaque vendredi.',
+        ],
+        suite: ['La clinique garde le contrat.', 'Elle recommande Sam à une autre clinique : « Ils disent les choses. »'],
+      },
+      debrief: [
+        'Le mensonge semblait gagner du temps. Il a coûté la relation.',
+        'Annoncer tôt, avec la cause et un plan, a gardé la confiance.',
+        'La promesse d’un point chaque vendredi, tenue, l’a même renforcée.',
+      ],
+    },
+    {
+      id: 'traitement',
+      contexte: 'patients',
+      titre: 'Le traitement pas pris',
+      situation: [
+        'Un patient dit prendre son traitement chaque jour.',
+        'Les résultats de sa prise de sang disent le contraire.',
+        'Le psychiatre doit en parler.',
+      ],
+      maladroit: {
+        lines: [
+          'Le psychiatre : « Vous me mentez, votre prise de sang le prouve. »',
+          'Le patient se ferme : « Vous ne me croyez jamais. »',
+        ],
+        suite: ['Le patient manque le rendez-vous suivant.'],
+      },
+      reussi: {
+        lines: [
+          'Le psychiatre : « Beaucoup de personnes oublient ou arrêtent parfois leur traitement. »',
+          '« Quelles difficultés avez-vous eues avec ce traitement, ce mois-ci ? »',
+          'Le patient : « Il me fait dormir le matin. Alors je le saute quand je travaille. »',
+          'Ils déplacent la prise au soir.',
+        ],
+        suite: ['Le patient reprend son traitement.', 'Il revient au rendez-vous suivant.'],
+      },
+      debrief: [
+        'Accuser a fermé la discussion.',
+        'Une question qui suppose une difficulté a permis de la dire.',
+        'Le fait vérifiable, la prise de sang, a guidé sans accuser.',
+      ],
+    },
+    {
+      id: 'confidentiel',
+      contexte: 'recherche',
+      titre: 'L’information confidentielle',
+      situation: [
+        'Kim répond à un appel à projets avec un partenaire.',
+        'Le partenaire demande : « Votre labo dépose-t-il aussi un autre projet sur cet appel ? »',
+        'C’est le cas, mais c’est confidentiel.',
+      ],
+      maladroit: {
+        lines: [
+          'Kim : « Toute l’équipe se concentre sur notre projet commun. »',
+          'C’est vrai, mais cela laisse croire qu’il n’y a pas d’autre projet.',
+        ],
+        suite: ['Le partenaire découvre l’autre dépôt à la publication des résultats.', 'Il se sent trompé, et ne retravaille plus avec Kim.'],
+      },
+      reussi: {
+        lines: [
+          'Kim : « Je ne peux pas parler des autres dépôts du laboratoire. »',
+          '« Ce que je peux vous dire : votre projet commun est notre priorité, et l’équipe est dédiée. »',
+        ],
+        suite: ['Le partenaire accepte cette limite.', 'La collaboration continue après les résultats.'],
+      },
+      debrief: [
+        'La première réponse était vraie, mais trompeuse : elle a coûté la relation.',
+        'Dire « je ne peux pas répondre » a été mieux accepté.',
+        'La limite, posée honnêtement, a protégé la confiance.',
+      ],
+    },
+  ],
+  faireEviter: {
+    lignes: [
+      {
+        situation: 'Quand une vérité est gênante',
+        faire: ['La dire tôt, avec la cause et un plan.'],
+        eviter: ['La cacher en espérant rattraper.', 'Une phrase vraie qui laisse croire autre chose.'],
+      },
+      {
+        situation: 'Quand vous ne pouvez pas répondre',
+        faire: ['Dire : « Je ne peux pas vous le dire. »'],
+        eviter: ['Inventer une réponse.'],
+      },
+      {
+        situation: 'Quand vous doutez de l’autre',
+        faire: ['Poser des questions précises.', 'Recouper les faits.'],
+        eviter: ['Lire le mensonge sur son visage ou ses gestes.', 'Accuser sans vérifier.'],
+      },
+      {
+        situation: 'Avant une tactique',
+        faire: ['Faire le test : l’accepterais-je contre moi ?'],
+        eviter: ['Une fausse urgence.', 'Une série de petits « oui » pour piéger.'],
+      },
+    ],
+  },
+  diapos,
+};

@@ -143,6 +143,33 @@ export const sources: Source[] = [
 
   // B
   {
+    id: 'rogers-2017',
+    texte:
+      'Rogers, T., Zeckhauser, R., Gino, F., Norton, M. I., & Schweitzer, M. E. (2017). Artful paltering: The risks and rewards of using truthful statements to mislead others. Journal of Personality and Social Psychology, 112(3), 456–473. https://doi.org/10.1037/pspi0000081',
+    // Résumé lu par PubMed (PMID 27936834) : 2 études pilotes et 6 expériences. Non rétracté d'après PubMed, vérifié le 18 décembre 2026.
+    type: 'etude',
+    niveau: 'B',
+    doi: '10.1037/pspi0000081',
+  },
+  {
+    id: 'schweitzer-croson-1999',
+    texte:
+      'Schweitzer, M. E., & Croson, R. (1999). Curtailing deception: The impact of direct questions on lies and omissions. International Journal of Conflict Management, 10(3), 225–248. https://doi.org/10.1108/eb022825',
+    // Résumé lu chez l'éditeur : 2 études (80 personnes, 74 duos) ; les questions directes réduisent les omissions, peuvent augmenter les mensonges directs.
+    type: 'etude',
+    niveau: 'B',
+    doi: '10.1108/eb022825',
+  },
+  {
+    id: 'minson-2018',
+    texte:
+      'Minson, J. A., VanEpps, E. M., Yip, J. A., & Schweitzer, M. E. (2018). Eliciting the truth, the whole truth, and nothing but the truth: The effect of question phrasing on deception. Organizational Behavior and Human Decision Processes, 147, 76–93. https://doi.org/10.1016/j.obhdp.2018.05.006',
+    // Texte lu (version de l'auteur) : 4 études ; les questions qui supposent un problème obtiennent plus d'aveux ; pour un problème rare, celui qui les pose est moins bien jugé.
+    type: 'etude',
+    niveau: 'B',
+    doi: '10.1016/j.obhdp.2018.05.006',
+  },
+  {
     id: 'de-dreu-2003',
     texte:
       'De Dreu, C. K. W. (2003). Time pressure and closing of the mind in negotiation. Organizational Behavior and Human Decision Processes, 91(2), 280–295. https://doi.org/10.1016/S0749-5978(03)00022-0',
@@ -331,6 +358,15 @@ export const sources: Source[] = [
   },
 
   // C
+  {
+    id: 'schweitzer-2006',
+    texte:
+      'Schweitzer, M. E., Hershey, J. C., & Bradlow, E. T. (2006). Promises and lies: Restoring violated trust. Organizational Behavior and Human Decision Processes, 101(1), 1–19. https://doi.org/10.1016/j.obhdp.2006.05.005',
+    // Résumé lu (université de Pennsylvanie) : une expérience, 262 personnes, jeu de confiance répété.
+    type: 'etude',
+    niveau: 'C',
+    doi: '10.1016/j.obhdp.2006.05.005',
+  },
   {
     id: 'murnighan-1999',
     texte:
