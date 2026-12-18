@@ -15,7 +15,7 @@ const gestes: Geste[] = [
   {
     id: 'hypothese',
     texte:
-      'Traiter un cadre culturel comme une hypothèse : je suppose, je vérifie par une question, j’ajuste. La culture d’un pays prédit faiblement ce que fait une personne.',
+      'Traiter un cadre culturel comme une hypothèse : je suppose, je vérifie par une question, j’ajuste. La culture d’un pays prédit faiblement ce que fait une personne. Elle prédit un peu mieux ses attitudes et ses émotions.',
     court: 'Supposer, vérifier, ajuster.',
     preuve: 'A',
     sources: ['taras-2010', 'oyserman-2002'],
@@ -23,7 +23,7 @@ const gestes: Geste[] = [
   {
     id: 'demander',
     texte:
-      'Demander comment l’autre préfère avancer : « Comment préférez-vous procéder ? » Les modèles de négociation occidentaux ne sont pas prouvés ailleurs.',
+      'Demander comment l’autre préfère avancer : « Comment préférez-vous procéder ? » Les modèles de stratégie vérifiés en Occident ne prédisent pas les résultats en Asie ni au Moyen-Orient.',
     court: '« Comment préférez-vous procéder ? »',
     preuve: 'D',
     sources: ['brett-2021', 'adair-brett-2005'],
@@ -31,9 +31,9 @@ const gestes: Geste[] = [
   {
     id: 'relation',
     texte:
-      'Avec un partenaire nouveau, construire la relation avant l’offre. Dans plusieurs pays, la méfiance envers la personne va avec de moins bons accords.',
+      'Avec un partenaire nouveau, construire la relation avant l’offre. Chez des négociateurs indiens et américains, la méfiance envers la personne va avec de moins bons résultats. Le conseil lui-même n’a pas été testé.',
     court: 'La relation avant l’offre.',
-    preuve: 'C',
+    preuve: 'D',
     sources: ['gunia-2011', 'aslani-2016'],
   },
   {
@@ -47,9 +47,9 @@ const gestes: Geste[] = [
   {
     id: 'interprete',
     texte:
-      'Avec un patient qui parle une autre langue : un interprète professionnel. Jamais un enfant, ni un proche. Les interprètes improvisés font plus d’erreurs.',
-    court: 'Un interprète professionnel, jamais un enfant.',
-    preuve: 'A',
+      'Avec un patient qui parle une autre langue : un interprète professionnel. Les interprètes improvisés, sans formation, font plus d’erreurs.',
+    court: 'Un interprète professionnel.',
+    preuve: 'B',
     sources: ['karliner-2007', 'flores-2005'],
   },
 ];
@@ -75,7 +75,7 @@ const diapos: Diapo[] = [
     puces: ['La culture d’un pays prédit faiblement une personne.', 'Supposer, vérifier, ajuster.'],
     etapes: 2,
     notes:
-      'Une méta-analyse de 598 études trouve que les valeurs culturelles d’un pays prédisent faiblement ce que fait une personne. Et les modèles de négociation occidentaux prédisent les gains communs en Occident, pas en Asie, ni au Moyen-Orient. Aucune de ces études ne porte sur l’Afrique.',
+      'Une méta-analyse de 598 études trouve que les valeurs culturelles d’un pays prédisent faiblement ce que fait une personne, un peu mieux ses attitudes et ses émotions. Une autre méta-analyse trouve que les modèles de stratégie prédisent les gains communs en Occident, pas en Asie de l’Est, du Sud, ni au Moyen-Orient. Elle n’a aucun échantillon africain.',
   },
   {
     id: 'gestes',
@@ -84,7 +84,7 @@ const diapos: Diapo[] = [
     puces: [puce('hypothese'), puce('demander'), puce('relation'), puce('sortie'), puce('interprete')],
     etapes: 5,
     notes:
-      'Premier geste : supposer, vérifier, ajuster. Deuxième : demander comment l’autre préfère procéder. Troisième : la relation avant l’offre, avec un partenaire nouveau. Quatrième : une sortie honorable. Cinquième, en soin : un interprète professionnel, jamais un enfant ni un proche. Seuls le premier et le dernier reposent sur des méta-analyses.',
+      'Premier geste : supposer, vérifier, ajuster. Deuxième : demander comment l’autre préfère procéder. Troisième : la relation avant l’offre, avec un partenaire nouveau. Quatrième : une sortie honorable. Cinquième, en soin : un interprète professionnel. Le premier repose sur des méta-analyses, le dernier sur deux revues systématiques. Le troisième et le quatrième s’appuient sur des études isolées, ou sur des avis.',
   },
   {
     id: 'moyennes',
@@ -99,14 +99,14 @@ const diapos: Diapo[] = [
     gabarit: 'liste',
     titre: 'Encadré : Madagascar',
     puces: [
-      'Fihavanana : lien et solidarité, aussi pour régler les conflits.',
-      'Aînés : une autorité qui dit surtout ce qu’il ne faut pas faire.',
-      'Soin : 40 sur 100 commencent par un recours religieux.',
-      'Aucune étude sur la négociation à Madagascar.',
+      'Fihavanana : lien, solidarité, règlement des conflits. Construit, pas figé.',
+      'Chez les Merina : une autorité des aînés surtout faite d’interdits.',
+      '217 patients à Antananarivo : 40 sur 100, recours religieux d’abord.',
+      'Aucune étude expérimentale trouvée sur la négociation.',
     ],
     etapes: 4,
     notes:
-      'Ces repères viennent d’études d’anthropologues, surtout chez les Merina des Hautes Terres, et d’une étude rétrospective de 217 patients à Antananarivo. L’île compte de nombreux groupes. Aucune étude expérimentale ne porte sur la négociation à Madagascar, ni sur la façon de dire non. Ce sont des hypothèses à vérifier avec chaque personne.',
+      'Ces repères viennent d’études d’anthropologues, en partie chez les Merina, et d’une étude rétrospective de 217 patients hospitalisés pour une psychose à Antananarivo, dans un seul centre. L’île compte de nombreux groupes. Aucune étude expérimentale n’a été trouvée sur la négociation à Madagascar, ni sur la façon de dire non. Ce sont des hypothèses à vérifier avec chaque personne.',
   },
   {
     id: 'cas',
@@ -116,11 +116,11 @@ const diapos: Diapo[] = [
       'Un courriel détaillé, une date limite. Puis le silence.',
       'Le silence est pris pour un accord.',
       '« Comment préférez-vous procéder ? »',
-      '« Ce sera difficile en juin. » « Septembre, alors ? »',
+      '« Ce sera difficile en juin. » « Qu’est-ce qui rendrait juin difficile ? »',
     ],
     etapes: 4,
     notes:
-      'Cas fictif. Kim propose une étude commune à un service d’Antananarivo. Première version : un courriel détaillé avec une date limite, puis le silence, pris pour un accord. Seconde version : un premier appel pour se connaître, la question « comment préférez-vous procéder ? », puis une question de contrôle quand le docteur Rabe dit « ce sera difficile en juin ».',
+      'Cas fictif. Kim propose une étude commune à un service d’Antananarivo. Première version : un courriel détaillé avec une date limite, puis le silence, pris pour un accord. Seconde version : un premier appel pour se connaître, et la question « comment préférez-vous procéder ? ». Quand le docteur Rabe dit « ce sera difficile en juin », Kim pose une question ouverte. Elle apprend un vrai problème de date. Ce n’était pas un refus.',
   },
   {
     id: 'faire-eviter',
@@ -129,14 +129,14 @@ const diapos: Diapo[] = [
     colonnes: ['À faire', 'À éviter'],
     puces: [
       'Supposer, vérifier, ajuster.',
-      'Une question de contrôle après un silence.',
+      'Une question ouverte après un silence.',
       'Un interprète professionnel.',
       '« Les gens de ce pays sont tous… »',
       'Prendre un silence pour un oui.',
       'Faire traduire par un enfant.',
     ],
     notes:
-      'À faire : supposer, vérifier, ajuster. Après un silence, poser une question de contrôle. En soin, un interprète professionnel. À éviter : les généralités sur un pays. Prendre un silence pour un oui, ou pour un non. Faire traduire un enfant.',
+      'À faire : supposer, vérifier, ajuster. Après un silence, poser une question ouverte. En soin, un interprète professionnel. À éviter : les généralités sur un pays. Prendre un silence pour un oui, ou pour un non. Faire traduire un enfant.',
   },
 ];
 
@@ -153,7 +153,7 @@ export const ficheInterculturel: Fiche = {
   illustration: {
     id: 'moyennes-personnes',
     src: 'art/moyennes-personnes.svg',
-    alt: 'Schéma sans mesure : deux courbes en cloche, une bleue pour le groupe A, une rose pour le groupe B, sur une valeur comme dire les choses directement. Les moyennes des deux groupes sont différentes, mais les courbes se chevauchent largement, et les ronds qui représentent des personnes des deux groupes se mélangent. En bas : dans 598 études, la culture d’un pays prédit faiblement ce que fait une personne. Les modèles de négociation occidentaux ne sont pas prouvés en Asie ni au Moyen-Orient, et aucune de ces études ne porte sur l’Afrique.',
+    alt: 'Schéma sans mesure : deux courbes en cloche sur une valeur comme dire les choses directement. Une courbe bleu clair pour le groupe A, dont les personnes sont des ronds. Une courbe orangé clair pour le groupe B, dont les personnes sont des carrés. Les moyennes sont différentes, mais les courbes se chevauchent largement, et les ronds et les carrés se mélangent. En bas : dans 598 études, la culture d’un pays prédit faiblement ce que fait une personne. Les modèles de stratégie prédisent les gains communs en Occident, pas en Asie de l’Est, du Sud, ni au Moyen-Orient. Cette méta-analyse n’a aucun échantillon africain.',
     legende: 'Schéma, sans mesure. Taras et coll., 2010. Brett et coll., 2021.',
     conclusion: 'Deux groupes peuvent différer en moyenne, et deux personnes se ressembler d’un groupe à l’autre.',
   },
@@ -163,11 +163,13 @@ export const ficheInterculturel: Fiche = {
       titre: 'Les cadres culturels, et leurs limites',
       resume: 'Des moyennes de pays, qui prédisent mal une personne.',
       lines: [
-        'Des chercheurs classent les pays selon des valeurs : la hiérarchie, le groupe, le non-dit.',
+        'Des chercheurs classent les pays selon des valeurs, par exemple la hiérarchie ou la place du groupe.',
         'Une [[meta-analyse]] de 598 études trouve un lien faible entre ces valeurs et ce que fait une personne.',
+        'Le lien est un peu plus net avec ses attitudes et ses émotions.',
         'Une autre méta-analyse corrige des idées reçues.',
         'Les Américains d’origine européenne ne sont pas plus individualistes que les Afro-Américains ou les Latinos.',
         'Ils ne sont pas moins attachés au groupe que les Japonais ou les Coréens.',
+        'Parmi les groupes asiatiques étudiés, seuls les Chinois montrent de grands écarts.',
         'En pratique : un cadre sert à poser une question. « La hiérarchie compte-t-elle beaucoup pour vous ? »',
       ],
       sources: ['taras-2010', 'oyserman-2002'],
@@ -175,15 +177,16 @@ export const ficheInterculturel: Fiche = {
     {
       id: 'negocier',
       titre: 'Négocier entre cultures',
-      resume: 'Des techniques prouvées en Occident, pas ailleurs.',
+      resume: 'Des modèles vérifiés en Occident, pas ailleurs.',
       lines: [
         'Une méta-analyse réunit 76 échantillons et près de 3 900 négociations.',
         'Les modèles de stratégie prédisent les gains communs en Occident.',
         'Pas en Asie de l’Est, du Sud, ni au Moyen-Orient. Aucun échantillon ne vient d’Afrique.',
-        'Ces techniques ne sont donc pas prouvées partout.',
-        'Une étude a filmé 236 duos : le rythme des échanges change d’une culture à l’autre.',
+        'Ces modèles ne sont donc pas vérifiés partout.',
+        'Une étude a filmé 236 duos : le rythme des échanges change selon la façon de communiquer.',
         'Les duos mixtes ont plus de mal à créer des gains communs.',
-        'Avec une relation nouvelle, certains négociateurs commencent dur. Ce n’est pas une rupture.',
+        'Dans des simulations aux États-Unis, en Chine et au Qatar, une relation nouvelle commence parfois par des stratégies plus dures. Ce n’est pas une rupture.',
+        'Une autre étude compare des négociateurs indiens et américains. La méfiance envers la personne va avec des résultats plus faibles.',
       ],
       sources: ['brett-2021', 'adair-brett-2005', 'aslani-2016', 'gunia-2011'],
     },
@@ -203,14 +206,15 @@ export const ficheInterculturel: Fiche = {
     {
       id: 'interprete',
       titre: 'Avec un interprète',
-      resume: 'Professionnel, jamais un enfant ni un proche.',
+      resume: 'Un professionnel, plutôt qu’un proche.',
       lines: [
-        'Deux revues systématiques concordent.',
+        'Deux [[revue-systematique|revues systématiques]] concordent. Elles réunissent des études d’observation.',
         'Avec un interprète professionnel, les soins sont meilleurs qu’avec un interprète improvisé.',
         'Ils se rapprochent de ceux des patients sans barrière de langue.',
-        'Les interprètes improvisés, un proche ou un collègue, font plus d’erreurs.',
+        'Les interprètes improvisés, sans formation, font plus d’erreurs.',
         'En santé mentale, ces erreurs peuvent avoir des conséquences sérieuses.',
-        'En pratique : parler au patient, pas à l’interprète. Des phrases courtes. Faire redire.',
+        'En pratique, d’après des praticiens : parler au patient, pas à l’interprète. Des phrases courtes. Faire redire.',
+        'Ne pas faire traduire un enfant : ces revues ne le mesurent pas. C’est un principe de soin.',
         'Ces études sont surtout américaines.',
       ],
       sources: ['karliner-2007', 'flores-2005'],
@@ -223,15 +227,16 @@ export const ficheInterculturel: Fiche = {
         '**Ce que décrivent les anthropologues**',
         'Le [[fihavanana]] : une valeur de lien et de solidarité. Elle sert aussi à régler les conflits et à garder la paix.',
         'Sa forme actuelle a été construite aux XIXe et XXe siècles. Ce n’est pas une tradition figée.',
-        'Chez les Merina des Hautes Terres, l’autorité des aînés et des ancêtres dit surtout ce qu’il ne faut pas faire.',
+        'Chez les Merina, l’autorité des aînés et des ancêtres dit surtout ce qu’il ne faut pas faire.',
         '**En soin**',
         'À Antananarivo, une étude a revu les dossiers de 217 patients hospitalisés pour une psychose.',
-        'Le premier recours était religieux pour 40 sur 100. Il était psychiatrique pour environ 32 sur 100.',
+        'Le premier recours était religieux pour 40 sur 100. Il était psychiatrique pour environ un tiers.',
         'L’amélioration était plus lente quand le recours religieux ou traditionnel venait en premier.',
+        'Ce lien ne prouve pas une cause : la gravité de la maladie peut jouer.',
         'C’est une étude rétrospective, dans un seul centre.',
         '**Ce qui n’est pas connu**',
-        'Aucune étude expérimentale ne porte sur la négociation à Madagascar.',
-        'Rien de solide sur la façon de dire non, le silence ou le désaccord au travail.',
+        'Aucune étude expérimentale n’a été trouvée sur la négociation à Madagascar.',
+        'Rien de solide non plus sur la façon de dire non, le silence ou le désaccord au travail.',
         'L’île compte de nombreux groupes. Ces repères sont des hypothèses à vérifier avec chaque personne.',
       ],
       sources: ['kneitz-2022', 'graeber-2023', 'bakohariliva-2018'],
@@ -265,16 +270,17 @@ export const ficheInterculturel: Fiche = {
       reussi: {
         lines: [
           'Kim propose d’abord un appel, pour se présenter et parler des patients des deux services.',
-          '« Comment préférez-vous procéder ? » Le docteur Rabe veut en parler avec son équipe.',
-          'Deux semaines plus tard : « Ce sera difficile en juin. »',
-          'Kim : « Juin ne convient pas. Septembre serait-il possible ? » « Oui, septembre. »',
+          '« Comment préférez-vous procéder ? » Le docteur Rabe veut en parler avec son équipe, à la réunion du mois.',
+          'Après la réunion : « Ce sera difficile en juin. »',
+          'Kim : « Qu’est-ce qui rendrait juin difficile ? »',
+          '« En juin, la moitié de l’équipe part en formation. Septembre irait mieux. »',
         ],
         suite: ['L’étude commence en septembre.', 'Les deux équipes signent ensemble.'],
       },
       debrief: [
-        'Le silence n’était ni un oui ni un non : il demandait du temps.',
-        '« Ce sera difficile » pouvait être un refus poli. La question de contrôle l’a vérifié.',
-        'Ces façons de faire étaient des hypothèses. Les questions les ont vérifiées.',
+        'Le silence n’était ni un oui ni un non : le docteur Rabe attendait la réunion de son équipe.',
+        '« Ce sera difficile » pouvait être un refus poli, ou un vrai problème de date. C’était un problème de date.',
+        'Une hypothèse culturelle aurait pu tromper Kim. La question ouverte a tranché.',
       ],
     },
     {

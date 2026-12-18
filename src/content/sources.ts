@@ -177,7 +177,7 @@ export const sources: Source[] = [
       'Karliner, L. S., Jacobs, E. A., Chen, A. H., & Mutha, S. (2007). Do professional interpreters improve clinical care for patients with limited English proficiency? A systematic review of the literature. Health Services Research, 42(2), 727–754. https://doi.org/10.1111/j.1475-6773.2006.00629.x',
     // Résumé lu par PubMed (PMID 17362215) : 28 études ; les interprètes professionnels vont avec de meilleurs soins que les interprètes improvisés, et rapprochent la qualité de celle des patients sans barrière de langue. Études surtout américaines.
     type: 'article',
-    niveau: 'A',
+    niveau: 'B',
     doi: '10.1111/j.1475-6773.2006.00629.x',
   },
   {
@@ -186,7 +186,7 @@ export const sources: Source[] = [
       'Flores, G. (2005). The impact of medical interpreter services on the quality of health care: A systematic review. Medical Care Research and Review, 62(3), 255–299. https://doi.org/10.1177/1077558705275416',
     // Résumé lu par PubMed (PMID 15894705) : 36 articles ; plus d'erreurs avec des interprètes improvisés non formés ; conséquences sérieuses possibles pour les patients avec un trouble mental ; meilleurs soins avec des interprètes formés.
     type: 'article',
-    niveau: 'A',
+    niveau: 'B',
     doi: '10.1177/1077558705275416',
   },
   {
@@ -687,7 +687,7 @@ export const sources: Source[] = [
       'Du, M., Wang, X., Yin, S., Shu, W., Hao, R., Zhao, S., Rao, H., Yeung, W.-L., Jayaram, M. B., & Xia, J. (2017). De-escalation techniques for psychosis-induced aggression or agitation. Cochrane Database of Systematic Reviews, 4, CD009922. https://doi.org/10.1002/14651858.CD009922.pub2',
     // Résumé lu par PubMed (PMID 28368091) : revue Cochrane ; aucun essai randomisé n'a pu être inclus. La désescalade reste une bonne pratique sans preuve par essai.
     type: 'article',
-    niveau: 'B',
+    niveau: 'D',
     doi: '10.1002/14651858.CD009922.pub2',
   },
   {
@@ -750,7 +750,7 @@ export const sources: Source[] = [
       'Ollendick, T. H., Greene, R. W., Austin, K. E., Fraire, M. G., Halldorsdottir, T., Allen, K. B., Jarrett, M. A., Lewis, K. M., Whitmore Smith, M., Cunningham, N. R., Noguchi, R. J., Canavera, K., & Wolff, J. C. (2016). Parent management training and collaborative & proactive solutions: A randomized control trial for oppositional youth. Journal of Clinical Child and Adolescent Psychology, 45(5), 591–604. https://doi.org/10.1080/15374416.2015.1004681',
     // Résumé lu par PubMed (PMID 25751000) : 134 jeunes de 7 à 14 ans avec un trouble oppositionnel ; la résolution de problème à deux fait aussi bien que l'entraînement des parents ; environ la moitié sans diagnostic après, contre aucun sur liste d'attente. Un des auteurs a créé la méthode.
     type: 'etude',
-    niveau: 'B',
+    niveau: 'C',
     doi: '10.1080/15374416.2015.1004681',
   },
   {

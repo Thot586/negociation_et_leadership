@@ -131,7 +131,7 @@ const diapos: Diapo[] = [
     ],
     etapes: 3,
     notes:
-      'L’effet de la colère a des limites. Il disparaît si l’autre a déjà fait de grosses concessions. Une personne pressée, ou en position de force, ignore la colère de l’autre. Dans trois études, des négociateurs asiatiques cèdent moins à la colère que des négociateurs américains d’origine européenne. Tout dépend de ce qui est jugé convenable. Madagascar n’a pas été étudié.',
+      'L’effet de la colère a des limites. Il disparaît si l’autre a déjà fait de grosses concessions. Une personne pressée, ou en position de force, ignore la colère de l’autre. Dans trois études, des négociateurs asiatiques cèdent moins à la colère que des négociateurs américains d’origine européenne. Tout dépend de ce qui est jugé convenable. Aucune de ces études ne porte sur Madagascar.',
   },
   {
     id: 'cas-patient',
@@ -242,7 +242,7 @@ export const ficheEmotions: Fiche = {
         'Une personne en position de force aussi.',
         'Dans trois études, des négociateurs asiatiques cèdent moins à la colère.',
         'Tout dépend de ce qui est jugé convenable dans chaque culture.',
-        'Madagascar n’a pas été étudié.',
+        'Aucune de ces études ne porte sur Madagascar.',
         '**Ce que la fiche en tire**',
         'La colère de l’autre vous renseigne sur ce qui compte pour lui.',
         'Elle ne vous dit pas sa vraie limite.',

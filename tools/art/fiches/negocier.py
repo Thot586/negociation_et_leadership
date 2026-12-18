@@ -933,8 +933,8 @@ def refus_large():
     reunion(t, 580, 120, 1070, 740, "Chercher ses raisons à lui", "sauge", DROITE_P,
             ["Ils comparent trois options.", "Le patient choisit."], 20)
     bande(t, 30, 760, 1070, 910, "gris")
-    texte(t, 50, 798, "En médecine, 48 essais : un avantage net, mais modeste.", 21, 700)
-    texte(t, 50, 834, "Quand le soignant argumente, le patient défend plus souvent son refus.", 19, 600)
+    texte(t, 50, 798, "En médecine, 48 essais : un avantage modeste de l'entretien motivationnel.", 21, 700)
+    texte(t, 50, 834, "Les gestes contraires à cette approche vont avec plus de paroles qui défendent l'habitude.", 19, 600)
     texte(t, 50, 888, "Lundahl et coll., 2013 : 48 essais randomisés. Magill et coll., 2018 : 36 études.", 17, 500)
     return t
 
@@ -948,8 +948,8 @@ def refus_haute():
     reunion(t, 24, 630, 576, 1340, "Chercher ses raisons à lui", "sauge", DROITE_P,
             ["Ils comparent trois options.", "Le patient choisit."], 22)
     bande(t, 24, 1370, 576, 1696, "gris")
-    lignes(t, 44, 1410, ["En médecine, 48 essais :", "un avantage net, mais modeste."], 22, 700)
-    lignes(t, 44, 1508, ["Quand le soignant argumente,", "le patient défend plus souvent", "son refus."], 21, 600)
+    lignes(t, 44, 1410, ["En médecine, 48 essais :", "un avantage modeste."], 22, 700)
+    lignes(t, 44, 1508, ["Les gestes contraires vont avec", "plus de paroles qui défendent", "l'habitude."], 21, 600)
     lignes(t, 44, 1640, ["Lundahl et coll., 2013.", "Magill et coll., 2018."], 20, 500)
     return t
 
@@ -958,7 +958,8 @@ DESC_REFUS = ("Cas fictif : un patient veut arrêter un traitement qui le fait g
               "sinon vous rechuterez. » Le patient : « Je ne le prendrai pas. » Il défend son refus, et ne revient pas. À droite, chercher "
               "ses raisons à lui : « Qu'est-ce qui vous gêne dans ce traitement ? » « J'ai pris dix kilos. » « Et qu'est-ce qui compte pour "
               "vous, en ce moment ? » « Garder mon travail. » Ils comparent trois options, et le patient choisit. En bas : en médecine, "
-              "48 essais montrent un avantage net, mais modeste, de l'entretien motivationnel.")
+              "48 essais montrent un avantage modeste de l'entretien motivationnel. Les gestes contraires à cette approche vont avec "
+              "plus de paroles qui défendent l'habitude.")
 
 
 # ------------------------------------------------------------------ fiche 20 : le même désaccord, deux entrées
@@ -1078,6 +1079,16 @@ PERSONNES_A = [0.12, 0.2, 0.27, 0.33, 0.38, 0.44, 0.5, 0.57, 0.66]
 PERSONNES_B = [0.3, 0.38, 0.45, 0.5, 0.55, 0.6, 0.66, 0.73, 0.82]
 
 
+def carre(cx, cy, r):
+    return [(cx - r, cy - r), (cx + r, cy - r), (cx + r, cy + r), (cx - r, cy + r), (cx - r, cy - r)]
+
+
+def marque(t, forme, cx, cy, coul):
+    """Personne du groupe A : un rond. Du groupe B : un carré. La forme distingue, pas seulement la couleur."""
+    pts = ellipse(cx, cy, 11, 11) if forme == "rond" else carre(cx, cy, 10)
+    t.piece(pts, coul, w=1.8, lisse=False)
+
+
 def cloches(t, x0, x1, y_base, haut, taille):
     larg = x1 - x0
     def courbe(m, sd):
@@ -1095,15 +1106,15 @@ def cloches(t, x0, x1, y_base, haut, taille):
     for m in (0.4, 0.58):
         x = x0 + m * larg
         t.trait([(x, y_base - haut - 6), (x, y_base + 6)], w=1.8, lisse=False)
-    for liste, coul, dy in ((PERSONNES_A, "ciel", 30), (PERSONNES_B, "peche", 60)):
+    for liste, coul, dy, forme in ((PERSONNES_A, "ciel", 30, "rond"), (PERSONNES_B, "peche", 60, "carre")):
         for u in liste:
-            t.piece(ellipse(x0 + u * larg, y_base + dy, 11, 11), coul, w=1.8, lisse=False)
+            marque(t, forme, x0 + u * larg, y_base + dy, coul)
     texte(t, x0 + 0.4 * larg, y_base - haut - 16, "Moyenne A", taille, 700, "end")
     texte(t, x0 + 0.58 * larg, y_base - haut - 16, "Moyenne B", taille, 700, "start")
     yl = y_base + 112
-    for k, (coul, nom) in enumerate((("ciel", "Une personne du groupe A"), ("peche", "Une personne du groupe B"))):
+    for k, (coul, nom, forme) in enumerate((("ciel", "Une personne du groupe A", "rond"), ("peche", "Une personne du groupe B", "carre"))):
         y = yl + k * taille * 1.6
-        t.piece(ellipse(x0 + 11, y - taille * 0.35, 11, 11), coul, w=1.8, lisse=False)
+        marque(t, forme, x0 + 11, y - taille * 0.35, coul)
         texte(t, x0 + 32, y, nom, taille, 600)
     texte(t, x1, yl, "plus direct →", taille, 600, "end")
 
@@ -1120,8 +1131,8 @@ def cultures_large():
     bande(t, 30, 580, 1070, 780, "gris")
     lignes(t, 50, 618, ["Dans 598 études, la culture d'un pays prédit faiblement",
                         "ce que fait une personne. Un cadre culturel est une hypothèse à vérifier."], 21, 700)
-    lignes(t, 50, 704, ["Les modèles de négociation occidentaux prédisent les gains communs en Occident,",
-                        "pas en Asie, ni au Moyen-Orient. Aucune de ces études ne porte sur l'Afrique."], 19, 600)
+    lignes(t, 50, 704, ["Les modèles de stratégie prédisent les gains communs en Occident, pas en Asie",
+                        "de l'Est, du Sud, ni au Moyen-Orient. Cette méta-analyse n'a aucun échantillon africain."], 19, 600)
     texte(t, 50, 762, "Schéma, sans mesure. Taras et coll., 2010. Brett et coll., 2021.", 17, 500)
     return t
 
@@ -1137,17 +1148,18 @@ def cultures_haute():
     bande(t, 24, 820, 576, 1356, "gris")
     lignes(t, 44, 860, ["Dans 598 études, la culture", "d'un pays prédit faiblement ce que", "fait une personne : une hypothèse",
                         "à vérifier."], 22, 700)
-    lignes(t, 44, 1030, ["Les modèles de négociation", "occidentaux ne sont pas prouvés", "en Asie, ni au Moyen-Orient.",
-                         "Aucune étude sur l'Afrique."], 21, 600)
+    lignes(t, 44, 1030, ["Les modèles de stratégie vérifiés", "en Occident ne le sont pas en Asie,", "ni au Moyen-Orient.",
+                         "Aucun échantillon africain."], 21, 600)
     lignes(t, 44, 1256, ["Schéma, sans mesure.", "Taras, 2010. Brett, 2021."], 20, 500)
     return t
 
 
-DESC_CULTURES = ("Schéma sans mesure : deux courbes en cloche, une bleue pour le groupe A, une rose pour le groupe B, sur une valeur "
-                 "comme dire les choses directement. Les moyennes des deux groupes sont différentes, mais les courbes se chevauchent "
-                 "largement, et les ronds qui représentent des personnes des deux groupes se mélangent. En bas : dans 598 études, la "
-                 "culture d'un pays prédit faiblement ce que fait une personne. Les modèles de négociation occidentaux ne sont pas "
-                 "prouvés en Asie ni au Moyen-Orient, et aucune de ces études ne porte sur l'Afrique.")
+DESC_CULTURES = ("Schéma sans mesure : deux courbes en cloche sur une valeur comme dire les choses directement. Une courbe bleu "
+                 "clair pour le groupe A, dont les personnes sont des ronds. Une courbe orangé clair pour le groupe B, dont les personnes "
+                 "sont des carrés. Les moyennes des deux groupes sont différentes, mais les courbes se chevauchent largement, et les ronds "
+                 "et les carrés se mélangent. En bas : dans 598 études, la culture d'un pays prédit faiblement ce que fait une personne. "
+                 "Les modèles de stratégie prédisent les gains communs en Occident, pas en Asie de l'Est, du Sud, ni au Moyen-Orient. "
+                 "Cette méta-analyse n'a aucun échantillon africain.")
 
 
 # ------------------------------------------------------------------ fiche 23 : Munich 1972 et Cuba 1962, point par point
