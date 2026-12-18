@@ -95,7 +95,7 @@ class Humain:
 
     # ------------------------------------------------------------ vêtements
     def _piece(self, nom, coupes, garder, ecart, couleur, lissage=8, epaisseur=0.004, rugo=0.85, trou=None, semelle=None,
-               evase=None, ourlet=None):
+               evase=None, ourlet=None, combler=0):
         """Copie de la peau, coupée par des plans (point, normale : on garde le côté de la normale)
         puis filtrée par garder(centre_de_face_monde)."""
         import bmesh
@@ -155,6 +155,41 @@ class Humain:
                 if q.y > cy and dz > -0.01:
                     q.z = cz + 0.008      # derrière, le col suit une ligne nette au ras du cou
                 v.co = Mi3 @ q
+        # positions d'origine (avant comblement) : elles servent à savoir quelle peau est couverte
+        if not hasattr(self, "_orig"):
+            self._orig = {}
+        self._orig[g.name] = ([M @ v.co for v in bm.verts], [M @ v.co for v in bm.verts if v.is_boundary])
+        if combler:
+            # le tissu passe par-dessus les creux du corps (sillon, entrejambe, dessous des seins) sans
+            # rétrécir les bosses : on remplit chaque creux jusqu'à la surface lissée (fermeture morphologique)
+            import numpy as np
+            bm.verts.index_update()
+            bm.verts.ensure_lookup_table()
+            bm.normal_update()
+            P = np.array([tuple(M @ v.co) for v in bm.verts])
+            N = np.array([tuple((M.to_3x3() @ v.normal).normalized()) for v in bm.verts])
+            voisins = [[e.other_vert(v).index for e in v.link_edges] for v in bm.verts]
+            fixe = np.array([v.is_boundary for v in bm.verts])
+            if ourlet is not None:   # l'ourlet ne bouge pas : il reste une couture droite
+                fixe |= np.abs(P[:, 2] - ourlet[0]) < 0.02
+            # lissage de Taubin (pas λ puis pas μ) : il efface les détails sans faire maigrir bras et jambes
+            Sm = P.copy()
+            n_v = len(voisins)
+            lignes = np.repeat(np.arange(n_v), [len(vs) for vs in voisins])
+            cols = np.concatenate([vs for vs in voisins if vs]) if n_v else np.zeros(0, int)
+            deg = np.array([max(1, len(vs)) for vs in voisins], float)
+            def moyenne(X):
+                acc = np.zeros_like(X)
+                np.add.at(acc, lignes, X[cols])
+                return acc / deg[:, None]
+            for _ in range(combler):
+                for f_ in (0.5, -0.53):
+                    Sm = np.where(fixe[:, None], Sm, Sm + f_ * (moyenne(Sm) - Sm))
+            creux = np.einsum("ij,ij->i", Sm - P, N)
+            creux = np.where(fixe, 0.0, creux)
+            P2 = P + N * np.clip(creux, 0, 0.05)[:, None]
+            for v, q in zip(bm.verts, P2):
+                v.co = Mi @ Vector(tuple(q))
         # poids de lissage : 0 sur l'ourlet et ses deux rangs voisins, 1 ailleurs (l'ourlet reste net)
         bord = {v.index for v in bm.verts if v.is_boundary}
         anneau = set(bord)
@@ -302,8 +337,8 @@ class Humain:
         # une seule coque, du cou aux chevilles : le haut et le pantalon ne se chevauchent jamais
         pieces.append(self._piece("tenue", [((0, 0, z_cou + 0.02), (0, 0, -1)), ((0, 0, cheville), (0, 0, 1)),
                                             ((x_manche, 0, 0), (-1, 0, 0)), ((-x_manche, 0, 0), (1, 0, 0))],
-                                  lambda p: not (p.z > z_cou + 0.005 and p.y < cou.y - 0.075), 0.013, haut, lissage=14,
-                                  trou=((0, cou.y + 0.005, z_cou - 0.03), r_cou, 0.3), ourlet=(hem_haut, bas)))
+                                  lambda p: True, 0.013, haut, lissage=14,
+                                  trou=((0, cou.y + 0.005, z_cou - 0.03), r_cou, 0.3), ourlet=(hem_haut, bas), combler=160))
         # le haut (au-dessus de l'ourlet) suit le bassin et pas les cuisses : assis, l'ourlet reste à la taille
         self._sans_cuisses(pieces[-1], part_devant=0.0, part_derriere=0.3, z_min=hem_haut - 0.005)
         self.chaussures(chaussures, semelle or "blanc")
@@ -313,11 +348,7 @@ class Humain:
         M = c.matrix_world
         arbres = []
         for g in pieces:
-            bm = bmesh.new()
-            bm.from_mesh(g.data)
-            pts = [g.matrix_world @ v.co for v in bm.verts]
-            bords = [g.matrix_world @ v.co for v in bm.verts if v.is_boundary]
-            bm.free()
+            pts, bords = self._orig[g.name]
             kp = kdtree.KDTree(len(pts))
             for k, q in enumerate(pts):
                 kp.insert(q, k)
