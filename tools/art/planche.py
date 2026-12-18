@@ -163,7 +163,7 @@ legende(pcx, y + 274, "Poignée de main : l'accord")
 
 # ---------------------------------------------------------------- E. postures
 y = 1330
-titre_section(y, "5. Les postures", "La silhouette seule dit l'état : épaules, dos, mains, tête.")
+titre_section(y, "5. Les postures, pour raconter une scène fictive", "Elles montrent l'état que le cas décrit. Elles ne servent pas à deviner ce que pense quelqu'un : un geste n'a pas de sens fixe.")
 Rp = 26
 solp = y + 70 + 6.1 * Rp
 yp = solp - 5.05 * Rp

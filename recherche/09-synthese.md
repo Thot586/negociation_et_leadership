@@ -624,6 +624,7 @@ Statut : **lu** (résumé ou page ouverts), **Crossref** (existence vérifiée s
 ## 6. Ce qui a été écarté
 
 - Détection du mensonge par le corps, lignes de base et faisceaux d'indices : contredit [162][163][164][165].
+- Synergologie et autres « décodages » du langage corporel : pseudo-science, aucune validation fiable [210][211][212].
 - « 80 % de préparation + 80 % d'écoute » et « 80 à 85 % de missions réussies » : chiffres sans source.
 - Oui en série, escalier de vente, pied dans la porte, porte au nez, principes de Cialdini en recettes : effets petits, risque de manipulation.
 - Concessions décroissantes de Voss : anecdote sans essai.
@@ -642,3 +643,10 @@ Statut : **lu** (résumé ou page ouverts), **Crossref** (existence vérifiée s
 - Étiquettes de personnes (« profil complexe ») : glissement éthique.
 - Thèmes de la technique (fichier 08) : hors sujet pour la synthèse de fond.
 - Films sur Munich : pas des sources.
+
+## Ajouts du 18 décembre 2026 : pseudo-sciences du non-verbal
+
+210. Denault, V., Larivée, S., Plouffe, D. et Plusquellec, P. (2015). La synergologie, une lecture pseudoscientifique du langage corporel. Revue de psychoéducation, 44(2), 425-455. doi:10.7202/1039262ar. Analyse critique (D, mais conclusion partagée par la littérature ci-dessous).
+211. Rochat, N., Delmas, H., Denault, V., Elissalde, B. et Demarchi, S. (2018). La synergologie révisée par les pairs. Analyse d'une publication. Revue québécoise de psychologie, 39(2), 271-290. doi:10.7202/1051231ar.
+212. Denault, V., Plusquellec, P., Jupe, L. M. et coll. (2020). The analysis of nonverbal communication: The dangers of pseudoscience in security and justice contexts. Anuario de Psicología Jurídica, 30, 1-12. doi:10.5093/apj2019a9. Article signé par de nombreux chercheurs du domaine : SPOT, entretien BAI et synergologie ne reflètent pas l'état de la science.
+

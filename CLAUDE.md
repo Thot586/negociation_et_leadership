@@ -74,6 +74,15 @@ Recherche : `recherche/01` à `08` (sources), `recherche/09-synthese.md` (tri, b
   Leurs noms déposés (PACIFICAT, HERMIONE), leurs textes, schémas et grilles ne sont jamais repris.
 - Schémas, exemples, cas et exercices sont originaux. Les cas sont fictifs.
 
+## Factuel, sans pseudo-science
+
+- Rien qui ne tienne pas devant la recherche : ni synergologie, ni « décodage » du langage corporel,
+  ni mouvements des yeux de la PNL, ni micro-expressions pour repérer un mensonge, ni ligne de base corporelle.
+  Lire le mensonge dans le corps donne à peine mieux que le hasard (54 %). Ces idées se citent seulement pour dire qu'elles sont contredites, sources à l'appui.
+- Un geste n'a pas de sens fixe : jamais « bras croisés = fermeture » ni « regard à gauche = mensonge ».
+  Dans les dessins, une posture montre l'état que le cas fictif décrit ; elle ne sert pas à deviner ce que pense quelqu'un.
+- Ce qui vient des praticiens sans données reste noté « avis de praticiens », jamais présenté comme prouvé.
+
 ## Contenu de chaque fiche
 
 - L'essentiel visible en haut : une idée, quelques gestes.
