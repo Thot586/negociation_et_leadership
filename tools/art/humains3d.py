@@ -607,6 +607,7 @@ class Humain:
                 kb.insert(q, k)
             kb.balance()
             arbres.append((kp, kb))
+        cy_col, cz_col = cou.y + 0.005, z_cou - 0.03
         vg = c.vertex_groups.new(name="retrait")
         pieds = []
         for v in c.data.vertices:
@@ -617,6 +618,10 @@ class Humain:
                 # (tolérance : près du col, le tissu a été détendu et ne coïncide plus exactement avec la peau)
                 if kp.find(q)[2] < 0.015:
                     w = max(w, min(1.0, kb.find(q)[2] / 0.03))
+            # la peau du cou, dans l'ouverture du col, n'est pas couverte : elle ne rentre jamais
+            dzc = q.z - cz_col
+            if dzc > (-0.07 if q.y < cy_col else 0.005) - 0.005 and math.hypot(q.x, (q.y - cy_col) + dzc * 0.3) < r_cou + 0.004:
+                w = 0.0
             if q.z < z_cheville + 0.02:
                 pieds.append(v.index)    # pied : rentré plus loin, dans la chaussure
                 continue
