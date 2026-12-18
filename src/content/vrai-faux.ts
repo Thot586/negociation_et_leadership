@@ -260,4 +260,134 @@ export const vraiFauxNegocier: VraiFaux = {
   ],
 };
 
-export const vraiFaux: VraiFaux[] = [vraiFauxSocle, vraiFauxNegocier];
+export const vraiFauxDiriger: VraiFaux = {
+  id: 'vrai-faux-diriger',
+  volet: 'leadership',
+  phase: 'leadership',
+  titre: 'Vrai ou faux : diriger',
+  court: 'Vrai ou faux',
+  questions: [
+    {
+      id: 'retour-nuit',
+      affirmation: 'Un retour sur le travail peut faire baisser la performance.',
+      vrai: true,
+      court: 'Vrai. Plus d’un tiers des retours la font baisser.',
+      explication: [
+        'Une méta-analyse réunit 607 résultats.',
+        'En moyenne, un retour aide. Mais plus d’un tiers des retours font baisser la performance.',
+      ],
+      fiche: 'donner-et-recevoir-un-retour',
+      sources: ['kluger-denisi-1996'],
+    },
+    {
+      id: 'securite-gentillesse',
+      affirmation: 'Une équipe où chacun ose parler est une équipe où personne n’est exigeant.',
+      vrai: false,
+      court: 'Faux. Une équipe peut être exigeante et sûre.',
+      explication: [
+        'Oser parler veut dire pouvoir dire un doute ou une erreur sans être humilié.',
+        'Cela n’empêche pas les exigences élevées.',
+      ],
+      fiche: 'securite-psychologique',
+      sources: ['edmondson-1999'],
+    },
+    {
+      id: 'groupe-sait',
+      affirmation: 'En réunion, un groupe parle surtout de ce que chacun est seul à savoir.',
+      vrai: false,
+      court: 'Faux. Il parle surtout de ce que tous savent.',
+      explication: [
+        'Une méta-analyse de 65 études le montre.',
+        'Quand l’information est répartie, les groupes trouvent huit fois moins souvent la bonne solution.',
+      ],
+      fiche: 'decider-et-deleguer',
+      sources: ['lu-2012'],
+    },
+    {
+      id: 'desaccord',
+      affirmation: 'Un groupe aux avis de départ différents trouve plus souvent la bonne solution, même si aucun avis n’était juste.',
+      vrai: true,
+      court: 'Vrai. Le désaccord rend la discussion plus riche.',
+      explication: [
+        'Une expérience avec 135 groupes de trois le montre.',
+        'Sans désaccord de départ, presque aucun groupe ne trouvait.',
+      ],
+      fiche: 'decider-et-deleguer',
+      sources: ['schulz-hardt-2006'],
+    },
+    {
+      id: 'assurance',
+      affirmation: 'Une personne dominante est jugée plus compétente par son groupe, même quand elle ne l’est pas plus.',
+      vrai: true,
+      court: 'Vrai. L’assurance passe pour de la compétence.',
+      explication: [
+        'Une étude sur des groupes de travail le montre.',
+        'Inviter chacun à parler corrige en partie ce biais.',
+      ],
+      fiche: 'securite-psychologique',
+      sources: ['anderson-kilduff-2009'],
+    },
+    {
+      id: 'conflit-tache',
+      affirmation: 'Un conflit sur la tâche rend toujours une équipe meilleure.',
+      vrai: false,
+      court: 'Faux. En moyenne, il va avec une moins bonne performance.',
+      explication: [
+        'Une méta-analyse dit l’inverse de cette idée répandue.',
+        'Il nuit moins quand il reste séparé des disputes entre personnes.',
+      ],
+      fiche: 'decider-et-deleguer',
+      sources: ['de-dreu-weingart-2003'],
+    },
+    {
+      id: 'autonomie',
+      affirmation: 'Donner de l’autonomie va avec plus de performance.',
+      vrai: true,
+      court: 'Vrai. Une méta-analyse de 105 échantillons le montre.',
+      explication: [
+        'L’effet s’ajoute à celui des autres styles de direction.',
+        'Ce sont des corrélations.',
+      ],
+      fiche: 'decider-et-deleguer',
+      sources: ['lee-willis-tian-2018'],
+    },
+    {
+      id: 'mortalite',
+      affirmation: 'Il est prouvé que les briefings font baisser la mortalité à l’hôpital.',
+      vrai: false,
+      court: 'Faux. Une seule étude le suggère, sans tirage au sort.',
+      explication: [
+        'Dans 108 hôpitaux, la mortalité a plus baissé là où l’équipe était formée.',
+        'Mais les hôpitaux n’ont pas été tirés au sort : d’autres causes restent possibles.',
+      ],
+      fiche: 'equipe-de-soins',
+      sources: ['neily-2010'],
+    },
+    {
+      id: 'saed-psy',
+      affirmation: 'La méthode SAED a été testée surtout en psychiatrie.',
+      vrai: false,
+      court: 'Faux. Elle a été pensée pour des urgences somatiques.',
+      explication: [
+        'Les études portent surtout sur des appels d’infirmier à médecin, à l’hôpital.',
+        'En psychiatrie, c’est une extension.',
+      ],
+      fiche: 'equipe-de-soins',
+      sources: ['muller-2018'],
+    },
+    {
+      id: 'exigence-confiance',
+      affirmation: 'Dire « j’attends beaucoup, et je sais que tu peux y arriver » aide à faire accepter une critique.',
+      vrai: true,
+      court: 'Vrai, chez des collégiens.',
+      explication: [
+        'Trois expériences, dans des collèges et un lycée, le montrent.',
+        'Pour des adultes, c’est une piste.',
+      ],
+      fiche: 'donner-et-recevoir-un-retour',
+      sources: ['yeager-2014'],
+    },
+  ],
+};
+
+export const vraiFaux: VraiFaux[] = [vraiFauxSocle, vraiFauxNegocier, vraiFauxDiriger];
