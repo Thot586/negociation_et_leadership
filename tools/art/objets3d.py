@@ -86,7 +86,8 @@ def chaise(pos=(0, 0, 0), rot_z=0.0, teinte="gris"):
     for x in (-0.19, 0.19):
         for y in (-0.18, 0.18):
             tube("pied", (x, y, 0.405), (x * 1.04, y * 1.06, 0.0), 0.011, acier, e)
-        tube("montant", (x, 0.19, 0.42), (x, 0.222, 0.66), 0.01, acier, e)
+        # le pied arrière remonte en montant jusqu'en haut du dossier, qui s'y appuie par devant
+        tube("montant", (x, 0.18, 0.42), (x, 0.245, 0.82), 0.01, acier, e)
         tube("entretoise", (x, -0.17, 0.13), (x, 0.17, 0.13), 0.008, acier, e)
     return e
 

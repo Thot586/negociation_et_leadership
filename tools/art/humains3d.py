@@ -243,7 +243,7 @@ class Humain:
                     ux, uy = q.x - cx, (q.y - cy) + dz * pente
                     rr = math.hypot(ux, uy)
                     if rr > 1e-6:
-                        r_b = r - 0.016 * min(1.0, max(0.0, 0.5 + 0.7 * uy / rr))
+                        r_b = r - float(__import__("os").environ.get("SERRE", "0.016")) * min(1.0, max(0.0, 0.5 + 0.7 * uy / rr))
                         q.x, q.y = cx + ux / rr * r_b, cy + uy / rr * r_b - dz * pente
                     v.co = Mi3 @ q
                 fixes = set(boucle)
@@ -314,6 +314,12 @@ class Humain:
                     Sm = np.where(fixe[:, None], Sm, Sm + f_ * (moyenne(Sm) - Sm))
             creux = np.einsum("ij,ij->i", Sm - P, N)
             creux = np.where(fixe, 0.0, np.clip(creux, 0, 0.05))
+            # aisselles : au repos les bras sont à l'horizontale, le creux sous l'épaule serait comblé en une palme
+            # qui gonflerait la manche une fois le bras baissé ; on n'y comble rien
+            for nom_ in ("upperarm_l", "upperarm_r"):
+                ep = np.array(tuple(self.os_monde(nom_)))
+                d_ep = np.linalg.norm(P - ep, axis=1)
+                creux *= np.clip((d_ep - 0.10) / 0.08, 0, 1)
             if trou is not None:
                 # près du col, le tissu reste au ras du cou : on ne comble pas le creux entre cou et épaules
                 (cx, cy, cz), r, pente = trou
@@ -610,6 +616,21 @@ class Humain:
             kb.balance()
             arbres.append((kp, kb))
         cy_col, cz_col = cou.y + 0.005, z_cou - 0.03
+        # vraie couverture : un rayon qui part de la peau vers l'extérieur rencontre-t-il le tissu ?
+        from mathutils.bvhtree import BVHTree
+        arbres_tissu = []
+        for g in pieces:
+            Mg_ = g.matrix_world
+            arbres_tissu.append(BVHTree.FromPolygons([Mg_ @ v.co for v in g.data.vertices],
+                                                     [tuple(pf.vertices) for pf in g.data.polygons]))
+        R3 = M.to_3x3()
+
+        def couverte(q, n):
+            for t_ in arbres_tissu:
+                if t_.ray_cast(q - n * 0.002, n, 0.06)[0] is not None:
+                    return True
+            return False
+
         vg = c.vertex_groups.new(name="retrait")
         pieds = []
         for v in c.data.vertices:
@@ -618,9 +639,13 @@ class Humain:
             w = 0.0
             for kp, kb in arbres:
                 # (tolérance : près du col, le tissu a été détendu et ne coïncide plus exactement avec la peau)
-                if kp.find(q)[2] < 0.015:
-                    # rentrée franche dès 2,5 cm sous un bord : le tissu peut rester près de la peau sans qu'elle perce
-                    w = max(w, min(1.0, kb.find(q)[2] / 0.025))
+                # (tolérance de 3 cm : près du col, le tissu détendu ne coïncide plus exactement avec la peau)
+                if kp.find(q)[2] < 0.03:
+                    # rentrée en pente douce sur 6 cm : une pente raide froisse la peau en dents de scie près du bord
+                    w = max(w, min(1.0, kb.find(q)[2] / 0.06))
+            pres_bord = q.z > z_cou - 0.08 or abs(q.x) > x_manche - 0.06 or q.z < cheville + 0.06
+            if 0 < w < 1 and pres_bord and not couverte(q, (R3 @ v.normal).normalized()):
+                w = 0.0     # près d'un bord mais hors du tissu (cou, poignet) : la peau reste en place
             # la peau du cou, dans l'ouverture du col, n'est pas couverte : elle ne rentre jamais
             dzc = q.z - cz_col
             if dzc > (-0.07 if q.y < cy_col else 0.005) - 0.005 and math.hypot(q.x, (q.y - cy_col) + dzc * 0.3) < r_cou + 0.004:
@@ -828,12 +853,12 @@ EXPRESSIONS = {
     "neutre": {},
     "attentif": {"sourire": 0.2, "hausse": 0.25},
     "content": {"sourire": 0.85, "hausse": 0.2},
-    "inquiet": {"inquiet": 0.9, "triste": 0.35},
+    "inquiet": {"inquiet": 1.0, "triste": 0.55, "regard_bas": 0.15},
     "fache": {"fronce": 1.0, "triste": 0.25},
-    "surpris": {"hausse": 1.0},
-    "triste": {"triste": 0.8, "inquiet": 0.6},
-    "pensif": {"fronce": 0.25, "regard_haut": 0.6, "regard_g": 0.4},
-    "soulage": {"sourire": 0.45, "inquiet": 0.2},
+    "surpris": {"hausse": 1.0, "ouvre": 1.0},
+    "triste": {"triste": 0.9, "inquiet": 0.7, "regard_bas": 0.45},
+    "pensif": {"fronce": 0.1, "inquiet": 0.25, "regard_haut": 0.75, "regard_g": 0.55, "triste": 0.15},
+    "soulage": {"sourire": 0.55, "inquiet": 0.4, "regard_bas": 0.3},
 }
 
 
@@ -920,7 +945,15 @@ def preparer_visage(h: "Humain"):
                 out += k * np.array([-np.sign(cc[0]) * 0.002, 0.0, -0.0075])
         return tuple(out) if out.any() else None
 
-    _cles(c, {"sourire": sourire, "triste": triste})
+    def ouvre(q, i):
+        # surprise : la lèvre du bas et le menton descendent, la lèvre du haut reste
+        centre = np.array([0.0, y_av + 0.01, z_m])
+        if q[2] > z_m - 0.001:
+            return None
+        k = bosse(q, centre, 0.028)
+        return (0.0, 0.0, -0.0055 * k) if k > 0.02 else None
+
+    _cles(c, {"sourire": sourire, "triste": triste, "ouvre": ouvre})
     # sourcils : le côté intérieur près du nez, l'extérieur vers la tempe
     sb = np.array([h.sourcils.matrix_world @ v.co for v in h.sourcils.data.vertices])
     xmax = np.abs(sb[:, 0]).max()
@@ -928,10 +961,16 @@ def preparer_visage(h: "Humain"):
     def interieur(q):
         return max(0.0, 1 - abs(q[0]) / (xmax * 0.75))
 
+    # l'objet des sourcils porte aussi le trait des cils : seuls les poils au-dessus de l'œil bougent
+    z_haut_oeil = float(yeux[:, 2].max())
+
+    def poils(q):
+        return min(1.0, max(0.0, (q[2] - z_haut_oeil - 0.002) / 0.006))
+
     _cles(h.sourcils, {
-        "hausse": lambda q, i: (0, 0.001, 0.010),
-        "fronce": lambda q, i: (-np.sign(q[0]) * 0.005 * interieur(q), -0.002 * interieur(q), -0.008 * interieur(q) + 0.002 * (1 - interieur(q))),
-        "inquiet": lambda q, i: (-np.sign(q[0]) * 0.0015 * interieur(q), 0, 0.010 * interieur(q) - 0.002 * (1 - interieur(q))),
+        "hausse": lambda q, i: tuple(np.array((0, 0.001, 0.010)) * poils(q)),
+        "fronce": lambda q, i: tuple(np.array((-np.sign(q[0]) * 0.005 * interieur(q), -0.002 * interieur(q), -0.008 * interieur(q) + 0.002 * (1 - interieur(q)))) * poils(q)),
+        "inquiet": lambda q, i: tuple(np.array((-np.sign(q[0]) * 0.0015 * interieur(q), 0, 0.010 * interieur(q) - 0.002 * (1 - interieur(q)))) * poils(q)),
     })
     # regard : chaque globe tourne autour de son centre
     ye = h.yeux
@@ -954,7 +993,17 @@ def preparer_visage(h: "Humain"):
 
 def expression(h: "Humain", nom, **regard):
     if not getattr(h, "_visage_pret", False):
-        preparer_visage(h)
+        # le visage se mesure personnage à l'origine, de face : on remet le squelette en place le temps du calcul
+        import bpy
+        a = h.arm
+        garde = a.matrix_world.copy()
+        a.matrix_world = a.matrix_world.__class__.Identity(4)
+        bpy.context.view_layer.update()
+        try:
+            preparer_visage(h)
+        finally:
+            a.matrix_world = garde
+            bpy.context.view_layer.update()
     valeurs = dict(EXPRESSIONS.get(nom, {}))
     valeurs.update(regard)
     for ob in (h.corps, h.sourcils, h.yeux):
@@ -1006,10 +1055,13 @@ DOIGTS = ("index", "middle", "ring", "pinky")
 FORMES_MAIN = {   # flexions (degrés) des 3 phalanges de chaque doigt, puis du pouce
     "ouverte": ({d: (4, 6, 4) for d in DOIGTS}, (0, 5, 5)),
     "detendue": ({"index": (14, 22, 10), "middle": (18, 26, 12), "ring": (22, 30, 14), "pinky": (26, 34, 16)}, (10, 12, 10)),
-    "poing": ({d: (85, 95, 60) for d in DOIGTS}, (30, 40, 40)),
-    "montre": ({"index": (2, 4, 2), "middle": (85, 95, 60), "ring": (88, 95, 60), "pinky": (90, 95, 60)}, (30, 30, 25)),
+    # poing : phalanges du bout peu fléchies (sinon les ongles ressortent sous la paume), pouce posé en travers
+    "poing": ({"index": (70, 90, 30), "middle": (75, 95, 30), "ring": (80, 95, 30), "pinky": (85, 95, 30)}, (35, 25, 20)),
+    "montre": ({"index": (2, 4, 2), "middle": (75, 95, 30), "ring": (80, 95, 30), "pinky": (85, 95, 30)}, (35, 25, 20)),
     "posee": ({d: (8, 10, 6) for d in DOIGTS}, (5, 8, 5)),
     "serre": ({d: (45, 55, 30) for d in DOIGTS}, (15, 15, 10)),
+    # poignée de main : les doigts entourent le tranchant de l'autre main sans y entrer
+    "poignee": ({"index": (20, 26, 14), "middle": (22, 28, 14), "ring": (24, 29, 14), "pinky": (26, 30, 14)}, (5, 5, 5)),
 }
 
 

@@ -66,8 +66,10 @@ def z_yeux(h):
 
 
 # 1. expressions : chaque personne est chargée une fois, puis on change seulement son visage
-EXPR = [("attentif", "camille"), ("content", "sacha"), ("inquiet", "camille"), ("fache", "sacha"),
-        ("surpris", "camille"), ("triste", "sacha"), ("pensif", "camille"), ("soulage", "sacha")]
+# la frange de Camille cache ses sourcils : ses expressions passent par la bouche et le regard,
+# celles qui passent surtout par les sourcils vont à Sacha
+EXPR = [("attentif", "camille"), ("inquiet", "sacha"), ("content", "camille"), ("fache", "sacha"),
+        ("triste", "camille"), ("surpris", "sacha"), ("soulage", "camille"), ("pensif", "sacha")]
 for qui in ("camille", "sacha"):
     sc = scene_vide(340, 380, ECH)
     h = personne(qui)
@@ -85,8 +87,9 @@ for qui in ("camille", "sacha"):
 def posture(nom, h):
     h.bras_le_long()
     if nom == "ecoute":
-        atteindre(h, "r", (0.02, -0.15, 1.0), coude=(-0.3, -0.05, 0.95))
-        atteindre(h, "l", (-0.02, -0.15, 1.0), coude=(0.3, -0.05, 0.95))
+        # mains jointes bien devant le ventre : les avant-bras passent devant le pull, pas dedans
+        atteindre(h, "r", (0.03, -0.25, 1.02), coude=(-0.3, -0.05, 0.95))
+        atteindre(h, "l", (-0.03, -0.25, 1.02), coude=(0.3, -0.05, 0.95))
         main(h, "r", "serre"); main(h, "l", "serre")
         tete(h, penche=6, incline=6)
         expression(h, "attentif")
@@ -101,16 +104,20 @@ def posture(nom, h):
         tete(h, penche=-3)
         expression(h, "inquiet")
     elif nom == "affirme":
-        atteindre(h, "r", (-0.01, -0.13, 1.3), coude=(-0.3, 0.0, 1.1))
-        main(h, "r", "posee"); main(h, "l", "detendue")
-        expression(h, "content")
+        # droite, épaules ouvertes, une main ouverte paume vers le haut devant elle : elle propose
+        h.tourner("clavicle_l", (1, 0, 0), -4)
+        h.tourner("clavicle_r", (1, 0, 0), -4)
+        atteindre(h, "r", (-0.16, -0.30, 1.06), coude=(-0.32, 0.05, 0.95))
+        orienter_main(h, "r", (0.25, -1, 0.05), (0, 0, 1))
+        main(h, "r", "ouverte"); main(h, "l", "detendue")
+        expression(h, "attentif")
     elif nom == "montre":
-        atteindre(h, "r", (-0.6, -0.45, 1.35), coude=(-0.4, 0.2, 1.1))
+        atteindre(h, "r", (-0.45, -0.52, 1.33), coude=(-0.4, 0.2, 1.1))
         main(h, "r", "montre"); main(h, "l", "detendue")
         expression(h, "attentif")
     elif nom == "pensif":
         atteindre(h, "r", (-0.02, -0.16, 1.47), coude=(-0.25, -0.05, 1.0))
-        atteindre(h, "l", (0.0, -0.15, 1.12), coude=(0.3, 0.0, 1.0))
+        atteindre(h, "l", (0.0, -0.24, 1.12), coude=(0.3, 0.0, 1.0))
         main(h, "r", "poing"); main(h, "l", "detendue")
         tete(h, penche=4, incline=-5)
         expression(h, "pensif")
@@ -152,7 +159,11 @@ for forme in ("ouverte", "poing", "montre", "detendue"):
     for o in [o for o in bpy.data.objects if o.type in ("CAMERA", "LIGHT")]:
         bpy.data.objects.remove(o)
     lumieres(sc, tuple(c))
-    camera((c.x - 0.28, c.y - 0.3, c.z + 0.12), tuple(c), focale=55)
+    if forme == "poing":
+        # un poing se lit de face, par les phalanges repliées ; vu de dessus, on ne voit que le dos de la main
+        camera((c.x + 0.06, c.y - 0.36, c.z - 0.02), tuple(c), focale=55)
+    else:
+        camera((c.x - 0.28, c.y - 0.3, c.z + 0.12), tuple(c), focale=55)
     rendre(sc, f"main-{forme}")
 
 sc = scene_vide(520, 340, ECH)
@@ -164,11 +175,11 @@ b.arm.location = (0, -0.56, 0)
 a.bras_le_long(); b.bras_le_long()
 # les deux paumes se rencontrent au milieu, pouces en haut ; les doigts entourent la main de l'autre
 m = (0.0, -0.28, 1.08)
-atteindre(a, "r", (m[0] - 0.02, m[1] + 0.07, m[2]), coude=(-0.35, 0.05, 0.8))
-atteindre(b, "r", (m[0] + 0.02, m[1] - 0.07, m[2]), coude=(0.35, -0.61, 0.8))
+atteindre(a, "r", (m[0] - 0.032, m[1] + 0.07, m[2]), coude=(-0.35, 0.05, 0.8))
+atteindre(b, "r", (m[0] + 0.032, m[1] - 0.07, m[2]), coude=(0.35, -0.61, 0.8))
 orienter_main(a, "r", (0, -1, -0.1), (1, 0, 0))
 orienter_main(b, "r", (0, 1, -0.1), (-1, 0, 0))
-main(a, "r", "serre"); main(b, "r", "serre")
+main(a, "r", "poignee"); main(b, "r", "poignee")
 expression(a, "content"); expression(b, "content")
 lumieres(sc, m)
 camera((0.75, -0.30, 1.16), (0.0, -0.28, 1.06), focale=50)
