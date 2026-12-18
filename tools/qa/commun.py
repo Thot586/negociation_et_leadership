@@ -86,4 +86,7 @@ def contexte(navigateur, w, h, sombre=False, echelle=None):
     }
     if echelle or telephone:
         reglages["device_scale_factor"] = echelle or 3
-    return navigateur.new_context(**reglages)
+    ctx = navigateur.new_context(**reglages)
+    # Le site s'ouvre en clair par défaut, quel que soit le système : le thème sombre se choisit dans la page.
+    ctx.add_init_script("try { localStorage.setItem('theme', '%s'); } catch (e) {}" % ("sombre" if sombre else "clair"))
+    return ctx
