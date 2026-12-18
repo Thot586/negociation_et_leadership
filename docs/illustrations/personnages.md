@@ -6,25 +6,31 @@ sans cheveux, sans vêtements, sans couleur de peau. Code : `tools/art/personnag
 ## Les teintes et leur rôle
 
 Fixées pour tout le guide. Les mêmes jetons servent en clair et en sombre.
+Les personnes ne portent jamais une teinte proche de la peau (pêche, sable) :
+un lecteur neuf lisait le personnage pêche comme « nu ».
 
 | Teinte | Clair | Sombre | Rôle |
 | --- | --- | --- | --- |
 | ciel | `#B6D3F0` | `#2f4d72` | moi, le lecteur |
-| pêche | `#F6D2C2` | `#6b3d2c` | l'autre partie, la tension |
-| sauge | `#C1DECB` | `#2e5442` | l'accord, ce qui aide ; une collègue |
-| menthe | `#C8E6E2` | `#2b5752` | méthode, étapes |
-| lavande | `#D9D2EE` | `#463d68` | équipe, proches ; un enfant |
+| lavande | `#D9D2EE` | `#463d68` | l'autre partie |
+| sauge | `#C1DECB` | `#2e5442` | une collègue, l'équipe ; l'accord dans un schéma |
+| jaune | `#F6E7A4` | `#5c5122` | un enfant, les proches |
+| pêche | `#F6D2C2` | `#6b3d2c` | tension, alerte (schémas seulement) |
+| menthe | `#C8E6E2` | `#2b5752` | méthode, étapes (schémas seulement) |
 | sable | `#EFE3C4` | `#5a4d2c` | objets, décor |
-| gris | `#C8D9EB` | `#34485e` | neutre, situation de départ dans un graphique |
+| gris | `#D5D8DC` | `#3b4046` | neutre, point de départ d'un graphique |
 
 ## Les personnages qui reviennent
 
 | Qui | Teinte | Carrure | Taille | Remarque |
 | --- | --- | --- | --- | --- |
 | Moi | ciel | 1 | 1 | regard vers l'autre, souvent à gauche de l'image |
-| L'autre partie | pêche | 1,15 | 1,07 | un peu plus grand, épaules plus larges |
+| L'autre partie | lavande | 1,15 | 1,07 | un peu plus grand, épaules plus larges |
 | Une collègue | sauge | 0,92 | 0,95 | un peu plus petite, ventre arrondi |
-| Un enfant | lavande | 0,86 | tête de 0,82 R, corps court | jambes et buste raccourcis |
+| Un enfant | jaune | 0,86 | tête de 0,82 R, corps court | de face, chaussures vues de face |
+
+Les expressions et les postures se montrent sur « Moi » (ciel), sauf quand la scène dit qui les porte :
+la teinte suit la personne, jamais l'émotion.
 
 ## Construction
 
@@ -33,7 +39,7 @@ Fixées pour tout le guide. Les mêmes jetons servent en clair et en sombre.
 - Bras devant le buste : la couleur du corps continue sous le bras, sans liseré blanc.
 - Mains en moufle : ouverte, poing, qui montre (index tendu, pouce replié), posée à plat.
 - Trois quarts : le côté qui s'éloigne est raccourci, le visage se décale vers le regard.
-- Visage : yeux en tirets, sourcils et bouche qui portent l'émotion ; zigzags pour la tension, goutte pour l'inquiétude.
+- Visage : yeux en tirets, sourcils et bouche qui portent l'émotion ; un petit nez sur le côté dès que la tête tourne, pour que le regard se lise ; zigzags pour la tension, goutte pour l'inquiétude, petit nuage d'expiration pour le soulagement.
 - Assis : hanches au niveau de l'assise, cuisses à l'horizontale, pieds au sol, chaise derrière.
 
 ## Contrôle avant de montrer une image

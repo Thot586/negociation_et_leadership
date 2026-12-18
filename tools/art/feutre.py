@@ -23,22 +23,24 @@ PAPER = "#FFFFFF"
 
 # Teintes du guide. Le rôle de chaque teinte est fixé une fois pour toutes.
 PASTEL = {
-    "gris": "#C8D9EB",      # neutre, avant, référence
+    "gris": "#D5D8DC",      # neutre, avant, référence
     "ciel": "#B6D3F0",      # moi, le lecteur
     "peche": "#F6D2C2",     # l'autre partie, la tension
     "sauge": "#C1DECB",     # ce qui aide, l'accord
     "menthe": "#C8E6E2",    # méthode, étapes
     "lavande": "#D9D2EE",   # diriger, l'équipe
     "sable": "#EFE3C4",     # objets, décor, données neutres
+    "jaune": "#F6E7A4",     # un enfant, les proches
 }
 PASTEL_DARK = {
-    "gris": "#34485e",
+    "gris": "#3b4046",
     "ciel": "#2f4d72",
     "peche": "#6b3d2c",
     "sauge": "#2e5442",
     "menthe": "#2b5752",
     "lavande": "#463d68",
     "sable": "#5a4d2c",
+    "jaune": "#5c5122",
 }
 
 

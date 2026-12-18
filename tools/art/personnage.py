@@ -57,6 +57,8 @@ class Pose:
     sourcils: str = "calmes"    # calmes, hauts, fronces, inquiets, un_haut, aucun
     bouche: str = "sourire"     # sourire, grand_sourire, neutre, ouverte, o, ondulee, triste, serree, parle
     joues: bool = False
+    nez: bool = True            # petit nez sur le côté quand la tête est tournée
+    souffle: bool = False       # deux petits traits de souffle : soulagement
     tension: bool = False       # traits en zigzag autour de la tête
     sueur: bool = False
 
@@ -120,7 +122,7 @@ class Personnage:
         g, gy = float(np.clip(p.regard + 0.7 * self.tour, -1, 1)), p.regard_y
 
         def L(q):  # repère du visage
-            return c + rot(V(q[0] * 1.15 + g * 0.26, q[1] * 1.15 + gy * 0.08) * R, a)
+            return c + rot(V(q[0] * 1.15 + g * 0.34, q[1] * 1.15 + gy * 0.08) * R, a)
 
         ex = 0.31
         yeux_x = (-ex + g * 0.05, ex + g * 0.05)
@@ -175,9 +177,12 @@ class Personnage:
             t.contour(shape, w=wf, lisse=False)
         elif b == "neutre":
             t.trait([L((-0.13, my + 0.02)), L((0.13, my + 0.01))], w=wf * 1.1, lisse=False, tremble=0.1)
-        elif b == "parle":
-            shape = ellipse(*L((0.0, my + 0.02)), R * 0.13, R * 0.08, rot=a, n=14)
-            t.couches.append(("encre", shape, "#141818"))
+        elif b == "parle":  # bouche en D : on parle, sans surprise
+            shape = [L((-0.15, my - 0.01)), L((0.0, my - 0.02)), L((0.15, my - 0.01)), L((0.1, my + 0.1)), L((0.0, my + 0.13)), L((-0.1, my + 0.1))]
+            t.couches.append(("encre", catmull(shape, closed=True), "#141818"))
+        elif b == "moue":   # bouche de côté : on réfléchit
+            sg = 1 if g >= 0 else -1
+            t.trait([L((sg * 0.02, my + 0.05)), L((sg * 0.12, my + 0.03)), L((sg * 0.2, my - 0.02))], w=wf * 1.1, tremble=0.06)
         elif b == "ouverte":
             shape = [L(q) for q in [(-0.16, my - 0.02), (0.0, my - 0.04), (0.16, my - 0.02), (0.1, my + 0.13), (-0.1, my + 0.13)]]
             t.couches.append(("encre", catmull(shape, closed=True), "#141818"))
@@ -189,6 +194,15 @@ class Personnage:
             t.trait([L((-0.17, my + 0.07)), L((0.0, my - 0.02)), L((0.17, my + 0.07))], w=wf * 1.1, tremble=0.1)
         elif b == "serree":
             t.trait([L((-0.17, my + 0.06)), L((-0.12, my + 0.02)), L((0.12, my + 0.02)), L((0.17, my + 0.06))], w=wf * 1.1, tremble=0.08)
+        if abs(g) > 0.25 and p.nez:
+            sg = 1 if g > 0 else -1
+            xn = sg * 0.36
+            t.trait([L((xn, 0.02)), L((xn + sg * 0.1, 0.17)), L((xn + sg * 0.01, 0.23))], w=wf * 0.9, tremble=0.04)
+        if p.souffle:   # petit nuage d'expiration à côté de la bouche : « ouf »
+            sg = 1 if g >= 0 else -1
+            base = c + rot(V(sg * 1.18, 0.42) * R, a)
+            for dx, dy, rr in ((0.0, 0.0, 0.17), (sg * 0.24, -0.1, 0.15), (sg * 0.42, 0.04, 0.12)):
+                t.piece(ellipse(*(base + V(dx, dy) * R), rr * R, rr * R * 0.85, n=12), None, w=wf * 0.8)
         if p.joues:
             for x in (-0.47, 0.47):
                 t.trait([L((x - 0.07, 0.25)), L((x, 0.29)), L((x + 0.07, 0.25))], w=wf * 0.8, tremble=0.06)
@@ -259,15 +273,18 @@ class Personnage:
             t.piece(pts, self.c, w=self.w * 0.88, fond=fond)
             t.trait([Q(0.12, 0.02), Q(0.38, -0.08), Q(0.66, -0.02), Q(0.74, 0.12)], w=wf, tremble=0.03)
         elif forme == "poing":
-            pts = [Q(0.0, -0.36), Q(0.28, -0.52), Q(0.6, -0.5), Q(0.78, -0.24), Q(0.8, 0.1),
-                   Q(0.68, 0.4), Q(0.4, 0.52), Q(0.14, 0.5), Q(0.0, 0.36)]
+            pts = [Q(0.0, -0.36), Q(0.28, -0.52), Q(0.6, -0.5), Q(0.78, -0.26), Q(0.82, 0.08),
+                   Q(0.72, 0.38), Q(0.42, 0.5), Q(0.14, 0.48), Q(0.0, 0.36)]
             t.piece(pts, self.c, w=self.w * 0.88, fond=fond)
-            t.trait([Q(0.78, -0.08), Q(0.62, -0.04), Q(0.6, 0.12)], w=wf, tremble=0.04)
-            t.trait([Q(0.7, 0.26), Q(0.5, 0.24), Q(0.3, 0.36)], w=wf, tremble=0.04)
+            # doigts repliés : 2 plis
+            t.trait([Q(0.8, -0.2), Q(0.66, -0.16)], w=wf, tremble=0.03)
+            t.trait([Q(0.82, 0.0), Q(0.68, 0.02)], w=wf, tremble=0.03)
+            # pouce replié par-dessus les doigts
+            t.piece([Q(0.18, 0.42), Q(0.38, 0.32), Q(0.62, 0.3), Q(0.74, 0.4), Q(0.62, 0.52), Q(0.36, 0.54)], self.c, w=self.w * 0.75)
         elif forme == "montre":
             # index tendu, autres doigts repliés, pouce couché sur les doigts repliés
-            pts = [Q(0.0, -0.36), Q(0.24, -0.5), Q(0.56, -0.5), Q(0.9, -0.48), Q(1.3, -0.46),
-                   Q(1.46, -0.36), Q(1.44, -0.2), Q(1.3, -0.12), Q(0.82, -0.1),
+            pts = [Q(0.0, -0.36), Q(0.24, -0.5), Q(0.56, -0.5), Q(0.86, -0.48), Q(1.12, -0.46),
+                   Q(1.24, -0.38), Q(1.22, -0.24), Q(1.1, -0.18), Q(0.8, -0.16),
                    Q(0.86, 0.08), Q(0.78, 0.3), Q(0.56, 0.44), Q(0.26, 0.48), Q(0.0, 0.36)]
             t.piece(pts, self.c, w=self.w * 0.88, fond=fond)
             t.trait([Q(0.8, -0.08), Q(0.62, -0.02), Q(0.36, 0.04)], w=wf, tremble=0.03)
@@ -287,6 +304,12 @@ class Personnage:
     def chaussure(self, a, sens=1):
         R, t = self.R, self.t
         s = sens
+        if s == 0:   # vue de face : bout rond vers le spectateur
+            pts = [a + V(-0.26, -0.1) * R, a + V(0.0, -0.16) * R, a + V(0.26, -0.1) * R, a + V(0.34, 0.12) * R,
+                   a + V(0.2, 0.3) * R, a + V(-0.2, 0.3) * R, a + V(-0.34, 0.12) * R]
+            t.piece(pts, "#FFFFFF", w=self.w * 0.95)
+            t.trait([a + V(-0.24, 0.2) * R, a + V(0.24, 0.2) * R], w=self.wf * 0.7, tremble=0.04)
+            return
 
         def Q(x, y):
             return a + V(x * s, y) * R
@@ -294,7 +317,7 @@ class Personnage:
         pts = [Q(-0.3, -0.12), Q(-0.05, -0.2), Q(0.22, -0.12), Q(0.58, -0.02), Q(0.78, 0.12),
                Q(0.74, 0.27), Q(0.3, 0.3), Q(-0.24, 0.29), Q(-0.36, 0.14)]
         t.piece(pts, "#FFFFFF", w=self.w * 0.95)
-        t.trait([Q(-0.3, 0.2), Q(0.2, 0.22), Q(0.7, 0.2)], w=self.wf * 0.7, tremble=0.05)
+        t.trait([Q(-0.3, 0.2), Q(0.2, 0.22), Q(0.7, 0.2)], w=self.wf * 0.8, tremble=0.05)
 
     # ------------------------------------------------------------ ensemble
     def dessiner(self):

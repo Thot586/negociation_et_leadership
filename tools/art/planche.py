@@ -10,7 +10,7 @@ from objets import (bulle, carnet_stylo, chaise, graphique_barres, nuage, poigne
                     presse_papiers, table, telephone)
 from personnage import Bras, Jambe, Personnage, Pose, assis, miroir
 
-W, H = 1600, 2200
+W, H = 1600, 2220
 t = Toile(W, H, seed=21)
 
 
@@ -43,152 +43,165 @@ t.texte(60, 96, "Guide Négociation et leadership. Trait de feutre noir, un apla
 
 # ---------------------------------------------------------------- A. trait et teintes
 y = 150
-titre_section(y, "1. Le trait et les teintes", "Contour épais, détails plus fins ; une teinte par rôle, la même dans tout le guide.")
-t.trait([(70, y + 70), (200, y + 62), (330, y + 74)], w=3.2, tremble=0.5)
-t.texte(340, y + 76, "contour", taille=15, poids=500)
-t.trait([(70, y + 100), (200, y + 94), (330, y + 104)], w=2.0, tremble=0.4)
-t.texte(340, y + 106, "détail", taille=15, poids=500)
-roles = [("ciel", "moi, le lecteur"), ("peche", "l'autre partie"), ("sauge", "accord, ce qui aide"),
-         ("menthe", "méthode, étapes"), ("lavande", "équipe, proches"), ("sable", "objets, décor")]
+titre_section(y, "1. Le trait et les teintes", "Contour épais, détails plus fins. Une teinte par rôle, la même dans tout le guide.")
+t.trait([(70, y + 82), (200, y + 74), (330, y + 86)], w=3.2, tremble=0.5)
+t.texte(340, y + 88, "contour", taille=15, poids=500)
+t.trait([(70, y + 126), (200, y + 120), (330, y + 130)], w=2.0, tremble=0.4)
+t.texte(340, y + 132, "détail", taille=15, poids=500)
+roles = [("ciel", "moi"), ("lavande", "l'autre partie"), ("sauge", "une collègue ; l'accord"), ("jaune", "un enfant, les proches"),
+         ("peche", "tension, alerte"), ("menthe", "méthode, étapes"), ("sable", "objets, décor"), ("gris", "neutre, point de départ")]
 noms = {"peche": "pêche"}
 for i, (n, r) in enumerate(roles):
-    x = 430 + i * 186
-    t.piece([(x, y + 58), (x + 46, y + 58), (x + 46, y + 102), (x, y + 102)], n, w=2.6)
-    t.texte(x + 56, y + 76, noms.get(n, n), taille=16, poids=700)
-    t.texte(x + 56, y + 96, r, taille=13, poids=500)
+    x = 450 + (i % 4) * 275
+    yy = y + 52 + (i // 4) * 58
+    t.piece([(x, yy), (x + 44, yy), (x + 44, yy + 42), (x, yy + 42)], n, w=2.6)
+    t.texte(x + 56, yy + 17, noms.get(n, n), taille=16, poids=700)
+    t.texte(x + 56, yy + 37, r, taille=14, poids=500)
 
 # ---------------------------------------------------------------- B. personnages
-y = 330
+y = 360
 titre_section(y, "2. Les personnages qui reviennent", "Chacun garde sa teinte, sa carrure et sa taille d'une image à l'autre.")
 R = 32
 sol = y + 60 + R * 0.9 + 5.05 * R + 40
 yN = sol - 5.05 * R
 t.trait([(70, sol), (1530, sol)], w=2.2, tremble=0.6)
-Personnage(t, 220, yN, R, "ciel", debout(bouche="sourire"), tour=0.35).dessiner()
-legende(220, sol + 34, "Moi")
-Personnage(t, 560, yN - R * 0.35, R, "peche",
-           miroir(debout(bouche="neutre", sourcils="calmes", regard=0.3)), tour=-0.3, carrure=1.15, taille=1.07).dessiner()
-legende(560, sol + 34, "L'autre partie")
-Personnage(t, 900, yN + R * 0.25, R, "sauge",
+Personnage(t, 250, yN, R, "ciel", debout(bouche="sourire", regard=0.4), tour=0.5).dessiner()
+legende(250, sol + 34, "Moi")
+Personnage(t, 620, yN - R * 0.35, R, "lavande",
+           miroir(debout(bouche="neutre", sourcils="calmes", regard=0.4)), tour=-0.5, carrure=1.15, taille=1.07).dessiner()
+legende(620, sol + 34, "L'autre partie")
+Personnage(t, 990, yN + R * 0.25, R, "sauge",
            debout(bouche="sourire", ventre=0.14, regard=0.5,
                   bras_d=Bras((1.35, 1.45), (1.6, 0.85), "ouverte", angle_main=-80, pouce=-1)),
-           tour=0.3, carrure=0.92, taille=0.95).dessiner()
-legende(900, sol + 34, "Une collègue")
+           tour=0.5, carrure=0.92, taille=0.95).dessiner()
+legende(990, sol + 34, "Une collègue")
 Rk = R * 0.82
-Personnage(t, 1200, sol - 4.0 * Rk, Rk, "lavande",
-           Pose(regard=-0.4, bouche="grand_sourire", joues=True, yeux="fermes",
+Personnage(t, 1330, sol - 4.0 * Rk, Rk, "jaune",
+           Pose(regard=0.0, bouche="grand_sourire", joues=True, yeux="fermes",
                 hanche_g=(-0.6, 1.75), hanche_d=(0.6, 1.75),
                 bras_g=Bras((-1.4, 0.75), (-1.75, 0.0), "ouverte", angle_main=-110, pouce=1),
                 bras_d=Bras((1.4, 0.75), (1.75, 0.0), "ouverte", angle_main=-70, pouce=-1),
-                jambe_g=Jambe((-0.42, 2.75), (-0.5, 3.72), -1), jambe_d=Jambe((0.42, 2.75), (0.5, 3.72), -1),
+                jambe_g=Jambe((-0.42, 2.75), (-0.48, 3.72), 0), jambe_d=Jambe((0.42, 2.75), (0.48, 3.72), 0),
                 devant=("g", "d")), carrure=0.86).dessiner()
-legende(1200, sol + 34, "Un enfant")
-Personnage(t, 1420, yN, R, "ciel",
-           miroir(debout(bouche="sourire", regard=0.2)), tour=-0.25, carrure=1.02, taille=1.02).dessiner()
-legende(1420, sol + 34, "Moi, de l'autre côté")
+legende(1330, sol + 34, "Un enfant")
 
 # ---------------------------------------------------------------- C. expressions
-y = 700
-titre_section(y, "3. Les expressions", "Regard, sourcils et bouche disent l'état ; quelques traits autour de la tête pour la tension.")
+y = 730
+titre_section(y, "3. Les expressions", "Le regard, les sourcils et la bouche disent l'état. Le petit nez montre où la personne regarde.")
 exprs = [
-    ("Attentif", dict(regard=0.35, inclinaison=8, bouche="sourire", sourcils="calmes")),
+    ("Attentif", dict(regard=0.7, inclinaison=10, bouche="sourire", sourcils="hauts")),
     ("Content", dict(bouche="grand_sourire", yeux="fermes", joues=True, sourcils="calmes")),
     ("Inquiet", dict(sourcils="inquiets", bouche="ondulee", sueur=True, regard=-0.2)),
     ("Fâché", dict(sourcils="fronces", bouche="serree", tension=True)),
     ("Surpris", dict(yeux="ronds", sourcils="hauts", bouche="o")),
     ("Triste", dict(sourcils="inquiets", bouche="triste", regard_y=0.7, inclinaison=-8)),
-    ("Pensif", dict(yeux="haut", sourcils="un_haut", bouche="neutre", regard=-0.3, regard_y=-0.6)),
-    ("Soulagé", dict(yeux="fermes", bouche="sourire", sourcils="hauts", inclinaison=6)),
+    ("Pensif", dict(yeux="haut", sourcils="un_haut", bouche="moue", regard=-0.6, regard_y=-0.6)),
+    ("Soulagé", dict(yeux="fermes", bouche="sourire", sourcils="calmes", souffle=True, regard=0.0, inclinaison=-6)),
 ]
 Re = 38
 for i, (nom, kw) in enumerate(exprs):
-    x = 140 + i * 182
-    Personnage(t, x, y + 140, Re, ["ciel", "sauge", "peche", "peche", "lavande", "ciel", "menthe", "sauge"][i],
-               Pose(**kw)).dessiner()
+    Personnage(t, 140 + i * 182, y + 140, Re, "ciel", Pose(**kw)).dessiner()
 t.couches.append(("papier", [(0, y + 140 + 1.25 * Re), (W, y + 140 + 1.25 * Re), (W, y + 288), (0, y + 288)], "#FFFFFF"))
 for i, (nom, kw) in enumerate(exprs):
     legende(140 + i * 182, y + 240, nom)
 
 # ---------------------------------------------------------------- D. mains
-y = 990
+y = 1020
 titre_section(y, "4. Les mains", "Une moufle avec un vrai pouce, dans une position qui a un sens.")
+import math
 Rm = 92
 pm = Personnage(t, 0, 0, Rm, "ciel")
-mains = [("Ouverte", "ouverte", -80, -1), ("Poing", "poing", -80, 1), ("Montre", "montre", -8, 1),
-         ("Posée", "posee", 4, 1)]
-for i, (nom, forme, ang, pouce) in enumerate(mains):
-    x = 150 + i * 220
-    yy = y + 175 if ang < -45 else y + 130
-    x0 = x - 5 if ang < -45 else x - 70
-    pm.main((x0, yy), __import__("math").radians(ang), forme, pouce)
-    legende(x, y + 225, nom)
-t.trait([(690, y + 154), (900, y + 153)], w=2.4, tremble=0.4)  # le genou sous la main posée
-poignee_de_main(t, 1220, y + 125, 56)
-legende(1220, y + 225, "Poignée de main : l'accord")
+pm.main((140, y + 175), math.radians(-80), "ouverte", -1)
+legende(150, y + 228, "Ouverte")
+pm.main((345, y + 178), math.radians(-70), "poing", -1)
+legende(360, y + 228, "Poing")
+pm.main((500, y + 140), math.radians(-6), "montre", 1)
+legende(570, y + 228, "Montre")
+# main posée à plat sur une table vue d'au-dessus
+t.piece([(690, y + 120), (900, y + 120), (930, y + 200), (660, y + 200)], "sable", w=2.2, lisse=False)
+pm2 = Personnage(t, 0, 0, Rm * 0.8, "ciel")
+t.membre([(795, y + 236), (795, y + 186)], Rm * 0.36, Rm * 0.3, "ciel", w=2.6, ouvert=False)
+pm2.main((795, y + 190), math.radians(-88), "ouverte", 1)
+t.couches.append(("papier", [(640, y + 201), (960, y + 201), (960, y + 260), (640, y + 260)], "#FFFFFF"))
+legende(795, y + 228, "Posée à plat")
+# poignée de main : deux personnes en buste
+Rb = 30
+cx, yb = 1230, y + 95
+gauche = Pose(regard=0.6, bouche="sourire", hanche_g=(-0.6, 2.2), hanche_d=(0.6, 2.2),
+              bras_g=Bras((0.6, 1.7), (1.8, 1.2), "aucune"),
+              bras_d=Bras((1.15, 1.6), (1.3, 2.4), "aucune"), devant=("g",))
+Personnage(t, cx - 2.05 * Rb, yb, Rb, "ciel", gauche, tour=0.3).dessiner()
+droite = miroir(Pose(regard=0.6, bouche="sourire", hanche_g=(-0.6, 2.2), hanche_d=(0.6, 2.2),
+                     bras_g=Bras((0.6, 1.7), (1.8, 1.2), "aucune"),
+                     bras_d=Bras((1.15, 1.6), (1.3, 2.4), "aucune"), devant=("g",)))
+Personnage(t, cx + 2.05 * Rb, yb, Rb, "lavande", droite, tour=-0.3, carrure=1.12).dessiner()
+poignee_de_main(t, cx, yb + 1.2 * Rb, Rb * 1.15, gauche="ciel", droite="lavande", bras=False)
+t.couches.append(("papier", [(cx - 200, yb + 2.15 * Rb), (cx + 200, yb + 2.15 * Rb), (cx + 200, y + 212), (cx - 200, y + 212)], "#FFFFFF"))
+legende(cx, y + 228, "Poignée de main : l'accord")
 
 # ---------------------------------------------------------------- E. postures
-y = 1265
+y = 1290
 titre_section(y, "5. Les postures", "La silhouette seule dit l'état : épaules, dos, mains, tête.")
 Rp = 26
 solp = y + 70 + 6.1 * Rp
 yp = solp - 5.05 * Rp
 t.trait([(70, solp), (1530, solp)], w=2.0, tremble=0.6)
 postures = [
-    ("Écoute", "ciel", 0.4, Pose(regard=0.6, inclinaison=12, bouche="sourire",
-                                tete=(0.18, -0.86),
+    ("Écoute", "ciel", 0.5, Pose(regard=0.7, inclinaison=12, bouche="sourire", sourcils="hauts",
+                                tete=(0.22, -0.84),
                                 bras_g=Bras((-0.95, 1.65), (0.15, 2.08), "poing", angle_main=5, pouce=-1),
                                 bras_d=Bras((1.15, 1.6), (0.5, 2.02), "poing", angle_main=175, pouce=1),
-                                jambe_g=Jambe((-0.38, 3.45), (-0.45, 4.75), 1), jambe_d=Jambe((0.42, 3.45), (0.5, 4.72), 1),
+                                jambe_g=Jambe((-0.34, 3.45), (-0.5, 4.75), 1), jambe_d=Jambe((0.52, 3.42), (0.5, 4.72), 1),
                                 devant=("g",))),
-    ("Tendu", "peche", 0.0, Pose(regard=-0.3, sourcils="fronces", bouche="serree", tension=True,
-                                 epaule_g=(-0.95, 0.25), epaule_d=(0.95, 0.25),
-                                 bras_g=Bras((-1.15, 1.7), (0.55, 1.05), "poing", angle_main=-30, pouce=-1),
-                                 bras_d=Bras((1.15, 1.75), (-0.62, 1.35), "poing", angle_main=-150, pouce=1),
-                                 jambe_g=Jambe((-0.4, 3.45), (-0.42, 4.75), -1), jambe_d=Jambe((0.4, 3.45), (0.42, 4.75), 1),
+    ("Tendu", "lavande", 0.0, Pose(regard=-0.3, sourcils="fronces", bouche="serree", tension=True,
+                                   epaule_g=(-0.95, 0.25), epaule_d=(0.95, 0.25),
+                                   bras_g=Bras((-1.15, 1.7), (0.55, 1.05), "poing", angle_main=-30, pouce=-1),
+                                   bras_d=Bras((1.15, 1.75), (-0.62, 1.35), "poing", angle_main=-150, pouce=1),
+                                   jambe_g=Jambe((-0.42, 3.45), (-0.5, 4.75), 0), jambe_d=Jambe((0.42, 3.45), (0.5, 4.75), 0),
+                                   devant=("d", "g"))),
+    ("Affirmé, calme", "ciel", 0.5, debout(bouche="parle", sourcils="calmes", regard=0.6)),
+    ("Montre", "sauge", 0.5, debout(regard=0.6, sourcils="hauts", bouche="parle",
+                                   bras_d=Bras((1.55, 0.9), (2.4, 0.45), "montre", pouce=-1))),
+    ("Pensif", "ciel", 0.0, Pose(regard=-0.5, regard_y=-0.6, yeux="haut", sourcils="un_haut", bouche="moue", inclinaison=-6,
+                                 bras_g=Bras((-1.3, 1.5), (-1.12, 2.4), "ouverte", angle_main=95, pouce=-1),
+                                 bras_d=Bras((1.15, 1.7), (0.32, 0.5), "poing", angle_main=-98, pouce=1),
+                                 jambe_g=Jambe((-0.42, 3.45), (-0.5, 4.75), 0), jambe_d=Jambe((0.42, 3.45), (0.5, 4.75), 0),
                                  devant=("d", "g"))),
-    ("Affirmé, calme", "ciel", 0.3, debout(bouche="parle", sourcils="calmes", regard=0.5,
-                                          bras_d=Bras((1.45, 1.4), (2.15, 1.25), "ouverte", angle_main=-20, pouce=-1))),
-    ("Montre", "sauge", 0.3, debout(regard=0.6, sourcils="hauts", bouche="parle",
-                                   bras_d=Bras((1.55, 0.9), (2.4, 0.4), "montre", pouce=-1))),
-    ("Pensif", "lavande", 0.0, Pose(regard=-0.2, regard_y=-0.6, yeux="haut", sourcils="un_haut", bouche="neutre", inclinaison=-6,
-                                    bras_g=Bras((-1.25, 1.5), (-1.1, 2.4), "ouverte", pouce=1),
-                                    bras_d=Bras((1.5, 1.45), (0.62, 0.42), "poing", angle_main=-140, pouce=1),
-                                    jambe_g=Jambe((-0.42, 3.45), (-0.5, 4.75), -1), jambe_d=Jambe((0.42, 3.45), (0.4, 4.75), -1),
-                                    devant=("d", "g"))),
-    ("Abattu", "peche", -0.2, Pose(regard=-0.2, regard_y=0.8, inclinaison=-10, sourcils="inquiets", bouche="triste",
-                                   tete=(-0.1, -0.7), epaule_g=(-0.98, 0.6), epaule_d=(0.98, 0.6),
-                                   bras_g=Bras((-1.2, 1.75), (-1.05, 2.75), "ouverte", pouce=1),
-                                   bras_d=Bras((1.2, 1.75), (1.1, 2.75), "ouverte", pouce=-1),
-                                   jambe_g=Jambe((-0.38, 3.45), (-0.42, 4.75), -1), jambe_d=Jambe((0.38, 3.45), (0.42, 4.75), -1),
-                                   devant=("g",))),
+    ("Abattu", "ciel", 0.5, Pose(regard=0.2, regard_y=0.9, inclinaison=16, sourcils="inquiets", bouche="triste",
+                                 tete=(0.5, -0.58), epaule_g=(-0.86, 0.66), epaule_d=(1.0, 0.7),
+                                 bras_g=Bras((-0.7, 1.75), (-0.3, 2.6), "ouverte", angle_main=80, pouce=-1),
+                                 bras_d=Bras((1.1, 1.8), (1.25, 2.62), "ouverte", angle_main=85, pouce=1),
+                                 jambe_g=Jambe((-0.34, 3.45), (-0.45, 4.75), 1), jambe_d=Jambe((0.45, 3.45), (0.45, 4.75), 1),
+                                 devant=("g",))),
 ]
 for i, (nom, coul, tour, pose) in enumerate(postures):
     x = 150 + i * 250
     Personnage(t, x, yp, Rp, coul, pose, tour=tour).dessiner()
     legende(x + 10, solp + 30, nom)
+bulle(t, 690, yp - 40, 30, 17, queue=(-0.6, 1))
 
 # ---------------------------------------------------------------- F. scène assise
-y = 1570
-titre_section(y, "6. La scène de base : deux personnes face à face", "Chaises de réunion à la même échelle ; elles se regardent ; bulle et nuage de pensée.")
+y = 1590
+titre_section(y, "6. La scène de base : deux personnes face à face", "Chaises de réunion à la même échelle. Elles se regardent. Bulle pour ce qui est dit, nuage pour ce qui est pensé.")
 Rs = 30
 sols = y + 70 + 6.1 * Rs
 yNs = sols - 4.2 * Rs
 t.trait([(70, sols), (1000, sols)], w=2.2, tremble=0.6)
-chaise(t, 300 + 0.2 * Rs, sols, Rs, 1)
-Personnage(t, 300, yNs, Rs, "ciel", assis(0.6, bouche="sourire", sourcils="calmes"), tour=0.55).dessiner()
-chaise(t, 720 - 0.2 * Rs, sols, Rs, -1)
-Personnage(t, 720, yNs, Rs, "peche", miroir(assis(0.6, bouche="parle", sourcils="inquiets")),
+xa, xb = 360, 660
+chaise(t, xa - 0.1 * Rs, sols, Rs, 1)
+Personnage(t, xa, yNs, Rs, "ciel", assis(0.8, bouche="sourire", sourcils="hauts"), tour=0.55).dessiner()
+chaise(t, xb + 0.1 * Rs, sols, Rs, -1)
+Personnage(t, xb, yNs, Rs, "lavande", miroir(assis(0.8, bouche="parle", sourcils="inquiets")),
            tour=-0.55, carrure=1.12, taille=1.05).dessiner()
-bulle(t, 620, yNs - 55, 48, 26, queue=(0.4, 1))
-nuage(t, 395, yNs - 60, 46, 26, vers=(-0.6, 1), couleur="ciel")
+bulle(t, xb - 95, yNs - 50, 46, 25, queue=(0.5, 1))
+nuage(t, xa - 75, yNs - 62, 44, 25, vers=(0.7, 1), couleur="ciel")
 
-# graphique à côté de la scène
-graphique_barres(t, 1120, y + 90, 360, 170, [2, 5, 4], ["Avant", "Juste\naprès", "Un mois\nplus tard"],
+graphique_barres(t, 1120, y + 100, 360, 170, [2, 5, 4], ["Avant", "Juste\naprès", "Un mois\nplus tard"],
                  ["gris", "sauge", "sauge"], taille_texte=14)
-t.texte(1300, y + 75, "Graphique au feutre (valeurs fictives)", taille=15, poids=600, ancre="middle")
+t.texte(1300, y + 82, "Graphique au feutre (valeurs fictives)", taille=15, poids=600, ancre="middle")
 
 # ---------------------------------------------------------------- G. objets
-y = 1890
+y = 1910
 titre_section(y, "7. Les objets", "Dessinés d'après leur fiche : pièces et mesures vraies.")
 yo = y + 150
 chaise(t, 150, yo + 70, 30, 1)

@@ -2630,3 +2630,16 @@ html[data-dir='prev']::view-transition-new(page) {
     display: none !important;
   }
 }
+
+/* Illustrations au feutre exportées par tools/art (classes posées par Toile.svg(classes=True)) */
+.illu { display: block; inline-size: 100%; block-size: auto; }
+.illu .encre { fill: var(--d-ink); }
+.illu .papier { fill: var(--d-paper); }
+.illu .aplat-ciel { fill: var(--p-ciel); }
+.illu .aplat-gris { fill: var(--p-gris); }
+.illu .aplat-sauge { fill: var(--p-sauge); }
+.illu .aplat-menthe { fill: var(--p-menthe); }
+.illu .aplat-peche { fill: var(--p-peche); }
+.illu .aplat-lavande { fill: var(--p-lavande); }
+.illu .aplat-sable { fill: var(--p-sable); }
+.illu text { fill: var(--d-ink); }

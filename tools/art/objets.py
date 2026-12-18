@@ -214,15 +214,16 @@ def telephone(t: Toile, cx, cy, h, couleur="gris", w=None, messages=True):
         bulle(t, x0 + L * 0.58, y0 + H * 0.55, L * 0.28, H * 0.06, queue=(1, 0.6), couleur="peche", w=wf * 0.9)
 
 
-def poignee_de_main(t: Toile, cx, cy, R, gauche="ciel", droite="peche", w=None):
+def poignee_de_main(t: Toile, cx, cy, R, gauche="ciel", droite="lavande", w=None, bras=True):
     """Deux avant-bras qui se rejoignent, mains serrées : l'accord.
     La main de droite est devant ; le pouce de la main de gauche passe par-dessus,
     ses doigts dépassent dessous, enroulés."""
     w = w or max(1.4, R * 0.075)
     wf = w * 0.62
     P = lambda x, y: V(cx + x * R, cy + y * R)
-    t.membre([P(-2.4, 1.05), P(-1.5, 0.55), P(-0.7, 0.08)], R * 0.52, R * 0.4, gauche, w=w, ouvert=False)
-    t.membre([P(2.4, 1.05), P(1.5, 0.55), P(0.7, 0.08)], R * 0.52, R * 0.4, droite, w=w, ouvert=False)
+    if bras:
+        t.membre([P(-2.4, 1.05), P(-1.5, 0.55), P(-0.7, 0.08)], R * 0.52, R * 0.4, gauche, w=w, ouvert=False)
+        t.membre([P(2.4, 1.05), P(1.5, 0.55), P(0.7, 0.08)], R * 0.52, R * 0.4, droite, w=w, ouvert=False)
     # main gauche, derrière, doigts enroulés qui dépassent sous l'autre main
     t.piece([P(-0.85, -0.24), P(-0.3, -0.36), P(0.3, -0.32), P(0.5, -0.1), P(0.46, 0.38), P(0.28, 0.56),
              P(0.02, 0.52), P(-0.2, 0.34), P(-0.85, 0.32)], gauche, w=w * 0.9)

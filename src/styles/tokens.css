@@ -56,11 +56,14 @@
 
   /* Pictogrammes au feutre */
   --d-ink: #141818;
+  --d-paper: var(--surface);
   --p-ciel: #b6d3f0;
-  --p-gris: #c8d9eb;
+  --p-gris: #d5d8dc;
   --p-sauge: #c1decb;
   --p-menthe: #c8e6e2;
   --p-peche: #f6d2c2;
+  --p-lavande: #d9d2ee;
+  --p-sable: #efe3c4;
 
   /* Bouton principal */
   --btn-top: #2a3f55;
@@ -159,10 +162,12 @@
   --focus: #8db6ff;
   --d-ink: #e4e9ee;
   --p-ciel: #2f4d72;
-  --p-gris: #34485e;
+  --p-gris: #3b4046;
   --p-sauge: #2e5442;
   --p-menthe: #2b5752;
   --p-peche: #6b3d2c;
+  --p-lavande: #463d68;
+  --p-sable: #5a4d2c;
   --btn-top: #e9eef3;
   --btn-bottom: #c9d3dd;
   --btn-ink: #0e141a;
@@ -208,10 +213,12 @@
     --focus: #8db6ff;
     --d-ink: #e4e9ee;
     --p-ciel: #2f4d72;
-    --p-gris: #34485e;
+    --p-gris: #3b4046;
     --p-sauge: #2e5442;
     --p-menthe: #2b5752;
     --p-peche: #6b3d2c;
+    --p-lavande: #463d68;
+    --p-sable: #5a4d2c;
     --btn-top: #e9eef3;
     --btn-bottom: #c9d3dd;
     --btn-ink: #0e141a;
