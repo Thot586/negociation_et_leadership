@@ -95,10 +95,10 @@ const diapos: Diapo[] = [
   },
   {
     id: 'comprendre-ressentir',
-    gabarit: 'liste',
+    gabarit: 'schema',
     titre: 'Comprendre ou ressentir ?',
-    puces: ['Acheteurs sans consigne : 39 % d’accords.', 'Consigne de ressentir : 54 %.', 'Consigne de comprendre : 76 %.'],
-    etapes: 3,
+    puces: ['Écart solide : sans consigne et comprendre.'],
+    media: { type: 'illustration', ref: 'comprendre-ressentir' },
     notes:
       'Une étude avec des étudiants en école de commerce. Les acheteurs reçoivent une consigne. Sans consigne, 39 % des duos concluent un accord. Avec la consigne de ressentir ce que vit le vendeur, 54 %. Avec la consigne de comprendre ce qu’il pense, 76 %. Seul ce dernier écart avec le groupe sans consigne est solide. L’écart entre ressentir et comprendre ne l’est pas.',
   },
@@ -162,6 +162,15 @@ export const ficheEmpathieAffirmation: Fiche = {
     idee: ['Comprendre l’autre et tenir votre position vont ensemble.', 'Comprendre l’autre ne veut pas dire lui donner raison.'],
     gestes,
   },
+  illustrations: [
+    {
+      id: 'comprendre-ressentir',
+      src: 'art/comprendre-ressentir.svg',
+      alt: 'Graphique en barres. Vente simulée entre étudiants : part des duos qui concluent un accord. Sans consigne : 39 %. Consigne de ressentir : 54 %. Consigne de comprendre : 76 %.',
+      legende: 'Galinsky et coll., 2008, étude 2.',
+      conclusion: 'Seul l’écart entre « sans consigne » et « comprendre » est solide.',
+    },
+  ],
   lecture: [
     {
       id: 'la-phrase',
@@ -198,6 +207,7 @@ export const ficheEmpathieAffirmation: Fiche = {
     {
       id: 'comprendre-ressentir',
       titre: 'Comprendre ou ressentir : ce que montrent les études',
+      illustration: 'comprendre-ressentir',
       resume: 'Comprendre ce que pense l’autre aide à conclure. L’écart avec ressentir reste incertain.',
       lines: [
         'Les chercheurs distinguent deux façons de se mettre à la place de l’autre.',

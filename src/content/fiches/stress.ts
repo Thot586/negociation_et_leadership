@@ -104,10 +104,9 @@ const diapos: Diapo[] = [
   },
   {
     id: 'carte',
-    gabarit: 'liste',
+    gabarit: 'schema',
     titre: 'Une carte pour se repérer',
-    puces: ['Trop agité : le fond attend.', 'Prêt à réfléchir : le fond est possible.', 'Éteint : se relancer d’abord.'],
-    etapes: 3,
+    media: { type: 'illustration', ref: 'fenetre-tolerance' },
     notes:
       'La fenêtre de tolérance est une image venue de la clinique. Au milieu, la personne pense de façon souple. Au-dessus, elle est trop agitée. En dessous, elle est éteinte. Cette image aide à se repérer. Aucune étude ne la mesure. Elle ne sert jamais à juger quelqu’un.',
   },
@@ -198,10 +197,20 @@ export const ficheStress: Fiche = {
     idee: ['Quand vous êtes submergé, vous réfléchissez moins bien.', 'Repérez votre état, puis choisissez un geste avant de parler du fond.'],
     gestes,
   },
+  illustrations: [
+    {
+      id: 'fenetre-tolerance',
+      src: 'art/fenetre-tolerance.svg',
+      alt: 'Trois bandes empilées. En haut, trop agité : la voix monte, le cœur bat vite. D’abord redescendre. Au milieu, prêt à réfléchir : le fond peut se discuter. En bas, éteint : se taire, se figer. D’abord se relancer.',
+      legende: 'Nordanger et Braarud, 2014. Un modèle clinique, sans mesure.',
+      conclusion: 'Le fond se discute au milieu.',
+    },
+  ],
   lecture: [
     {
       id: 'carte',
       titre: 'La fenêtre de tolérance, une carte pour se repérer',
+      illustration: 'fenetre-tolerance',
       resume: 'Trois états : trop agité, prêt à réfléchir, éteint. Aucune étude ne mesure cette image.',
       lines: [
         'Des cliniciens utilisent une image : la [[fenetre-de-tolerance|fenêtre de tolérance]].',

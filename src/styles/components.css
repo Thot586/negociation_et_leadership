@@ -616,6 +616,19 @@
   }
 }
 
+/* Plus de fiches que de place : la liste reste mesurable mais cède la place au menu. */
+.nav[data-crowded='true'] .steps-nav {
+  position: absolute;
+  visibility: hidden;
+  pointer-events: none;
+  height: 0;
+  overflow: hidden;
+}
+
+.nav[data-crowded='true'] .pick {
+  display: block;
+}
+
 @media (max-width: 860px) {
   .nav__brand-text {
     display: none;

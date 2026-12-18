@@ -181,6 +181,28 @@ export function NavBar({
 
   useEffect(() => setPick(false), [route.view]);
 
+  // Trop de fiches pour la largeur disponible : la liste se replie en menu, sans rien cacher sous les boutons.
+  const [crowded, setCrowded] = useState(false);
+  useLayoutEffect(() => {
+    const inner = document.querySelector<HTMLElement>('.nav__sub-inner');
+    const ol = stepsRef.current;
+    if (!inner || !ol) return;
+    const check = () => {
+      const cs = getComputedStyle(inner);
+      const gap = parseFloat(cs.columnGap || cs.gap) || 0;
+      const kids = Array.from(inner.children) as HTMLElement[];
+      const autres = kids.filter((k) => !k.classList.contains('steps-nav') && !k.classList.contains('pick') && k.offsetWidth > 0);
+      const pris = autres.reduce((n, k) => n + k.offsetWidth, 0) + gap * autres.length;
+      const dispo = inner.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - pris;
+      setCrowded(ol.scrollWidth > dispo + 1);
+    };
+    check();
+    const ro = new ResizeObserver(check);
+    ro.observe(inner);
+    ro.observe(ol);
+    return () => ro.disconnect();
+  }, [route.view]);
+
   // Hauteur réelle de la seconde ligne : sur petit écran, le titre de la fiche peut passer sur 2 lignes.
   // Le contenu, les ancres et les titres collés se calent sur cette hauteur mesurée.
   useLayoutEffect(() => {
@@ -242,7 +264,7 @@ export function NavBar({
   const inSteps = steps.some((s) => s.id === view.id);
 
   return (
-    <header className="nav" data-scrolled={scrolled}>
+    <header className="nav" data-scrolled={scrolled} data-crowded={crowded}>
       <div className="nav__bar">
         <a className="nav__brand" href="#accueil" aria-current={route.view === 'accueil' ? 'page' : undefined}>
           <span className="brand-mark">

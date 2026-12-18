@@ -103,6 +103,15 @@ const diapos: Diapo[] = [
       'Nommer son émotion calme à peu près autant que relire la situation, dans des expériences avec des photos : niveau C. Prendre le point de vue de l’autre calme l’émotion de façon moyenne : une méta-analyse de laboratoire, niveau A. Retenir l’expression de sa colère la calme un peu. Chasser le ressenti ou les pensées ne marche pas. Même méta-analyse, niveau A.',
   },
   {
+    id: 'calmer',
+    gabarit: 'schema',
+    titre: 'Ce qui calme une émotion',
+    puces: ['Mesuré tout de suite, en laboratoire.'],
+    media: { type: 'illustration', ref: 'calmer-emotion' },
+    notes:
+      'Une méta-analyse réunit 306 comparaisons, en laboratoire. Prendre le point de vue de l’autre a l’effet le plus net, un effet moyen. Relire la situation a un effet petit à moyen. Retenir l’expression sur le visage a un petit effet. Chasser le ressenti ou les pensées n’a aucun effet. Ces effets sont mesurés tout de suite, sur des émotions provoquées par des images ou des films.',
+  },
+  {
     id: 'gestes-autre',
     gabarit: 'liste',
     titre: 'La colère de l’autre',
@@ -175,10 +184,20 @@ export const ficheEmotions: Fiche = {
     idee: ['Une émotion donne une information sur ce qui compte.', 'Son intensité ne dit pas qui a raison, ni jusqu’où l’autre peut aller.'],
     gestes,
   },
+  illustrations: [
+    {
+      id: 'calmer-emotion',
+      src: 'art/calmer-emotion.svg',
+      alt: 'Graphique en barres, 306 comparaisons de laboratoire. Prendre le point de vue de l’autre : effet moyen. Relire la situation : petit à moyen. Retenir l’expression : petit. Chasser le ressenti ou les pensées : aucun effet.',
+      legende: 'Webb, Miles et Sheeran, 2012.',
+      conclusion: 'Chasser une émotion ne la calme pas.',
+    },
+  ],
   lecture: [
     {
       id: 'ma-colere',
       titre: 'Quand la colère monte en vous',
+      illustration: 'calmer-emotion',
       resume: 'Nommer, relire, retenir l’expression un moment : trois gestes et leurs preuves.',
       lines: [
         '**Nommer**',
