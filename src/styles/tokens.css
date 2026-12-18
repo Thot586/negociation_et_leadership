@@ -4,6 +4,7 @@
  *   bleu   = négociation (--tone-negociation)
  *   vert   = socle commun (--tone-socle)
  *   braise = leadership (--tone-leadership)
+ *   prune  = en pratique (--tone-pratique)
  * Les verdicts servent au « faire » (vert) et à l'« éviter » (rouge).
  */
 
@@ -35,11 +36,15 @@
   --uc-soft: #f3cdb9;
   --nt: #3c5165;
   --nt-tint: #e6ebf1;
+  --pr: #6b3fa0;
+  --pr-ink: #55307f;
+  --pr-tint: #efe8f8;
 
   /* Volets */
   --tone-negociation: var(--oc);
   --tone-socle: var(--ok);
   --tone-leadership: var(--uc);
+  --tone-pratique: var(--pr);
 
   /* Verdicts */
   --ok: #26734f;
@@ -153,6 +158,9 @@
   --uc-soft: rgb(242 145 107 / 0.28);
   --nt: #a8b9ca;
   --nt-tint: rgb(168 185 202 / 0.12);
+  --pr: #bfa3e6;
+  --pr-ink: #d3c0f0;
+  --pr-tint: rgb(191 163 230 / 0.12);
   --ok: #72c99f;
   --ok-tint: rgb(114 201 159 / 0.13);
   --warn: #e9b65a;
@@ -205,6 +213,9 @@
     --uc-soft: rgb(242 145 107 / 0.28);
     --nt: #a8b9ca;
     --nt-tint: rgb(168 185 202 / 0.12);
+    --pr: #bfa3e6;
+    --pr-ink: #d3c0f0;
+    --pr-tint: rgb(191 163 230 / 0.12);
     --ok: #72c99f;
     --ok-tint: rgb(114 201 159 / 0.13);
     --warn: #e9b65a;

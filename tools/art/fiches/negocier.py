@@ -913,6 +913,53 @@ DESC_APPEL = ("Cas fictif : Malo, infirmier de nuit, appelle Rose, interne de ga
               "8 nettement améliorés, 11 améliorés sans test, 6 sans changement, 1 moins bon. Preuve modérée.")
 
 
+# ------------------------------------------------------------------ fiche 19 : un refus de traitement, deux réponses
+
+GAUCHE_P = [("La psychiatre", ["« Vous devez le prendre,", "sinon vous rechuterez. »"], "sable"),
+            ("Le patient", ["« Je ne le prendrai pas. »"], "gris")]
+DROITE_P = [("La psychiatre", ["« Qu'est-ce qui vous gêne", "dans ce traitement ? »"], "sable"),
+            ("Le patient", ["« J'ai pris dix kilos. »"], "ciel"),
+            ("La psychiatre", ["« Et qu'est-ce qui compte", "pour vous, en ce moment ? »"], "sable"),
+            ("Le patient", ["« Garder mon travail. »"], "ciel")]
+
+
+def refus_large():
+    W, H = 1100, 930
+    t = Toile(W, H, seed=171)
+    texte(t, 30, 50, "Un refus de traitement, deux réponses", 30, 800)
+    texte(t, 30, 84, "Cas fictif : un patient veut arrêter un traitement qui le fait grossir.", 19, 500)
+    reunion(t, 30, 120, 520, 740, "Convaincre", "gris", GAUCHE_P, ["Le patient défend son refus.", "Il ne revient pas."], 20)
+    reunion(t, 580, 120, 1070, 740, "Chercher ses raisons à lui", "sauge", DROITE_P,
+            ["Ils comparent trois options.", "Le patient choisit."], 20)
+    bande(t, 30, 760, 1070, 910, "gris")
+    texte(t, 50, 798, "En médecine, 48 essais : un avantage net, mais modeste.", 21, 700)
+    texte(t, 50, 834, "Quand le soignant argumente, le patient défend plus souvent son refus.", 19, 600)
+    texte(t, 50, 888, "Lundahl et coll., 2013 : 48 essais randomisés. Magill et coll., 2018 : 36 études.", 17, 500)
+    return t
+
+
+def refus_haute():
+    W, H = 600, 1720
+    t = Toile(W, H, seed=172)
+    lignes(t, 24, 50, ["Un refus de traitement,", "deux réponses"], 32, 800)
+    lignes(t, 24, 140, ["Cas fictif : un patient veut arrêter", "un traitement qui le fait grossir."], 21, 500)
+    reunion(t, 24, 190, 576, 600, "Convaincre", "gris", GAUCHE_P, ["Le patient défend son refus.", "Il ne revient pas."], 22)
+    reunion(t, 24, 630, 576, 1340, "Chercher ses raisons à lui", "sauge", DROITE_P,
+            ["Ils comparent trois options.", "Le patient choisit."], 22)
+    bande(t, 24, 1370, 576, 1696, "gris")
+    lignes(t, 44, 1410, ["En médecine, 48 essais :", "un avantage net, mais modeste."], 22, 700)
+    lignes(t, 44, 1508, ["Quand le soignant argumente,", "le patient défend plus souvent", "son refus."], 21, 600)
+    lignes(t, 44, 1640, ["Lundahl et coll., 2013.", "Magill et coll., 2018."], 20, 500)
+    return t
+
+
+DESC_REFUS = ("Cas fictif : un patient veut arrêter un traitement qui le fait grossir. À gauche, convaincre : « Vous devez le prendre, "
+              "sinon vous rechuterez. » Le patient : « Je ne le prendrai pas. » Il défend son refus, et ne revient pas. À droite, chercher "
+              "ses raisons à lui : « Qu'est-ce qui vous gêne dans ce traitement ? » « J'ai pris dix kilos. » « Et qu'est-ce qui compte pour "
+              "vous, en ce moment ? » « Garder mon travail. » Ils comparent trois options, et le patient choisit. En bas : en médecine, "
+              "48 essais montrent un avantage net, mais modeste, de l'entretien motivationnel.")
+
+
 if __name__ == "__main__":
     exporter(reperes_large(), "trois-reperes", "Trois repères écrits avant de négocier un salaire", DESC_REPERES)
     exporter(reperes_haute(), "trois-reperes.haut", "Trois repères écrits avant de négocier un salaire", DESC_REPERES)
@@ -940,4 +987,6 @@ if __name__ == "__main__":
     exporter(profil_haute(), "seul-a-savoir.haut", "Ce que chacun est seul à savoir", DESC_PROFIL)
     exporter(appel_large(), "appel-saed", "Un appel de nuit, en quatre phrases", DESC_APPEL)
     exporter(appel_haute(), "appel-saed.haut", "Un appel de nuit, en quatre phrases", DESC_APPEL)
+    exporter(refus_large(), "refus-traitement", "Un refus de traitement, deux réponses", DESC_REFUS)
+    exporter(refus_haute(), "refus-traitement.haut", "Un refus de traitement, deux réponses", DESC_REFUS)
     print("ok")

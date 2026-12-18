@@ -25,10 +25,10 @@ export const PREUVES: Record<Preuve, { label: string; detail: string }> = {
 };
 
 /** Les 3 volets du guide, dans l'ordre de la barre : négociation, socle commun, leadership. */
-export type VoletId = 'negociation' | 'socle' | 'leadership';
+export type VoletId = 'negociation' | 'socle' | 'leadership' | 'pratique';
 
 /** Étape du cycle de négociation, ou famille de fiches hors cycle. */
-export type Phase = 'avant' | 'pendant' | 'conclure' | 'apres' | 'transversal' | 'socle' | 'leadership';
+export type Phase = 'avant' | 'pendant' | 'conclure' | 'apres' | 'transversal' | 'socle' | 'leadership' | 'contextes' | 'cas' | 'progresser';
 
 /** Contextes des exemples. */
 export type Contexte = 'equipe-soignante' | 'startup' | 'famille' | 'patients' | 'recherche' | 'interculturel';

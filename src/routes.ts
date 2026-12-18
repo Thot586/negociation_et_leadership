@@ -29,6 +29,7 @@ export const VOLETS: { id: VoletId; label: string; court: string; title: string 
   { id: 'socle', label: 'Socle', court: 'Socle', title: 'Le socle commun : stress, écoute, émotions' },
   { id: 'negociation', label: 'Négociation', court: 'Négocier', title: 'Négocier' },
   { id: 'leadership', label: 'Leadership', court: 'Diriger', title: 'Diriger' },
+  { id: 'pratique', label: 'En pratique', court: 'Pratiquer', title: 'En pratique : contextes, cas d’école, entraînement' },
 ];
 
 export const voletParId = Object.fromEntries(VOLETS.map((v) => [v.id, v])) as Record<VoletId, (typeof VOLETS)[number]>;

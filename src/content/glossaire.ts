@@ -154,6 +154,22 @@ export const glossaire: Terme[] = [
     ],
   },
   {
+    id: 'entretien-motivationnel',
+    mot: 'Entretien motivationnel',
+    definition: [
+      'Une façon de parler avec une personne qui hésite à changer.',
+      'Le soignant cherche avec elle ses propres raisons de changer, sans la forcer.',
+    ],
+  },
+  {
+    id: 'desescalade',
+    mot: 'Désescalade',
+    definition: [
+      'Des gestes et des paroles pour aider une personne agitée à se calmer.',
+      'Sans contrainte physique, et sans médicament forcé.',
+    ],
+  },
+  {
     id: 'saed',
     mot: 'SAED',
     definition: [

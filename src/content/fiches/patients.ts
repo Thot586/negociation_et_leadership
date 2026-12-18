@@ -1,0 +1,313 @@
+import type { Diapo, Fiche, Geste } from '../types';
+
+/**
+ * Fiche 19, contextes : avec les patients, refus de soins, colère, agitation.
+ *
+ * Résumés PubMed lus le 18 décembre 2026 : Lundahl et coll. (2013) ; Magill et coll. (2018) ; Du et coll. (2017, Cochrane) ;
+ * Richmond et coll. (2012) ; Garriga et coll. (2016) ; Kleinman, Eisenberg et Good (1978) ; Lewis-Fernández et coll. (2017).
+ * La désescalade repose sur des consensus d'experts : aucun essai randomisé (Cochrane), c'est écrit sur la page.
+ * La recommandation HAS de 2017 sur l'isolement et la contention n'a pas pu être ouverte : elle n'est pas citée.
+ * Une fiche de contexte renvoie aux gestes du cycle sans les réexpliquer.
+ */
+
+const gestes: Geste[] = [
+  {
+    id: 'raisons',
+    texte:
+      'Chercher les raisons du patient, sans le forcer : « Qu’est-ce qui vous gêne dans ce traitement ? Qu’est-ce qui compte pour vous ? » C’est l’[[entretien-motivationnel|entretien motivationnel]].',
+    court: 'Chercher ses raisons à lui, sans forcer.',
+    preuve: 'A',
+    sources: ['lundahl-2013', 'magill-2018'],
+  },
+  {
+    id: 'libre',
+    texte:
+      'Le patient reste libre de dire non. Si la décision est imposée, le dire clairement, avec la raison et ses droits. Une contrainte présentée comme un choix est une manipulation.',
+    court: 'Libre de dire non, ou contrainte dite clairement.',
+    preuve: 'D',
+    sources: ['fisher-ury-patton-2011'],
+  },
+  {
+    id: 'agitation',
+    texte:
+      'Face à l’agitation : chercher d’abord une cause médicale. Une seule voix, calme, à distance. Proposer un vrai choix. La contention vient en dernier recours.',
+    court: 'Agitation : cause médicale, une voix, un vrai choix.',
+    preuve: 'D',
+    sources: ['garriga-2016', 'richmond-2012', 'du-2017'],
+  },
+  {
+    id: 'modele',
+    texte:
+      'Demander comment le patient voit son trouble : « Comment l’appelez-vous ? D’où vient-il, selon vous ? Que craignez-vous ? Qu’attendez-vous du soin ? »',
+    court: '« Comment l’appelez-vous ? D’où vient-il ? »',
+    preuve: 'C',
+    sources: ['kleinman-1978', 'lewis-fernandez-2017'],
+    vitesse: 'complet',
+  },
+];
+
+const parId = Object.fromEntries(gestes.map((g) => [g.id, g]));
+
+/** Puce de diapositive tirée du geste : rien n'est écrit deux fois. */
+const puce = (id: string) => `${parId[id].court} Preuve ${parId[id].preuve}.`;
+
+const diapos: Diapo[] = [
+  {
+    id: 'titre',
+    gabarit: 'titre',
+    titre: 'Avec les patients',
+    puces: ['Refus de soins, colère, agitation.'],
+    notes:
+      'Avec un patient, négocier a une condition : il reste libre de dire non. Quand la décision est imposée, ce n’est plus une négociation, et il faut le dire.',
+  },
+  {
+    id: 'idee',
+    gabarit: 'idee',
+    titre: 'Les raisons du patient',
+    puces: ['Convaincre durcit le refus.', 'Chercher ses raisons à lui ouvre des options.'],
+    etapes: 2,
+    notes:
+      'En médecine, 48 essais montrent un avantage net, mais modeste, de l’entretien motivationnel. Le soignant cherche avec le patient ses propres raisons de changer. Quand le soignant argumente, le patient défend plus souvent son refus.',
+  },
+  {
+    id: 'gestes',
+    gabarit: 'liste',
+    titre: 'Refus, colère, agitation',
+    puces: [puce('raisons'), puce('libre'), puce('agitation')],
+    etapes: 3,
+    notes:
+      'Premier geste : chercher les raisons du patient, sans le forcer. Deuxième : il reste libre de dire non. Si la décision est imposée, dites-le, avec la raison et ses droits. Troisième, face à l’agitation : cause médicale d’abord, une seule voix, un vrai choix. Ce troisième geste vient de consensus d’experts : aucun essai randomisé ne l’a encore testé.',
+  },
+  {
+    id: 'refus',
+    gabarit: 'schema',
+    titre: 'Un refus de traitement, deux réponses',
+    media: { type: 'illustration', ref: 'refus-traitement' },
+    notes:
+      'Cas fictif. Un patient veut arrêter un traitement qui le fait grossir. À gauche, la psychiatre argumente, et le patient défend son refus. À droite, elle lui demande ce qui le gêne, puis ce qui compte pour lui. Il a pris dix kilos, et il veut garder son travail. Ils comparent trois options, et il choisit.',
+  },
+  {
+    id: 'complet',
+    gabarit: 'liste',
+    titre: 'Pour aller plus loin',
+    puces: [puce('modele'), 'La désescalade : une bonne pratique, sans essai.'],
+    etapes: 2,
+    notes:
+      'Demandez comment le patient voit son trouble : son nom, sa cause, ses craintes, ses attentes. Un entretien de ce type a été jugé faisable et utile dans six pays. Et restez honnêtes sur la désescalade : une revue Cochrane n’a trouvé aucun essai randomisé. C’est une bonne pratique, recommandée par des experts.',
+  },
+  {
+    id: 'cas',
+    gabarit: 'cas',
+    titre: 'L’attente aux urgences',
+    puces: [
+      '« Calmez-vous, monsieur. »',
+      'Le patient crie plus fort.',
+      '« Trois heures, c’est long. Je reviens dans dix minutes. »',
+      'Elle revient à l’heure. Il attend, assis.',
+    ],
+    etapes: 4,
+    notes:
+      'Cas fictif. Un patient attend depuis trois heures aux urgences, et crie à l’accueil. Première version : l’infirmière lui demande de se calmer, et il crie plus fort. Seconde version : elle s’assoit à distance, nomme l’attente, promet un retour précis, et revient à l’heure dite.',
+  },
+  {
+    id: 'faire-eviter',
+    gabarit: 'compare',
+    titre: 'À faire, à éviter',
+    colonnes: ['À faire', 'À éviter'],
+    puces: [
+      '« Qu’est-ce qui vous gêne ? »',
+      'Dire clairement ce qui est imposé.',
+      'Une seule voix, calme.',
+      'Argumenter pour convaincre.',
+      'Promettre ce qui ne dépend pas de vous.',
+      '« Calmez-vous. »',
+    ],
+    notes:
+      'À faire : demander ce qui gêne le patient. Dire clairement ce qui est imposé, et pourquoi. Face à l’agitation, une seule voix, calme. À éviter : argumenter pour convaincre. Promettre ce qui ne dépend pas de vous. Dire « calmez-vous », qui ne calme personne.',
+  },
+];
+
+export const fichePatients: Fiche = {
+  id: 'avec-les-patients',
+  titre: 'Avec les patients : refus de soins, colère, agitation',
+  court: 'Patients',
+  volet: 'pratique',
+  phase: 'contextes',
+  essentiel: {
+    idee: ['Le patient reste libre de dire non.', 'Chercher ses raisons à lui, et dire clairement ce qui est imposé.'],
+    gestes,
+  },
+  illustration: {
+    id: 'refus-traitement',
+    src: 'art/refus-traitement.svg',
+    alt: 'Cas fictif : un patient veut arrêter un traitement qui le fait grossir. À gauche, convaincre : « Vous devez le prendre, sinon vous rechuterez. » Le patient : « Je ne le prendrai pas. » Il défend son refus, et ne revient pas. À droite, chercher ses raisons à lui : « Qu’est-ce qui vous gêne dans ce traitement ? » « J’ai pris dix kilos. » « Et qu’est-ce qui compte pour vous, en ce moment ? » « Garder mon travail. » Ils comparent trois options, et le patient choisit. En bas : en médecine, 48 essais montrent un avantage net, mais modeste. Quand le soignant argumente, le patient défend plus souvent son refus.',
+    legende: 'Cas fictif. Lundahl et coll., 2013. Magill et coll., 2018.',
+    conclusion: 'Chercher les raisons du patient ouvre des options. Argumenter durcit le refus.',
+  },
+  lecture: [
+    {
+      id: 'motivationnel',
+      titre: 'L’entretien motivationnel',
+      resume: 'Un avantage net, mais modeste, dans 48 essais.',
+      lines: [
+        'L’[[entretien-motivationnel|entretien motivationnel]] cherche avec le patient ses propres raisons de changer.',
+        'Une [[meta-analyse]] réunit 48 essais randomisés en médecine, avec plus de 9 600 personnes.',
+        'L’avantage est net, mais modeste.',
+        'Il tient aussi en consultation brève.',
+        'Il est faible pour les troubles alimentaires et certains résultats médicaux.',
+        'Une autre méta-analyse regarde ce qui se dit en séance.',
+        'Les gestes de l’entretien motivationnel vont avec plus de paroles en faveur du changement.',
+        'Les gestes contraires, comme argumenter ou avertir, vont avec plus de défense de l’ancienne habitude.',
+      ],
+      sources: ['lundahl-2013', 'magill-2018'],
+    },
+    {
+      id: 'agitation',
+      titre: 'Face à l’agitation',
+      resume: 'Une bonne pratique, recommandée par des experts, sans essai.',
+      lines: [
+        'Deux consensus d’experts décrivent la même démarche.',
+        'Chercher d’abord une cause médicale : douleur, sevrage, confusion.',
+        'Puis la [[desescalade|désescalade]] par la parole, et un lieu plus calme.',
+        'Une seule voix. Un ton bas et lent. Une distance de sécurité.',
+        'Proposer un vrai choix : « Vous préférez parler ici, ou dans le bureau ? »',
+        'La contention vient en dernier recours.',
+        '**Les limites**',
+        'Une revue Cochrane a cherché des essais randomisés sur la désescalade. Elle n’en a trouvé aucun.',
+        'C’est une bonne pratique, sans preuve par essai.',
+      ],
+      sources: ['garriga-2016', 'richmond-2012', 'du-2017'],
+    },
+    {
+      id: 'modele',
+      titre: 'Comment le patient voit son trouble',
+      resume: 'Quatre questions, testées dans six pays.',
+      vitesse: 'complet',
+      lines: [
+        'Un texte de 1978 distingue deux regards : la maladie vue par le médecin, la maladie vécue par le patient.',
+        'Il propose de recueillir le regard du patient.',
+        '« Comment l’appelez-vous ? D’où vient-il, selon vous ? Que craignez-vous ? Qu’attendez-vous du soin ? »',
+        'Un entretien sur ce modèle a été testé dans six pays, avec 318 patients et 75 cliniciens.',
+        'Il a été jugé faisable, acceptable et utile.',
+        'Il prend moins de temps après un premier usage.',
+        'Aucun essai ne mesure encore son effet sur la santé des patients.',
+      ],
+      sources: ['kleinman-1978', 'lewis-fernandez-2017'],
+    },
+    {
+      id: 'cycle',
+      titre: 'Les gestes du cycle, avec un patient',
+      resume: 'Les mêmes gestes, avec un patient libre de dire non.',
+      lines: [
+        'Avant : repérer son propre état. Voir la fiche « Le stress ».',
+        'Pendant : écouter et vérifier. Voir la fiche « Écouter et vérifier ».',
+        'Sous pression : ne pas céder pour calmer, ni promettre ce qui ne dépend pas de vous. Voir la fiche « Tenir sous pression ».',
+        'Toujours : la vérité, même quand elle gêne. Voir la fiche « Honnêteté, confiance et filtre éthique ».',
+        'Pour conclure : faire redire ce qui est décidé. Voir la fiche « Un engagement clair ».',
+      ],
+      sources: [],
+    },
+  ],
+  exemples: [
+    {
+      id: 'poids',
+      contexte: 'patients',
+      titre: 'Le traitement qui fait grossir',
+      situation: [
+        'Un patient stabilisé depuis un an veut arrêter son traitement.',
+        'Il a pris dix kilos.',
+      ],
+      maladroit: {
+        lines: ['La psychiatre : « Vous devez le prendre, sinon vous rechuterez. »', 'Le patient : « Je ne le prendrai pas. »'],
+        suite: ['Il arrête seul son traitement.', 'Il ne revient pas au rendez-vous suivant.'],
+      },
+      reussi: {
+        lines: [
+          'La psychiatre : « Qu’est-ce qui vous gêne dans ce traitement ? »',
+          'Le patient : « Les dix kilos. »',
+          '« Et qu’est-ce qui compte pour vous, en ce moment ? » « Garder mon travail. »',
+          'Elle propose trois options : baisser la dose, changer de traitement, un suivi diététique.',
+        ],
+        suite: ['Le patient choisit de changer de traitement, avec un contrôle dans un mois.', 'Il revient au rendez-vous.'],
+      },
+      debrief: [
+        'Argumenter a durci le refus.',
+        'Ses raisons à lui, le poids et le travail, ont ouvert la discussion.',
+        'Le choix est resté au patient.',
+      ],
+    },
+    {
+      id: 'attente',
+      contexte: 'patients',
+      titre: 'L’attente aux urgences',
+      situation: [
+        'Un patient attend depuis trois heures aux urgences.',
+        'Il crie à l’accueil : « Personne ne s’occupe de moi ! »',
+      ],
+      maladroit: {
+        lines: ['L’infirmière, debout : « Calmez-vous, monsieur. Il y a d’autres patients. »'],
+        suite: ['Le patient crie plus fort.', 'La sécurité est appelée.'],
+      },
+      reussi: {
+        lines: [
+          'L’infirmière s’assoit, à distance : « Vous attendez depuis trois heures. C’est long. »',
+          '« Je vais voir où en est votre dossier. Je reviens dans dix minutes. »',
+          'Elle revient à l’heure : « Le médecin vous voit dans trente minutes. Voulez-vous de l’eau ? »',
+        ],
+        suite: ['Le patient attend, assis.'],
+      },
+      debrief: [
+        '« Calmez-vous » a nié sa colère.',
+        'Nommer l’attente a reconnu un fait vrai.',
+        'Une promesse précise, tenue, a rendu l’attente supportable.',
+      ],
+    },
+    {
+      id: 'nerfs',
+      contexte: 'patients',
+      titre: 'Les nerfs fatigués',
+      situation: [
+        'Une patiente dort mal depuis des mois.',
+        'Elle refuse le traitement proposé, et demande des vitamines.',
+      ],
+      maladroit: {
+        lines: ['Le médecin : « Les vitamines ne servent à rien pour ça. »'],
+        suite: ['La patiente part sans traitement.', 'Elle ne revient pas.'],
+      },
+      reussi: {
+        lines: [
+          'Le médecin : « Comment appelez-vous ce qui vous arrive ? »',
+          'La patiente : « Mes nerfs sont fatigués. »',
+          '« Que craignez-vous avec ce traitement ? » « De ne plus pouvoir m’en passer. »',
+          'Le médecin explique ce risque, et propose une durée courte, avec un arrêt prévu.',
+        ],
+        suite: ['La patiente accepte un essai de quatre semaines.'],
+      },
+      debrief: [
+        'Contredire son idée a coupé l’échange.',
+        'Ses mots, « les nerfs fatigués », ont donné une prise.',
+        'La vraie crainte était la dépendance : elle a pu être traitée.',
+      ],
+    },
+  ],
+  faireEviter: {
+    lignes: [
+      {
+        situation: 'Un refus de soins',
+        faire: ['« Qu’est-ce qui vous gêne ? »', 'Proposer plusieurs options.'],
+        eviter: ['Argumenter pour convaincre.', 'Présenter une contrainte comme un choix.'],
+      },
+      {
+        situation: 'Un patient en colère',
+        faire: ['Nommer un fait vrai : l’attente, la douleur.', 'Une promesse précise, tenue.'],
+        eviter: ['« Calmez-vous. »', 'Promettre ce qui ne dépend pas de vous.'],
+      },
+      {
+        situation: 'Un patient agité',
+        faire: ['Une cause médicale d’abord.', 'Une seule voix, calme, à distance.'],
+        eviter: ['Plusieurs voix à la fois.', 'La contention en premier.'],
+      },
+    ],
+  },
+  diapos,
+};

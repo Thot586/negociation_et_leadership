@@ -83,6 +83,24 @@ export const sources: Source[] = [
     doi: '10.1037/apl0000120',
   },
   {
+    id: 'lundahl-2013',
+    texte:
+      'Lundahl, B., Moleni, T., Burke, B. L., Butters, R., Tollefson, D., Butler, C., & Rollnick, S. (2013). Motivational interviewing in medical care settings: A systematic review and meta-analysis of randomized controlled trials. Patient Education and Counseling, 93(2), 157–168. https://doi.org/10.1016/j.pec.2013.07.012',
+    // Résumé lu par PubMed (PMID 24001658) : 48 essais randomisés, 9 618 personnes, en milieu médical ; avantage modeste de l'entretien motivationnel (rapport de cotes 1,55) ; marche aussi en consultation brève ; peu d'effet sur les troubles alimentaires et certains résultats médicaux.
+    type: 'meta-analyse',
+    niveau: 'A',
+    doi: '10.1016/j.pec.2013.07.012',
+  },
+  {
+    id: 'magill-2018',
+    texte:
+      'Magill, M., Apodaca, T. R., Borsari, B., Gaume, J., Hoadley, A., Gordon, R. E. F., Tonigan, J. S., & Moyers, T. (2018). A meta-analysis of motivational interviewing process: Technical, relational, and conditional process models of change. Journal of Consulting and Clinical Psychology, 86(2), 140–157. https://doi.org/10.1037/ccp0000250',
+    // Résumé lu par PubMed (PMID 29265832) : 36 études, 3 025 personnes ; les gestes conformes à l'entretien motivationnel vont avec plus de discours de changement (r = 0,55), et aussi plus de discours de maintien (r = 0,40) ; les gestes contraires vont avec plus de discours de maintien.
+    type: 'meta-analyse',
+    niveau: 'A',
+    doi: '10.1037/ccp0000250',
+  },
+  {
     id: 'tannenbaum-2013',
     texte:
       'Tannenbaum, S. I., & Cerasoli, C. P. (2013). Do team and individual debriefs enhance performance? A meta-analysis. Human Factors, 55(1), 231–245. https://doi.org/10.1177/0018720812448394',
@@ -564,6 +582,51 @@ export const sources: Source[] = [
     type: 'article',
     niveau: 'B',
     doi: '10.1016/j.jacc.2011.03.017',
+  },
+  {
+    id: 'du-2017',
+    texte:
+      'Du, M., Wang, X., Yin, S., Shu, W., Hao, R., Zhao, S., Rao, H., Yeung, W.-L., Jayaram, M. B., & Xia, J. (2017). De-escalation techniques for psychosis-induced aggression or agitation. Cochrane Database of Systematic Reviews, 4, CD009922. https://doi.org/10.1002/14651858.CD009922.pub2',
+    // Résumé lu par PubMed (PMID 28368091) : revue Cochrane ; aucun essai randomisé n'a pu être inclus. La désescalade reste une bonne pratique sans preuve par essai.
+    type: 'article',
+    niveau: 'B',
+    doi: '10.1002/14651858.CD009922.pub2',
+  },
+  {
+    id: 'richmond-2012',
+    texte:
+      'Richmond, J. S., Berlin, J. S., Fishkind, A. B., Holloman, G. H., Zeller, S. L., Wilson, M. P., Rifai, M. A., & Ng, A. T. (2012). Verbal de-escalation of the agitated patient: Consensus statement of the American Association for Emergency Psychiatry Project BETA De-escalation Workgroup. Western Journal of Emergency Medicine, 13(1), 17–25. https://doi.org/10.5811/westjem.2011.9.6864',
+    // Résumé lu par PubMed (PMID 22461917) : consensus d'experts ; trois temps, engager, collaborer, désescalader ; objectifs : sécurité de tous, aider le patient à reprendre le contrôle, éviter la contention et les mesures qui aggravent l'agitation.
+    type: 'article',
+    niveau: 'D',
+    doi: '10.5811/westjem.2011.9.6864',
+  },
+  {
+    id: 'garriga-2016',
+    texte:
+      'Garriga, M., Pacchiarotti, I., Kasper, S., Zeller, S. L., Allen, M. H., Vázquez, G., Baldaçara, L., San, L., et al. (2016). Assessment and management of agitation in psychiatry: Expert consensus. World Journal of Biological Psychiatry, 17(2), 86–128. https://doi.org/10.3109/15622975.2015.1132007',
+    // Résumé lu par PubMed (PMID 26912127) : consensus d'experts (Delphi, 124 articles) ; chercher d'abord une cause médicale ; désescalade verbale et aménagement de l'environnement en premier ; contention en dernier recours.
+    type: 'article',
+    niveau: 'D',
+    doi: '10.3109/15622975.2015.1132007',
+  },
+  {
+    id: 'kleinman-1978',
+    texte:
+      'Kleinman, A., Eisenberg, L., & Good, B. (1978). Culture, illness, and care: Clinical lessons from anthropologic and cross-cultural research. Annals of Internal Medicine, 88(2), 251–258. https://doi.org/10.7326/0003-4819-88-2-251',
+    // Résumé lu par PubMed (PMID 626456) et recherche/04 : distinction entre la maladie vue par le médecin et la maladie vécue par le patient ; recueillir le modèle explicatif du patient. Texte conceptuel, sans essai.
+    type: 'article',
+    niveau: 'D',
+    doi: '10.7326/0003-4819-88-2-251',
+  },
+  {
+    id: 'lewis-fernandez-2017',
+    texte:
+      'Lewis-Fernández, R., Aggarwal, N. K., Lam, P. C., Galfalvy, H., Weiss, M. G., Kirmayer, L. J., Paralikar, V., Deshpande, S. N., et al. (2017). Feasibility, acceptability and clinical utility of the Cultural Formulation Interview: Mixed-methods results from the DSM-5 international field trial. British Journal of Psychiatry, 210(4), 290–297. https://doi.org/10.1192/bjp.bp.116.193862',
+    // Résumé lu par PubMed (PMID 28104738) : essai de terrain dans six pays, 318 patients et 75 cliniciens ; l'entretien de formulation culturelle est jugé faisable, acceptable et utile ; plus rapide après un premier usage.
+    type: 'etude',
+    niveau: 'C',
+    doi: '10.1192/bjp.bp.116.193862',
   },
   {
     id: 'curhan-2009',

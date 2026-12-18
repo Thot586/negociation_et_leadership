@@ -21,6 +21,9 @@ const PHASES: Record<Phase, string> = {
   transversal: 'À chaque étape',
   socle: 'Socle commun',
   leadership: 'Leadership',
+  contextes: 'Contextes',
+  cas: 'Cas d’école',
+  progresser: 'Progresser',
 };
 
 /** Une phrase par ligne (FALC), sans couper « coll. » ni les mots du glossaire. */

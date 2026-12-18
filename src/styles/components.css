@@ -688,8 +688,30 @@
   }
 }
 
-@media (max-width: 370px) {
-  .brand-mark {
+/* Quatre volets sur un téléphone : la marque cède sa place (l'accueil reste dans le fil d'Ariane),
+   puis le volet en cours se réduit à son numéro, puis l'icône de présentation s'efface
+   (chaque fiche garde son bouton « Présenter »). */
+@media (max-width: 480px) {
+  .nav__brand {
+    display: none;
+  }
+}
+
+@media (max-width: 420px) {
+  .seg__item[aria-current='true'] .seg__label--short {
+    display: none;
+  }
+  .seg__item[aria-current='true'] .seg__num {
+    display: inline-flex;
+  }
+  .seg__item[aria-current='true'] {
+    min-width: 2.75rem;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 360px) {
+  .nav__tools .icon-btn[href='#/presenter'] {
     display: none;
   }
 }
@@ -1929,6 +1951,12 @@ html[data-dir='prev']::view-transition-new(page) {
   --tone-tint: var(--uc-tint);
 }
 
+.part--pratique {
+  --tone: var(--tone-pratique);
+  --tone-ink: var(--pr-ink);
+  --tone-tint: var(--pr-tint);
+}
+
 .part__head {
   grid-template-columns: auto 1fr auto;
 }
@@ -2756,6 +2784,7 @@ html[data-dir='prev']::view-transition-new(page) {
 }
 .part--negociation .vf__n { background: color-mix(in srgb, var(--tone-negociation) 14%, var(--surface)); }
 .part--leadership .vf__n { background: color-mix(in srgb, var(--tone-leadership) 14%, var(--surface)); }
+.part--pratique .vf__n { background: color-mix(in srgb, var(--tone-pratique) 14%, var(--surface)); }
 
 .vf__aff {
   margin: 0;
