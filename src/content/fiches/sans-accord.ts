@@ -127,6 +127,14 @@ const diapos: Diapo[] = [
       'Cas fictif. Alix veut que Lou, 16 ans, pose son téléphone à 22 h. Première version : Alix menace de confisquer le téléphone un mois, puis ne le fait pas. La menace perd tout poids. Seconde version : Alix rappelle la règle de la maison, qui s’applique sans accord. Puis Alix demande ce qui compte pour Lou. Ils trouvent un arrangement pour le vendredi.',
   },
   {
+    id: 'video-investisseur',
+    gabarit: 'video',
+    titre: 'Préparer ce que je ferai sans accord, pas à pas',
+    media: { type: 'video', ref: 'seul-investisseur' },
+    notes:
+      'La vidéo dure une minute, sans son. D’abord, Sam n’a qu’une seule piste, et signe une clause qui lui coûte la direction. Puis quatre étapes. Lister ce que je ferai sans accord. Améliorer la meilleure option. Dire sa limite, sans menacer. Expliquer, sans brandir son plan. Cas fictif.',
+  },
+  {
     id: 'faire-eviter',
     gabarit: 'compare',
     titre: 'À faire, à éviter',
@@ -165,6 +173,66 @@ export const ficheSansAccord: Fiche = {
     munich: 'Sans accord, aucune unité prête : des décisions confuses, des forces mal préparées.',
     cuba: 'Sans accord, une [[quarantaine|quarantaine navale]]. Le mot blocus aurait supposé la guerre.',
     sources: ['oberloskamp-2022', 'state-historian-cuba'],
+  },
+  video: {
+    id: 'seul-investisseur',
+    src: 'videos/seul-investisseur.mp4',
+    poster: 'videos/seul-investisseur.jpg',
+    portrait: { src: 'videos/seul-investisseur-portrait.mp4', poster: 'videos/seul-investisseur-portrait.jpg' },
+    title: 'Un seul investisseur : préparer ce que je ferai sans accord',
+    // Repères recalés sur tools/art/videos/seul_investisseur.py (début de chaque scène, en secondes).
+    steps: [
+      {
+        t: 3.5,
+        label: 'Avant',
+        title: 'Avant : une seule piste',
+        lines: [
+          'Un seul fonds veut investir dans l’entreprise de Sam. Sa proposition contient une clause : le fonds pourra remplacer Sam à la direction.',
+          'Sam : « J’aimerais retirer cette clause. » Le fonds : « C’est notre condition. »',
+          'Sans autre piste, Sam signe. Un an plus tard, Sam perd la direction.',
+        ],
+      },
+      {
+        t: 13.5,
+        label: 'Lister',
+        title: 'Étape 1 : lister ce que je ferai sans accord',
+        lines: ['Sans accord, l’entreprise ferme dans 4 mois. Sam liste les autres pistes : un prêt d’honneur, d’autres fonds.'],
+      },
+      {
+        t: 22,
+        label: 'Améliorer',
+        title: 'Étape 2 : améliorer la meilleure option',
+        lines: [
+          'Sam obtient un prêt d’honneur de 50 000 euros. Sam contacte deux autres fonds : l’un demande un rendez-vous.',
+          'Sans accord, l’entreprise tient maintenant 7 mois.',
+        ],
+      },
+      {
+        t: 31,
+        label: 'Ma limite',
+        title: 'Étape 3 : dire sa limite, sans menacer',
+        lines: ['Sam : « Cette clause, je ne peux pas l’accepter. Le reste me convient. » Sam ne parle pas des autres fonds.'],
+      },
+      {
+        t: 39.5,
+        label: 'Expliquer',
+        title: 'Étape 4 : expliquer, sans brandir son plan',
+        lines: [
+          'Le fonds : « Pourquoi ? » Sam : « Je veux mener le projet que je vous présente. »',
+          'Le fonds : « Un siège d’observateur, à la place ? »',
+        ],
+      },
+      {
+        t: 48.5,
+        label: 'Après',
+        title: 'Après : Sam garde la direction',
+        lines: [
+          'La clause devient un siège d’observateur. Sam signe, et garde la direction.',
+          'Une bonne solution de rechange : les négociateurs obtiennent plus, niveau C. Avec un plan solide, oser ouvrir : des expériences, niveau B. Vérifier que le plan tient vraiment : avis de praticiens, niveau D.',
+          'Cas fictif.',
+        ],
+      },
+    ],
   },
   lecture: [
     {
