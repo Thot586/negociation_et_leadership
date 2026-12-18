@@ -135,6 +135,14 @@ const diapos: Diapo[] = [
       'Cas fictif. Yaël obtient 46 000 euros. Elle pensait à son but, 48 000, et se sent déçue. Elle relit sa feuille. Son seuil était 44 000 euros. Elle a 2 000 euros de plus que son minimum. Elle signe, satisfaite.',
   },
   {
+    id: 'video-salaire',
+    gabarit: 'video',
+    titre: 'Le salaire de Yaël, pas à pas',
+    media: { type: 'video', ref: 'salaire-yael' },
+    notes:
+      'La vidéo dure une minute, sans son. D’abord, Yaël n’a rien écrit et accepte la première offre. Elle apprend ensuite qu’un collègue gagne plus. Puis quatre étapes. La veille, elle écrit un but ambitieux, son seuil et son plan sans accord. Pendant l’entretien, elle garde son but en tête et donne ses raisons. Après, elle relit son seuil : l’accord est au-dessus. Cas fictif.',
+  },
+  {
     id: 'faire-eviter',
     gabarit: 'compare',
     titre: 'À faire, à éviter',
@@ -180,6 +188,63 @@ export const ficheMonBut: Fiche = {
     munich: 'Avant la crise : ni plan, ni unité spéciale, ni négociateur formé.',
     cuba: 'Un but redit jusqu’au bout : les bases de missiles doivent partir.',
     sources: ['oberloskamp-2022', 'frus-1962-d96'],
+  },
+  video: {
+    id: 'salaire-yael',
+    src: 'videos/salaire-yael.mp4',
+    poster: 'videos/salaire-yael.jpg',
+    portrait: { src: 'videos/salaire-yael-portrait.mp4', poster: 'videos/salaire-yael-portrait.jpg' },
+    title: 'Le salaire de Yaël, préparé en trois lignes',
+    // Repères recalés sur tools/art/videos/salaire_yael.py (début de chaque scène, en secondes).
+    steps: [
+      {
+        t: 3.5,
+        label: 'Avant',
+        title: 'Avant : arriver sans rien écrire',
+        lines: [
+          'Yaël n’a rien écrit. La fondatrice propose 43 000 euros. Yaël accepte.',
+          'Un mois plus tard, un collègue au même poste lui dit qu’il gagne 47 000 euros. Elle se sent piégée.',
+        ],
+      },
+      {
+        t: 13.5,
+        label: 'Le but',
+        title: 'Étape 1 : écrire un but ambitieux',
+        lines: ['La veille, Yaël écrit son but : 48 000 euros.'],
+      },
+      {
+        t: 21.5,
+        label: 'Le seuil',
+        title: 'Étape 2 : écrire son seuil et son plan sans accord',
+        lines: ['Son seuil : 44 000 euros, le plus bas qu’elle accepte. Sans accord, elle garde son poste, à 42 000 euros.'],
+      },
+      {
+        t: 30.5,
+        label: 'Viser',
+        title: 'Étape 3 : pendant, garder le but en tête',
+        lines: [
+          'La fondatrice propose 43 000 euros.',
+          'Yaël : « C’est sous ce que je peux accepter. Je vise 48 000 euros, voici pourquoi. » La fondatrice propose 46 000 euros.',
+        ],
+      },
+      {
+        t: 40.5,
+        label: 'Relire',
+        title: 'Étape 4 : après, relire son seuil',
+        lines: ['Yaël est d’abord déçue. Puis elle relit sa feuille : l’accord est 2 000 euros au-dessus de son seuil.'],
+      },
+      {
+        t: 49,
+        label: 'Après',
+        title: 'Après : signer, satisfaite',
+        lines: [
+          'Elle signe, satisfaite.',
+          'Un but ambitieux, écrit : des méta-analyses, niveau A. Garder le but en tête, relire le seuil après : des expériences, niveau B.',
+          'Le seuil et le plan sans accord : avis de praticiens, niveau D.',
+          'Cas fictif.',
+        ],
+      },
+    ],
   },
   lecture: [
     {
