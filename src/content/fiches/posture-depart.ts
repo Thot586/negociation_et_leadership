@@ -142,6 +142,14 @@ const diapos: Diapo[] = [
       'Cas fictif. En réunion, Noa dit que le nouveau planning est injuste. Première version : Camille coupe la parole et défend son planning. Le ton monte. Noa se tait jusqu’à la fin. Seconde version : Camille laisse finir, se tait un instant, puis demande ce qui coince le plus. Noa explique : le mercredi, elle ne peut plus récupérer son enfant à l’école. Un échange de poste règle le problème.',
   },
   {
+    id: 'video-associe',
+    gabarit: 'video',
+    titre: 'Comprendre avant de répondre, pas à pas',
+    media: { type: 'video', ref: 'associe-hesite' },
+    notes:
+      'La vidéo dure une minute, sans son. D’abord, Alex répond tout de suite avec des chiffres, et Sam se ferme. Puis quatre étapes. Noter son but, puis le mettre de côté. Se taire trois secondes. Poser une question avant toute proposition. Laisser finir, sans couper. Cas fictif.',
+  },
+  {
     id: 'faire-eviter',
     gabarit: 'compare',
     titre: 'À faire, à éviter',
@@ -184,6 +192,63 @@ export const fichePostureDepart: Fiche = {
     alt: 'Trois temps d’un échange fictif. Une collègue dit que le planning de décembre ne lui va pas. 1, laisser finir. 2, trois secondes de silence. 3, une question avant de proposer : « Qu’est-ce qui compte le plus pour vous en décembre ? » Dans 4 études en laboratoire, ces silences vont avec de meilleurs accords pour les deux.',
     legende: 'Itzchakov et coll., 2024. Curhan et coll., 2022. Huang et coll., 2017. Cas fictif.',
     conclusion: '3 secondes de silence : de meilleurs accords pour les deux.',
+  },
+  video: {
+    id: 'associe-hesite',
+    src: 'videos/associe-hesite.mp4',
+    poster: 'videos/associe-hesite.jpg',
+    portrait: { src: 'videos/associe-hesite-portrait.mp4', poster: 'videos/associe-hesite-portrait.jpg' },
+    title: 'Un associé qui hésite : comprendre avant de répondre',
+    // Repères recalés sur tools/art/videos/associe_hesite.py (début de chaque scène, en secondes).
+    steps: [
+      {
+        t: 3.5,
+        label: 'Avant',
+        title: 'Avant : répondre tout de suite',
+        lines: [
+          'Un client veut signer un gros contrat. Sam, l’associé d’Alex, dit : « Je ne le sens pas. »',
+          'Alex répond tout de suite : « C’est trois mois de salaires. Refuser serait une erreur. » Sam : « Je sais compter. »',
+          'Sam signe à contrecœur. L’équipe est vite débordée.',
+        ],
+      },
+      {
+        t: 13.5,
+        label: 'Mon but',
+        title: 'Étape 1 : noter son but, puis le mettre de côté',
+        lines: ['Avant d’en parler, Alex écrit son but : signer le contrat. Puis Alex retourne la feuille, le temps de comprendre Sam.'],
+      },
+      {
+        t: 21.5,
+        label: 'Silence',
+        title: 'Étape 2 : se taire trois secondes',
+        lines: ['Sam : « Je ne le sens pas. » Alex ne répond pas tout de suite. Alex compte trois secondes.'],
+      },
+      {
+        t: 30,
+        label: 'Question',
+        title: 'Étape 3 : une question avant toute proposition',
+        lines: ['Alex : « Qu’est-ce qui te retient ? » Une question ouverte : Sam peut répondre librement.'],
+      },
+      {
+        t: 38.5,
+        label: 'Laisser finir',
+        title: 'Étape 4 : laisser finir, sans couper',
+        lines: [
+          'Sam : « Le délai. Il faut livrer en six semaines. Et l’équipe sort déjà d’un mois très chargé. »',
+          'Alex écoute jusqu’au bout. Le vrai point apparaît : le délai.',
+        ],
+      },
+      {
+        t: 48,
+        label: 'Après',
+        title: 'Après : un contrat signé à deux',
+        lines: [
+          'Alex : « Proposons-lui dix semaines. » Le client accepte. Les deux associés signent.',
+          'Laisser finir, sans couper : des expériences, niveau B. Trois secondes de silence : des négociations simulées, niveau B. Une question avant de proposer : une étude, niveau C. Noter son but, puis le mettre de côté : avis de praticiens, niveau D.',
+          'Cas fictif.',
+        ],
+      },
+    ],
   },
   lecture: [
     {
