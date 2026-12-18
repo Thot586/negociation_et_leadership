@@ -92,6 +92,14 @@ const diapos: Diapo[] = [
       'Cas fictif. Nour, Hugo et Paul créent une entreprise, à parts égales. Première version : rien n’est écrit. Un an plus tard, Paul ne travaille plus que deux jours par semaine, et garde son tiers. La dispute casse l’amitié. Seconde version : le premier mois, ils écrivent que les parts s’acquièrent sur quatre ans, et ce qui se passe en cas de départ. Quand Paul réduit son temps, la règle s’applique sans dispute.',
   },
   {
+    id: 'video-tiers',
+    gabarit: 'video',
+    titre: 'Cinq réponses écrites, pas à pas',
+    media: { type: 'video', ref: 'trois-tiers' },
+    notes:
+      'La vidéo dure une minute, sans son. D’abord, trois amis partagent l’entreprise sans rien écrire, et la dispute casse l’amitié. Puis quatre étapes, le premier mois. Les parts. Les rôles. Le temps et l’argent. Le départ et le temps partiel. Cas fictif.',
+  },
+  {
     id: 'faire-eviter',
     gabarit: 'compare',
     titre: 'À faire, à éviter',
@@ -125,6 +133,68 @@ export const ficheJeuneEntreprise: Fiche = {
     alt: 'Cinq questions à régler par écrit entre associés, le premier mois. Les parts : qui a combien, acquises sur combien de temps ? Les rôles : qui décide quoi, qui tranche un désaccord ? Le temps : combien de jours par semaine pour chacun ? L’argent : qui est payé, combien, à partir de quand ? Le départ : si quelqu’un part, que deviennent ses parts, ses tâches, et dans quel délai ? En bas : dans une base d’environ 4 000 jeunes entreprises, 73 équipes sur 100 partagent les parts dès le premier mois, 33 sur 100 à parts égales. Les parts égales vont avec moins de levées de fonds, sans cause démontrée.',
     legende: 'Questions : avis de praticiens. Données : Wasserman, 2012. Hellmann et Wasserman, 2017.',
     conclusion: 'Cinq réponses écrites, le premier mois : un avis de praticiens, sans essai.',
+  },
+  video: {
+    id: 'trois-tiers',
+    src: 'videos/trois-tiers.mp4',
+    poster: 'videos/trois-tiers.jpg',
+    portrait: { src: 'videos/trois-tiers-portrait.mp4', poster: 'videos/trois-tiers-portrait.jpg' },
+    title: 'Trois amis, trois tiers : cinq réponses écrites',
+    // Repères recalés sur tools/art/videos/trois_tiers.py (début de chaque scène, en secondes).
+    steps: [
+      {
+        t: 3.5,
+        label: 'Avant',
+        title: 'Avant : « Entre amis, pas besoin d’écrit »',
+        lines: [
+          'Nour, Hugo et Paul créent une entreprise. Nour : « Un tiers chacun. Entre amis, pas besoin d’écrit. »',
+          'Un an plus tard, Paul : « Je passe à deux jours par semaine. Je garde mon tiers. » Hugo : « Ce n’est pas juste ! »',
+          'La dispute casse l’amitié.',
+        ],
+      },
+      {
+        t: 13.5,
+        label: 'Les parts',
+        title: 'Étape 1 : les parts, qui a combien, et quand',
+        lines: [
+          'Le premier mois, Nour écrit au tableau : un tiers chacun, acquis sur quatre ans.',
+          'Les parts s’acquièrent peu à peu, avec le temps passé dans l’entreprise.',
+        ],
+      },
+      {
+        t: 22,
+        label: 'Les rôles',
+        title: 'Étape 2 : les rôles, qui décide quoi',
+        lines: [
+          'Hugo : « Moi, les ventes. Nour, le produit. »',
+          'Paul : « Moi, les comptes. Un désaccord se tranche par un vote. »',
+        ],
+      },
+      {
+        t: 30.5,
+        label: 'Temps, argent',
+        title: 'Étape 3 : le temps et l’argent de chacun',
+        lines: ['Paul : « Cinq jours par semaine, chacun ? »', 'Nour : « Oui. Et aucun salaire la première année. »'],
+      },
+      {
+        t: 39,
+        label: 'Le départ',
+        title: 'Étape 4 : le départ et le temps partiel',
+        lines: [
+          'Hugo : « Et si l’un des trois réduit son temps ? »',
+          'Nour : « Ses parts s’acquièrent moins vite. Prêts à signer ? » Les trois signent les cinq réponses.',
+        ],
+      },
+      {
+        t: 47.5,
+        label: 'Après',
+        title: 'Après : la règle s’applique',
+        lines: [
+          'Un an plus tard, Paul : « Je passe à deux jours par semaine. »',
+          'Nour : « C’est prévu : tes parts s’acquièrent moins vite. » Ils restent amis.',
+        ],
+      },
+    ],
   },
   lecture: [
     {
