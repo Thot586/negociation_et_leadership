@@ -31,7 +31,7 @@ const gestes: Geste[] = [
       'Écrire qui peut dire oui, qui parle, et qui peut bloquer. Celui qui parle n’est pas toujours celui qui décide.',
     court: 'Qui décide, qui parle, qui peut bloquer ?',
     preuve: 'D',
-    sources: ['fisher-ury-patton-2011'],
+    sources: ['fisher-ury-patton-2011', 'combalbert-mery-2019'],
   },
   {
     id: 'consequences',
@@ -206,9 +206,9 @@ export const ficheLAutre: Fiche = {
         '**Des questions simples**',
         '« Qui d’autre doit être d’accord ? »',
         '« Qu’est-ce qui aidera votre direction à dire oui ? »',
-        'Ces repères viennent de praticiens.',
+        'Ces repères viennent de praticiens : Fisher, Ury et Patton, Combalbert et Mery.',
       ],
-      sources: ['fisher-ury-patton-2011'],
+      sources: ['fisher-ury-patton-2011', 'combalbert-mery-2019'],
     },
     {
       id: 'mandat',
@@ -225,10 +225,10 @@ export const ficheLAutre: Fiche = {
         'Avant : fixer ensemble les limites et le seuil.',
         'Dire aussi ce qui ne se décide pas sans en reparler.',
         'Pendant : un point d’étape, avant de conclure.',
-        'Ce point d’étape est un conseil de praticiens.',
+        'Ce point d’étape est un conseil de praticiens, Combalbert et Mery.',
         'Vous représentez d’autres personnes ? Annoncer d’avance ce que vous ne pouvez pas décider seul.',
       ],
-      sources: ['amit-2020'],
+      sources: ['amit-2020', 'combalbert-mery-2019'],
     },
   ],
   exemples: [

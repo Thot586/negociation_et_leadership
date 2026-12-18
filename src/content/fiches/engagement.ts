@@ -244,7 +244,8 @@ export const ficheEngagement: Fiche = {
         'Souvent, chacun a compris autre chose.',
         '**Trois questions par point**',
         'Qui fait quoi ? Pour quand ? Comment savoir que c’est fait ?',
-        'Écrire la réponse aide à la relire ensemble. C’est un conseil de praticiens.',
+        'Écrire la réponse aide à la relire ensemble. C’est un conseil de praticiens, Combalbert et Mery.',
+        'Un point reste flou ? Le faire préciser tout de suite.',
         '**Faire redire**',
         'Demandez à l’autre de redire l’accord avec ses mots.',
         '« Pour vérifier que j’ai été clair, vous pouvez me redire ce qui est décidé ? »',
@@ -254,7 +255,7 @@ export const ficheEngagement: Fiche = {
         'Des plans qui disent quand et comment agir aident à passer à l’acte.',
         'Une méta-analyse le montre pour des buts personnels. En négociation, ce n’est pas testé.',
       ],
-      sources: ['talevski-2020', 'gollwitzer-sheeran-2006'],
+      sources: ['talevski-2020', 'gollwitzer-sheeran-2006', 'combalbert-mery-2019'],
     },
     {
       id: 'ressenti',

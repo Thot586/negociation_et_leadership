@@ -16,7 +16,7 @@ const gestes: Geste[] = [
       'Quand le temps presse, ralentir la décision importante. « Je vous réponds demain à 10 h. » Sous la pression du temps, les personnes cherchent moins d’options et concluent des accords moins bons pour les deux.',
     court: 'Pressé : « Je réponds demain, 10 h. »',
     preuve: 'B',
-    sources: ['de-dreu-2003'],
+    sources: ['de-dreu-2003', 'combalbert-mery-2019'],
   },
   {
     id: 'pas-pour-calmer',
@@ -24,7 +24,7 @@ const gestes: Geste[] = [
       'Ne pas céder pour faire baisser la tension. Chaque concession se fait contre quelque chose. L’anxiété pousse à demander moins et à partir plus tôt.',
     court: 'Ne pas céder pour calmer la tension.',
     preuve: 'B',
-    sources: ['brooks-schweitzer-2011'],
+    sources: ['brooks-schweitzer-2011', 'combalbert-mery-2019'],
   },
   {
     id: 'roles',
@@ -32,7 +32,7 @@ const gestes: Geste[] = [
       'À plusieurs, séparer les rôles : une personne parle, une autre décide. Celle qui parle peut dire : « Je dois en parler avant de m’engager. »',
     court: 'Celle qui parle ne décide pas seule.',
     preuve: 'D',
-    sources: ['nelson-2009'],
+    sources: ['nelson-2009', 'combalbert-mery-2019'],
   },
   {
     id: 'expliquer',
@@ -212,9 +212,10 @@ export const ficheSousPression: Fiche = {
         'Devoir consulter quelqu’un donne du temps : « Je dois en parler avant de m’engager. »',
         'La pression ne pèse plus sur une seule personne.',
         'Dans un service de soins, ce peut être : l’interne parle, le senior décide.',
+        'Combalbert et Mery font de même en entreprise : le négociateur au contact, le décideur à distance.',
         'Ces pratiques viennent de praticiens. Elles n’ont pas été mesurées en négociation ordinaire.',
       ],
-      sources: ['nelson-2009'],
+      sources: ['nelson-2009', 'combalbert-mery-2019'],
     },
     {
       id: 'expliquer',

@@ -1244,6 +1244,19 @@ export const sources: Source[] = [
     niveau: 'D',
   },
   {
+    id: 'combalbert-mery-2019',
+    texte: 'Combalbert, L., & Mery, M. (2019). Negociator. Dunod.',
+    // Lu le 18 décembre 2026 dans l'édition numérique Dunod 2019 (ISBN 9782100795154), fournie par l'auteur du guide.
+    // Passages vérifiés : ch. 2, séparer le décideur du négociateur, retarder la décision, mandat clair validé par le décideur ;
+    // ch. 3, objectif commun partagé, nommé pour engager chaque partie ; ch. 4, décideur réel derrière le décideur affiché,
+    // carte des acteurs (alliés, neutres, opposants) ; ch. 5, une contrepartie pour chaque concession, sauf geste exceptionnel annoncé ;
+    // ch. 8, reformuler chaque point d'accord, faire préciser un point flou, ne pas répondre à chaud, suspension pour faire valider un point.
+    // Non repris : noms de méthodes et d'outils, grilles, chiffres de leurs sondages (fausses positions), faux motifs de suspension,
+    // lecture comportementale et détection du mensonge, leur lecture de Munich 1972. Ouvrage de praticiens : niveau D.
+    type: 'ouvrage',
+    niveau: 'D',
+  },
+  {
     id: 'voss-raz-2016',
     texte:
       'Voss, C., & Raz, T. (2016). Never split the difference: Negotiating as if your life depended on it. Harper Business. Traduction française : Ne coupez jamais la poire en deux.',

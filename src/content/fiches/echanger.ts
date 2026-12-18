@@ -25,7 +25,7 @@ const gestes: Geste[] = [
       'Proposer ce qui compte peu pour vous et beaucoup pour l’autre. Demander en retour ce qui compte beaucoup pour vous.',
     court: 'Céder ce qui compte peu, contre ce qui compte beaucoup.',
     preuve: 'D',
-    sources: ['fisher-ury-patton-2011'],
+    sources: ['fisher-ury-patton-2011', 'combalbert-mery-2019'],
   },
   {
     id: 'trois-offres',
@@ -58,7 +58,7 @@ const gestes: Geste[] = [
       'Nommer un but commun. Un patient soigné, un projet qui aboutit, une maison plus calme. Il donne un cadre aux échanges.',
     court: 'Nommer un but commun.',
     preuve: 'D',
-    sources: ['fisher-ury-patton-2011'],
+    sources: ['fisher-ury-patton-2011', 'combalbert-mery-2019'],
     vitesse: 'complet',
   },
 ];
@@ -233,9 +233,9 @@ export const ficheEchanger: Fiche = {
         'Un patient bien soigné. Un projet de recherche publié. Une famille plus calme.',
         'Le nommer au début donne un cadre aux échanges.',
         '« Ce projet, vous et moi voulons qu’il aboutisse. »',
-        'Ce conseil vient de [[praticien|praticiens]]. Il n’a pas été mesuré seul.',
+        'Ce conseil vient de [[praticien|praticiens]] : Fisher, Ury et Patton, Combalbert et Mery. Il n’a pas été mesuré seul.',
       ],
-      sources: ['fisher-ury-patton-2011'],
+      sources: ['fisher-ury-patton-2011', 'combalbert-mery-2019'],
     },
   ],
   exemples: [
