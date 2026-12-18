@@ -1282,7 +1282,9 @@ export const sources: Source[] = [
     id: 'voss-raz-2016',
     texte:
       'Voss, C., & Raz, T. (2016). Never split the difference: Negotiating as if your life depended on it. Harper Business. Traduction française : Ne coupez jamais la poire en deux.',
-    // Ouvrage de praticien, non ouvert en ligne le 18 décembre 2026 : idées citées comme avis (niveau D) ; à relire dans l'ouvrage.
+    // Ouvrage de praticien, cité comme avis (niveau D). Vérifié le 19 décembre 2026 sur des passages du livre relevés par des lecteurs
+    // (Goodreads) et sur des résumés : nommer l'émotion de l'autre (« It seems like… »), venu de la négociation de crise ;
+    // « why » jugé accusateur ; préférer les questions en « what » et « how » (« What about this is important to you? »).
     type: 'ouvrage',
     niveau: 'D',
   },
