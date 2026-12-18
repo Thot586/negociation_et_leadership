@@ -26,9 +26,9 @@ PERSOS = {
 }
 
 
-def lumieres(sc, cible=(0, 0, 1.0)):
+def lumieres(sc, cible=(0, 0, 1.0), cle=(-1.6, -2.2, 5.0)):
     from mathutils import Vector
-    for nom, pos, e, t in (("cle", (-2.5, -3, 4), 900, 2.5), ("contre", (3, 3, 2.5), 300, 2), ("bouche", (3, -3.5, 1), 150, 3)):
+    for nom, pos, e, t in (("cle", cle, 900, 1.6), ("contre", (3, 3, 2.5), 300, 2), ("bouche", (3, -3.5, 1), 150, 3)):
         l = bpy.data.lights.new(nom, "AREA")
         l.energy = e
         l.size = t
@@ -128,7 +128,8 @@ for qui in ("camille", "sacha", "lea", "alex"):
     sc = scene_vide(340, 560, ECH)
     h = personne(qui)
     sol()
-    lumieres(sc, (0, 0, 1.0))
+    # lumière haute : l'ombre reste près des pieds et ne sort pas du cadre
+    lumieres(sc, (0, 0, 1.0), cle=(-0.9, -1.3, 6.5))
     camera((0.9, -3.1, 1.15), (0, 0, 0.9), focale=45)
     for nom, q in POST:
         if q == qui:
@@ -183,7 +184,7 @@ assis(a, (0, -0.72, 0.45), regard=180, buste=10)
 assis(b, (0, 0.72, 0.45), regard=0, buste=4)
 expression(a, "attentif"); expression(b, "inquiet")
 sol()
-lumieres(sc, (0, 0, 0.9))
+lumieres(sc, (0, 0, 0.9), cle=(-0.9, -1.3, 6.5))
 camera((3.0, -0.9, 1.3), (0, 0.05, 0.78), focale=40)
 rendre(sc, "scene-face-a-face")
 
@@ -194,7 +195,7 @@ chaise((0.35, 0.8, 0), 0)
 planche_pince((0.1, 0.05, 0.745), (0, 0, math.radians(15)))
 telephone((-0.3, 0.2, 0.745), (0, 0, math.radians(-20)))
 sol()
-lumieres(sc, (0, 0, 0.5))
+lumieres(sc, (0, 0, 0.5), cle=(-0.9, -1.3, 6.5))
 camera((2.6, -2.8, 1.7), (0, 0, 0.5), focale=40)
 rendre(sc, "objets")
 print("rendus faits")

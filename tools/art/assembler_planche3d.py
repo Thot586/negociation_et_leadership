@@ -26,6 +26,10 @@ def police(taille, gras=False):
 
 def image(nom, h):
     im = Image.open(DOS / f"{nom}.png").convert("RGBA")
+    # le sol capte un voile d'ombre presque nul sur toute sa surface : on l'efface, sinon le cadre se devine
+    r_, g_, b_, a_ = im.split()
+    a_ = a_.point(lambda v: 0 if v < 10 else min(255, round((v - 10) * 255 / 245)))
+    im = Image.merge("RGBA", (r_, g_, b_, a_))
     fond = Image.new("RGBA", im.size, FOND + (255,))
     fond.alpha_composite(im)
     r = h / im.height
