@@ -165,6 +165,27 @@ def _image3d(data, cls, fill, classes, surech=2.2):
             f'href="data:{mime};base64,{b64}"/></g>')
 
 
+def _image(data, classes, surech=2.0):
+    """Rendu 3D posé tel quel : WebP pour le site, PNG pour un rendu fixe (vidéo, aperçu)."""
+    import base64
+
+    import cv2
+    im = data["rgba"]
+    h0, w0 = im.shape[:2]
+    k = min(1.0, data["w"] * surech / w0)
+    if k < 1:
+        im = cv2.resize(im, (max(2, int(w0 * k)), max(2, int(h0 * k))), interpolation=cv2.INTER_AREA)
+    if classes:
+        enc = cv2.imencode(".webp", im, [cv2.IMWRITE_WEBP_QUALITY, 86])[1]
+        mime = "image/webp"
+    else:
+        enc = cv2.imencode(".png", im)[1]
+        mime = "image/png"
+    b64 = base64.b64encode(enc.tobytes()).decode()
+    return (f'<image x="{data["x"]:.1f}" y="{data["y"]:.1f}" width="{data["w"]:.1f}" height="{data["h"]:.1f}" '
+            f'preserveAspectRatio="xMidYMid slice" href="data:{mime};base64,{b64}"/>')
+
+
 # ---------------------------------------------------------------- toile
 
 @dataclass
@@ -262,6 +283,10 @@ class Toile:
         if trait:
             # fin contour tiré de la silhouette 3D, pour qu'une petite main se détache du corps
             self.contour(anneau, w=trait, lisse=False, tremble=0.0)
+
+    def image(self, rgba, x, y, w, h):
+        """Image en couleurs (rendu 3D d'une scène), posée dans le rectangle (x, y, w, h) de la page."""
+        self.couches.append(("image", dict(rgba=rgba, x=x, y=y, w=w, h=h), PAPER))
 
     def piece(self, pts, couleur=None, w=None, lisse=True, masque=True, encre=True, fond=None):
         """Une pièce pleine : masque ce qui est derrière, aplat décalé, contour."""
@@ -364,6 +389,9 @@ class Toile:
             attr = f'class="{cls}"' if classes else f'fill="{fill}"'
             if kind == "image3d":
                 out.append(_image3d(data, cls, fill, classes))
+                continue
+            if kind == "image":
+                out.append(_image(data, classes))
                 continue
             if kind == "texte":
                 x, y, s, taille, poids, ancre, police = data

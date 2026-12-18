@@ -1,0 +1,187 @@
+"""Planche de référence des personnages en 3D : expressions, postures, mains, scène de base.
+
+Usage : python3 planche3d.py [dossier_des_rendus] [image_finale] [echantillons]
+"""
+import math
+import sys
+from pathlib import Path
+
+import bpy
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from humains3d import Humain, assis, atteindre, expression, main, reinitialiser, tete   # noqa: E402
+from objets3d import chaise, planche_pince, table, telephone              # noqa: E402
+from perso3d import camera, scene_vide                                     # noqa: E402
+
+DOS = Path(sys.argv[1] if len(sys.argv) > 1 else "/tmp/planche3d")
+SORTIE = sys.argv[2] if len(sys.argv) > 2 else "/tmp/planche3d/planche-3d.png"
+ECH = int(sys.argv[3]) if len(sys.argv) > 3 else 24
+DOS.mkdir(parents=True, exist_ok=True)
+
+PERSOS = {
+    "camille": dict(sexe="Female", cheveux="Hair_Buns", peau="fonce", couleur_cheveux="noir", haut="ciel", bas="pantalon"),
+    "sacha": dict(sexe="Male", cheveux="Hair_SimpleParted", peau="clair", couleur_cheveux="chatain", haut="lavande", bas="jean"),
+    "alex": dict(sexe="Male", cheveux="Hair_Buzzed", peau="tres_fonce", couleur_cheveux="noir", haut="sauge", bas="pantalon"),
+    "lea": dict(sexe="Female", cheveux="Hair_Long", peau="mat", couleur_cheveux="chatain", haut="jaune", bas="jean"),
+}
+
+
+def lumieres(sc, cible=(0, 0, 1.0)):
+    from mathutils import Vector
+    for nom, pos, e, t in (("cle", (-2.5, -3, 4), 900, 2.5), ("contre", (3, 3, 2.5), 300, 2), ("bouche", (3, -3.5, 1), 150, 3)):
+        l = bpy.data.lights.new(nom, "AREA")
+        l.energy = e
+        l.size = t
+        o = bpy.data.objects.new(nom, l)
+        sc.collection.objects.link(o)
+        o.location = pos
+        o.rotation_euler = (Vector(cible) - Vector(pos)).to_track_quat("-Z", "Y").to_euler()
+
+
+def personne(qui, nom=None):
+    p = PERSOS[qui]
+    h = Humain(nom or qui, p["sexe"], p["cheveux"], p["peau"], p["couleur_cheveux"])
+    h.habiller(p["haut"], p["bas"])
+    return h
+
+
+def sol():
+    bpy.ops.mesh.primitive_plane_add(size=30)
+    bpy.context.active_object.is_shadow_catcher = True
+
+
+def rendre(sc, nom):
+    sc.render.filepath = str(DOS / f"{nom}.png")
+    bpy.ops.render.render(write_still=True)
+
+
+def z_yeux(h):
+    import numpy as np
+    return float(np.array([h.yeux.matrix_world @ v.co for v in h.yeux.data.vertices])[:, 2].mean())
+
+
+# 1. expressions : chaque personne est chargée une fois, puis on change seulement son visage
+EXPR = [("attentif", "camille"), ("content", "sacha"), ("inquiet", "camille"), ("fache", "sacha"),
+        ("surpris", "camille"), ("triste", "sacha"), ("pensif", "camille"), ("soulage", "sacha")]
+for qui in ("camille", "sacha"):
+    sc = scene_vide(340, 380, ECH)
+    h = personne(qui)
+    h.bras_le_long()
+    zc = z_yeux(h) - 0.03
+    lumieres(sc, (0, 0, zc))
+    camera((0.12, -0.72, zc + 0.02), (0.0, 0, zc), focale=55)
+    for ex, q in EXPR:
+        if q == qui:
+            expression(h, ex)
+            rendre(sc, f"expr-{ex}")
+
+
+# 2. postures, en pied
+def posture(nom, h):
+    h.bras_le_long()
+    if nom == "ecoute":
+        atteindre(h, "r", (0.02, -0.15, 1.0), coude=(-0.3, -0.05, 0.95))
+        atteindre(h, "l", (-0.02, -0.15, 1.0), coude=(0.3, -0.05, 0.95))
+        main(h, "r", "serre"); main(h, "l", "serre")
+        tete(h, penche=6, incline=6)
+        expression(h, "attentif")
+    elif nom == "tendu":
+        # bras croisés serrés contre la poitrine, mains sous les bras opposés
+        atteindre(h, "r", (0.21, -0.08, 1.22), coude=(-0.14, -0.24, 1.08), angle_pole=-90)
+        atteindre(h, "l", (-0.21, -0.12, 1.18), coude=(0.14, -0.26, 1.06), angle_pole=-90)
+        main(h, "r", "serre"); main(h, "l", "serre")
+        expression(h, "fache")
+    elif nom == "affirme":
+        atteindre(h, "r", (-0.01, -0.13, 1.3), coude=(-0.3, 0.0, 1.1))
+        main(h, "r", "posee"); main(h, "l", "detendue")
+        expression(h, "content")
+    elif nom == "montre":
+        atteindre(h, "r", (-0.6, -0.45, 1.35), coude=(-0.4, 0.2, 1.1))
+        main(h, "r", "montre"); main(h, "l", "detendue")
+        expression(h, "attentif")
+    elif nom == "pensif":
+        atteindre(h, "r", (-0.02, -0.16, 1.47), coude=(-0.25, -0.05, 1.0))
+        atteindre(h, "l", (0.0, -0.15, 1.12), coude=(0.3, 0.0, 1.0))
+        main(h, "r", "poing"); main(h, "l", "detendue")
+        tete(h, penche=4, incline=-5)
+        expression(h, "pensif")
+    elif nom == "abattu":
+        for c, s_ in (("l", 1), ("r", -1)):
+            h.tourner(f"clavicle_{c}", (1, 0, 0), 10)
+        h.tourner("spine_02", (1, 0, 0), 8)
+        tete(h, penche=22)
+        main(h, "r", "detendue"); main(h, "l", "detendue")
+        expression(h, "triste")
+
+
+POST = [("ecoute", "camille"), ("tendu", "sacha"), ("affirme", "lea"), ("montre", "alex"), ("pensif", "camille"), ("abattu", "sacha")]
+for qui in ("camille", "sacha", "lea", "alex"):
+    sc = scene_vide(340, 560, ECH)
+    h = personne(qui)
+    sol()
+    lumieres(sc, (0, 0, 1.0))
+    camera((0.9, -3.1, 1.15), (0, 0, 0.9), focale=45)
+    for nom, q in POST:
+        if q == qui:
+            reinitialiser(h)
+            posture(nom, h)
+            rendre(sc, f"post-{nom}")
+
+# 3. mains en gros plan : la caméra vise la main elle-même
+sc = scene_vide(340, 340, ECH)
+h = personne("camille")
+for forme in ("ouverte", "poing", "montre", "detendue"):
+    reinitialiser(h)
+    h.bras_le_long()
+    atteindre(h, "r", (-0.18, -0.4, 1.18), coude=(-0.35, 0.05, 1.0))
+    main(h, "r", forme)
+    bpy.context.view_layer.update()
+    p = h.arm.matrix_world @ h.arm.pose.bones["hand_r"].head
+    m = h.arm.matrix_world @ h.arm.pose.bones["middle_02_r"].head
+    c = (p + m) / 2
+    for o in [o for o in bpy.data.objects if o.type in ("CAMERA", "LIGHT")]:
+        bpy.data.objects.remove(o)
+    lumieres(sc, tuple(c))
+    camera((c.x - 0.28, c.y - 0.3, c.z + 0.12), tuple(c), focale=55)
+    rendre(sc, f"main-{forme}")
+
+sc = scene_vide(520, 340, ECH)
+a = personne("camille")
+b = personne("sacha")
+b.arm.rotation_mode = "XYZ"
+b.arm.rotation_euler = (0, 0, math.pi)
+b.arm.location = (0, -0.75, 0)
+a.bras_le_long(); b.bras_le_long()
+atteindre(a, "r", (-0.03, -0.40, 1.0), coude=(-0.32, 0.0, 0.95))
+atteindre(b, "r", (0.03, -0.35, 1.0), coude=(0.32, -0.75, 0.95))
+main(a, "r", "serre"); main(b, "r", "serre")
+expression(a, "content"); expression(b, "content")
+lumieres(sc, (0, -0.37, 1.0))
+camera((0.75, -0.38, 1.12), (0.0, -0.37, 1.02), focale=50)
+rendre(sc, "main-poignee")
+
+# 4. scène de base : face à face, et les objets
+sc = scene_vide(760, 480, ECH)
+a = personne("camille")
+b = personne("sacha")
+chaise((0, -0.7, 0), 180)
+chaise((0, 0.7, 0), 0)
+assis(a, (0, -0.72, 0.45), regard=180, buste=10)
+assis(b, (0, 0.72, 0.45), regard=0, buste=4)
+expression(a, "attentif"); expression(b, "inquiet")
+sol()
+lumieres(sc, (0, 0, 0.9))
+camera((3.0, -0.9, 1.3), (0, 0.05, 0.78), focale=40)
+rendre(sc, "scene-face-a-face")
+
+sc = scene_vide(760, 480, ECH)
+table((0, 0.1, 0))
+chaise((-0.35, -0.55, 0), 180)
+chaise((0.35, 0.8, 0), 0)
+planche_pince((0.1, 0.05, 0.745), (0, 0, math.radians(15)))
+telephone((-0.3, 0.2, 0.745), (0, 0, math.radians(-20)))
+sol()
+lumieres(sc, (0, 0, 0.5))
+camera((2.6, -2.8, 1.7), (0, 0, 0.5), focale=40)
+rendre(sc, "objets")
+print("rendus faits")

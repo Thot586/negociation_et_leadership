@@ -306,7 +306,7 @@ def camera(pos, cible, focale=50, ortho=None):
     from mathutils import Vector
     c = bpy.data.cameras.new("cam")
     c.lens = focale
-    c.clip_start, c.clip_end = 0.5, 500
+    c.clip_start, c.clip_end = 0.02, 500
     if ortho:
         c.type = "ORTHO"
         c.ortho_scale = ortho
