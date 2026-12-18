@@ -133,7 +133,7 @@ def fr(s):
     s = s.replace("'", "\u2019")
     for a, b in ((" ?", "\u202f?"), (" !", "\u202f!"), (" :", "\u00a0:"), ("« ", "«\u00a0"), (" »", "\u00a0»")):
         s = s.replace(a, b)
-    for h in ("1 h 30", "20 h", "2 h", "3 h"):
+    for h in ("1 h 30", "20 h", "2 h", "3 h", "niveau B", "niveau C", "ch. 12", "chambre 12"):
         s = s.replace(h, h.replace(" ", "\u00a0"))
     return s
 
@@ -187,14 +187,15 @@ def texte(t, x, y, s, taille, poids=600, ancre="start", titre=False, couleur=INK
 
 
 def coupe(s, taille, largeur_max, poids=600, titre=False):
-    """Lignes d'un texte : coupures écrites à la main avec « | », puis coupure automatique si besoin."""
+    """Lignes d'un texte : coupures écrites à la main avec « | », puis coupure automatique si besoin.
+    Les espaces insécables de fr() gardent ensemble « 1 h 30 », « niveau C »."""
     lignes = []
-    for morceau in s.split("|"):
+    for morceau in fr(s).split("|"):
         mots = morceau.strip().split(" ")
         cur = ""
         for m in mots:
             essai = (cur + " " + m).strip()
-            if cur and largeur(fr(essai), taille, poids, titre) > largeur_max:
+            if cur and largeur(essai, taille, poids, titre) > largeur_max:
                 lignes.append(cur)
                 cur = m
             else:
@@ -246,7 +247,7 @@ class Format:
 
 FORMATS = {
     "large": Format("large", 1280, 720, (0, 62), (62, 600), (600, 720), 33, 25, 638),
-    "portrait": Format("portrait", 720, 1280, (0, 132), (132, 930), (930, 1280), 45, 31, 1060),
+    "portrait": Format("portrait", 720, 1280, (0, 132), (132, 930), (930, 1280), 45, 34, 1060),
 }
 
 
@@ -281,16 +282,19 @@ def trait_de(R):
 MONDE = {
     "large": dict(tableau=(20, 120), comptoir=(175, 405), porte=548, horloge=(735, 226),
                   camille_avant=150, camille_apres=345, sacha=500),
-    "portrait": dict(tableau=None, comptoir=(-60, 150), porte=330, horloge=(96, 240),
-                     camille_avant=60, camille_apres=200, sacha=318),
+    "portrait": dict(tableau=None, comptoir=(-60, 130), porte=285, horloge=(397, 236),
+                     camille_avant=95, camille_apres=175, sacha=290),
 }
 
 # Caméras : plan large et plan rapproché.
 CAMERAS = {
     ("large", "large"): Camera(ox=0, sol=590, u=40 * 0.04),
+    ("large", "large_porte"): Camera(ox=0, sol=590, u=40 * 0.04),
     ("large", "rapproche"): Camera(ox=430 - 345 * 2.48, sol=425 + 5.05 * 62, u=62 * 0.04),
-    ("portrait", "large"): Camera(ox=-46, sol=900, u=46 * 0.04),
-    ("portrait", "rapproche"): Camera(ox=185 - 200 * 2.48, sol=690 + 5.05 * 62, u=62 * 0.04),
+    ("portrait", "large"): Camera(ox=-80, sol=912, u=62 * 0.04),
+    # en hauteur, un 2e plan large, côté porte : Sacha, la porte 12 et sa plaque, l'horloge
+    ("portrait", "large_porte"): Camera(ox=-130 * 2.4, sol=912, u=60 * 0.04),
+    ("portrait", "rapproche"): Camera(ox=-330, sol=700 + 5.05 * 72, u=72 * 0.04),
 }
 
 # ====================================================================== décor
@@ -410,9 +414,15 @@ def murs(t, cam, fmt, w):
 LIGNES_PLANNING = [("21 h", "Tour : Sacha"), ("23 h", "Tour : Noa"), ("1 h 30", "Noa : libre"), ("2 h", "Pause : Noa")]
 
 
-def planchette(t, cx, cy, h, angle, w, feuille=True, lignes_texte=None, surligne=None, taille=None):
+LIGNES_Y = (0.25, 0.365, 0.48, 0.685)   # hauteur de chaque ligne sur la feuille ; la note s'écrit sous la 3e
+NOTE = "avec Sacha, ch. 12"
+STYLO = "#1f3f8f"                        # encre de stylo bleu, pour l'ajout écrit à la main
+
+
+def planchette(t, cx, cy, h, angle, w, feuille=True, lignes_texte=None, surligne=None, taille=None, note=None):
     """Presse-papiers A4 (planchette 23 x 32 cm, coins arrondis), pince à ressort (lame, charnière, anneau),
-    feuille du planning. lignes_texte : texte lisible (gros plan) ; sinon, traits."""
+    feuille du planning. lignes_texte : texte lisible (gros plan) ; sinon, traits.
+    note : de 0 à 1, « libre » se barre et « avec Sacha, ch. 12 » s'écrit au stylo sous la ligne de 1 h 30."""
     wf = w * 0.65
     a = math.radians(angle)
     L, H = h * 23 / 32, h
@@ -427,23 +437,36 @@ def planchette(t, cx, cy, h, angle, w, feuille=True, lignes_texte=None, surligne
     m = 0.07 * L
     fx0, fx1, fy0, fy1 = -L / 2 + m, L / 2 - m, -H / 2 + 0.08 * H, H / 2 - m
     t.piece([Q(fx0, fy0), Q(fx1, fy0), Q(fx1, fy1), Q(fx0, fy1)], "#FFFFFF", w=wf, lisse=False)
+    ts = taille or 0
     if lignes_texte:
-        ts = taille
         with graine_fixe(t, 11):
             ytit = fy0 + 0.13 * H
             p = Q(fx0 + 0.08 * L, ytit)
             t.couches.append(("texte", (p[0], p[1], "Nuit", ts * 1.2, 800, "start", POLICE_TITRE), INK))
             t.trait([Q(fx0 + 0.08 * L, ytit + ts * 0.45), Q(fx1 - 0.08 * L, ytit + ts * 0.45)], w=wf * 0.9, lisse=False, tremble=0.1)
             for i, (heure, quoi) in enumerate(lignes_texte):
-                yy = fy0 + 0.25 * H + pas_ligne(H) * i
+                yy = fy0 + LIGNES_Y[i] * H
                 if surligne is not None and abs(i - surligne) < 0.01:
                     t.piece([Q(fx0 + 0.04 * L, yy - ts * 0.98), Q(fx1 - 0.04 * L, yy - ts * 0.98),
                              Q(fx1 - 0.04 * L, yy + ts * 0.42), Q(fx0 + 0.04 * L, yy + ts * 0.42)], "ciel", w=None, lisse=False, encre=False)
                 p1, p2 = Q(fx0 + 0.08 * L, yy), Q(fx0 + 0.4 * L, yy)
                 t.couches.append(("texte", (p1[0], p1[1], fr(heure), ts, 800, "start", POLICE), INK))
                 t.couches.append(("texte", (p2[0], p2[1], fr(quoi), ts * 0.92, 500, "start", POLICE), INK))
-                yl = yy + pas_ligne(H) * 0.42
-                t.trait([Q(fx0 + 0.05 * L, yl), Q(fx1 - 0.05 * L, yl)], w=wf * 0.4, lisse=False, tremble=0.1)
+                if i == 2 and note is not None and note > 0:
+                    # « libre » barré d'un trait de stylo, puis l'ajout écrit dessous
+                    debut = largeur(fr(quoi.split(":")[0] + ": "), ts * 0.92, 500)
+                    fin = largeur(fr(quoi), ts * 0.92, 500)
+                    yb = yy - ts * 0.3
+                    x0b = fx0 + 0.4 * L + debut - ts * 0.1
+                    x1b = x0b + (fin - debut + ts * 0.2) * min(1.0, note * 4)
+                    t.couches.append(("encre", np.array([Q(x0b, yb - 1.2), Q(x1b, yb - 1.6), Q(x1b, yb + 1.2), Q(x0b, yb + 1.6)]), STYLO))
+                    n = int(round(len(NOTE) * min(1.0, max(0.0, (note - 0.25) / 0.75))))
+                    if n:
+                        pn = Q(fx0 + 0.1 * L, yy + 0.09 * H)
+                        t.couches.append(("texte", (pn[0], pn[1], fr(NOTE[:n]), ts * 0.95, 600, "start", POLICE_TITRE), STYLO))
+                if i < len(lignes_texte) - 1:
+                    yl = yy + (0.125 if i == 2 else 0.05) * H
+                    t.trait([Q(fx0 + 0.05 * L, yl), Q(fx1 - 0.05 * L, yl)], w=wf * 0.4, lisse=False, tremble=0.1)
     elif feuille:
         for i in range(5):
             yy = fy0 + 0.22 * H + i * 0.14 * H
@@ -454,12 +477,9 @@ def planchette(t, cx, cy, h, angle, w, feuille=True, lignes_texte=None, surligne
              Q(0.17 * L, -H / 2 + 0.12 * H), Q(-0.17 * L, -H / 2 + 0.12 * H), Q(-0.26 * L, -H / 2 + 0.06 * H)], "#FFFFFF", w=wf * 1.1, lisse=False)
     t.trait([Q(-0.2 * L, -H / 2 + 0.02 * H), Q(0.2 * L, -H / 2 + 0.02 * H)], w=wf * 0.8, lisse=False, tremble=0.04)
     t.contour(list(ellipse(*Q(0, -H / 2 - 0.06 * H), 0.07 * L, 0.035 * H, rot=a, n=14)), w=wf)
-    # bout du doigt : juste après le texte de la ligne, à mi-hauteur des lettres
-    return lambda i: Q(fx1 - 0.03 * L, fy0 + 0.25 * H + pas_ligne(H) * i - (taille or 0) * 0.32)
-
-
-def pas_ligne(H):
-    return 0.115 * H
+    # bout du doigt : dans la marge de droite, à mi-hauteur des lettres de la ligne
+    return dict(ligne=lambda i: Q(fx1 - 0.03 * L, fy0 + LIGNES_Y[i] * H - ts * 0.32),
+                bord_bas=lambda f: Q(-L / 2 + f * L, H / 2), Q=Q)
 
 
 # ====================================================================== mains vues de près
@@ -494,6 +514,50 @@ class MainV(Main):
             for a, b in zip(doigts, doigts[1:]):
                 self.ligne([(a[0] + b[0]) / 2 + V(0.06, 0), (a[1] + b[1]) / 2, (a[2] + b[2]) / 2], k=0.8)
             self.ligne([V(0.12, -0.12), V(0.3, -0.13), V(0.42, -0.1)], k=0.5)   # tendon
+
+    def montre2(self):
+        """Index tendu, vu du côté du pouce : 2 doigts repliés visibles sous l'index (l'auriculaire est caché),
+        pouce couché dessus."""
+        dos = [V(0.0, -0.15), V(0.2, -0.17), V(0.42, -0.19), V(0.52, -0.16), V(0.55, 0.0), V(0.53, 0.15),
+               V(0.4, 0.18), V(0.2, 0.17), V(0.0, 0.14)]
+        morceaux = [Polygon(catmull(dos, closed=True, per_seg=8))]
+        morceaux.append(_capsule([V(0.46, 0.1), V(0.74, 0.105), V(0.98, 0.09)], 0.125, 0.108))
+        boucles = [(V(0.6, -0.02), 0.105), (V(0.55, -0.13), 0.095)]
+        for c, r in boucles:
+            morceaux.append(Point(*c).buffer(r, 20))
+        self._forme(morceaux)
+        d, n = V(1, 0), V(0, 1)
+        self.plis_doigt([V(0.46, 0.1), None, V(0.98, 0.09)], d, n, 0.115, positions=(0.45, 0.74))
+        self.ongle(V(0.98, 0.09) + V(0.045, 0.0), d, n, 0.108)
+        for c, r in boucles:
+            self.ligne([c + V(-r * 0.6, r * 0.8), c + V(r * 0.55, r * 0.85), c + V(r * 0.98, 0.0), c + V(r * 0.6, -r * 0.8)], k=0.8)
+        pouce = [V(0.16, 0.06), V(0.34, 0.02), V(0.5, -0.02), V(0.6, -0.03)]
+        geo = _capsule(pouce, 0.13, 0.1)
+        ring = np.asarray(geo.exterior.coords)
+        ring, _ = resample(ring, 0.01)
+        ring = self.T(ring[:-1])
+        t = self.t
+        t.masque(ring, lisse=False)
+        t.aplat(ring, self.c, lisse=False, decalage=(self.H * 0.012, self.H * 0.01))
+        t.contour(ring, w=self.w * 0.9, lisse=False, tremble=0.15)
+        dd = V(1, -0.06) / np.linalg.norm(V(1, -0.06))
+        self.ongle(V(0.6, -0.03) + dd * 0.03, dd, V(-dd[1], dd[0]), 0.1)
+
+    def pouce_dessus(self):
+        """Pouce posé sur la face avant de la planche, depuis le bord tenu."""
+        pouce = [V(0.3, 0.15), V(0.44, 0.17), V(0.57, 0.13), V(0.67, 0.07)]
+        geo = _capsule(pouce, 0.15, 0.115)
+        ring = np.asarray(geo.exterior.coords)
+        ring, _ = resample(ring, 0.01)
+        ring = self.T(ring[:-1])
+        t = self.t
+        t.masque(ring, lisse=False)
+        t.aplat(ring, self.c, lisse=False, decalage=(self.H * 0.014, self.H * 0.011))
+        t.contour(ring, w=self.w * 0.95, lisse=False, tremble=0.15)
+        dd = (pouce[3] - pouce[2]) / np.linalg.norm(pouce[3] - pouce[2])
+        self.ongle(pouce[3] + dd * 0.035, dd, V(-dd[1], dd[0]), 0.115)
+        if self.detail:
+            self.ligne([V(0.47, 0.11), V(0.5, 0.16), V(0.47, 0.21)], k=0.55)
 
     def pouce_devant(self):
         pouce = [V(0.12, 0.2), V(0.34, 0.27), V(0.56, 0.22), V(0.72, 0.12)]
@@ -580,6 +644,15 @@ BRAS = {
             Bras((1.3, 1.5), (1.22, 2.42), "ouverte", angle_main=84, pouce=1)),
     "serres": (Bras((-1.0, 1.7), (0.08, 1.98), "poing", angle_main=8, pouce=-1),
                Bras((1.2, 1.62), (0.62, 1.86), "poing", angle_main=172, pouce=1)),
+    # mains serrées plus bas, contre le ventre : on attend, encore tendu
+    "serres_bas": (Bras((-0.92, 1.78), (0.1, 2.22), "poing", angle_main=10, pouce=-1),
+                   Bras((1.15, 1.72), (0.66, 2.1), "poing", angle_main=172, pouce=1)),
+    # le poing sous le menton : on réfléchit à la question
+    "menton": (Bras((-1.38, 1.45), (-1.14, 2.35), "ouverte", angle_main=100, pouce=-1),
+               Bras((1.15, 1.7), (0.34, 0.5), "poing", angle_main=-98, pouce=1)),
+    # une main ouverte vers l'autre : on explique
+    "explique": (Bras((-1.38, 1.45), (-1.14, 2.35), "ouverte", angle_main=100, pouce=-1),
+                 Bras((1.48, 1.48), (2.3, 1.28), "ouverte", angle_main=-10, pouce=-1)),
 }
 
 
@@ -621,6 +694,11 @@ def pose(p):
         if "bras_d" not in p:
             d = Bras((d.coude[0] + 0.18 * sw, d.coude[1]), (d.poignet[0] + 0.42 * sw, d.poignet[1] - 0.05 * abs(sw)), d.main, d.angle_main, d.pouce)
     dx = 0.12 * lean
+    fr_ = p.get("frotte")
+    if fr_ is not None:   # mains serrées qui bougent un peu, l'une contre l'autre
+        o = 0.08 * math.sin(2 * math.pi * fr_)
+        g = Bras(g.coude, (g.poignet[0] + o, g.poignet[1] - abs(o) * 0.5), g.main, g.angle_main, g.pouce)
+        d = Bras(d.coude, (d.poignet[0] - o * 0.6, d.poignet[1]), d.main, d.angle_main, d.pouce)
 
     def dec(b):
         return Bras((b.coude[0] + dx, b.coude[1]), (b.poignet[0] + dx, b.poignet[1]), b.main, b.angle_main, b.pouce)
@@ -702,13 +780,18 @@ def bulle_vers(t, fmt, texte_, qui, tete, R, cote, taille, w, zone, obstacles=()
         return all(not (x + rx > o[0] - 8 and x - rx < o[2] + 8 and y + ry > o[1] - 8 and y - ry < o[3] + 8) for o in obstacles)
 
     if obstacles and not libre(cx, cy):
-        essais = []
-        for o in obstacles:
-            essais += [(o[2] + 10 + rx, cy), (o[0] - 10 - rx, cy), (cx, o[1] - 12 - ry)]
-        essais += [(cx, min(o[1] for o in obstacles) - 12 - ry)]
-        essais = [(x, y) for x, y in essais if x0 + rx + 8 <= x <= x1 - rx - 8 and y >= y0 + ry + 8 and libre(x, y)]
-        if essais:
-            cx, cy = min(essais, key=lambda q: abs(q[0] - cx) + 1.5 * abs(q[1] - cy))
+        xs_ = [cx] + [x for o in obstacles for x in (o[2] + 10 + rx, o[0] - 10 - rx)]
+        ys_ = [cy, y0 + ry + 6] + [o[1] - 12 - ry for o in obstacles]
+        essais = [(min(max(x, x0 + rx + 6), x1 - rx - 6), max(y, y0 + ry + 6)) for x in xs_ for y in ys_]
+        bons = [q for q in essais if libre(*q)]
+        if bons:
+            cx, cy = min(bons, key=lambda q: abs(q[0] - cx) + 1.5 * abs(q[1] - cy))
+
+        else:   # sinon, la place qui recouvre le moins le décor
+            def recouvre(q):
+                x, y = q
+                return sum(max(0, min(x + rx, o[2]) - max(x - rx, o[0])) * max(0, min(y + ry, o[3]) - max(y - ry, o[1])) for o in obstacles)
+            cx, cy = min(essais, key=recouvre)
     cible = V(tete[0] + cote * R * 0.25, tete[1] - R * 1.12)
     c = V(cx, cy)
     d = cible - c
@@ -744,7 +827,7 @@ def nuage_chambre(t, cx, cy, rx, ry, vers, w, u):
 
 BRAS_PLANCHE_VENTRE = Bras((-1.3, 1.52), (-0.14, 1.74), "aucune")
 BRAS_PLANCHE_COTE = Bras((1.28, 1.5), (1.18, 2.3), "aucune")
-BRAS_PAUME = Bras((1.48, 1.48), (2.3, 1.28), "ouverte", angle_main=-10, pouce=-1)
+BRAS_PAUME = Bras((1.45, 1.5), (1.9, 1.3), "ouverte", angle_main=-10, pouce=-1)
 # Sacha montre la porte derrière soi : bras proche tendu vers l'arrière, regard par-dessus l'épaule.
 BRAS_MONTRE_DERRIERE = Bras((-1.55, 0.9), (-2.2, 0.36), "montre", pouce=1)
 
@@ -796,68 +879,77 @@ def plan_couloir(t, fmt, st, nom_cam):
 
 
 def plan_planning(t, fmt, st):
-    """Gros plan : le planning sur son presse-papiers. La main gauche de Camille le tient à plat,
-    l'index de la main droite montre une ligne, sans cacher le texte."""
+    """Gros plan : le planning de nuit. La main gauche de Camille tient la planche par le bord du bas,
+    pouce dessus ; l'index de la main droite montre une ligne. Une main fait 19 cm, la planche 32 cm."""
     if fmt.nom == "large":
-        cx, cy, h, ts = 600, 346, 470, 26
+        cx, cy, h, ts, ad = 790, 322, 440, 25, 192
     else:
-        cx, cy, h, ts = 318, 606, 540, 31
+        cx, cy, h, ts, ad = 336, 638, 460, 28, 214
     ang = -3
-    Hm = h * 0.5
-    w = 3.2
+    Hm = h * 19 / 32 * 0.9
+    w = 2.9
     cadre = (0, fmt.scene[0], fmt.W, fmt.scene[1])
     L = h * 23 / 32
-    ligne = planchette(t, cx, cy, h, ang, w, lignes_texte=LIGNES_PLANNING, surligne=st.get("surligne"), taille=ts)
-    # main gauche posée à plat en bas à gauche de la planche, vue de dos : ongles et jointures
-    ag = math.radians(-48 + ang)
-    ug = V(math.cos(ag), math.sin(ag))
-    og = V(cx - L * 0.56, cy + h * 0.5 + Hm * 0.34)
-    avant_bras(t, [og - ug * Hm * 1.9, og - ug * Hm * 0.05], Hm * 0.37, Hm * 0.34, "ciel", w, cadre)
-    Main(t, og, math.degrees(ag), Hm, "ciel", pouce=-1, ecrase=0.92, w=w * 0.8).ouverte(ecart=0.35, paume=False)
-    # main droite : l'index touche la fin de la ligne, la main vient de la droite
+    # main gauche : tient le coin du bas, en biais ; doigts derrière la planche, pouce sur la face avant,
+    # avant-bras coupé par le bas de l'image
+    au = math.radians(-52 + ang)
+    uu = V(math.cos(au), math.sin(au))
+    a_ = math.radians(ang)
+    bx, by = -L / 2 + 0.06 * L, h / 2 + 0.005 * h
+    bord = V(cx + bx * math.cos(a_) - by * math.sin(a_), cy + bx * math.sin(a_) + by * math.cos(a_))
+    og = bord - uu * Hm * 0.36 + V(-uu[1], uu[0]) * Hm * 0.05
+    avant_bras(t, [og - uu * Hm * 1.4, og - uu * Hm * 0.04], Hm * 0.37, Hm * 0.34, "ciel", w, cadre)
+    mg = MainV(t, og, math.degrees(au), Hm, "ciel", pouce=-1, w=w * 0.85)
+    mg.tient_derriere()
+    pl = planchette(t, cx, cy, h, ang, w, lignes_texte=LIGNES_PLANNING, surligne=st.get("surligne"), taille=ts, note=st.get("note"))
+    mg.pouce_dessus()
+    # main droite : l'index arrive de la droite, avant-bras coupé net par le bord
     d = st.get("doigt")
     if d is not None:
         i0 = int(math.floor(d))
         f = d - i0
-        p0 = ligne(i0)
-        cible = p0 if f < 1e-6 else p0 * (1 - f) + ligne(i0 + 1) * f
-        ad = math.radians(180 + ang + 8)
-        ud = V(math.cos(ad), math.sin(ad))
+        ligne = pl["ligne"]
+        cible = ligne(i0) if f < 1e-6 else ligne(i0) * (1 - f) + ligne(min(i0 + 1, 3)) * f
+        a2 = math.radians(ad)
+        ud = V(math.cos(a2), math.sin(a2))
         vd = V(-ud[1], ud[0])
         od = cible - ud * Hm * 1.03 - vd * Hm * 0.09
-        avant_bras(t, [od - ud * Hm * 1.9 + V(0, Hm * 0.25), od - ud * Hm * 0.05], Hm * 0.37, Hm * 0.34, "ciel", w, cadre)
-        Main(t, od, math.degrees(ad), Hm, "ciel", pouce=1, w=w * 0.8).montre()
+        avant_bras(t, [od - ud * Hm * 1.5, od - ud * Hm * 0.04], Hm * 0.37, Hm * 0.34, "ciel", w, cadre)
+        MainV(t, od, ad, Hm, "ciel", pouce=1, w=w * 0.85).montre2()
     for qui, txt, cote in st.get("bulles", []):
         bulle_horschamp(t, fmt, txt, qui, cote)
 
 
 def bulle_horschamp(t, fmt, txt, qui, cote):
-    """Bulle d'une personne hors du cadre : la pointe va vers le bord où elle se trouve."""
+    """Bulle d'une personne dont seules les mains sont dans l'image : son prénom en gras en tête de bulle,
+    la pointe vers le bas de l'image, où elle se tient."""
     taille = fmt.bt
-    lignes = coupe(txt, taille, fmt.W * (0.34 if fmt.nom == "large" else 0.7), 600)
-    tw = max(largeur(fr(l), taille, 600) for l in lignes)
-    th = len(lignes) * taille * 1.22
-    rx, ry = tw / 2 * 1.38 + taille * 0.55, th / 2 * 1.38 + taille * 0.5
+    nom = {"camille": "Camille :", "sacha": "Sacha :"}[qui]
+    lignes = coupe(txt, taille, fmt.W * (0.3 if fmt.nom == "large" else 0.7), 600)
+    tw = max([largeur(fr(l), taille, 600) for l in lignes] + [largeur(fr(nom), taille, 800)])
+    n = len(lignes) + 1
+    th = n * taille * 1.22
+    rx, ry = tw / 2 * 1.36 + taille * 0.55, th / 2 * 1.36 + taille * 0.5
     y0 = fmt.scene[0]
     if fmt.nom == "large":
-        cx = 30 + rx if cote < 0 else fmt.W - 30 - rx
-        cy = y0 + 24 + ry
-        cible = V(0 if cote < 0 else fmt.W, cy + ry * 0.9)
+        cx, cy = 34 + rx, y0 + 30 + ry
+        cible = V(cx - rx * 0.45, cy + ry * 1.75)
     else:
-        cx = fmt.W / 2
-        cy = y0 + 18 + ry
-        cible = V(0 if cote < 0 else fmt.W, cy + ry * 1.2)
+        cx, cy = fmt.W / 2 - 40, y0 + 16 + ry
+        cible = V(cx - rx * 0.85, cy + ry * 1.5)
     c = V(cx, cy)
     d = cible - c
-    ang = math.atan2(d[1] / ry, d[0] / rx)
-    base = [c + V(rx * math.cos(ang + s), ry * math.sin(ang + s)) * 0.92 for s in (-0.18, 0.18)]
+    angb = math.atan2(d[1] / ry, d[0] / rx)
+    base = [c + V(rx * math.cos(angb + s_), ry * math.sin(angb + s_)) * 0.92 for s_ in (-0.16, 0.16)]
     geo = unary_union([Polygon(ellipse(cx, cy, rx, ry, n=64)), Polygon([base[0], cible, base[1], c])]).buffer(0)
     ring = np.asarray(geo.exterior.coords)
     ring, _ = resample(ring, 3.0)
     t.piece(ring[:-1], TEINTES[qui], w=2.4, lisse=False)
     with graine_fixe(t, 3):
+        y = cy - th / 2 + taille * 0.92
+        texte(t, cx, y, nom, taille, 800, "middle")
         for i, l in enumerate(lignes):
-            texte(t, cx, cy - th / 2 + taille * 0.92 + i * taille * 1.22, l, taille, 600, "middle")
+            texte(t, cx, y + (i + 1) * taille * 1.22, l, taille, 600, "middle")
 
 
 def plan_visages(t, fmt, st):
@@ -996,46 +1088,64 @@ def affiche(t, fmt):
             texte(t, 60 + lw, 202, "Cas fictif", 24, 500)
 
 
-def carte_fin(t, fmt):
-    """Dernière image : les 5 étapes, la conclusion, les niveaux de preuve, cas fictif."""
+PREUVES_FIN = ["Écouter : plusieurs études, niveau B.",
+               "Redire, puis demander : une étude, niveau C.",
+               "Faire redire : étudié avec des patients, niveau C pour un accord."]
+
+
+def carte_fin(t, fmt, st):
+    """Dernière image : les 5 étapes, la conclusion, les niveaux de preuve en clair, cas fictif.
+    Sacha redit le plan, Camille acquiesce. Les références complètes sont sur la page."""
     with graine_fixe(t, 61):
         if fmt.nom == "large":
             texte(t, 60, 78, "Écouter, puis vérifier", 42, 800, titre=True)
-            ts, inter, y, x = 27, 54, 150, 60
-        else:
-            texte(t, 36, 84, "Écouter,", 44, 800, titre=True)
-            texte(t, 36, 138, "puis vérifier", 44, 800, titre=True)
-            ts, inter, y, x = 30, 92, 226, 36
-        for i, (_, nom) in enumerate(ETAPES[1:], 1):
-            yy = y + (i - 1) * inter
-            t.piece(ellipse(x + 20, yy - ts * 0.34, 19, 19, n=20), "ciel", w=2.0)
-            texte(t, x + 20, yy - ts * 0.34 + 9, str(i), 24, 800, "middle")
-            lignes = coupe(nom + ".", ts, fmt.W - x - 90, 600)
-            for j, l in enumerate(lignes):
-                texte(t, x + 56, yy + j * ts * 1.2, l, ts, 600)
-        if fmt.nom == "large":
-            # vignette : Camille et Sacha, d'accord sur le plan
-            R, sol = 36, 404
-            t.trait([(800, sol), (1230, sol)], w=2.2, lisse=False, tremble=0.5)
-            personne(t, "camille", 905, y_cou(sol, R, "camille"), R, avec(CAMILLE, sourcils="calmes", regard=0.6), trait_de(R))
-            personne(t, "sacha", 1110, y_cou(sol, R, "sacha"), R, avec(SACHA_CALME, regard=0.6), trait_de(R))
-            yb = 428
-            t.piece([(40, yb), (fmt.W - 40, yb), (fmt.W - 40, yb + 132), (40, yb + 132)], "sauge", w=2.2, lisse=False)
+            ts, y, x = 27, 150, 60
+            for i, (_, nom) in enumerate(ETAPES[1:], 1):
+                yy = y + (i - 1) * 52
+                t.piece(ellipse(x + 20, yy - ts * 0.34, 19, 19, n=20), "ciel", w=2.0)
+                texte(t, x + 20, yy - ts * 0.34 + 9, str(i), 24, 800, "middle")
+                texte(t, x + 56, yy, nom + ".", ts, 600)
+            yb = 410
+            t.piece([(40, yb), (fmt.W - 40, yb), (fmt.W - 40, yb + 128), (40, yb + 128)], "sauge", w=2.2, lisse=False)
             texte(t, 64, yb + 40, "Vérifier dans les deux sens.", 27, 800)
             texte(t, 64, yb + 78, "Vous redites ce que vous avez compris.", 25, 500)
-            texte(t, 64, yb + 112, "L'autre redit ce qui est convenu.", 25, 500)
-            texte(t, 60, 610, "Niveaux de preuve : écouter B, redire et faire redire C.", 21, 600)
-            texte(t, 60, 642, "Itzchakov et coll., 2024. Weger et coll., 2014. Talevski et coll., 2020.", 21, 500)
-            texte(t, fmt.W - 60, 642, "Cas fictif", 21, 700, "end")
+            texte(t, 64, yb + 110, "L'autre redit ce qui est convenu.", 25, 500)
+            for j, l in enumerate(PREUVES_FIN):
+                texte(t, 60, 584 + j * 32, l, 23, 600)
+            texte(t, fmt.W - 60, 648, "Cas fictif", 23, 700, "end")
+            vign = (905, 1110, 36, 380)
         else:
-            yb = 690
-            t.piece([(24, yb), (fmt.W - 24, yb), (fmt.W - 24, yb + 236), (24, yb + 236)], "sauge", w=2.2, lisse=False)
-            for j, l in enumerate(["Vérifier dans les deux sens.", "Vous redites ce que", "vous avez compris.", "L'autre redit ce qui est convenu."]):
-                texte(t, 48, yb + 50 + j * 46, l, 30, 800 if j == 0 else 500)
-            for j, l in enumerate(["Niveaux de preuve :", "écouter B, redire et faire redire C.", "Itzchakov et coll., 2024.",
-                                   "Weger et coll., 2014.", "Talevski et coll., 2020."]):
-                texte(t, 36, 1000 + j * 38, l, 25, 600 if j < 2 else 500)
-            texte(t, 36, 1214, "Cas fictif", 26, 700)
+            texte(t, 36, 86, "Écouter,", 52, 800, titre=True)
+            texte(t, 36, 146, "puis vérifier", 52, 800, titre=True)
+            ts, y, x = 37, 226, 36
+            for i, (_, nom) in enumerate(ETAPES[1:], 1):
+                t.piece(ellipse(x + 23, y - ts * 0.34, 22, 22, n=20), "ciel", w=2.0)
+                texte(t, x + 23, y - ts * 0.34 + 10, str(i), 27, 800, "middle")
+                lignes = coupe(nom + ".", ts, fmt.W - x - 74, 600)
+                for j, l in enumerate(lignes):
+                    texte(t, x + 62, y + j * ts * 1.18, l, ts, 600)
+                y += len(lignes) * ts * 1.18 + 18
+            yb = y
+            lignes = ["Vérifier dans les deux sens.", "Vous redites ce que vous avez compris.", "L'autre redit ce qui est convenu."]
+            hb = 30 + len(lignes) * 43
+            t.piece([(24, yb), (fmt.W - 24, yb), (fmt.W - 24, yb + hb), (24, yb + hb)], "sauge", w=2.2, lisse=False)
+            for j, l in enumerate(lignes):
+                texte(t, 48, yb + 48 + j * 43, l, 34 if j == 0 else 32, 800 if j == 0 else 500)
+            y = yb + hb + 48
+            for l0 in PREUVES_FIN:
+                for l in coupe(l0, 32, fmt.W - 72, 600):
+                    texte(t, 36, y, l, 32, 600)
+                    y += 39
+                y += 8
+            texte(t, 36, 1250, "Cas fictif", 32, 700)
+            vign = (395, 590, 29, 1212) if y < 1010 else None
+        if vign:
+            xc, xs, R, sol = vign
+            t.trait([(xc - 3.2 * R, sol), (xs + 3.4 * R, sol)], w=2.2, lisse=False, tremble=0.5)
+            pc = st["personnes"]["camille"]
+            ps = st["personnes"]["sacha"]
+            personne(t, "camille", xc, y_cou(sol, R, "camille"), R, pc, trait_de(R))
+            sacha = personne(t, "sacha", xs, y_cou(sol, R, "sacha"), R, ps, trait_de(R))
 
 
 # ====================================================================== scénario
@@ -1054,7 +1164,23 @@ def parle(tau, a, b):
     return None
 
 
-CAMILLE = dict(face=1, regard=0.45, bouche="sourire", sourcils="calmes", tient="ventre", bras_g=BRAS_PLANCHE_VENTRE)
+def parle_inquiet(tau, a, b):
+    """Parler en restant inquiet : petite bouche ronde, puis bouche ondulée (pas de sourire)."""
+    if a <= tau <= b:
+        return "o" if int((tau - a) * FPS) % 3 != 2 else "ondulee"
+    return None
+
+
+def parle_calme(tau, a, b):
+    """Parler sans sourire : petite bouche ronde, puis bouche droite."""
+    if a <= tau <= b:
+        return "o" if int((tau - a) * FPS) % 3 != 2 else "neutre"
+    return None
+
+
+# Camille écoute : sourcils levés, bouche neutre, tête un peu penchée vers Sacha. Elle ne sourit pas
+# pendant que Sacha dit son inquiétude.
+CAMILLE = dict(face=1, regard=0.6, bouche="neutre", sourcils="hauts", incl=6, tient="ventre", bras_g=BRAS_PLANCHE_VENTRE)
 CAMILLE_PART = dict(face=-1, regard=-1.3, bouche="sourire", sourcils="calmes", tient="cote", bras_d=BRAS_PLANCHE_COTE)
 SACHA_INQ = dict(face=-1, bras="serres", devant=("d", "g"), epaules=1.0, sourcils="inquiets", bouche="ondulee", sueur=True, regard=0.45)
 SACHA_CALME = dict(face=-1, bras="bas", epaules=0.0, sourcils="calmes", bouche="sourire", regard=0.45)
@@ -1070,34 +1196,34 @@ def avec(base, **kw):
 
 def sc_affiche(tau, fmt):
     m = MONDE[fmt]
-    return dict(plan="rapproche", affiche=True, etape=None, sous_titre="5 étapes pour vérifier|ce que vous avez compris.",
-                personnes={"camille": avec(CAMILLE, x=m["camille_apres"], sourcils="hauts", regard=0.6),
-                           "sacha": avec(SACHA_CALME, x=m["sacha"], bouche="sourire", regard=0.6)})
+    return dict(plan="large", affiche=True, etape=None, sous_titre="5 étapes pour vérifier|ce que vous avez compris.", heure=(20, 0),
+                personnes={"camille": avec(CAMILLE_PART, x=m["camille_avant"], bouche="neutre", sourcils="hauts"),
+                           "sacha": avec(SACHA_INQ, x=m["sacha"])})
 
 
 def sc_avant(tau, fmt):
     m = MONDE[fmt]
     x0 = m["camille_avant"]
     pers = {}
-    if tau < 6.6:
-        pers["camille"] = avec(CAMILLE_PART, x=x0, bouche=parle(tau, 4.1, 6.5))
+    if tau < 6.2:
+        pers["camille"] = avec(CAMILLE_PART, x=x0, bouche=parle(tau, 4.0, 6.0) or ("neutre" if tau < 3.8 else "sourire"))
     else:
-        x = x0 - 110 * (tau - 6.6)
+        x = x0 - 110 * (tau - 6.2)
         if x > -110:
             pers["camille"] = avec(CAMILLE_PART, x=x, regard=0.45, bouche="neutre", marche=((x0 - x) / PAS) % 1.0)
-    if tau < 7.4:
-        pers["sacha"] = avec(SACHA_INQ, x=m["sacha"], bouche=parle(tau, 0.6, 3.8))
+    if tau < 6.8:
+        pers["sacha"] = avec(SACHA_INQ, x=m["sacha"], bouche=parle_inquiet(tau, 0.6, 3.6), frotte=tau / 1.4)
     else:
-        f = k(tau, 7.4, 8.2)
+        f = k(tau, 6.8, 7.6)
         pers["sacha"] = avec(SACHA_INQ, x=m["sacha"], bouche="serree", regard_y=0.9 * f, incl=-9 * f, sueur=False, regard=0.45 - 0.35 * f)
     bul = []
-    if 0.6 <= tau < 4.0:
+    if 0.5 <= tau < 3.8:
         bul.append(("sacha", "Je ne sais pas|comment tenir cette nuit.", -1))
-    if 4.0 <= tau < 6.8:
+    if 3.8 <= tau < 6.4:
         bul.append(("camille", "Ne vous inquiétez pas,|ça va aller.", 1))
-    st = "À 20 h, Sacha parle à Camille,|qui encadre l'équipe." if tau < 3.8 else (
-        "Camille rassure vite,|puis part en réunion." if tau < 7.6 else "Sacha se tait :|son vrai souci reste caché.")
-    return dict(plan="large", etape=0, personnes=pers, bulles=bul, nuage=tau >= 8.4, sous_titre=st, heure=(20, 0))
+    st = "À 20 h, Sacha parle à Camille,|qui encadre l'équipe." if tau < 3.6 else (
+        "Camille rassure vite,|puis s'en va." if tau < 7.6 else "Sacha se tait :|son vrai souci reste caché.")
+    return dict(plan="large", etape=0, personnes=pers, bulles=bul, nuage=tau >= 8.0, sous_titre=st, heure=(20, 0))
 
 
 def sc_carton(num, titre_, etape):
@@ -1107,29 +1233,30 @@ def sc_carton(num, titre_, etape):
 def sc_e1(tau, fmt):
     m = MONDE[fmt]
     x0, x1 = m["camille_avant"], m["camille_apres"]
-    sacha = avec(SACHA_INQ, x=m["sacha"], bouche=parle(tau, 0.2, 4.6))
-    bul = [("sacha", "Je ne sais pas|comment tenir cette nuit.", -1)] if 0.2 <= tau < 5.4 else []
-    st = "Camille s'arrête|et se tourne vers Sacha." if tau < 2.8 else "Camille écoute jusqu'au bout,|sans couper."
-    if tau < 2.7:
+    sacha = avec(SACHA_INQ, x=m["sacha"], bouche=parle_inquiet(tau, 0.2, 4.4), frotte=tau / 1.3)
+    bul = [("sacha", "Je ne sais pas|comment tenir cette nuit.", -1)] if 0.2 <= tau < 5.0 else []
+    st = "Camille s'arrête|et se tourne vers Sacha." if tau < 2.6 else "Camille écoute jusqu'au bout,|sans couper."
+    if tau < 2.6:
         if tau < 0.6:
-            cam = avec(CAMILLE_PART, x=x0, bouche="neutre")
+            cam = avec(CAMILLE_PART, x=x0, bouche="neutre", sourcils="hauts")
         elif tau < 0.7:
             cam = dict(face=0, x=x0, regard=0.0, bouche="neutre", sourcils="hauts", tient="cote", bras_g=BRAS_PLANCHE_COTE)
         else:
-            a, b = 0.9, 2.5
+            a, b = 0.9, 2.4
             x = x0 if tau < a else (x1 if tau >= b else mix(x0, x1, (tau - a) / (b - a)))
             marche = ((x - x0) / PAS) % 1.0 if a <= tau < b else None
-            cam = avec(CAMILLE, x=x, sourcils="hauts", bouche="neutre", marche=marche)
+            cam = avec(CAMILLE, x=x, incl=0, marche=marche)
         return dict(plan="large", etape=1, personnes={"camille": cam, "sacha": sacha}, bulles=bul, sous_titre=st, heure=(20, 0))
-    cam = avec(CAMILLE, x=x1, sourcils="hauts", bouche="sourire", hoche=oscille(tau, 3.0, 4.4, 2), regard=0.6)
+    cam = avec(CAMILLE, x=x1, penche=0.3, hoche=oscille(tau, 2.9, 4.3, 2))
     return dict(plan="rapproche", etape=1, personnes={"camille": cam, "sacha": sacha}, bulles=bul, sous_titre=st, heure=(20, 0))
 
 
 def sc_e2(tau, fmt):
     m = MONDE[fmt]
-    cam = avec(CAMILLE, x=m["camille_apres"], sourcils="hauts", penche=0.8 * k(tau, 0.0, 0.5), bouche=parle(tau, 0.3, 2.9) or "sourire", regard=0.6)
-    sacha = avec(SACHA_INQ, x=m["sacha"], bouche="neutre", sueur=False, epaules=0.7)
-    bul = [("camille", "Cette nuit|vous inquiète.", 1)] if tau >= 0.3 else []
+    cam = avec(CAMILLE, x=m["camille_apres"], penche=0.3 + 0.5 * k(tau, 0.0, 0.5), bouche=parle_calme(tau, 0.3, 3.2))
+    sacha = avec(SACHA_INQ, x=m["sacha"], bras="serres_bas", bouche="neutre", sueur=False, epaules=0.7,
+                 hoche=oscille(tau, 2.8, 3.6, 1) * 0.6)
+    bul = [("camille", "Si je comprends bien,|cette nuit vous paraît|trop chargée.", 1)] if tau >= 0.3 else []
     return dict(plan="rapproche", etape=2, personnes={"camille": cam, "sacha": sacha}, bulles=bul,
                 sous_titre="Camille redit avec ses mots|ce que Sacha ressent.")
 
@@ -1137,98 +1264,118 @@ def sc_e2(tau, fmt):
 def sc_e3(tau, fmt):
     m = MONDE[fmt]
     paume = tau >= 0.25
-    cam = avec(CAMILLE, x=m["camille_apres"], sourcils="hauts", penche=0.5, incl=7 * k(tau, 0.1, 0.5),
+    cam = avec(CAMILLE, x=m["camille_apres"], penche=0.5, incl=6 + 4 * k(tau, 0.1, 0.5),
                bras_d=BRAS_PAUME if paume else None, devant=("g", "d") if paume else None,
-               bouche=parle(tau, 0.3, 2.6) or "sourire", regard=0.6)
-    sacha = avec(SACHA_INQ, x=m["sacha"], bouche="moue" if tau > 2.4 else "neutre", sueur=False, epaules=0.7,
-                 sourcils="un_haut" if tau > 2.4 else "inquiets")
-    bul = [("camille", "C'est le nombre|de patients ?", 1)] if tau >= 0.3 else []
+               bouche=parle_calme(tau, 0.3, 2.4))
+    pense = tau > 1.9
+    sacha = avec(SACHA_INQ, x=m["sacha"], bras="menton" if pense else "serres_bas", devant=("d", "g"),
+                 bouche="moue" if pense else "neutre", sueur=False, epaules=0.6,
+                 sourcils="un_haut" if pense else "inquiets", regard_y=-0.3 if pense else 0.0)
+    bul = [("camille", "C'est bien ça ?|C'est le nombre|de patients ?", 1)] if tau >= 0.3 else []
     return dict(plan="rapproche", etape=3, personnes={"camille": cam, "sacha": sacha}, bulles=bul,
-                sous_titre="Camille vérifie|par une question.")
+                sous_titre="Camille demande|si c'est juste.")
 
 
 def sc_e4(tau, fmt):
     m = MONDE[fmt]
+    st = "Sacha corrige : le souci,|c'est un patient précis." if tau < 4.4 else "Camille ajuste le planning :|Noa aidera Sacha à 1 h 30."
     if tau < 4.4:
-        montre = 0.3 <= tau < 2.9
-        sacha = avec(SACHA_INQ, x=m["sacha"], bouche=parle(tau, 0.2, 4.2) or "neutre", sueur=False, epaules=0.5,
-                     bras="bas" if montre else "serres", bras_g=BRAS_MONTRE_DERRIERE if montre else None,
+        montre = 0.3 <= tau < 2.7
+        sacha = avec(SACHA_INQ, x=m["sacha"], bouche=parle_inquiet(tau, 0.2, 4.2) or "neutre", sueur=False, epaules=0.5,
+                     bras="bas" if montre else "serres_bas", bras_g=BRAS_MONTRE_DERRIERE if montre else None,
                      devant=("g",) if montre else ("d", "g"), sourcils="inquiets",
                      regard=-1.4 if 0.5 <= tau < 2.0 else 0.45)
         regarde_porte = 0.9 <= tau < 2.3
-        cam = avec(CAMILLE, x=m["camille_apres"], sourcils="hauts", bouche="neutre",
+        cam = avec(CAMILLE, x=m["camille_apres"], incl=0 if regarde_porte else 6,
                    regard=1.2 if regarde_porte else 0.6, regard_y=-0.4 if regarde_porte else 0.0,
                    hoche=oscille(tau, 3.0, 4.1, 2))
         bul = []
-        if 0.2 <= tau < 2.8:
-            bul.append(("sacha", "Pas vraiment.|C'est le patient|de la chambre 12.", -1))
-        elif tau >= 2.8:
-            bul.append(("sacha", "Il se lève seul|la nuit.", -1))
-        return dict(plan="large", etape=4, personnes={"camille": cam, "sacha": sacha}, bulles=bul,
-                    sous_titre="Sacha corrige : le souci,|c'est un patient précis.", heure=(20, 5))
-    bul = [("camille", "Noa peut venir|avec vous à 1 h 30.", -1)] if tau >= 4.8 else []
-    return dict(plan="planning", etape=4, doigt=2.0 if tau >= 4.6 else None, surligne=2 if tau >= 5.0 else None,
-                bulles=bul, sous_titre="Camille ajuste : Noa viendra|aider Sacha à 1 h 30.")
+        if 0.2 <= tau < 2.6:
+            bul.append(("sacha", "Pas vraiment. Le souci,|c'est le patient|de la chambre 12.", -1))
+        elif tau >= 2.6:
+            bul.append(("sacha", "Il se lève seul la nuit.|Il peut tomber.", -1))
+        return dict(plan="large_porte", etape=4, personnes={"camille": cam, "sacha": sacha}, bulles=bul, sous_titre=st, heure=(20, 5))
+    if tau < 8.4:
+        bul = [("camille", "Noa peut venir|vous aider à 1 h 30.", -1)] if tau >= 4.7 else []
+        return dict(plan="planning", etape=4, doigt=2.0 if tau >= 4.6 else None, surligne=2 if tau >= 5.0 else None,
+                    note=round(k(tau, 5.6, 6.8), 2) if tau >= 5.6 else None, bulles=bul, sous_titre=st)
+    # Sacha soulagé : épaules qui descendent, sourcils qui se détendent, léger sourire
+    f = k(tau, 8.4, 9.0)
+    sacha = avec(SACHA_CALME, x=m["sacha"], epaules=0.5 * (1 - f), bouche="sourire" if f > 0.5 else "neutre",
+                 sourcils="calmes" if f > 0.5 else "inquiets", hoche=oscille(tau, 8.9, 9.7, 1) * 0.7)
+    cam = avec(CAMILLE, x=m["camille_apres"], bouche="sourire" if tau > 9.0 else "neutre")
+    return dict(plan="rapproche", etape=4, personnes={"camille": cam, "sacha": sacha}, sous_titre=st)
 
 
 def sc_e5(tau, fmt):
     m = MONDE[fmt]
     st = ("Camille demande à Sacha|de redire le plan." if tau < 3.0 else
-          "Sacha redit le plan|avec une erreur d'horaire." if tau < 6.3 else "L'erreur se corrige|tout de suite.")
-    if tau < 5.2:
+          "Sacha redit le plan|avec ses mots." if tau < 6.0 else
+          "Camille corrige|l'erreur d'heure." if tau < 9.0 else "Sacha redit|le bon plan.")
+    if tau < 6.0:
         if tau < 3.0:
-            cam = avec(CAMILLE, x=m["camille_apres"], sourcils="hauts", penche=0.3, bras_d=BRAS_PAUME if tau > 0.2 else None,
-                       devant=("g", "d") if tau > 0.2 else None, bouche=parle(tau, 0.2, 2.7) or "sourire", regard=0.6)
-            sacha = avec(SACHA_INQ, x=m["sacha"], bras="bas", devant=("g",), bouche="neutre", sueur=False, epaules=0.3, sourcils="calmes")
-            bul = [("camille", "Pour vérifier,|vous pouvez|redire le plan ?", 1)] if tau >= 0.2 else []
+            cam = avec(CAMILLE, x=m["camille_apres"], penche=0.3, bras_d=BRAS_PAUME if tau > 0.2 else None,
+                       devant=("g", "d") if tau > 0.2 else None, bouche=parle_calme(tau, 0.2, 2.7))
+            sacha = avec(SACHA_CALME, x=m["sacha"], bouche="neutre", sourcils="calmes")
+            bul = [("camille", "Pour vérifier,|vous pouvez me redire|le plan ?", 1)] if tau >= 0.2 else []
         else:
-            cam = avec(CAMILLE, x=m["camille_apres"], sourcils="un_haut" if tau > 4.0 else "hauts", bouche="neutre", regard=0.6)
-            sacha = avec(SACHA_CALME, x=m["sacha"], bouche=parle(tau, 3.1, 4.4) or "sourire", sourcils="calmes")
-            bul = [("sacha", "Noa vient|à 2 h.", -1)] if tau >= 3.1 else []
+            cam = avec(CAMILLE, x=m["camille_apres"], sourcils="un_haut" if tau > 4.6 else "hauts")
+            sacha = avec(SACHA_CALME, x=m["sacha"], bras="explique", devant=("g", "d"), bouche=parle(tau, 3.1, 5.4) or "sourire")
+            bul = [("sacha", "Noa vient m'aider|à 2 h, pour|la chambre 12.", -1)] if tau >= 3.1 else []
         return dict(plan="rapproche", etape=5, personnes={"camille": cam, "sacha": sacha}, bulles=bul, sous_titre=st)
-    if tau < 7.6:
-        d = 3.0 - k(tau, 5.5, 6.2)
-        bul = [("camille", "À 1 h 30,|avant sa pause.", -1)] if tau >= 5.7 else []
-        return dict(plan="planning", etape=5, doigt=round(d, 2), surligne=2 if tau >= 6.2 else None, bulles=bul, sous_titre=st)
-    cam = avec(CAMILLE, x=0, sourcils="calmes", bouche="sourire", regard=0.6, hoche=oscille(tau, 8.6, 9.4, 1))
-    sacha = avec(SACHA_CALME, x=0, bouche=parle(tau, 7.8, 8.8) or "grand_sourire", regard=0.6,
-                 hoche=oscille(tau, 7.8, 8.8, 2))
-    bul = [("sacha", "D'accord,|à 1 h 30.", 1)] if tau >= 7.7 else []
+    if tau < 9.0:
+        d = 3.0 - k(tau, 6.3, 7.0)
+        bul = [("camille", "Non, à 1 h 30,|avant sa pause de 2 h.", -1)] if tau >= 6.4 else []
+        return dict(plan="planning", etape=5, doigt=round(d, 2), surligne=2 if tau >= 7.0 else None, note=1.0,
+                    bulles=bul, sous_titre=st)
+    cam = avec(CAMILLE, x=0, sourcils="calmes", bouche="sourire", regard=0.6, hoche=oscille(tau, 10.5, 11.4, 2))
+    sacha = avec(SACHA_CALME, x=0, bouche=parle(tau, 9.1, 10.5) or "grand_sourire", regard=0.6)
+    bul = [("sacha", "D'accord : Noa vient|m'aider à 1 h 30,|avant sa pause.", 1)] if tau >= 9.05 else []
     return dict(plan="visages", etape=5, personnes={"camille": cam, "sacha": sacha}, bulles=bul, sous_titre=st)
 
 
 def sc_apres(tau, fmt):
     m = MONDE[fmt]
     porte = m["porte"]
-    xn1 = porte - 40           # Noa arrive devant la porte
-    xn0 = xn1 - 220 if fmt == "large" else xn1 - 150
-    xn = mix(xn0, xn1, tau / 3.6)
-    xs = xn - 85
-    pers = {"sacha": avec(SACHA_CALME, x=xs, face=1, marche=((xn - xn0) / PAS + 0.5) % 1.0, regard=0.45),
-            "noa": avec(SACHA_CALME, x=xn, face=1, marche=((xn - xn0) / PAS) % 1.0, ventre=0.14, regard=0.45)}
-    return dict(plan="large", etape=5, personnes=pers, ordre=["sacha", "noa"], heure=(1, 30),
+    if fmt == "portrait":
+        # en hauteur : Noa et Sacha arrivent devant la porte de la chambre 12 (les derniers pas)
+        xn = mix(porte - 70, porte - 40, k(tau, 0.0, 1.2))
+        marche = ((xn - (porte - 70)) / PAS) % 1.0 if tau < 1.2 else None
+        pers = {"sacha": avec(SACHA_CALME, x=xn - 78, face=1, marche=None if marche is None else (marche + 0.5) % 1.0, regard=0.45),
+                "noa": avec(SACHA_CALME, x=xn, face=1, marche=marche, ventre=0.14, regard=0.45)}
+    else:
+        xn1 = porte - 40           # Noa arrive devant la porte
+        xn0 = xn1 - 220
+        xn = mix(xn0, xn1, tau / 3.4)
+        xs = xn - 85
+        pers = {"sacha": avec(SACHA_CALME, x=xs, face=1, marche=((xn - xn0) / PAS + 0.5) % 1.0, regard=0.45),
+                "noa": avec(SACHA_CALME, x=xn, face=1, marche=((xn - xn0) / PAS) % 1.0, ventre=0.14, regard=0.45)}
+    return dict(plan="large_porte", etape=5, personnes=pers, ordre=["sacha", "noa"], heure=(1, 30),
                 sous_titre="À 1 h 30, Noa et Sacha|passent voir ce patient.")
 
 
 def sc_fin(tau, fmt):
-    return dict(plan="fin", etape=6)
+    """Sacha redit le plan (bouche qui parle, main ouverte), Camille acquiesce de la tête."""
+    cam = avec(CAMILLE, sourcils="calmes", bouche="sourire", incl=4, hoche=oscille(tau, 1.0, 2.6, 2) + oscille(tau, 3.6, 4.4, 1))
+    sacha = avec(SACHA_CALME, bras="explique", devant=("g", "d"), bouche=parle(tau, 0.4, 3.4) or "sourire")
+    return dict(plan="fin", etape=6, personnes={"camille": cam, "sacha": sacha})
 
 
 SCENES = [
     ("affiche", 2.0, sc_affiche),
-    ("avant", 11.5, sc_avant),
+    ("avant", 10.6, sc_avant),
     ("carton-1", 1.6, sc_carton("Version 2 · Étape 1", "Écouter sans couper", 1)),
-    ("etape-1", 5.6, sc_e1),
-    ("carton-2", 1.1, sc_carton("Étape 2", "Redire avec ses mots", 2)),
-    ("etape-2", 3.4, sc_e2),
-    ("carton-3", 1.1, sc_carton("Étape 3", "Demander si c'est juste", 3)),
+    ("etape-1", 5.2, sc_e1),
+    ("carton-2", 1.0, sc_carton("Étape 2", "Redire avec ses mots", 2)),
+    ("etape-2", 3.8, sc_e2),
+    ("carton-3", 1.0, sc_carton("Étape 3", "Demander si c'est juste", 3)),
     ("etape-3", 3.4, sc_e3),
-    ("carton-4", 1.1, sc_carton("Étape 4", "Laisser l'autre corriger, puis ajuster", 4)),
-    ("etape-4", 8.6, sc_e4),
-    ("carton-5", 1.1, sc_carton("Étape 5", "Faire redire ce qui est convenu", 5)),
-    ("etape-5", 9.6, sc_e5),
-    ("apres", 3.6, sc_apres),
-    ("fin", 6.0, sc_fin),
+    ("carton-4", 1.0, sc_carton("Étape 4", "Laisser l'autre corriger, puis ajuster", 4)),
+    ("etape-4", 9.8, sc_e4),
+    ("carton-5", 1.0, sc_carton("Étape 5", "Faire redire ce qui est convenu", 5)),
+    ("etape-5", 11.6, sc_e5),
+    ("apres", 3.4, sc_apres),
+    ("fin", 5.5, sc_fin),
 ]
 
 
@@ -1262,14 +1409,14 @@ def dessiner(fmt_nom, st, graine):
     fmt = FORMATS[fmt_nom]
     t = ToileV(fmt.W, fmt.H, seed=graine)
     plan = st["plan"]
-    if plan in ("large", "rapproche"):
+    if plan in ("large", "large_porte", "rapproche"):
         plan_couloir(t, fmt, st, plan)
     elif plan == "planning":
         plan_planning(t, fmt, st)
     elif plan == "visages":
         plan_visages(t, fmt, st)
     elif plan == "fin":
-        carte_fin(t, fmt)
+        carte_fin(t, fmt, st)
     if st.get("carton"):
         carton(t, fmt, *st["carton"])
     if plan != "fin":
