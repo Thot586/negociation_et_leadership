@@ -117,6 +117,14 @@ const diapos: Diapo[] = [
       'Cas fictif. La cadre de médecine refuse un patient suivi en psychiatrie. Première version : le psychiatre insiste, le refus se durcit. Seconde version : il demande ce qui inquiète l’équipe. La réponse : rester seule la nuit avec un patient agité. Il propose un passage de l’équipe de liaison chaque soir, et un numéro direct. Le chef de service valide.',
   },
   {
+    id: 'video-lit',
+    gabarit: 'video',
+    titre: 'Le besoin derrière le refus, pas à pas',
+    media: { type: 'video', ref: 'lit-medecine' },
+    notes:
+      'La vidéo dure une minute, sans son. D’abord, le psychiatre conteste le refus de la cadre, et force l’admission. Puis quatre étapes. Chercher le besoin derrière la demande. Redire ce que j’ai compris. Répondre au besoin. Savoir qui peut dire oui. Cas fictif.',
+  },
+  {
     id: 'faire-eviter',
     gabarit: 'compare',
     titre: 'À faire, à éviter',
@@ -155,6 +163,69 @@ export const ficheLAutre: Fiche = {
     munich: 'Ceux qui comptent : la police relevait de la Bavière. L’armée ne pouvait pas intervenir.',
     cuba: 'Deux lettres de Khrouchtchev, deux offres. La réponse porte sur la première.',
     sources: ['oberloskamp-2022', 'welch-blight-1987', 'state-historian-cuba'],
+  },
+  video: {
+    id: 'lit-medecine',
+    src: 'videos/lit-medecine.mp4',
+    poster: 'videos/lit-medecine.jpg',
+    portrait: { src: 'videos/lit-medecine-portrait.mp4', poster: 'videos/lit-medecine-portrait.jpg' },
+    title: 'Le lit en médecine : le besoin derrière le refus',
+    // Repères recalés sur tools/art/videos/lit_medecine.py (début de chaque scène, en secondes).
+    steps: [
+      {
+        t: 3.5,
+        label: 'Avant',
+        title: 'Avant : contester sa demande',
+        lines: [
+          'Un patient suivi en psychiatrie a besoin d’un lit en médecine. La cadre de médecine : « Pas de patient psychiatrique la nuit. »',
+          'Le psychiatre : « Il n’est pas dangereux, vous exagérez. » La cadre : « Ma réponse est non. »',
+          'Le psychiatre force l’admission par la direction. Les deux services se fâchent.',
+        ],
+      },
+      {
+        t: 13.5,
+        label: 'Le besoin',
+        title: 'Étape 1 : chercher le besoin derrière la demande',
+        lines: [
+          'Le psychiatre : « Qu’est-ce qui vous inquiète, la nuit ? »',
+          'La cadre : « L’an dernier, une infirmière est restée seule avec un patient agité. »',
+        ],
+      },
+      {
+        t: 22.5,
+        label: 'Redire',
+        title: 'Étape 2 : redire ce que j’ai compris',
+        lines: ['Le psychiatre : « Vous craignez de rester seuls, sans savoir qui appeler. C’est ça ? » La cadre : « Oui, c’est ça. »'],
+      },
+      {
+        t: 31,
+        label: 'Proposer',
+        title: 'Étape 3 : répondre au besoin',
+        lines: [
+          'Le psychiatre : « L’équipe de liaison passe chaque soir. Et voici un numéro direct. »',
+          'Les deux veulent la même chose : la sécurité de la nuit.',
+        ],
+      },
+      {
+        t: 39.5,
+        label: 'Qui décide',
+        title: 'Étape 4 : savoir qui peut dire oui',
+        lines: [
+          'La cadre : « Il faut l’accord du chef de service. » Ils l’appellent ensemble.',
+          'Le chef de service : « D’accord. Avec le passage du soir, je valide. »',
+        ],
+      },
+      {
+        t: 48.5,
+        label: 'Après',
+        title: 'Après : un accord qui tient',
+        lines: [
+          'Le patient est admis. L’équipe de nuit a un numéro direct.',
+          'Des points communs, souvent manqués des deux côtés : une méta-analyse, niveau A. Chercher le besoin derrière la demande, savoir qui décide : avis de praticiens, niveau D.',
+          'Cas fictif.',
+        ],
+      },
+    ],
   },
   lecture: [
     {
