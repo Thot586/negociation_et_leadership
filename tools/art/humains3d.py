@@ -121,10 +121,25 @@ class Humain:
         bmesh.ops.delete(bm, geom=dehors, context="FACES")
         bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
         if ourlet is not None:
-            # une seule coque pour le haut et le pantalon : l'ourlet est une arête nette, pas un empilement
-            z_o = ourlet[0]
-            geom = bm.verts[:] + bm.edges[:] + bm.faces[:]
-            bmesh.ops.bisect_plane(bm, geom=geom, plane_co=Mi @ Vector((0, 0, z_o)), plane_no=(Mi.to_3x3() @ Vector((0, 0, 1))).normalized())
+            # une seule coque pour le haut et le pantalon : l'ourlet est une arête nette, pas un empilement.
+            # Le plan de l'ourlet remonte un peu devant : assis, le pantalon reste visible sur le ventre.
+            z_o, _c, y_o, pente_o = (list(ourlet) + [0.0, 0.0])[:4]
+            nrm_o = Vector((0, pente_o, 1)).normalized()
+            # derrière, l'ourlet reste horizontal (un plan penché remonterait dans le sillon des fesses) ;
+            # devant, il remonte : deux plans qui se rejoignent sur les côtés
+            def d_ourlet(q):
+                return (q.z - z_o) + pente_o * min(q.y - y_o, 0.0)
+            for nrm_ in (Vector((0, 0, 1)), nrm_o):
+                geom = bm.verts[:] + bm.edges[:] + bm.faces[:]
+                bmesh.ops.bisect_plane(bm, geom=geom, plane_co=Mi @ Vector((0, y_o, z_o)), plane_no=(Mi.to_3x3() @ nrm_).normalized())
+            # la position par rapport à l'ourlet est notée une fois pour toutes, avant tout déplacement :
+            # le comblement des creux ne doit pas faire changer un sommet de côté (dents sur la couture)
+            couche = bm.verts.layers.float.new("d_ourlet")
+            for v in bm.verts:
+                dv = d_ourlet(M @ v.co)
+                v[couche] = 0.0 if abs(dv) < 1e-5 else dv
+            def d_v(v):
+                return v[couche]
         if trou is not None:
             # encolure ronde : on retire ce qui est dans un cylindre penché vers l'avant (coupe nette ensuite)
             (cx, cy, cz), r, pente = trou
@@ -155,6 +170,51 @@ class Humain:
                 if q.y > cy and dz > -0.01:
                     q.z = cz + 0.008      # derrière, le col suit une ligne nette au ras du cou
                 v.co = Mi3 @ q
+            # le bord du col, parcouru dans l'ordre, est lissé (hauteur et position) : une courbe régulière,
+            # puis les trois rangs voisins sont détendus pour suivre sans pli
+            col = set()
+            for v in bm.verts:
+                if v.is_boundary:
+                    q = M @ v.co
+                    if q.z - cz > -0.16 and math.hypot(q.x - cx, (q.y - cy) + (q.z - cz) * pente) < r * 1.05:
+                        col.add(v)
+            boucle = []
+            if col:
+                depart = next(iter(col))
+                boucle, prec, cur = [depart], None, depart
+                while True:
+                    suiv = [e.other_vert(cur) for e in cur.link_edges if e.is_boundary and e.other_vert(cur) in col and e.other_vert(cur) is not prec]
+                    if not suiv or suiv[0] is depart:
+                        break
+                    prec, cur = cur, suiv[0]
+                    boucle.append(cur)
+                    if len(boucle) > len(col):
+                        break
+            if len(boucle) > 8:
+                pts = [M @ v.co for v in boucle]
+                n_b = len(pts)
+                for _ in range(60):
+                    pts = [pts[i] * 0.5 + (pts[i - 1] + pts[(i + 1) % n_b]) * 0.25 for i in range(n_b)]
+                for v, q in zip(boucle, pts):
+                    # le lissage fait rentrer la courbe : on la remet sur le cylindre
+                    dz = q.z - cz
+                    ux, uy = q.x - cx, (q.y - cy) + dz * pente
+                    rr = math.hypot(ux, uy)
+                    if rr > 1e-6:
+                        q.x, q.y = cx + ux / rr * r, cy + uy / rr * r - dz * pente
+                    v.co = Mi3 @ q
+                fixes = set(boucle)
+                rangs, front = set(), set(boucle)
+                for _ in range(3):
+                    front = {e.other_vert(v) for v in front for e in v.link_edges} - fixes - rangs
+                    rangs |= front
+                for _ in range(15):
+                    nouv = {}
+                    for v in rangs:
+                        moy = sum((e.other_vert(v).co for e in v.link_edges), Vector()) / max(1, len(v.link_edges))
+                        nouv[v] = v.co * 0.5 + moy * 0.5
+                    for v, c_ in nouv.items():
+                        v.co = c_
         # positions d'origine (avant comblement) : elles servent à savoir quelle peau est couverte
         if not hasattr(self, "_orig"):
             self._orig = {}
@@ -170,8 +230,6 @@ class Humain:
             N = np.array([tuple((M.to_3x3() @ v.normal).normalized()) for v in bm.verts])
             voisins = [[e.other_vert(v).index for e in v.link_edges] for v in bm.verts]
             fixe = np.array([v.is_boundary for v in bm.verts])
-            if ourlet is not None:   # l'ourlet ne bouge pas : il reste une couture droite
-                fixe |= np.abs(P[:, 2] - ourlet[0]) < 0.02
             # lissage de Taubin (pas λ puis pas μ) : il efface les détails sans faire maigrir bras et jambes
             Sm = P.copy()
             n_v = len(voisins)
@@ -186,8 +244,75 @@ class Humain:
                 for f_ in (0.5, -0.53):
                     Sm = np.where(fixe[:, None], Sm, Sm + f_ * (moyenne(Sm) - Sm))
             creux = np.einsum("ij,ij->i", Sm - P, N)
-            creux = np.where(fixe, 0.0, creux)
-            P2 = P + N * np.clip(creux, 0, 0.05)[:, None]
+            creux = np.where(fixe, 0.0, np.clip(creux, 0, 0.05))
+            if trou is not None:
+                # près du col, le tissu reste au ras du cou : on ne comble pas le creux entre cou et épaules
+                (cx, cy, cz), r, pente = trou
+                dz_ = P[:, 2] - cz
+                d_col = np.hypot(P[:, 0] - cx, (P[:, 1] - cy) + dz_ * pente) - r
+                d_col = np.where(dz_ > -0.2, d_col, 1.0)
+                # (un léger comblement reste permis : le tissu lisse les reliefs de la nuque)
+                creux = np.minimum(creux, 0.006 + 0.05 * np.clip((d_col - 0.02) / 0.06, 0, 1))
+            if ourlet is not None:
+                # hanches et fesses : chaque tranche horizontale du tissu devient convexe (le tissu passe
+                # tendu d'une fesse à l'autre, sans suivre le sillon). Plein effet sur le haut, moitié sur le pantalon.
+                from scipy.spatial import ConvexHull
+                dl0 = np.array([d_v(v) for v in bm.verts])
+                Pc = P + N * creux[:, None]
+                z_bas_h = ourlet[4] if len(ourlet) > 4 else z_o - 0.08
+                # le pantalon n'est tendu que derrière (devant, il garderait une poche entre les aines)
+                derriere = np.clip((Pc[:, 1] - y_o) / 0.03, 0, 1)
+                w_h = np.where(dl0 >= 0, np.clip((0.22 - dl0) / 0.08, 0, 1) * (0.6 + 0.4 * np.clip(dl0 / 0.05, 0, 1)),
+                               0.6 * derriere * np.clip((Pc[:, 2] - z_bas_h) / 0.04, 0, 1))
+                sel = np.where(w_h > 0)[0]
+                pas = 0.01
+                tr = np.floor(Pc[sel, 2] / pas).astype(int)
+                for t in np.unique(tr):
+                    ids = sel[tr == t]
+                    if len(ids) < 8:
+                        continue
+                    xy = Pc[ids, :2]
+                    try:
+                        hull = ConvexHull(xy)
+                    except Exception:
+                        continue
+                    H_ = xy[hull.vertices]
+                    c_ = H_.mean(axis=0)
+                    A_ = H_ - c_
+                    B_ = np.roll(H_, -1, axis=0) - c_
+                    for k_, i_ in enumerate(ids):
+                        u = xy[k_] - c_
+                        ru = np.hypot(*u)
+                        if ru < 1e-6:
+                            continue
+                        u = u / ru
+                        # rayon de l'enveloppe dans la direction u : intersection avec chaque arête
+                        E = B_ - A_
+                        den = u[0] * E[:, 1] - u[1] * E[:, 0]
+                        with np.errstate(divide="ignore", invalid="ignore"):
+                            tt = (A_[:, 0] * E[:, 1] - A_[:, 1] * E[:, 0]) / den
+                            ss = (A_[:, 0] * u[1] - A_[:, 1] * u[0]) / den
+                        ok = (np.abs(den) > 1e-12) & (ss >= -1e-6) & (ss <= 1 + 1e-6) & (tt > 0)
+                        if not ok.any():
+                            continue
+                        r_env = tt[ok].min()
+                        gain = min(0.05, max(0.0, r_env - ru)) * w_h[i_]
+                        Pc[i_, :2] += u * gain
+                P = Pc - N * creux[:, None]   # P + N * creux redonne la forme comblée
+            if ourlet is not None:
+                # sur la couture de l'ourlet, le comblement est lissé le long de la couture : elle reste régulière
+                dl = np.array([d_v(v) for v in bm.verts])
+                bande = np.abs(dl) < 0.025
+                sur = dl == 0.0
+                vb = [[j for j in vs if bande[j]] for vs in voisins]
+                c2 = creux.copy()
+                for _ in range(40):
+                    c2 = np.array([c2[[i] + vb[i]].mean() if bande[i] else c2[i] for i in range(len(c2))])
+                creux = np.where(bande, np.maximum(c2, np.where(sur, 0, creux * 0.5)), creux)
+                # vers l'ourlet, le haut revient sur le pantalon : pas de basque qui se décolle du corps
+                f_o = np.clip(np.abs(dl) / 0.09, 0, 1)
+                creux *= 0.15 + 0.85 * f_o * f_o
+            P2 = P + N * creux[:, None]
             for v, q in zip(bm.verts, P2):
                 v.co = Mi @ Vector(tuple(q))
         # poids de lissage : 0 sur l'ourlet et ses deux rangs voisins, 1 ailleurs (l'ourlet reste net)
@@ -197,13 +322,12 @@ class Humain:
             anneau |= {e.other_vert(v).index for v in bm.verts if v.index in anneau for e in v.link_edges}
         if ourlet is not None:
             # l'ourlet reste droit : ses sommets ne glissent pas pendant le lissage
-            z_o = ourlet[0]
-            anneau |= {v.index for v in bm.verts if abs((M @ v.co).z - z_o) < 0.012}
+            anneau |= {v.index for v in bm.verts if abs(d_v(v)) < 0.012}
         if ourlet is not None:
             # arête de l'ourlet marquée : la subdivision la garde droite (une couture nette)
             pli = bm.edges.layers.float.get("crease_edge") or bm.edges.layers.float.new("crease_edge")
             for e in bm.edges:
-                if all(abs((M @ v.co).z - ourlet[0]) < 1e-4 for v in e.verts):
+                if all(d_v(v) == 0.0 for v in e.verts):
                     e[pli] = 1.0
         interieur = [v.index for v in bm.verts if v.index not in anneau]
         bm.to_mesh(g.data)
@@ -213,14 +337,16 @@ class Humain:
         g.data.materials.clear()
         g.data.materials.append(matiere(g.name, COULEURS.get(couleur, couleur), rugo, sheen=0.4))
         if ourlet is not None:
-            z_o, couleur_bas = ourlet
+            dvals = [0.0] * len(g.data.vertices)
+            g.data.attributes["d_ourlet"].data.foreach_get("value", dvals)
+            couleur_bas = ourlet[1]
             g.data.materials.append(matiere(g.name + "-bas", COULEURS.get(couleur_bas, couleur_bas), rugo, sheen=0.3))
             for pf in g.data.polygons:
-                pf.material_index = 1 if (M @ pf.center).z < z_o else 0
+                pf.material_index = 1 if sum(dvals[i] for i in pf.vertices) < 0 else 0
             # léger bourrelet le long de l'ourlet : on voit où le haut s'arrête
             vgo = g.vertex_groups.new(name="ourlet")
             for v in g.data.vertices:
-                dz = (M @ v.co).z - z_o
+                dz = dvals[v.index]
                 if -0.004 < dz < 0.016:
                     vgo.add([v.index], float(1 - abs(dz - 0.006) / 0.012) if abs(dz - 0.006) < 0.012 else 0.0, "REPLACE")
         if semelle is not None:
@@ -282,8 +408,8 @@ class Humain:
             bo.vertex_group = "ourlet"
             vgd = g.vertex_groups.new(name="dessus")
             for v in g.data.vertices:
-                dz = (M @ v.co).z - ourlet[0]
-                if dz > -1e-4:
+                dz = dvals[v.index]
+                if dz >= 0.0:
                     vgd.add([v.index], float(min(1.0, 0.55 + dz / 0.02)), "REPLACE")
             de = g.modifiers.new("dessus", "DISPLACE")
             de.strength = 0.007
@@ -292,9 +418,8 @@ class Humain:
             # pantalon : jambes plus amples et lissées (ni sillon, ni entrejambe en V, ni effet legging)
             vgj = g.vertex_groups.new(name="jambes")
             for v in g.data.vertices:
-                q = M @ v.co
-                if q.z < ourlet[0] - 0.01:
-                    vgj.add([v.index], float(min(1.0, (ourlet[0] - 0.01 - q.z) / 0.08)), "REPLACE")
+                if dvals[v.index] < -0.01:
+                    vgj.add([v.index], float(min(1.0, (-0.01 - dvals[v.index]) / 0.08)), "REPLACE")
             lj = g.modifiers.new("lisse-jambes", "SMOOTH")
             lj.iterations = 18
             lj.factor = 0.5
@@ -316,7 +441,43 @@ class Humain:
         sd = g.modifiers.new("lisse2", "SUBSURF")
         sd.levels = 1
         sd.render_levels = 2
+        if ourlet is not None:
+            self._figer_ourlet(g, dvals, z_o, y_o, pente_o)
         return g
+
+    def _figer_ourlet(self, g, dvals, z_o, y_o, pente_o, bande=0.03):
+        """Applique au repos les lissages et décollements, puis remet la couture de l'ourlet sur son plan :
+        poussé le long des normales, l'ourlet ondulerait (il monte sur les fesses, descend sur les hanches)."""
+        import bpy
+        from mathutils import Vector
+        apres = [m for m in g.modifiers if m.type in ("SOLIDIFY", "ARMATURE", "SUBSURF")]
+        for m in apres:
+            m.show_viewport = False
+        bpy.context.view_layer.update()
+        dg = bpy.context.evaluated_depsgraph_get()
+        ge = g.evaluated_get(dg)
+        me = ge.to_mesh()
+        co = [Vector(v.co) for v in me.vertices]
+        ge.to_mesh_clear()
+        if len(co) != len(g.data.vertices):
+            for m in apres:
+                m.show_viewport = True
+            return
+        M = g.matrix_world
+        Mi = M.inverted()
+        for i, v in enumerate(g.data.vertices):
+            q = M @ co[i]
+            dv = dvals[i]
+            t = min(1.0, abs(dv) / bande)
+            if t < 1.0:
+                # hauteur que la couture doit garder, au même endroit du plan
+                z_cible = z_o + dv - pente_o * min(q.y - y_o, 0.0)
+                q.z = z_cible + (q.z - z_cible) * t * t * (3 - 2 * t)
+            v.co = Mi @ q
+        for m in [m for m in g.modifiers if m.type in ("SMOOTH", "DISPLACE")]:
+            g.modifiers.remove(m)
+        for m in apres:
+            m.show_viewport = True
 
     def habiller(self, haut="ciel", bas="pantalon", chaussures="anthracite", manches="longues", semelle=None):
         """Haut à manches et encolure ronde, pantalon, chaussures à semelle. Retire la peau couverte."""
@@ -338,9 +499,12 @@ class Humain:
         pieces.append(self._piece("tenue", [((0, 0, z_cou + 0.02), (0, 0, -1)), ((0, 0, cheville), (0, 0, 1)),
                                             ((x_manche, 0, 0), (-1, 0, 0)), ((-x_manche, 0, 0), (1, 0, 0))],
                                   lambda p: True, 0.013, haut, lissage=14,
-                                  trou=((0, cou.y + 0.005, z_cou - 0.03), r_cou, 0.3), ourlet=(hem_haut, bas), combler=160))
+                                  trou=((0, cou.y + 0.005, z_cou - 0.03), r_cou, 0.3), ourlet=(hem_haut, bas, self.os_monde("pelvis").y, 0.35), combler=160))
         # le haut (au-dessus de l'ourlet) suit le bassin et pas les cuisses : assis, l'ourlet reste à la taille
-        self._sans_cuisses(pieces[-1], part_devant=0.0, part_derriere=0.3, z_min=hem_haut - 0.005)
+        self._sans_cuisses(pieces[-1], part_devant=0.0, part_derriere=0.55, z_min=hem_haut - 0.005,
+                           plan=(self.os_monde("pelvis").y, 0.35))
+        # le col suit le buste : quand la tête bouge, il ne se tord pas en dents de scie
+        self._col_au_buste(pieces[-1], ((0, cou.y + 0.005, z_cou - 0.03), r_cou, 0.3))
         self.chaussures(chaussures, semelle or "blanc")
         # peau couverte : rentrée de 2 cm sous les vêtements (jamais de peau qui perce le tissu),
         # en fondu vers les ourlets pour ne pas ouvrir de vide visible
@@ -468,7 +632,7 @@ class Humain:
             o.parent_bone = f"foot_{c}"
             o.matrix_world = mw
 
-    def _sans_cuisses(self, g, part_devant=0.3, part_derriere=0.45, z_min=None):
+    def _sans_cuisses(self, g, part_devant=0.3, part_derriere=0.45, z_min=None, plan=None):
         """Le bas du haut suit surtout le bassin : sinon il se plie en jupe quand on s'assoit.
         Devant, il garde un peu des cuisses pour se poser sur les genoux au lieu de les traverser."""
         import numpy as np
@@ -481,7 +645,7 @@ class Humain:
         M = g.matrix_world
         for v in g.data.vertices:
             q = M @ v.co
-            if z_min is not None and q.z < z_min:
+            if z_min is not None and (q.z + (plan[1] * min(q.y - plan[0], 0.0) if plan else 0.0)) < z_min:
                 continue
             garder = part_devant if q.y < y_bassin - 0.03 else (part_derriere if q.y > y_bassin + 0.03 else 0.0)
             total = 0.0
@@ -491,6 +655,30 @@ class Humain:
                     e.weight = e.weight * garder
             if total > 0:
                 gp.add([v.index], total, "ADD")
+
+    def _col_au_buste(self, g, trou, portee=0.06):
+        (cx, cy, cz), r, pente = trou
+        if "spine_03" not in g.vertex_groups:
+            return
+        gb = g.vertex_groups["spine_03"]
+        ids = {g.vertex_groups[n].index for n in ("neck_01", "Head") if n in g.vertex_groups}
+        M = g.matrix_world
+        for v in g.data.vertices:
+            q = M @ v.co
+            dz = q.z - cz
+            if dz < -0.2:
+                continue
+            d_ = math.hypot(q.x - cx, (q.y - cy) + dz * pente) - r
+            k = 1.0 - min(1.0, max(0.0, d_ / portee))
+            if k <= 0:
+                continue
+            total = 0.0
+            for e in v.groups:
+                if e.group in ids:
+                    total += e.weight * k
+                    e.weight = e.weight * (1 - k)
+            if total > 0:
+                gb.add([v.index], total, "ADD")
 
     def tourner_sur_lui(self, os_, deg):
         """Fait tourner un os sur son propre axe (pronation, supination)."""
@@ -518,10 +706,13 @@ class Humain:
         self.tourner("upperarm_l", (0, 1, 0), angle)
         self.tourner("upperarm_r", (0, 1, 0), -angle)
         # paumes tournées vers les cuisses, coudes un peu fléchis, doigts détendus
-        self.tourner_sur_lui("upperarm_l", 70)
-        self.tourner_sur_lui("upperarm_r", -70)
+        # bras baissés, les paumes regardent déjà les cuisses : on les tourne à peine vers l'arrière
+        self.tourner_sur_lui("upperarm_l", 12)
+        self.tourner_sur_lui("upperarm_r", -12)
         self.tourner("lowerarm_l", (1, 0, 0), -10)
         self.tourner("lowerarm_r", (1, 0, 0), -10)
+        main(self, "l", "detendue")
+        main(self, "r", "detendue")
 
 
 # ---------------------------------------------------------------- expressions
