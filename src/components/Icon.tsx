@@ -56,6 +56,14 @@ const paths = {
   next: <path d="M5 12h14M13 6l6 6-6 6" />,
   prev: <path d="M19 12H5M11 6l-6 6 6 6" />,
   home: <path d="M4 11l8-7 8 7M6 9.5V20h12V9.5" />,
+  grid: (
+    <>
+      <rect x="3.5" y="3.5" width="7" height="7" rx="1.5" />
+      <rect x="13.5" y="3.5" width="7" height="7" rx="1.5" />
+      <rect x="3.5" y="13.5" width="7" height="7" rx="1.5" />
+      <rect x="13.5" y="13.5" width="7" height="7" rx="1.5" />
+    </>
+  ),
   present: (
     <>
       <rect x="3" y="4" width="18" height="12" rx="2" />

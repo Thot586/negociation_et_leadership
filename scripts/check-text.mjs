@@ -3,8 +3,12 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
+// Les fiches vivent dans src/content/fiches/ : le contenu se lit avec ses sous-dossiers.
+const tree = (dir) =>
+  readdirSync(dir, { withFileTypes: true }).flatMap((d) => (d.isDirectory() ? tree(join(dir, d.name)) : [join(dir, d.name)]));
+
 const files = [
-  ...readdirSync('src/content').map((f) => join('src/content', f)),
+  ...tree('src/content'),
   ...readdirSync('src/components').map((f) => join('src/components', f)),
   ...readdirSync('src/presentation').map((f) => join('src/presentation', f)),
   'src/App.tsx',

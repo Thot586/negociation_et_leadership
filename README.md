@@ -38,17 +38,17 @@ Lancer d'abord le site : `npm run build && npx vite preview --port 4173`.
 
 ```bash
 # balayage continu des largeurs et des hauteurs (320 à 2560 px, 256 à 1440 px)
-python3 tools/qa/balayage.py --vues "accueil,exemple-ecouter-et-verifier,glossaire" --sortie qa/balayage
-python3 tools/qa/balayage.py --vues "accueil,exemple-ecouter-et-verifier" --texte-200 --sortie qa/balayage-200
-python3 tools/qa/balayage.py --vues "accueil,exemple-ecouter-et-verifier" --espacement --tactile --sortie qa/balayage-tactile
+python3 tools/qa/balayage.py --vues "accueil,ecouter-et-verifier,glossaire" --sortie qa/balayage
+python3 tools/qa/balayage.py --vues "accueil,ecouter-et-verifier" --texte-200 --sortie qa/balayage-200
+python3 tools/qa/balayage.py --vues "accueil,ecouter-et-verifier" --espacement --tactile --sortie qa/balayage-tactile
 
 # une capture par famille d'écrans (téléphones, tablettes, portables, grands écrans)
-python3 tools/qa/tailles.py --tailles toutes --vues "accueil,exemple-ecouter-et-verifier" --sortie qa/tailles
+python3 tools/qa/tailles.py --tailles toutes --vues "accueil,ecouter-et-verifier" --sortie qa/tailles
 python3 tools/qa/tailles.py --tailles toutes --sombre --sortie qa/tailles-sombre
 
 # lecture écran par écran, états des contrôles, éclairs au changement de vue
-python3 tools/qa/ecran_suivant.py --vue exemple-ecouter-et-verifier --ouvrir "Tout ouvrir"
-python3 tools/qa/etats.py --vues "accueil,exemple-ecouter-et-verifier"
+python3 tools/qa/ecran_suivant.py --vue ecouter-et-verifier --ouvrir "Tout ouvrir"
+python3 tools/qa/etats.py --vues "accueil,ecouter-et-verifier"
 python3 tools/qa/flash.py
 ```
 

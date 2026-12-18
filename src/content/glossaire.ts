@@ -3,5 +3,113 @@ import type { Terme } from './types';
 /**
  * Mots difficiles du guide. Dans un texte, `[[id]]` ou `[[id|mot affiché]]` surligne le mot,
  * affiche sa définition au survol et mène à son entrée.
+ * Les définitions s'affichent aussi dans la bulle du survol : texte brut, sans [[lien]] ni **gras**.
  */
-export const glossaire: Terme[] = [];
+export const glossaire: Terme[] = [
+  {
+    id: 'audition',
+    mot: 'Audition',
+    definition: ['Entretien mené par la police ou par un juge.', 'Il sert à recueillir un témoignage.'],
+  },
+  {
+    id: 'comite-ethique',
+    mot: 'Comité d’éthique',
+    definition: [
+      'Groupe de personnes qui examine un projet de recherche avant son début.',
+      'Il vérifie que la recherche protège les participants.',
+    ],
+  },
+  {
+    id: 'empathie',
+    mot: 'Empathie',
+    definition: ['Comprendre ce que l’autre vit et ressent.', 'Et lui montrer que vous le comprenez.'],
+  },
+  {
+    id: 'fbi',
+    mot: 'FBI',
+    full: 'Federal Bureau of Investigation',
+    definition: ['Police fédérale des États-Unis.'],
+  },
+  {
+    id: 'meta-analyse',
+    mot: 'Méta-analyse',
+    definition: [
+      'Étude qui réunit les résultats de beaucoup d’études sur une même question.',
+      'Elle donne un résultat d’ensemble, plus solide qu’une étude seule.',
+    ],
+  },
+  {
+    id: 'negociation-de-crise',
+    mot: 'Négociation de crise',
+    definition: [
+      'Dialogue de la police avec une personne en crise.',
+      'Par exemple, une personne qui retient des otages.',
+      'Ou une personne qui veut mettre fin à ses jours.',
+    ],
+  },
+  {
+    id: 'niveau-de-preuve',
+    mot: 'Niveau de preuve',
+    definition: [
+      'Lettre qui dit si la recherche appuie un conseil.',
+      'A : plusieurs méta-analyses ou revues systématiques.',
+      'B : plusieurs études qui comparent des groupes, ou une méta-analyse.',
+      'C : une étude isolée, ou des observations.',
+      'D : avis de praticiens.',
+    ],
+  },
+  {
+    id: 'praticien',
+    mot: 'Praticien',
+    definition: [
+      'Personne qui exerce un métier sur le terrain.',
+      'Ici, un négociateur, un soignant ou un formateur.',
+      'Ses conseils viennent de son expérience.',
+      'Des études ne les ont pas toujours testés.',
+    ],
+  },
+  {
+    id: 'question-de-suivi',
+    mot: 'Question de suivi',
+    definition: [
+      'Question qui part de ce que l’autre vient de dire.',
+      'Exemple : « Et qu’est-ce qui s’est passé ensuite ? »',
+    ],
+  },
+  {
+    id: 'question-ouverte',
+    mot: 'Question ouverte',
+    definition: [
+      'Question à laquelle l’autre répond avec ses mots.',
+      'Exemple : « Qu’est-ce qui compte pour vous ? »',
+      'Une question fermée appelle « oui » ou « non ».',
+    ],
+  },
+  {
+    id: 'reformuler',
+    mot: 'Reformuler',
+    definition: [
+      'Redire avec vos mots ce que l’autre vient de dire.',
+      'Le but : vérifier que vous avez bien compris.',
+    ],
+  },
+  {
+    id: 'revue-systematique',
+    mot: 'Revue systématique',
+    definition: [
+      'Recherche de toutes les études publiées sur une question.',
+      'Les auteurs suivent une méthode fixée à l’avance.',
+      'Ils jugent aussi la qualité de chaque étude.',
+    ],
+  },
+  {
+    id: 'teach-back',
+    mot: 'Teach-back',
+    full: 'mot anglais',
+    definition: [
+      'Le patient redit avec ses mots ce qu’il a compris.',
+      'Le soignant vérifie ainsi que son explication était claire.',
+      'C’est une méthode d’éducation des patients.',
+    ],
+  },
+];

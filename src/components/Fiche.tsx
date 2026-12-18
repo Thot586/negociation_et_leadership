@@ -1,6 +1,7 @@
-import type { Fiche, Phase } from '../content/types';
+import type { Fiche, Phase, Vitesse } from '../content/types';
+import { useVitesse } from '../hooks/useVitesse';
 import { sourceParId } from '../content';
-import { Lines, fr, rich } from '../lib/text';
+import { Lines, fr } from '../lib/text';
 import { SEP, viewById } from '../routes';
 import { Accordion, reveal, type OpenMap } from './Accordion';
 import { Exemples } from './Exemples';
@@ -22,6 +23,24 @@ const PHASES: Record<Phase, string> = {
   leadership: 'Leadership',
 };
 
+/** Une phrase par ligne (FALC), sans couper « coll. » ni les mots du glossaire. */
+function phrases(texte: string): string[] {
+  return texte
+    .split(/(?<=[^.]{3}[.?!»])\s+(?=[«A-ZÀÂÇÉÈÊËÎÏÔÙÛÜ\[])/u)
+    .map((x) => x.trim())
+    .filter(Boolean);
+}
+
+/** « Huang et coll., 2017 » à partir de la référence complète. */
+function citationCourte(ref: string): string {
+  const auteurs = ref.split('(')[0];
+  const annee = /\((\d{4})/.exec(ref)?.[1] ?? '';
+  const noms = [...auteurs.matchAll(/([A-ZÀ-Ü][\p{L}’'-]+(?: [A-ZÀ-Ü][\p{L}’'-]+)*), (?:[A-ZÀ-Ü]\.[ -]?)+/gu)].map((m) => m[1]);
+  if (noms.length === 0) return auteurs.trim();
+  const qui = noms.length === 1 ? noms[0] : noms.length === 2 ? `${noms[0]} et ${noms[1]}` : `${noms[0]} et coll.`;
+  return annee ? `${qui}, ${annee}` : qui;
+}
+
 type Section = { id: string; titre: string; resume?: string; corps: React.ReactNode };
 
 /** Une fiche : l'essentiel en haut, le détail replié derrière des titres. */
@@ -29,8 +48,24 @@ export function FicheView({ fiche, open, setOpen }: { fiche: Fiche; open: OpenMa
   const v = viewById[fiche.id];
   const key = (id: string) => `${fiche.id}${SEP}${id}`;
 
+  const [vitesse, setVitesse] = useVitesse();
+  const garde = (x: { vitesse?: Vitesse }) => !x.vitesse || vitesse === 'complet' || x.vitesse === vitesse;
+  const dessins = Object.fromEntries((fiche.illustrations ?? []).map((d) => [d.id, d]));
+  const gestes = fiche.essentiel.gestes.filter(garde);
+  const lecture = fiche.lecture.filter(garde);
+
   const sections: Section[] = [
-    ...fiche.lecture.map((s) => ({ id: s.id, titre: s.titre, resume: s.resume, corps: <Lines lines={s.lines} /> })),
+    ...lecture.map((s) => ({
+      id: s.id,
+      titre: s.titre,
+      resume: s.resume,
+      corps: (
+        <>
+          <Lines lines={s.lines} />
+          {s.illustration && dessins[s.illustration] && <IllustrationFigure ill={dessins[s.illustration]} />}
+        </>
+      ),
+    })),
     ...(fiche.exemples.length
       ? [{ id: 'exemples', titre: 'Exemples', resume: 'Une scène maladroite, une scène réussie, puis le débriefing.', corps: <Exemples exemples={fiche.exemples} /> }]
       : []),
@@ -42,7 +77,10 @@ export function FicheView({ fiche, open, setOpen }: { fiche: Fiche; open: OpenMa
   ];
   const allOpen = sections.every((s) => open[key(s.id)]);
 
-  const used = [...new Set(fiche.essentiel.gestes.flatMap((g) => g.sources))].filter((i) => sourceParId[i]);
+  // Sources des gestes, puis celles des sections de lecture.
+  const used = [...new Set([...gestes.flatMap((g) => g.sources), ...lecture.flatMap((s) => s.sources ?? [])])].filter(
+    (i) => sourceParId[i],
+  );
 
   return (
     <article className={`view part part--${fiche.volet}`} aria-labelledby="view-title">
@@ -56,19 +94,31 @@ export function FicheView({ fiche, open, setOpen }: { fiche: Fiche; open: OpenMa
           <ViewTitle className="part__title">{fr(fiche.titre)}</ViewTitle>
           <Lines lines={fiche.essentiel.idee} className="part__lead" />
         </div>
-        <button type="button" className="btn btn--quiet part__present" disabled aria-disabled="true">
-          <Icon name="present" />
-          Présenter
-        </button>
+        {fiche.diapos.length > 0 && (
+          <a className="btn btn--quiet part__present" href={`#/presenter/${fiche.id}`}>
+            <Icon name="present" />
+            Présenter
+          </a>
+        )}
       </header>
 
       <div className="part__body">
+        {fiche.essentiel.gestes.some((g) => g.vitesse) || fiche.lecture.some((x) => x.vitesse) ? (
+          <div className="vitesse" role="group" aria-label="Version de la fiche">
+            {(['court', 'complet'] as const).map((v) => (
+              <button key={v} type="button" className="vitesse__btn" aria-pressed={vitesse === v} onClick={() => setVitesse(v)}>
+                {v === 'court' ? 'Court' : 'Complet'}
+                <span className="vitesse__aide">{v === 'court' ? 'pour le quotidien' : 'pour un accord important'}</span>
+              </button>
+            ))}
+          </div>
+        ) : null}
         <section className="gestes" aria-label="Les gestes">
           <ul className="gestes__list">
-            {fiche.essentiel.gestes.map((g) => (
+            {gestes.map((g) => (
               <li className="geste" key={g.id}>
                 <Preuve niveau={g.preuve} />
-                <p className="geste__txt">{rich(g.texte)}</p>
+                <Lines lines={phrases(g.texte)} className="geste__txt" />
                 <SourceLinks ids={g.sources} />
               </li>
             ))}
@@ -118,7 +168,7 @@ export function FicheView({ fiche, open, setOpen }: { fiche: Fiche; open: OpenMa
             <span className="fiche-src__t">Sources</span>
             {used.map((i) => (
               <a key={i} href="#sources">
-                {fr(sourceParId[i].texte.split('(')[0].trim())}
+                {fr(citationCourte(sourceParId[i].texte))}
               </a>
             ))}
           </p>

@@ -42,16 +42,26 @@ export const CONTEXTES: Record<Contexte, string> = {
   interculturel: 'Entre cultures',
 };
 
+/**
+ * Les deux vitesses de lecture : version courte pour le quotidien, version complète pour les accords importants.
+ * Sur un geste ou une section : absent, le contenu figure dans les deux versions ;
+ * 'complet', seulement dans la version complète ; 'court', seulement dans la version courte.
+ * Un contenu ne s'écrit qu'une fois : l'interrupteur « Court / Complet » filtre, il ne réécrit rien.
+ */
+export type Vitesse = 'court' | 'complet';
+
 /** Un geste : ce qu'on fait, avec son niveau de preuve et ses sources. */
 export type Geste = {
   id: string;
   /** Texte complet de la lecture, en FALC, avec [[glossaire]]. */
   texte: string;
-  /** Version télégraphique pour la diapositive. À écrire à la main. */
+  /** Version télégraphique pour la diapositive, 12 mots au plus. À écrire à la main. */
   court: string;
   preuve: Preuve;
   /** Identifiants de `sources.ts`. */
   sources: string[];
+  /** Absent : les deux vitesses. */
+  vitesse?: Vitesse;
 };
 
 /** Une version d'une scène : la maladroite ou la réussie. */
@@ -122,6 +132,12 @@ export type SectionLecture = {
   titre: string;
   resume: string;
   lines: string[];
+  /** Identifiants de `sources.ts` sur lesquels s'appuie la section. */
+  sources?: string[];
+  /** Absent : les deux vitesses. */
+  vitesse?: Vitesse;
+  /** Identifiant d'un dessin de `illustrations`, montré dans la section. */
+  illustration?: string;
 };
 
 /** Gabarits de diapositive du mode présentation. */
@@ -145,6 +161,12 @@ export type Diapo = {
   puces?: string[];
   /** Nombre de révélations progressives : la diapositive montre `puces.slice(0, etape)`. */
   etapes?: number;
+  /**
+   * Gabarit `compare` : titres des deux colonnes. Les puces se répartissent en deux moitiés égales,
+   * la première à gauche, la seconde à droite.
+   */
+  colonnes?: [string, string];
+  /** `ref` : identifiant de l'illustration ou de la vidéo de la fiche. */
   media?: { type: 'illustration' | 'video'; ref: string };
   /** Phrases complètes pour l'orateur. Absentes du DOM tant qu'elles ne sont pas affichées. */
   notes: string;
@@ -165,6 +187,8 @@ export type Fiche = {
   /** Comparaisons : chacune devient une sous-partie repliée. */
   tableaux?: Tableau[];
   illustration?: Illustration;
+  /** Autres dessins de la fiche, appelés par une section de lecture (`illustration`) ou une diapositive (`media.ref`). */
+  illustrations?: Illustration[];
   video?: Video;
   diapos: Diapo[];
 };

@@ -4,8 +4,8 @@ import type { VoletId } from './content/types';
 /**
  * Le guide est découpé en vues : une vue par fiche, plus l'accueil et le glossaire.
  * L'adresse garde une ancre simple :
- * - #exemple-ecouter-et-verifier ouvre une fiche ;
- * - #exemple-ecouter-et-verifier--exemples ouvre sa sous-partie et s'y cale ;
+ * - #ecouter-et-verifier ouvre une fiche ;
+ * - #ecouter-et-verifier--exemples ouvre sa sous-partie et s'y cale ;
  * - #g-ecoute-active ouvre l'entrée du glossaire.
  * Lisible partout, y compris dans un aperçu où le chemin ne change pas.
  */

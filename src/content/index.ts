@@ -1,12 +1,12 @@
 import { glossaire } from './glossaire';
 import { sources } from './sources';
-import { ficheExemple, sourcesExemple, termesExemple } from './fiche-exemple';
+import { ficheEcouterVerifier } from './fiches/ecouter-verifier';
 
-/** Toutes les fiches, dans l'ordre de lecture. Les vraies fiches remplaceront la fiche d'exemple. */
-export const fiches = [ficheExemple];
+/** Toutes les fiches, dans l'ordre de lecture. */
+export const fiches = [ficheEcouterVerifier];
 
-export const tousLesTermes = [...glossaire, ...termesExemple];
-export const toutesLesSources = [...sources, ...sourcesExemple];
+export const tousLesTermes = glossaire;
+export const toutesLesSources = sources;
 
 export const termeParId = Object.fromEntries(tousLesTermes.map((t) => [t.id, t]));
 export const sourceParId = Object.fromEntries(toutesLesSources.map((s) => [s.id, s]));

@@ -107,6 +107,25 @@ def rot(v, a):
     return np.array([c * v[0] - s * v[1], s * v[0] + c * v[1]])
 
 
+# ---------------------------------------------------------------- export compact
+
+def chemin(pts, tolerance=0.18):
+    """Contour en chemin SVG compact : points superflus retirés (Douglas-Peucker, écart de 0,18 px
+    invisible à l'œil), une décimale, coordonnées relatives."""
+    from shapely.geometry import LineString
+    pts = np.asarray(pts, float)
+    if len(pts) > 8:
+        ferme = np.vstack([pts, pts[:1]])
+        simple = np.asarray(LineString(ferme).simplify(tolerance, preserve_topology=False).coords)[:-1]
+        if len(simple) >= 3:
+            pts = simple
+    q = np.round(pts, 1)
+    out = [f"M{q[0][0]:g} {q[0][1]:g}"]
+    rel = np.round(np.diff(q, axis=0), 1)
+    out.append("l" + " ".join(f"{dx:g} {dy:g}" for dx, dy in rel))
+    return "".join(out) + "z"
+
+
 # ---------------------------------------------------------------- toile
 
 @dataclass
@@ -297,7 +316,7 @@ class Toile:
                 out.append(f'<text x="{x:.1f}" y="{y:.1f}" font-family="{police}" font-size="{taille}" '
                            f'font-weight="{poids}" text-anchor="{ancre}" {attr}>{s}</text>')
                 continue
-            d = "M" + " L".join(f"{p[0]:.2f},{p[1]:.2f}" for p in data) + " Z"
+            d = chemin(data)
             out.append(f'<path d="{d}" {attr}/>')
         out.append("</svg>")
         return "\n".join(out)

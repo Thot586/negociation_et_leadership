@@ -1,8 +1,135 @@
 import type { Source } from './types';
 
 /**
- * Références citées dans le guide, classées par niveau de preuve.
- * Chaque fiche renvoie à ses sources par `id`. DOI quand il existe.
+ * Références citées dans le guide, classées par niveau de preuve, puis par auteur.
+ * Chaque fiche renvoie à ses sources par `id`. Référence au format APA 7, DOI quand il existe.
+ *
+ * Niveau d'une source : A méta-analyse ou revue systématique, B expériences concordantes,
+ * C étude isolée, revue narrative ou modèle de terrain, D ouvrage de praticiens.
+ * Vérification des références de la fiche « Écouter et vérifier » : recherche/10-sources-fiche-ecouter.md.
  */
-export const sources: Source[] = [];
+export const sources: Source[] = [
+  // A
+  {
+    id: 'kluger-2024',
+    texte:
+      'Kluger, A. N., Lehmann, M., Aguinis, H., Itzchakov, G., Gordoni, G., Zyberaj, J., & Bakaç, C. (2024). A meta-analytic systematic review and theory of the effects of perceived listening on work outcomes. Journal of Business and Psychology, 39(2), 295–344. https://doi.org/10.1007/s10869-023-09897-5',
+    type: 'meta-analyse',
+    niveau: 'A',
+    doi: '10.1007/s10869-023-09897-5',
+  },
 
+  // B
+  {
+    id: 'huang-2017',
+    texte:
+      'Huang, K., Yeomans, M., Brooks, A. W., Minson, J., & Gino, F. (2017). It doesn’t hurt to ask: Question-asking increases liking. Journal of Personality and Social Psychology, 113(3), 430–452. https://doi.org/10.1037/pspi0000097. Correctif publié en 2025 : Journal of Personality and Social Psychology, 128(3), 669. https://doi.org/10.1037/pspi0000491',
+    type: 'etude',
+    niveau: 'B',
+    doi: '10.1037/pspi0000097',
+  },
+  {
+    id: 'itzchakov-2017',
+    texte:
+      'Itzchakov, G., Kluger, A. N., & Castro, D. R. (2017). I am aware of my inconsistencies but can tolerate them: The effect of high quality listening on speakers’ attitude ambivalence. Personality and Social Psychology Bulletin, 43(1), 105–120. https://doi.org/10.1177/0146167216675339. Erratum : Personality and Social Psychology Bulletin, 43(7), 1065. https://doi.org/10.1177/0146167217712522',
+    type: 'etude',
+    niveau: 'B',
+    doi: '10.1177/0146167216675339',
+  },
+  {
+    id: 'itzchakov-2024',
+    texte:
+      'Itzchakov, G., Weinstein, N., Leary, M., Saluk, D., & Amar, M. (2024). Listening to understand: The role of high-quality listening on speakers’ attitude depolarization during disagreements. Journal of Personality and Social Psychology, 126(2), 213–239. https://doi.org/10.1037/pspa0000366',
+    type: 'etude',
+    niveau: 'B',
+    doi: '10.1037/pspa0000366',
+  },
+  {
+    id: 'talevski-2020',
+    texte:
+      'Talevski, J., Wong Shee, A., Rasmussen, B., Kemp, G., & Beauchamp, A. (2020). Teach-back: A systematic review of implementation and impacts. PLOS ONE, 15(4), Article e0231350. https://doi.org/10.1371/journal.pone.0231350',
+    // Revue systématique de 20 études de qualité surtout moyenne, sans méta-analyse : B pour l'éducation du patient.
+    type: 'meta-analyse',
+    niveau: 'B',
+    doi: '10.1371/journal.pone.0231350',
+  },
+
+  // C
+  {
+    id: 'kluger-itzchakov-2022',
+    texte:
+      'Kluger, A. N., & Itzchakov, G. (2022). The power of listening at work. Annual Review of Organizational Psychology and Organizational Behavior, 9(1), 121–146. https://doi.org/10.1146/annurev-orgpsych-012420-091013',
+    // Revue narrative qui propose une théorie : ni revue systématique ni méta-analyse.
+    type: 'article',
+    niveau: 'C',
+    doi: '10.1146/annurev-orgpsych-012420-091013',
+  },
+  {
+    id: 'kluger-malloy-2019',
+    texte:
+      'Kluger, A. N., & Malloy, T. E. (2019). Question asking as a dyadic behavior. Journal of Personality and Social Psychology, 117(6), 1127–1138. https://doi.org/10.1037/pspi0000156',
+    // Critique de l'étude 3 de Huang et coll. (2017), avec une nouvelle analyse des données.
+    type: 'article',
+    niveau: 'C',
+    doi: '10.1037/pspi0000156',
+  },
+  {
+    id: 'lamb-2007',
+    texte:
+      'Lamb, M. E., Orbach, Y., Hershkowitz, I., Esplin, P. W., & Horowitz, D. (2007). A structured forensic interview protocol improves the quality and informativeness of investigative interviews with children: A review of research using the NICHD Investigative Interview Protocol. Child Abuse & Neglect, 31(11–12), 1201–1231. https://doi.org/10.1016/j.chiabu.2007.03.021',
+    // Auditions d'enfants : C pour les questions ouvertes en audition, D pour leur transfert à la négociation.
+    type: 'article',
+    niveau: 'C',
+    doi: '10.1016/j.chiabu.2007.03.021',
+  },
+  {
+    id: 'oxburgh-2010',
+    texte:
+      'Oxburgh, G. E., Myklebust, T., & Grant, T. (2010). The question of question types in police interviews: A review of the literature from a psychological and linguistic perspective. International Journal of Speech, Language and the Law, 17(1), 45–66. https://doi.org/10.1558/ijsll.v17i1.45',
+    type: 'article',
+    niveau: 'C',
+    doi: '10.1558/ijsll.v17i1.45',
+  },
+  {
+    id: 'vecchi-2005',
+    texte:
+      'Vecchi, G. M., Van Hasselt, V. B., & Romano, S. J. (2005). Crisis (hostage) negotiation: Current strategies and issues in high-risk conflict resolution. Aggression and Violent Behavior, 10(5), 533–551. https://doi.org/10.1016/j.avb.2004.10.001',
+    // Revue narrative ; décrit le modèle de terrain du FBI en 5 étapes, sans test de l'ordre des étapes.
+    type: 'article',
+    niveau: 'C',
+    doi: '10.1016/j.avb.2004.10.001',
+  },
+  {
+    id: 'weger-2014',
+    texte:
+      'Weger, H., Jr., Castle Bell, G., Minei, E. M., & Robinson, M. C. (2014). The relative effectiveness of active listening in initial interactions. International Journal of Listening, 28(1), 13–31. https://doi.org/10.1080/10904018.2013.813234',
+    type: 'etude',
+    niveau: 'C',
+    doi: '10.1080/10904018.2013.813234',
+  },
+  {
+    id: 'yeomans-2019',
+    texte:
+      'Yeomans, M., Brooks, A. W., Huang, K., Minson, J., & Gino, F. (2019). It helps to ask: The cumulative benefits of asking follow-up questions. Journal of Personality and Social Psychology, 117(6), 1139–1144. https://doi.org/10.1037/pspi0000220',
+    // Réponse des auteurs à Kluger et Malloy (2019) : un commentaire, pas une nouvelle étude.
+    type: 'article',
+    niveau: 'C',
+    doi: '10.1037/pspi0000220',
+  },
+
+  // D
+  {
+    id: 'fisher-ury-patton-2011',
+    texte:
+      'Fisher, R., Ury, W., & Patton, B. (2011). Getting to yes: Negotiating agreement without giving in (3rd ed.). Penguin Books. Traduction française : Comment réussir une négociation, Seuil.',
+    type: 'ouvrage',
+    niveau: 'D',
+  },
+  {
+    id: 'voss-raz-2016',
+    texte:
+      'Voss, C., & Raz, T. (2016). Never split the difference: Negotiating as if your life depended on it. Harper Business. Traduction française : Ne coupez jamais la poire en deux.',
+    type: 'ouvrage',
+    niveau: 'D',
+  },
+];

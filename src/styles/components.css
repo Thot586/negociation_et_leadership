@@ -2652,3 +2652,46 @@ html[data-dir='prev']::view-transition-new(page) {
   .art--2 .art__large { display: none; }
   .art--2 .art__haut { display: block; }
 }
+.art__attente { aspect-ratio: 2 / 1; }
+
+/* Interrupteur Court / Complet */
+.vitesse {
+  display: inline-grid;
+  grid-template-columns: repeat(2, minmax(0, auto));
+  gap: 0.25rem;
+  padding: 0.25rem;
+  margin-block-end: 1rem;
+  max-inline-size: 100%;
+  border-radius: 1.25rem;
+  background: var(--surface-2);
+  box-shadow: var(--edge);
+}
+.vitesse__btn {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-block-size: 44px;
+  padding: 0.35rem 1.1rem;
+  border: 0;
+  border-radius: 1rem;
+  background: transparent;
+  color: var(--ink-2);
+  text-align: start;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease, transform 120ms ease;
+}
+.vitesse__aide { font-weight: 500; font-size: 0.85em; line-height: 1.25; color: var(--ink-3); }
+@media (max-width: 26em) {
+  .vitesse { display: grid; grid-template-columns: 1fr 1fr; }
+  .vitesse__btn { padding-inline: 0.75rem; }
+}
+.vitesse__btn[aria-pressed='true'] { background: var(--surface); color: var(--ink); box-shadow: var(--sh-1); }
+.vitesse__btn[aria-pressed='true'] .vitesse__aide { color: var(--ink-2); }
+@media (hover: hover) {
+  .vitesse__btn:hover { color: var(--ink); }
+}
+.vitesse__btn:active { transform: scale(0.96); }
+.vitesse__btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.geste__txt.lines .line { display: block; }
