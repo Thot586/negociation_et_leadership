@@ -44,7 +44,7 @@ avec leurs auteurs, jamais reprendre leurs noms, leurs textes, leurs schémas ni
    Donner la référence complète et le DOI, sinon une adresse stable.
 2. Paraphraser. Une citation mot pour mot de moins de 15 mots au maximum par source, rarement.
 3. Signaler l'incertitude, les limites, les critiques, les échecs de réplication.
-4. Écrire en français. **Aucun tiret cadratin (le caractère « — »), nulle part.**
+4. Écrire en français. **Aucun tiret cadratin (le caractère U+2014), nulle part.**
 5. Outils : recherche et lecture web, et les outils PubMed s'ils sont disponibles.
    **Ne pas utiliser les outils Consensus ni OpenAlex** (payants pour l'auteur).
 6. Ne modifier aucun autre fichier que le sien. Ne faire aucun commit git.
