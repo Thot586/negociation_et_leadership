@@ -10,6 +10,8 @@ import type { OpenMap } from './components/Accordion';
 import { GlossaireView } from './components/Glossaire';
 import { pageDown, pageUp } from './lib/paging';
 import { loadPosition, openSectionId, savePosition } from './lib/resume';
+import { isPresHash } from './presentation/deck';
+import { PresentationApp } from './presentation/PresentationApp';
 
 const VUES = 'vues';
 
@@ -24,7 +26,7 @@ function loadVisited(): Set<string> {
 const typing = (el: EventTarget | null) =>
   el instanceof HTMLElement && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT|IFRAME)$/.test(el.tagName));
 
-export function App() {
+function Lecture() {
   // Sous-parties ouvertes : gardées d'une vue à l'autre.
   const [open, setOpen] = useState<OpenMap>({});
   const [visited, setVisited] = useState<Set<string>>(loadVisited);
@@ -123,4 +125,19 @@ export function App() {
       </div>
     </>
   );
+}
+
+/** Deux modes, un seul contenu : la lecture, ou la présentation quand l'adresse commence par #/presenter. */
+export function App() {
+  const [hash, setHash] = useState(location.hash);
+  useEffect(() => {
+    const on = () => setHash(location.hash);
+    window.addEventListener('hashchange', on);
+    window.addEventListener('popstate', on);
+    return () => {
+      window.removeEventListener('hashchange', on);
+      window.removeEventListener('popstate', on);
+    };
+  }, []);
+  return isPresHash(hash) ? <PresentationApp hash={hash} /> : <Lecture />;
 }

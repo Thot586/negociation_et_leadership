@@ -1,32 +1,32 @@
 # Mode présentation
 
-Pas encore construit. Le bouton « Présenter » des fiches est inactif.
+Adresses (toutes sous `#/presenter`, la lecture garde ses ancres simples) :
 
-Décisions déjà prises, détaillées dans `recherche/08-technique-presentation.md` (sections 5 à 10 et « Proposition concrète ») :
+- `#/presenter` : écran de composition, les fiches rangées en modules à cocher.
+- `#/presenter/<fiche>/<diapo>[/<étape>][?seul]` : diaporama. `plan` remplace `<diapo>` pour le plan général inséré avant une fiche. `?seul` : cette fiche seule, sans la séance gardée.
+- `#/presenter/<fiche>` : la présentation de cette fiche seule (bouton « Présenter » d'une fiche en lecture).
+- `#/presenter/orateur` : vue orateur, dans une seconde fenêtre.
+- `#/presenter/imprimer` : une diapositive par page, A4 paysage.
 
-- **Mise en page fluide** (option B) : la diapositive est un conteneur `container-type: size`.
-  Texte, marges et médias en `cqw`, `cqh`, `cqmin` avec `clamp()`.
-  Aucune scène fixe de 1920 x 1080 mise à l'échelle.
-  Chaque diapositive doit tenir à tous les ratios, texte jamais sous 19 px réels.
-- **Mêmes données que la lecture** : `Fiche.diapos` dans `src/content/types.ts`.
-  Puces télégraphiques, phrases complètes dans `notes`.
-- **Touches propres au mode** : un module de touches par mode, liste d'exceptions partagée avec la lecture.
-  Les touches de lecture (`src/App.tsx`) ne servent qu'en lecture.
-- **Où l'on en est**, toujours visible : fiche en cours, progression, fiches vues, comme en lecture.
-- **Adresse stable** par diapositive : `#/p/<fiche>/<diapo>/<étape>`.
+`App.tsx` choisit entre la lecture et la présentation selon l'adresse. Les touches de lecture ne servent qu'en lecture.
 
-Arborescence prévue :
+## Choix techniques
+
+- Mise en page fluide : `.slide` est un conteneur `container-type: size`, texte et marges en `cqw`, `cqh`, `cqmin` avec `clamp()`. Texte jamais sous 19 px réels. Aucune scène fixe mise à l'échelle.
+- Mêmes données que la lecture : `Fiche.diapos`. Les puces se révèlent une à une selon `etapes` (`puces.slice(0, etape)`, tout visible à la dernière étape).
+- Gabarits : `titre`, `idee` (première puce en grand), `liste`, `compare` (puces en deux moitiés, `colonnes` pour les titres), `schema`, `video`, `cas`. Le plan général est un gabarit interne.
+- Média : `media.ref` désigne l'illustration de la fiche (`fiche.illustration.id`), la vidéo (`fiche.video.id`) ou un dessin de `src/art/` par son nom.
+- Modules de l'écran de composition : `deck.ts`, `MODULES`. Les parties « contextes », « cas d'école » et « progresser » se reconnaissent à l'identifiant de la fiche (phase `transversal`), faute de champ dédié dans `Fiche`.
+- Synchronisation des deux fenêtres : `BroadcastChannel`, états identiques non rejoués. Seuls des identifiants circulent. Ni minuteur ni durée.
+- Mémoire sur l'appareil (`localStorage`, avec `try/catch`) : séance cochée et dernière position.
+- Fiches d'essai `demo-*` : seulement en développement (`import.meta.env.DEV`), absentes de la version publiée.
+
+## Essais
 
 ```
-src/presentation/
-  Presentation.tsx        entrée, plein écran, veille, thème projecteur
-  Slide.tsx               conteneur fluide et gabarits de diapositive
-  Overview.tsx            vue d'ensemble en grille
-  Speaker.tsx             vue orateur : notes, suivante, minuteur
-  BlackScreen.tsx
-  usePresentationKeys.ts  touches et télécommande
-  useChannel.ts           BroadcastChannel entre les deux fenêtres
-  useWakeLock.ts, useFullscreen.ts, useIdleCursor.ts
+npx vite --port 5199 &
+python3 tools/qa/presentation.py --url http://localhost:5199/
+python3 tools/qa/tailles.py --url http://localhost:5199/ --vues "/presenter,/presenter/demo-gabarits/titre?seul" --tailles toutes
 ```
 
-Reste à décider : détails de la vue orateur, thème projecteur, version imprimée une diapositive par page.
+À vérifier à la main : télécommande réelle, deux écrans, veille, netteté sur projecteur.

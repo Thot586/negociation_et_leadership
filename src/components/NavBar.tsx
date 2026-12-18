@@ -287,6 +287,9 @@ export function NavBar({
           >
             <Icon name="book" />
           </a>
+          <a className="icon-btn" href="#/presenter" aria-label="Présenter" title="Présenter">
+            <Icon name="present" />
+          </a>
           <ThemeMenu />
           <span className="nav__arrows--top">
             <PageStepper view={route.view} go={go} />

@@ -75,7 +75,7 @@ export function useRouter(onEnter: (r: Route) => void) {
       e.preventDefault();
       go(href);
     };
-    const onPop = (e: PopStateEvent) => commit(parseHash(location.hash), 'pop', (e.state as { y?: number } | null)?.y);
+    const onPop = (e: PopStateEvent) => !location.hash.startsWith('#/') && commit(parseHash(location.hash), 'pop', (e.state as { y?: number } | null)?.y);
     document.addEventListener('click', onClick);
     window.addEventListener('popstate', onPop);
     return () => {
