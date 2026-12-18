@@ -23,7 +23,7 @@ export const sources: Source[] = [
     id: 'tannenbaum-2013',
     texte:
       'Tannenbaum, S. I., & Cerasoli, C. P. (2013). Do team and individual debriefs enhance performance? A meta-analysis. Human Factors, 55(1), 231–245. https://doi.org/10.1177/0018720812448394',
-    // Résumé lu par PubMed (PMID 23516804) : 46 échantillons, 2 136 personnes, environ 25 % (d = 0,67) ; effet proche en équipe et seul.
+    // Résumé lu par PubMed (PMID 23516804) : 46 échantillons, 2 136 personnes ; environ 25 % (d = 0,67), conclusion « 20 à 25 % » ; effet proche en équipe et seul, en simulation et en situation réelle, en médecine et ailleurs ; rôle possible de l'animation et de la structure. Débriefings de tâches, pas de négociations.
     type: 'meta-analyse',
     niveau: 'A',
     doi: '10.1177/0018720812448394',
@@ -41,7 +41,7 @@ export const sources: Source[] = [
     id: 'hueffmeier-2014',
     texte:
       'Hüffmeier, J., Freund, P. A., Zerres, A., Backhaus, K., & Hertel, G. (2014). Being tough or being nice? A meta-analysis on the impact of hard- and softline strategies in distributive negotiations. Journal of Management, 40(3), 866–892. https://doi.org/10.1177/0149206311423788',
-    // Résumé lu (université d'Amsterdam) : 34 études ; dur = plus de gain économique, doux = meilleur ressenti ; la douceur ne l'emporte pas quand la rupture coûte cher.
+    // Résumé lu (université d'Amsterdam) : 34 études de négociations distributives (titre) ; dur = plus de gain économique, doux = meilleur ressenti ; la douceur ne l'emporte pas quand la rupture coûte cher.
     type: 'meta-analyse',
     niveau: 'A',
     doi: '10.1177/0149206311423788',
@@ -50,7 +50,7 @@ export const sources: Source[] = [
     id: 'shaw-2003',
     texte:
       'Shaw, J. C., Wild, E., & Colquitt, J. A. (2003). To justify or excuse? A meta-analytic review of the effects of explanations. Journal of Applied Psychology, 88(3), 444–458. https://doi.org/10.1037/0021-9010.88.3.444',
-    // Résumé lu par PubMed (PMID 12814294) : 54 échantillons ; effets forts sur la justice perçue et les réactions ; plus forts après une issue défavorable, et pour une excuse que pour une justification.
+    // Résumé lu par PubMed (PMID 12814294) : 54 échantillons ; effets forts sur la justice perçue et sur coopération, représailles et retrait ; plus forts après une issue défavorable, et pour une excuse (cause extérieure) que pour une justification.
     type: 'meta-analyse',
     niveau: 'A',
     doi: '10.1037/0021-9010.88.3.444',
@@ -59,7 +59,7 @@ export const sources: Source[] = [
     id: 'petrowsky-2025',
     texte:
       'Petrowsky, H. M., Boecker, L., Escher, Y. A., Frech, M.-L., Friese, M., Galinsky, A. D., Gunia, B., Lee, A. J., Schaerer, M., Schweinsberg, M., Soliman, M., Swaab, R., Troll, E. S., Weber, M., & Loschelder, D. D. (2025). The power and peril of first offers in negotiations: A conceptual, meta-analytic, and experimental synthesis. Organizational Behavior and Human Decision Processes, 191, Article 104448. https://doi.org/10.1016/j.obhdp.2025.104448',
-    // Résumé lu (université de Leuphana) : 90 études, 374 effets, 16 334 personnes, méta-analyse préenregistrée.
+    // Résumé lu (université de Leuphana, vérifié le 18 décembre 2026) : 90 études, 374 effets, 16 334 personnes ; avantage du premier g = 0,42 ; offre ambitieuse g = 1,14 ; ruptures g = -0,42 ; valeur ressentie du destinataire g = -0,40 ; effets plus faibles quand les sujets sont nombreux.
     type: 'meta-analyse',
     niveau: 'A',
     doi: '10.1016/j.obhdp.2025.104448',
@@ -95,6 +95,7 @@ export const sources: Source[] = [
     id: 'bond-depaulo-2006',
     texte:
       'Bond, C. F., Jr., & DePaulo, B. M. (2006). Accuracy of deception judgments. Personality and Social Psychology Review, 10(3), 214–234. https://doi.org/10.1207/s15327957pspr1003_2',
+    // Lu (recherche/06) : 206 documents ; 54 % de bonnes réponses en moyenne, le hasard donne 50 %.
     type: 'meta-analyse',
     niveau: 'A',
     doi: '10.1207/s15327957pspr1003_2',
@@ -182,7 +183,7 @@ export const sources: Source[] = [
     id: 'rogers-2017',
     texte:
       'Rogers, T., Zeckhauser, R., Gino, F., Norton, M. I., & Schweitzer, M. E. (2017). Artful paltering: The risks and rewards of using truthful statements to mislead others. Journal of Personality and Social Psychology, 112(3), 456–473. https://doi.org/10.1037/pspi0000081',
-    // Résumé lu par PubMed (PMID 27936834) : 2 études pilotes et 6 expériences. Non rétracté d'après PubMed, vérifié le 18 décembre 2026.
+    // Résumé lu par PubMed (PMID 27936834) : 2 études pilotes et 6 expériences ; courant en négociation, souvent préféré au mensonge ; plus de gain, plus de ruptures, réputation abîmée ; jugé particulièrement malhonnête face à une question directe. Non rétracté d'après PubMed, vérifié le 18 décembre 2026.
     type: 'etude',
     niveau: 'B',
     doi: '10.1037/pspi0000081',
@@ -281,7 +282,7 @@ export const sources: Source[] = [
     id: 'hossiep-2020',
     texte:
       'Hossiep, R., Harnack, K., & Bürkner, P.-C. (2020). Goal setting in distributive and integrative negotiations: A meta-analysis [Prépublication]. PsyArXiv. https://paulbuerkner.com/publications/pdf/2020__Hossiep_et_al__PsyArXiv.pdf',
-    // Texte intégral lu : 32 études, 180 effets. Méta-analyse non relue par des pairs, d'où le niveau B.
+    // Texte intégral lu : 32 études, 180 effets ; but difficile : effet net sur le résultat individuel, aucun effet sur le résultat commun ; but précis : aucun effet (vérifié le 18 décembre 2026). Méta-analyse non relue par des pairs, d'où le niveau B.
     type: 'meta-analyse',
     niveau: 'B',
     url: 'https://paulbuerkner.com/publications/pdf/2020__Hossiep_et_al__PsyArXiv.pdf',
@@ -339,6 +340,7 @@ export const sources: Source[] = [
     id: 'brooks-schweitzer-2011',
     texte:
       'Brooks, A. W., & Schweitzer, M. E. (2011). Can Nervous Nelly negotiate? How anxiety causes negotiators to make low first offers, exit early, and earn less profit. Organizational Behavior and Human Decision Processes, 115(1), 43–54. https://doi.org/10.1016/j.obhdp.2011.01.008',
+    // Copie en accès libre lue (recherche/12, version de travail) : une enquête pilote et 4 expériences avec des étudiants, anxiété provoquée ; les anxieux attendent moins, font de plus basses premières offres, sortent plus tôt, gagnent moins.
     type: 'etude',
     niveau: 'B',
     doi: '10.1016/j.obhdp.2011.01.008',
@@ -387,7 +389,7 @@ export const sources: Source[] = [
     id: 'talevski-2020',
     texte:
       'Talevski, J., Wong Shee, A., Rasmussen, B., Kemp, G., & Beauchamp, A. (2020). Teach-back: A systematic review of implementation and impacts. PLOS ONE, 15(4), Article e0231350. https://doi.org/10.1371/journal.pone.0231350',
-    // Revue systématique de 20 études de qualité surtout moyenne, sans méta-analyse : B pour l'éducation du patient.
+    // Lu (recherche/10) : revue systématique de 20 études, sans méta-analyse ; 19 sur 20 rapportent un résultat principal positif ; qualité surtout moyenne. B pour l'éducation du patient.
     type: 'meta-analyse',
     niveau: 'B',
     doi: '10.1371/journal.pone.0231350',

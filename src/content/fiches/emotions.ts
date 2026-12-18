@@ -269,14 +269,14 @@ export const ficheEmotions: Fiche = {
     },
     {
       id: 'ecarte',
-      titre: 'Ce que ce guide écarte',
+      titre: 'Deux idées écartées',
       resume: 'Jouer la colère, et deviner l’émotion de l’autre sur son corps.',
       lines: [
         '**Jouer la colère**',
         'En simulation, une colère jouée obtient parfois plus.',
         'La confiance baisse.',
         'L’effet s’inverse dans certaines cultures.',
-        'Ce guide ne le conseille pas : c’est une manipulation.',
+        'Feindre la colère est une manipulation : elle est écartée.',
         '**Lire l’émotion sur le corps**',
         'Un geste n’a pas de sens fixe.',
         'Des bras croisés peuvent dire le froid, la fatigue ou le confort.',

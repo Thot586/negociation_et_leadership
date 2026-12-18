@@ -154,7 +154,7 @@ const diapos: Diapo[] = [
   {
     id: 'ecarte',
     gabarit: 'liste',
-    titre: 'Ce que ce guide n’utilise pas',
+    titre: 'Des idées écartées',
     puces: ['Théorie polyvagale : experts en désaccord.', '« Cerveau reptilien » : image dépassée.', 'Juger quelqu’un « hors fenêtre ».'],
     etapes: 3,
     notes:
@@ -330,7 +330,7 @@ export const ficheStress: Fiche = {
     },
     {
       id: 'ecarte',
-      titre: 'Ce que ce guide n’utilise pas',
+      titre: 'Des idées écartées',
       resume: 'Une théorie débattue, une image dépassée, et l’étiquetage des personnes.',
       lines: [
         '**La théorie polyvagale**',

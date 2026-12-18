@@ -239,18 +239,20 @@ export const vraiFauxNegocier: VraiFaux = {
       explication: [
         'Dans une expérience de 262 personnes, la confiance trompée ne revient jamais complètement.',
         'Même avec une promesse, des excuses et des actes fiables.',
+        'C’est une seule expérience, en laboratoire.',
       ],
       fiche: 'honnetete-et-confiance',
       sources: ['schweitzer-2006'],
     },
     {
       id: 'debriefing',
-      affirmation: 'Quelques minutes de débriefing améliorent la performance.',
+      affirmation: 'Un débriefing améliore la performance.',
       vrai: true,
       court: 'Vrai. Environ 20 à 25 % en moyenne.',
       explication: [
         'Une méta-analyse de 46 échantillons le montre.',
         'L’effet est proche en équipe et seul, en médecine et ailleurs.',
+        'Ces études portent sur des tâches de travail. En négociation, c’est une extension.',
       ],
       fiche: 'debriefer-et-reparer',
       sources: ['tannenbaum-2013'],

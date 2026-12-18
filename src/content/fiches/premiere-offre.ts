@@ -39,8 +39,8 @@ const gestes: Geste[] = [
   {
     id: 'pas-extreme',
     texte:
-      'Éviter l’offre extrême. Une offre trop ambitieuse augmente les ruptures. L’autre se sent moins bien traité. En famille ou avec un patient, encore moins.',
-    court: 'Pas d’offre extrême : ruptures et rancœur.',
+      'Éviter l’offre extrême. Une offre trop ambitieuse augmente les ruptures, et l’autre se sent moins bien traité.',
+    court: 'Pas d’offre extrême : plus de ruptures.',
     preuve: 'A',
     sources: ['petrowsky-2025'],
   },
@@ -259,7 +259,7 @@ export const fichePremiereOffre: Fiche = {
       debrief: [
         'Répondre par un chiffre a gardé le devis comme repère.',
         'La question sur le contenu a ouvert d’autres sujets.',
-        'Le but et l’autre devis ont servi de contre-repères.',
+        'Le but et l’autre devis ont servi de repères à Ana.',
       ],
     },
     {
@@ -267,30 +267,30 @@ export const fichePremiereOffre: Fiche = {
       contexte: 'startup',
       titre: 'Le prix d’une formation',
       situation: [
-        'Noa crée une entreprise de formation.',
+        'Élie crée une entreprise de formation.',
         'Une clinique veut une formation pour ses équipes.',
-        'Noa connaît bien les prix du marché : de 1 500 à 2 500 euros la journée.',
+        'Élie connaît bien les prix du marché : de 1 500 à 2 500 euros la journée.',
       ],
       maladroit: {
         lines: [
-          'Noa : « Quel est votre budget ? »',
+          'Élie : « Quel est votre budget ? »',
           'La clinique : « 1 000 euros la journée. »',
-          'Noa négocie autour de ce chiffre, et accepte 1 200.',
+          'Élie négocie autour de ce chiffre, et accepte 1 200.',
         ],
         suite: ['La formation ne couvre pas ses frais.', 'Ce prix sert ensuite de référence pour la clinique.'],
       },
       reussi: {
         lines: [
-          'Noa ouvre : « Pour deux jours, avec un suivi à un mois : 4 400 euros. »',
+          'Élie ouvre : « Pour deux jours, avec un suivi à un mois : 4 400 euros. »',
           '« C’est le prix d’une formation avec suivi, dans la région. »',
           'La clinique : « C’est au-dessus de notre budget. »',
-          'Noa : « Sans le suivi à un mois, 3 800 euros. »',
+          'Élie : « Sans le suivi à un mois, 3 800 euros. »',
         ],
         suite: ['Accord à 4 000 euros, avec un suivi à distance.', 'Le prix couvre les frais.'],
       },
       debrief: [
         'Demander le budget a laissé l’autre poser le repère.',
-        'Noa connaissait le terrain : ouvrir avec une raison a fixé un repère juste.',
+        'Élie connaissait le terrain : ouvrir avec une raison a fixé un repère juste.',
         'L’offre était ambitieuse, pas extrême : la discussion a continué.',
       ],
     },
@@ -329,7 +329,7 @@ export const fichePremiereOffre: Fiche = {
       {
         situation: 'Quand vous connaissez le terrain',
         faire: ['Ouvrir, avec une offre ambitieuse et sa raison.'],
-        eviter: ['Demander le budget de l’autre et négocier autour.', 'Une offre extrême, qui fâche.'],
+        eviter: ['Demander le budget de l’autre et négocier autour.', 'Une offre extrême.'],
       },
       {
         situation: 'Face au chiffre de l’autre',

@@ -222,7 +222,7 @@ export const ficheSansAccord: Fiche = {
         'Ici, le pouvoir veut dire : avoir moins besoin de cet accord que l’autre.',
         'Cinq expériences le montrent : en position de force, les personnes ouvrent plus volontiers.',
         'Elles font plus souvent la première offre, et cela leur donne un avantage.',
-        'Ce guide écarte deux usages du pouvoir.',
+        'Deux usages du pouvoir sont écartés.',
         'Bluffer sur un plan qui n’existe pas : c’est un mensonge, et il se découvre.',
         'Brandir son plan comme une menace, pour faire céder.',
         'En famille ou avec un patient, la solution de rechange n’est pas de partir.',

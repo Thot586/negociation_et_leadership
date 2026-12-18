@@ -363,7 +363,7 @@ export const ficheEmpathieAffirmation: Fiche = {
       debrief: [
         'Comprendre l’envie de Lou ne voulait pas dire céder.',
         'Alix a dit sa limite dans la même réponse.',
-        'Lou a trouvé lui-même le moyen de lever le blocage.',
+        'Lou a trouvé le moyen de lever le blocage, sans aide.',
       ],
     },
   ],

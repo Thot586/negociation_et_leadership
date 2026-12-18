@@ -180,7 +180,7 @@ export const ficheSecuritePsychologique: Fiche = {
         'Ce sont des corrélations : la cause n’est pas démontrée.',
         'Le lien avec la performance est fort quand les personnes la jugent elles-mêmes.',
         'Il est faible quand la performance est mesurée objectivement.',
-        'Une étude de Google, très citée, n’a pas été publiée dans une revue scientifique. Ce guide ne la cite pas.',
+        'Une étude de Google, très citée, n’a pas été publiée dans une revue scientifique. Elle n’est donc pas citée ici.',
       ],
       sources: ['frazier-2017'],
     },
@@ -259,7 +259,7 @@ export const ficheSecuritePsychologique: Fiche = {
       contexte: 'startup',
       titre: 'La réunion du lundi',
       situation: [
-        'Sam dirige une jeune entreprise de huit personnes.',
+        'Sam dirige maintenant une jeune entreprise de huit personnes.',
         'Chaque lundi, Sam présente les priorités de la semaine.',
         'Léo, développeur arrivé il y a un mois, ne parle jamais.',
       ],

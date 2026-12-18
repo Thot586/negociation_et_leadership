@@ -33,23 +33,23 @@ const gestes: Geste[] = [
   {
     id: 'je-ne-peux-pas-dire',
     texte:
-      'Si vous ne pouvez pas répondre, le dire : « Je ne peux pas vous le dire. » Une réponse vraie qui trompe, face à une question directe, est jugée aussi grave qu’un mensonge.',
-    court: '« Je ne peux pas le dire », plutôt qu’une ruse.',
+      'Si vous ne pouvez pas répondre, le dire : « Je ne peux pas vous le dire. » Une réponse vraie qui trompe, face à une question directe, est jugée particulièrement malhonnête.',
+    court: '« Je ne peux pas le dire. » Aucune ruse.',
     preuve: 'B',
     sources: ['rogers-2017'],
   },
   {
     id: 'verifier',
     texte:
-      'Vérifier les faits, sans deviner. Personne ne lit le mensonge sur un visage : 54 bonnes réponses sur 100. Poser des questions précises, et recouper.',
+      'Vérifier les faits, sans deviner. Personne ne lit le mensonge sur un visage : 54 bonnes réponses sur 100.',
     court: 'Vérifier les faits, ne pas lire le visage.',
     preuve: 'A',
-    sources: ['bond-depaulo-2006', 'schweitzer-croson-1999'],
+    sources: ['bond-depaulo-2006'],
   },
   {
     id: 'question-probleme',
     texte:
-      'Pour obtenir une information gênante, poser une question qui suppose un problème. « Quels problèmes avez-vous eus avec ce matériel ? » Une question comme « Tout va bien ? » obtient moins.',
+      'Pour obtenir une information gênante, poser une question qui suppose un problème. « Quels problèmes avez-vous eus avec ce matériel ? » Une question comme « Tout va bien ? » obtient moins. Si le problème est rare, celui qui pose la question paraît moins aimable.',
     court: '« Quels problèmes avez-vous eus ? »',
     preuve: 'B',
     sources: ['minson-2018'],
@@ -58,7 +58,7 @@ const gestes: Geste[] = [
   {
     id: 'test-non',
     texte:
-      'Avant d’utiliser une tactique, se demander : « Accepterais-je qu’elle soit utilisée contre moi ? » et « Suis-je prêt à ce que l’autre dise non ? » Si la réponse est non, c’est une manipulation.',
+      'Avant d’utiliser une tactique, deux questions. « L’accepterais-je contre moi ? » « L’autre reste-t-il libre de refuser ? » Une seule réponse négative : c’est une manipulation.',
     court: 'Le test : l’accepterais-je contre moi ?',
     preuve: 'D',
     sources: ['fisher-ury-patton-2011'],
@@ -78,7 +78,7 @@ const diapos: Diapo[] = [
     titre: 'Honnêteté, confiance et filtre éthique',
     puces: ['Négocier, à chaque étape.'],
     notes:
-      'Ce guide refuse la manipulation. Ce n’est pas seulement une question de morale : un mensonge coûte cher, et longtemps.',
+      'La manipulation est écartée, à chaque étape. Ce n’est pas seulement une question de morale : un mensonge coûte cher, et longtemps.',
   },
   {
     id: 'idee',
@@ -192,7 +192,7 @@ export const ficheHonnetete: Fiche = {
         'Beaucoup de négociateurs préfèrent cela à un mensonge direct.',
         'Celui qui le fait pense : « J’ai dit vrai. » L’autre pense : « J’ai été trompé. »',
         'Cela rapporte un peu plus, mais augmente les ruptures et abîme la réputation.',
-        'Face à une question directe, c’est jugé particulièrement grave.',
+        'Face à une question directe, c’est jugé particulièrement malhonnête.',
         'Si vous ne pouvez pas répondre, dites-le : « Je ne peux pas vous le dire. »',
       ],
       sources: ['rogers-2017'],
@@ -200,18 +200,18 @@ export const ficheHonnetete: Fiche = {
     {
       id: 'verifier',
       titre: 'Vérifier, sans deviner',
-      resume: 'Le corps ne trahit pas le mensonge. Les faits, si.',
+      resume: 'Le visage ne dit pas le mensonge. Les faits aident.',
       lines: [
         'En regardant quelqu’un parler, une personne repère le vrai du faux 54 fois sur 100.',
         'Le hasard donne 50. Ce résultat vient d’une méta-analyse de 206 travaux.',
-        'Ni les gestes, ni le regard, ni les mains ne trahissent un mensonge de façon fiable.',
+        'Regarder le visage ou le corps ne suffit donc pas pour savoir.',
         '**Ce qui aide**',
         'Des questions précises, sur des faits qui se vérifient.',
         'Deux études montrent que les questions directes réduisent les silences trompeurs.',
         'Elles peuvent aussi pousser certains à mentir franchement : recouper reste utile.',
         'Une question qui suppose un problème obtient plus d’aveux gênants.',
         '« Quels problèmes avez-vous eus avec ce matériel ? »',
-        'Avec un patient, traiter quelqu’un de menteur abîme l’alliance. Vérifier avec lui la préserve.',
+        'Si le problème est rare, celui qui pose la question paraît moins aimable.',
       ],
       sources: ['bond-depaulo-2006', 'schweitzer-croson-1999', 'minson-2018'],
     },
@@ -220,10 +220,10 @@ export const ficheHonnetete: Fiche = {
       titre: 'Le filtre éthique, à chaque étape',
       resume: 'Deux questions avant toute tactique.',
       lines: [
-        'Ce guide refuse la manipulation, même efficace.',
+        'La manipulation est écartée, même efficace.',
         'Avant une tactique, deux questions.',
         '« Accepterais-je qu’elle soit utilisée contre moi ? »',
-        '« Suis-je prêt à ce que l’autre dise non ? »',
+        '« L’autre reste-t-il libre de refuser ? »',
         'Si une tactique ne marche que si l’autre ne la voit pas, c’est une manipulation.',
         'Sont écartées : la fausse urgence, le bluff sur un plan inexistant, la colère jouée.',
         'Et la série de petits « oui » pour piéger l’autre vers un grand « oui ».',
@@ -278,17 +278,17 @@ export const ficheHonnetete: Fiche = {
       },
       reussi: {
         lines: [
-          'Le psychiatre : « Beaucoup de personnes oublient ou arrêtent parfois leur traitement. »',
-          '« Quelles difficultés avez-vous eues avec ce traitement, ce mois-ci ? »',
+          'Le psychiatre : « La prise de sang montre peu de médicament. »',
+          '« Qu’est-ce qui rend le traitement difficile à prendre, en ce moment ? »',
           'Le patient : « Il me fait dormir le matin. Alors je le saute quand je travaille. »',
-          'Ils déplacent la prise au soir.',
+          'Le patient propose de le prendre le soir. Le psychiatre est d’accord.',
         ],
         suite: ['Le patient reprend son traitement.', 'Il revient au rendez-vous suivant.'],
       },
       debrief: [
         'Accuser a fermé la discussion.',
-        'Une question qui suppose une difficulté a permis de la dire.',
-        'Le fait vérifiable, la prise de sang, a guidé sans accuser.',
+        'Le fait, la prise de sang, a été dit sans jugement.',
+        'La question portait sur la difficulté : le patient a pu la dire, et choisir.',
       ],
     },
     {
@@ -310,7 +310,7 @@ export const ficheHonnetete: Fiche = {
       reussi: {
         lines: [
           'Kim : « Je ne peux pas parler des autres dépôts du laboratoire. »',
-          '« Ce que je peux vous dire : votre projet commun est notre priorité, et l’équipe est dédiée. »',
+          '« Ce que je peux dire : l’équipe tiendra ses engagements sur ce projet. »',
         ],
         suite: ['Le partenaire accepte cette limite.', 'La collaboration continue après les résultats.'],
       },

@@ -608,7 +608,7 @@ def debrief_large():
     lignes(t, 790, 370, ["Seul ou en équipe,", "en médecine et ailleurs."], 18, 600)
     bande(t, 30, 490, 1070, 600, "gris")
     texte(t, 50, 528, "La troisième question garde la leçon pour la prochaine fois.", 21, 700)
-    texte(t, 50, 576, "Tannenbaum et Cerasoli, 2013 : méta-analyse de 46 échantillons, 2 136 personnes. Preuve A.", 17, 500)
+    texte(t, 50, 576, "Tannenbaum et Cerasoli, 2013 : 46 échantillons, 2 136 personnes. Tâches de travail, hors négociation.", 17, 500)
     return t
 
 
@@ -633,13 +633,13 @@ def debrief_haute():
     lignes(t, 44, 688, ["Seul ou en équipe, en médecine", "et ailleurs."], 21, 600)
     bande(t, 24, 760, 576, 1006, "gris")
     lignes(t, 44, 800, ["La troisième question garde", "la leçon pour la prochaine fois."], 22, 700)
-    lignes(t, 44, 930, ["Tannenbaum et Cerasoli, 2013.", "46 échantillons. Preuve A."], 20, 500)
+    lignes(t, 44, 930, ["Tannenbaum et Cerasoli, 2013.", "46 échantillons, hors négociation."], 20, 500)
     return t
 
 
 DESC_DEBRIEF = ("Une fiche de débriefing en trois questions, à remplir juste après une négociation importante : qu'est-ce qui a "
                 "marché ? Qu'est-ce que je change la prochaine fois ? Quelle règle je garde ? En moyenne, un débriefing améliore "
-                "la performance d'environ 20 à 25 %, seul ou en équipe, d'après une méta-analyse de 46 échantillons.")
+                "la performance d'environ 20 à 25 %, seul ou en équipe, d'après une méta-analyse de 46 échantillons de tâches de travail.")
 
 
 # ------------------------------------------------------------------ fiche 15 : deux réunions, la même erreur

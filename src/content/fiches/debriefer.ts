@@ -14,9 +14,9 @@ const gestes: Geste[] = [
   {
     id: 'debrief',
     texte:
-      'Après une négociation importante, prendre quelques minutes pour débriefer. Qu’est-ce qui a marché ? Qu’est-ce que je change la prochaine fois ? En moyenne, un débriefing améliore la performance d’environ 20 à 25 %.',
+      'Après une négociation importante, prendre quelques minutes pour débriefer. Qu’est-ce qui a marché ? Qu’est-ce que je change la prochaine fois ? Pour des tâches de travail, un débriefing améliore la performance d’environ 20 à 25 % en moyenne. En négociation, c’est une extension.',
     court: 'Débriefer : ce qui a marché, ce que je change.',
-    preuve: 'A',
+    preuve: 'C',
     sources: ['tannenbaum-2013'],
   },
   {
@@ -30,7 +30,7 @@ const gestes: Geste[] = [
   {
     id: 'reparer',
     texte:
-      'Si la relation est abîmée, revenir vers l’autre. Reconnaître le tort précis, sans « mais ». Une excuse va de pair avec le pardon.',
+      'Si la relation est abîmée, revenir vers l’autre et reconnaître le tort précis. Après une excuse, le pardon vient plus souvent.',
     court: 'Revenir, reconnaître le tort précis.',
     preuve: 'A',
     sources: ['fehr-2010'],
@@ -48,16 +48,16 @@ const gestes: Geste[] = [
     texte:
       'En équipe, un débriefing guidé : une personne anime, quelques questions, un objectif pour la suite. L’animation et la structure semblent renforcer l’effet.',
     court: 'En équipe : un animateur, des questions, un objectif.',
-    preuve: 'A',
+    preuve: 'B',
     sources: ['tannenbaum-2013'],
     vitesse: 'complet',
   },
   {
     id: 'comparer',
     texte:
-      'Comparer deux négociations vécues, pour en tirer une règle commune. Comparer deux cas aide plus que les étudier un par un.',
+      'Comparer deux négociations vécues, pour en tirer une règle commune. Avec des cas écrits, comparer deux cas aide plus que les étudier un par un.',
     court: 'Comparer deux cas, en tirer une règle.',
-    preuve: 'B',
+    preuve: 'C',
     sources: ['loewenstein-1999'],
     vitesse: 'complet',
   },
@@ -81,10 +81,10 @@ const diapos: Diapo[] = [
     id: 'idee',
     gabarit: 'idee',
     titre: 'Apprendre de chaque négociation',
-    puces: ['Un débriefing : environ 20 à 25 % de mieux.', 'Une relation abîmée se répare tôt.'],
+    puces: ['Débriefer une tâche : environ 20 à 25 % de mieux.', 'Une relation abîmée se répare tôt.'],
     etapes: 2,
     notes:
-      'Une méta-analyse réunit 46 échantillons, plus de 2 000 personnes. En moyenne, un débriefing améliore la performance d’environ 20 à 25 %. L’effet est proche en équipe et seul, en simulation et en situation réelle, en médecine et ailleurs.',
+      'Une méta-analyse réunit 46 échantillons, plus de 2 000 personnes. En moyenne, un débriefing améliore la performance d’environ 20 à 25 %. L’effet est proche en équipe et seul, en simulation et en situation réelle, en médecine et ailleurs. Ces études portent sur des tâches de travail : pour la négociation, c’est une extension.',
   },
   {
     id: 'gestes',
@@ -157,7 +157,7 @@ export const ficheDebriefer: Fiche = {
   illustration: {
     id: 'debriefing',
     src: 'art/debriefing.svg',
-    alt: 'Une fiche de débriefing en trois questions. Un : qu’est-ce qui a marché ? Deux : qu’est-ce que je change la prochaine fois ? Trois : quelle règle je garde ? En moyenne, un débriefing améliore la performance d’environ 20 à 25 %, d’après une méta-analyse de 46 échantillons.',
+    alt: 'Une fiche de débriefing en trois questions. Un : qu’est-ce qui a marché ? Deux : qu’est-ce que je change la prochaine fois ? Trois : quelle règle je garde ? En moyenne, un débriefing améliore la performance d’environ 20 à 25 %, d’après une méta-analyse de 46 échantillons de tâches de travail.',
     legende: 'Tannenbaum et Cerasoli, 2013 : 46 échantillons, 2 136 personnes.',
     conclusion: 'Trois questions, quelques minutes, après chaque négociation importante.',
   },
@@ -176,6 +176,7 @@ export const ficheDebriefer: Fiche = {
         'Une [[meta-analyse]] réunit 46 échantillons et plus de 2 000 personnes.',
         'En moyenne, un débriefing améliore la performance d’environ 20 à 25 %.',
         'L’effet est proche en équipe et seul, en simulation et en vrai, en médecine et ailleurs.',
+        'Ces études portent sur des tâches de travail. Les négociations n’y figurent pas.',
         'Un débriefing animé et structuré semble plus efficace.',
       ],
       sources: ['tannenbaum-2013'],
@@ -188,8 +189,8 @@ export const ficheDebriefer: Fiche = {
         'Comparé à votre but, un bon accord peut décevoir.',
         'Comparez-le d’abord à votre seuil : il est peut-être bien au-dessus.',
         'Trois expériences montrent que relire son seuil après l’accord rend la satisfaction.',
-        'Regardez aussi le ressenti : le vôtre, et celui de l’autre.',
-        'Un an plus tard, le ressenti prédit la satisfaction mieux que les chiffres.',
+        'Regardez aussi votre propre ressenti sur l’accord.',
+        'Dans une étude sur des embauches, il prédit la satisfaction un an plus tard. Les chiffres obtenus, non.',
       ],
       sources: ['galinsky-mussweiler-medvec-2002', 'curhan-2009'],
     },
@@ -210,6 +211,7 @@ export const ficheDebriefer: Fiche = {
         'Revenir tôt. Nommer le tort précis : « J’ai haussé le ton. »',
         'Sans « mais » : l’explication viendra plus tard, si l’autre la demande.',
         'Dire ce qui change, puis le faire.',
+        'Ces gestes pratiques n’ont pas été mesurés un par un.',
       ],
       sources: ['fehr-2010', 'schweitzer-2006'],
     },
@@ -248,7 +250,7 @@ export const ficheDebriefer: Fiche = {
           '« Qu’est-ce qui a marché ? » L’accord sur les remplacements.',
           '« Qu’est-ce qui change, la prochaine fois ? » Envoyer les chiffres avant la réunion.',
           'Une infirmière : « Je me suis sentie accusée quand j’ai parlé des absences. »',
-          'La cadre : « Je comprends. Ce n’était pas mon intention. La prochaine fois, je présente les chiffres d’abord. »',
+          'La cadre : « Vous vous êtes sentie accusée par ma faute. Je le regrette. La prochaine fois, je présente les chiffres d’abord. »',
         ],
         suite: ['La réunion suivante commence par les chiffres, envoyés la veille.', 'Elle dure moitié moins.'],
       },
@@ -299,7 +301,7 @@ export const ficheDebriefer: Fiche = {
           'Ce qui a marché : la présentation du projet.',
           'Ce que je change : demander d’abord ce qui compte pour l’entreprise.',
           'Kim compare avec un partenariat réussi l’an dernier.',
-          'La règle commune : les deux fois, la réussite est venue après une question sur leurs priorités.',
+          'La règle tirée : le partenariat réussi avait commencé par une question sur leurs priorités. Celui-ci, non.',
         ],
         suite: ['La négociation suivante commence par cette question.', 'L’entreprise accepte.'],
       },
