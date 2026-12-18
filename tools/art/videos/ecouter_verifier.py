@@ -532,15 +532,15 @@ class MainV(Main):
         for c, r in boucles:
             self.ligne([c + V(-r * 0.6, r * 0.8), c + V(r * 0.55, r * 0.85), c + V(r * 0.98, 0.0), c + V(r * 0.6, -r * 0.8)], k=0.8)
         # pouce court et large, couché sous l'index, ongle de profil (mains.Main.pouce)
-        self.pouce([V(0.2, 0.05), V(0.38, 0.0), V(0.53, -0.02)], 0.16, 0.13, vue="profil", dorsal=1)
+        self.pouce(V(0.16, 0.06), V(0.6, -0.03), 0.44, vue="profil", dorsal=1)
 
     def pouce_dessus(self):
         """Pouce posé sur la face avant de la planche, depuis le bord tenu : vu de dessus, court et large."""
-        self.pouce([V(0.32, 0.15), V(0.47, 0.16), V(0.6, 0.12)], 0.17, 0.14, vue="dessus", dorsal=1)
+        self.pouce(V(0.28, 0.15), V(0.7, 0.1), 0.42, vue="dessus", dorsal=1)
 
     def pouce_devant(self):
         """Pouce devant l'index, vu de côté : court et large, ongle de profil."""
-        self.pouce([V(0.16, 0.21), V(0.38, 0.26), V(0.58, 0.2)], 0.16, 0.13, vue="profil", dorsal=1)
+        self.pouce(V(0.12, 0.2), V(0.62, 0.2), 0.46, vue="profil", dorsal=1)
 
 
 # ====================================================================== personnages

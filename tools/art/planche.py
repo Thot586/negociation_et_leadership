@@ -110,7 +110,7 @@ for i, (nom, kw) in enumerate(exprs):
 
 # ---------------------------------------------------------------- D. mains
 y = 1020
-titre_section(y, "4. Les mains", "Paume, quatre doigts et pouce construits, plis et ongles. Plus simples à la taille des personnages, jamais en moufle.")
+titre_section(y, "4. Les mains", "Mains modélisées en 3D d'après une vraie anatomie, ombres comprises, à la couleur du personnage.")
 import math
 from mains import Main, avant_bras, cadre, poignee
 WT = 3.0
@@ -155,8 +155,10 @@ px0, px1 = 62 + 5 * 206, 1538
 cadre_p = (px0, vy0, px1, vy1)
 pcx, pcy = (px0 + px1) / 2, (vy0 + vy1) / 2 + 6
 HP = 205
-avant_bras(t, [(px0 - 40, pcy + 50), (pcx - 0.4 * HP, pcy + 0.02 * HP)], 0.3 * HP, 0.28 * HP, "ciel", WT, cadre_p)
-avant_bras(t, [(px1 + 40, pcy + 50), (pcx + 0.42 * HP, pcy + 0.03 * HP)], 0.3 * HP, 0.28 * HP, "lavande", WT, cadre_p)
+from mains import poignee_poignets, V
+pg = poignee_poignets(pcx, pcy, HP)
+avant_bras(t, [(px0 - 40, pg["A"][1] + 40), tuple(pg["A"] + V(0.04 * HP, 0))], 0.3 * HP, 0.28 * HP, "ciel", WT, cadre_p)
+avant_bras(t, [(px1 + 40, pg["B"][1] + 40), tuple(pg["B"] - V(0.04 * HP, 0))], 0.3 * HP, 0.28 * HP, "lavande", WT, cadre_p)
 poignee(t, pcx, pcy, HP, gauche="ciel", droite="lavande", w=WT, avant_bras=False)
 cadre(t, *cadre_p)
 legende(pcx, y + 274, "Poignée de main : l'accord")

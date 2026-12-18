@@ -126,6 +126,45 @@ def chemin(pts, tolerance=0.18):
     return "".join(out) + "z"
 
 
+# ---------------------------------------------------------------- objets en 3D
+
+def _image3d(data, cls, fill, classes, surech=2.2):
+    """SVG d'un objet rendu en 3D. Pour le site (classes) : aplat de la teinte du thème, puis l'ombrage
+    en gris posé en mode « produit » (la teinte suit le thème clair ou sombre). Pour un rendu fixe :
+    image déjà teintée."""
+    import base64
+
+    import cv2
+    A, t, om = data["A"], data["t"], data["ombrage"]
+    h, w = om.shape[:2]
+    # taille utile à l'écran : on réduit l'image à la résolution affichée (fois surech)
+    ech = math.sqrt(abs(np.linalg.det(A)))
+    k = min(1.0, ech * surech)
+    nw, nh = max(2, int(round(w * k))), max(2, int(round(h * k)))
+    im = cv2.resize(om, (nw, nh), interpolation=cv2.INTER_AREA) if k < 1 else om
+    A2 = A * (w / nw)
+    gris = 1 - (1 - im[:, :, 0].astype(float) / 255) * data.get("force", 1.0)
+    alpha = im[:, :, 3]
+    if classes:
+        g8 = (gris * 255).astype(np.uint8)
+        rgba = np.dstack([g8] * 3 + [alpha])
+        fmt = ".webp"
+        enc = cv2.imencode(fmt, rgba[:, :, [2, 1, 0, 3]], [cv2.IMWRITE_WEBP_QUALITY, 82])[1]
+        mime = "image/webp"
+    else:
+        c = np.array([int(fill[1:3], 16), int(fill[3:5], 16), int(fill[5:7], 16)], float)
+        rgb = np.clip(c[None, None, :] * gris[:, :, None], 0, 255).astype(np.uint8)
+        enc = cv2.imencode(".png", np.dstack([rgb[:, :, ::-1], alpha]))[1]
+        mime = "image/png"
+    b64 = base64.b64encode(enc.tobytes()).decode()
+    m = f"matrix({A2[0, 0]:.4f} {A2[1, 0]:.4f} {A2[0, 1]:.4f} {A2[1, 1]:.4f} {t[0]:.2f} {t[1]:.2f})"
+    d = chemin(data["anneau"])
+    fond = f'<path d="{d}" class="{cls}"/>' if classes else f'<path d="{d}" fill="{fill}"/>'
+    style = ' class="ombrage3d"' if classes else ""
+    return (f'<g>{fond}<image width="{nw}" height="{nh}" transform="{m}"{style} '
+            f'href="data:{mime};base64,{b64}"/></g>')
+
+
 # ---------------------------------------------------------------- toile
 
 @dataclass
@@ -211,6 +250,18 @@ class Toile:
         pts2 = dense + np.array([dx, dy])
         self.couches.append(("aplat", pts2, PASTEL.get(couleur, couleur)))
         return pts2, PASTEL.get(couleur, couleur)
+
+    def image3d(self, ombrage, A, t, anneau, couleur, H=None, trait=None):
+        """Objet rendu en 3D (main) : carte d'ombrage grise avec transparence (tableau h x l x 4),
+        posée par l'application affine page = A @ pixel + t, sur un aplat de sa couleur (anneau en page)."""
+        # petite taille : ombres adoucies pour garder la teinte lisible
+        douceur = 1.0 if H is None else float(np.clip((H - 40) / 140, 0, 1))
+        self.couches.append(("image3d", dict(ombrage=ombrage, A=np.asarray(A, float), t=np.asarray(t, float),
+                                             anneau=np.asarray(anneau, float), force=0.45 + 0.55 * douceur),
+                             PASTEL.get(couleur, couleur)))
+        if trait:
+            # fin contour tiré de la silhouette 3D, pour qu'une petite main se détache du corps
+            self.contour(anneau, w=trait, lisse=False, tremble=0.0)
 
     def piece(self, pts, couleur=None, w=None, lisse=True, masque=True, encre=True, fond=None):
         """Une pièce pleine : masque ce qui est derrière, aplat décalé, contour."""
@@ -311,6 +362,9 @@ class Toile:
         for kind, data, col in self.couches:
             cls, fill = couleur(col)
             attr = f'class="{cls}"' if classes else f'fill="{fill}"'
+            if kind == "image3d":
+                out.append(_image3d(data, cls, fill, classes))
+                continue
             if kind == "texte":
                 x, y, s, taille, poids, ancre, police = data
                 out.append(f'<text x="{x:.1f}" y="{y:.1f}" font-family="{police}" font-size="{taille}" '
