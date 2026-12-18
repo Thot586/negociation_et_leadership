@@ -1257,6 +1257,28 @@ export const sources: Source[] = [
     niveau: 'D',
   },
   {
+    id: 'combalbert-furtos-mery-2020',
+    texte: 'Combalbert, L., Furtos, S., & Mery, M. (2020). Non merci, docteur. Dunod.',
+    // Lu le 18 décembre 2026 dans l'édition numérique Dunod 2020 (ISBN 9782100812615), fournie par l'auteur du guide.
+    // Passages vérifiés : ch. 2, le consentement libre et éclairé (article L. 1111-4 cité), les croyances du patient prises au sérieux
+    // même hors du cadre du médecin, contre-argumenter nourrit le « ping-pong » du refus ; ch. 4, ne pas contre-argumenter, nommer
+    // le but commun avec le patient. Non repris : notions issues de l'hypnose (« transe négative »), programme de formation de marque.
+    // Ouvrage de praticiens : niveau D.
+    type: 'ouvrage',
+    niveau: 'D',
+  },
+  {
+    id: 'cnom-consentement',
+    texte:
+      'Conseil national de l’Ordre des médecins. (2019, 6 mai). Recueillir le consentement de mon patient. https://www.conseil-national.medecin.fr/medecin/exercice/recueillir-consentement-patient',
+    // Lu le 18 décembre 2026 : le patient peut refuser des soins, même en mettant sa vie en danger, ou retirer son consentement
+    // (article L. 1111-4 du Code de la santé publique) ; si le refus met sa vie en danger, le médecin réexplique, vérifie la
+    // compréhension, puis respecte la décision ; exceptions : urgence, mineurs, majeurs protégés. Les soins psychiatriques sans
+    // consentement n'y sont pas traités.
+    type: 'article',
+    niveau: 'D',
+  },
+  {
     id: 'voss-raz-2016',
     texte:
       'Voss, C., & Raz, T. (2016). Never split the difference: Negotiating as if your life depended on it. Harper Business. Traduction française : Ne coupez jamais la poire en deux.',

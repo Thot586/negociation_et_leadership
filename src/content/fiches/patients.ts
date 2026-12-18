@@ -24,10 +24,10 @@ const gestes: Geste[] = [
   {
     id: 'libre',
     texte:
-      'Le patient reste libre de dire non. Si la décision est imposée, le dire clairement, avec la raison et ses droits. Une contrainte présentée comme un choix est une manipulation. C’est un principe de soin, et un avis.',
+      'Le patient reste libre de dire non, et de changer d’avis. C’est la loi, avec des exceptions : urgence, mineurs, majeurs protégés. Si son refus met sa vie en danger, réexpliquer et vérifier qu’il a compris, sans le forcer. Si la décision est imposée, le dire clairement, avec la raison et ses droits. Une contrainte présentée comme un choix est une manipulation.',
     court: 'Libre de dire non, ou contrainte dite clairement.',
     preuve: 'D',
-    sources: [],
+    sources: ['cnom-consentement', 'combalbert-furtos-mery-2020'],
   },
   {
     id: 'agitation',
@@ -162,8 +162,10 @@ export const fichePatients: Fiche = {
         'Ils vont aussi avec un peu plus de paroles qui défendent l’ancienne habitude.',
         'Les gestes contraires à cette approche vont avec plus de paroles qui défendent l’habitude.',
         'Ce sont des liens. Ils ne prouvent pas une cause.',
+        'Des praticiens décrivent le même piège en consultation : contre-argumenter entretient le refus.',
+        'Combalbert, Furtos et Mery conseillent plutôt de nommer le but que soignant et patient partagent.',
       ],
-      sources: ['lundahl-2013', 'magill-2018'],
+      sources: ['lundahl-2013', 'magill-2018', 'combalbert-furtos-mery-2020'],
     },
     {
       id: 'agitation',
@@ -197,8 +199,9 @@ export const fichePatients: Fiche = {
         'Il a été jugé faisable, acceptable et utile.',
         'Il prend moins de temps après un premier usage.',
         'Aucun essai trouvé ne mesure encore son effet sur la santé des patients.',
+        'Des praticiens le rappellent : les croyances du patient se prennent au sérieux, même loin de celles du soignant.',
       ],
-      sources: ['kleinman-1978', 'lewis-fernandez-2017'],
+      sources: ['kleinman-1978', 'lewis-fernandez-2017', 'combalbert-furtos-mery-2020'],
     },
     {
       id: 'cycle',
