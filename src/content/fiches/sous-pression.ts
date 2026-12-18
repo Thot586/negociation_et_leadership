@@ -117,6 +117,14 @@ const diapos: Diapo[] = [
       'Cas fictif. Un client exige une signature le soir même. Première version : Sam signe dans l’urgence, et une clause de pénalité passe. Seconde version : Sam promet une réponse le lendemain à 10 h. La nuit permet de relire. Le lendemain, Sam propose de plafonner la pénalité. Le client accepte, et signe à midi.',
   },
   {
+    id: 'video-client',
+    gabarit: 'video',
+    titre: 'Le client pressé, pas à pas',
+    media: { type: 'video', ref: 'client-presse' },
+    notes:
+      'La vidéo dure une minute, sans son. D’abord, Sam signe dans l’urgence, et la pénalité de retard coûte cher trois mois plus tard. Puis quatre étapes : donner une heure précise pour répondre, relire sa feuille de préparation, relire le contrat à deux, répondre à l’heure promise avec sa raison. Le client accepte une pénalité plafonnée. Cas fictif.',
+  },
+  {
     id: 'faire-eviter',
     gabarit: 'compare',
     titre: 'À faire, à éviter',
@@ -155,6 +163,72 @@ export const ficheSousPression: Fiche = {
     munich: 'Les mêmes responsables parlent au chef du commando et décident. Certains s’offrent comme otages.',
     cuba: 'Robert Kennedy demande un engagement pour le lendemain. Il écrit que ce n’est pas un ultimatum.',
     sources: ['wolff-2002', 'frus-1962-d96'],
+  },
+  video: {
+    id: 'client-presse',
+    src: 'videos/client-presse.mp4',
+    poster: 'videos/client-presse.jpg',
+    portrait: { src: 'videos/client-presse-portrait.mp4', poster: 'videos/client-presse-portrait.jpg' },
+    title: 'Le client pressé : tenir sous pression',
+    // Repères recalés sur tools/art/videos/client_presse.py (début de chaque scène, en secondes).
+    steps: [
+      {
+        t: 3.5,
+        label: 'Avant',
+        title: 'Avant : signer dans l’urgence',
+        lines: [
+          'Lundi, 18 h. Le client écrit : « Signez ce soir, sinon je vais ailleurs. »',
+          'Sous pression, Sam signe à 22 h, sans relire la pénalité de retard.',
+          'Trois mois plus tard, un retard de deux jours coûte 20 000 euros.',
+        ],
+      },
+      {
+        t: 13.5,
+        label: 'Une heure',
+        title: 'Étape 1 : donner une heure précise',
+        lines: [
+          'Sam répond : « Je tiens à ce contrat. Je vous réponds demain à 10 h. »',
+          'Sous la pression du temps, chacun cherche moins d’options.',
+        ],
+      },
+      {
+        t: 22,
+        label: 'Sa feuille',
+        title: 'Étape 2 : relire sa feuille',
+        lines: [
+          'Sam relit sa feuille de préparation : son but, son seuil, son plan sans accord.',
+          'Deux autres clients sont en vue. Sam n’a pas besoin de céder pour calmer la tension.',
+        ],
+      },
+      {
+        t: 30.5,
+        label: 'À deux',
+        title: 'Étape 3 : relire à deux',
+        lines: [
+          'Le soir, Sam relit le contrat avec son associée.',
+          'L’associée : « Cette pénalité n’a pas de plafond. » Sam : « Je la discute demain. »',
+        ],
+      },
+      {
+        t: 39.5,
+        label: 'Sa raison',
+        title: 'Étape 4 : répondre, avec sa raison',
+        lines: [
+          'Mardi, 10 h, comme promis : « Tout me convient, sauf la pénalité. Je propose un plafond : un retard ne doit pas couler l’entreprise. »',
+        ],
+      },
+      {
+        t: 48.5,
+        label: 'Après',
+        title: 'Après : signé, avec un plafond',
+        lines: [
+          'Le client accepte une pénalité plafonnée. Il signe à midi.',
+          'Une heure précise : sous pression du temps, des accords moins bons, niveau B. Ne pas céder pour calmer : l’anxiété fait céder, niveau B.',
+          'Une décision avec sa raison : une méta-analyse, niveau A. Relire à deux : avis de praticiens, niveau D.',
+          'Cas fictif.',
+        ],
+      },
+    ],
   },
   lecture: [
     {
