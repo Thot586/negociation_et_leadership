@@ -1,0 +1,259 @@
+import type { Diapo, Fiche, Geste } from '../types';
+
+/**
+ * Fiche 24, progresser : s'entraîner, la carte de cinq lignes, « Mon profil », le carnet de débriefing.
+ *
+ * Saunders et coll. (1996), Loewenstein et coll. (1999), Tannenbaum et Cerasoli (2013), Nadler et coll. (2003),
+ * lus pendant la recherche ; Macnamara et coll. (2014) et Kahneman et Klein (2009), résumés PubMed lus le 18 décembre 2026.
+ * « Mon profil » et le carnet restent sur l'appareil du lecteur : aucun envoi, aucun nom, aucun score, export possible.
+ */
+
+const gestes: Geste[] = [
+  {
+    id: 'jeu-de-role',
+    texte:
+      'S’entraîner en jeu de rôle, du plus facile au plus difficile, avec les gestes appris avant. S’entraîner ainsi au stress réduit l’anxiété et améliore la performance sous pression.',
+    court: 'Un jeu de rôle, du facile au difficile.',
+    preuve: 'A',
+    sources: ['saunders-1996'],
+  },
+  {
+    id: 'comparer',
+    texte:
+      'Comparer deux cas pour en tirer une règle. Comparer, ou observer les autres, apprend plus que l’expérience seule.',
+    court: 'Comparer deux cas, en tirer une règle.',
+    preuve: 'B',
+    sources: ['loewenstein-1999', 'nadler-2003'],
+  },
+  {
+    id: 'carnet',
+    texte:
+      'Après une négociation importante, trois lignes dans le carnet : ce qui a marché, ce que je change, la règle que je garde.',
+    court: 'Trois lignes dans le carnet, après.',
+    preuve: 'C',
+    sources: ['tannenbaum-2013'],
+  },
+  {
+    id: 'carte',
+    texte: 'Garder sur soi la carte de cinq lignes, et la relire avant une négociation importante.',
+    court: 'La carte de cinq lignes, relue avant.',
+    preuve: 'D',
+    sources: [],
+  },
+  {
+    id: 'pratique',
+    texte:
+      'La pratique seule aide moins que prévu. Dans les professions, elle explique moins de 1 % des différences de performance. Il faut aussi un retour sur chaque essai.',
+    court: 'Répéter ne suffit pas : un retour, aussi.',
+    preuve: 'A',
+    sources: ['macnamara-2014', 'kahneman-klein-2009'],
+    vitesse: 'complet',
+  },
+];
+
+const parId = Object.fromEntries(gestes.map((g) => [g.id, g]));
+
+/** Puce de diapositive tirée du geste : rien n'est écrit deux fois. */
+const puce = (id: string) => `${parId[id].court} Preuve ${parId[id].preuve}.`;
+
+const diapos: Diapo[] = [
+  {
+    id: 'titre',
+    gabarit: 'titre',
+    titre: 'S’entraîner et progresser',
+    puces: ['Jeu de rôle, carte, carnet.'],
+    notes:
+      'Lire un guide ne suffit pas. Les gestes s’apprennent en s’entraînant, en comparant, et en revenant sur ce qui s’est passé.',
+  },
+  {
+    id: 'idee',
+    gabarit: 'idee',
+    titre: 'S’entraîner, puis revenir dessus',
+    puces: ['Un jeu de rôle gradué.', 'Un retour après chaque essai.'],
+    etapes: 2,
+    notes:
+      'Une méta-analyse de 37 études montre que s’entraîner au stress réduit l’anxiété et améliore la performance sous pression. Et la répétition seule aide moins que prévu : dans les professions, elle explique moins de 1 % des différences de performance.',
+  },
+  {
+    id: 'gestes',
+    gabarit: 'liste',
+    titre: 'Quatre façons de progresser',
+    puces: [puce('jeu-de-role'), puce('comparer'), puce('carnet'), puce('carte')],
+    etapes: 4,
+    notes:
+      'Premier geste : un jeu de rôle, du plus facile au plus difficile. Deuxième : comparer deux cas pour en tirer une règle. Troisième : trois lignes dans le carnet, après une négociation importante. Quatrième : la carte de cinq lignes, relue avant. Ce dernier geste est un aide-mémoire, sans mesure de son effet.',
+  },
+  {
+    id: 'carte',
+    gabarit: 'schema',
+    titre: 'La carte de cinq lignes',
+    media: { type: 'illustration', ref: 'carte-cinq-lignes' },
+    notes:
+      'Avant : mon état, mon but, mon seuil, mon plan sans accord. Pendant : écouter, faire redire, agrandir avant de partager. Conclure : qui fait quoi, pour quand, redit par l’autre. Après : ce qui a marché, ce que je change, réparer. Toujours : l’accepterais-je si c’était contre moi ? Sinon, je renonce.',
+  },
+  {
+    id: 'complet',
+    gabarit: 'liste',
+    titre: 'Pour aller plus loin',
+    puces: [puce('pratique'), '« Mon profil » : dix questions, deux ou trois fiches.'],
+    etapes: 2,
+    notes:
+      'La répétition seule aide peu : il faut un retour, après chaque essai. Et pour choisir par où commencer, « Mon profil » pose dix questions sur le stress, l’écoute et les émotions. Il propose deux ou trois fiches, sans score. Les réponses restent sur l’appareil.',
+  },
+  {
+    id: 'cas',
+    gabarit: 'cas',
+    titre: 'Le refus de permission',
+    puces: [
+      'Inès doit refuser une permission de sortie.',
+      'Sans préparation, elle cède à la première colère.',
+      'Trois jeux de rôle avec Malo, du facile au difficile.',
+      'Le refus tient, et le patient est écouté.',
+    ],
+    etapes: 4,
+    notes:
+      'Cas fictif. Inès doit annoncer à un patient que sa permission de sortie est refusée par le médecin. Première version : sans préparation, elle cède à la première colère, et promet ce qui ne dépend pas d’elle. Seconde version : elle s’entraîne avec Malo, trois fois, de plus en plus difficile. Le jour venu, elle explique la décision, écoute le patient, et propose de revoir le médecin avec lui.',
+  },
+  {
+    id: 'faire-eviter',
+    gabarit: 'compare',
+    titre: 'À faire, à éviter',
+    colonnes: ['À faire', 'À éviter'],
+    puces: [
+      'Un jeu de rôle, du facile au difficile.',
+      'Comparer deux cas.',
+      'Trois lignes après.',
+      'Compter sur l’expérience seule.',
+      'Commencer par le cas le plus dur.',
+      'Noter des noms dans le carnet.',
+    ],
+    notes:
+      'À faire : un jeu de rôle gradué. Comparer deux cas pour en tirer une règle. Trois lignes après une négociation importante. À éviter : compter sur l’expérience seule. Commencer l’entraînement par le cas le plus difficile. Noter des noms de personnes dans le carnet.',
+  },
+];
+
+export const ficheProgresser: Fiche = {
+  id: 's-entrainer-et-progresser',
+  titre: 'S’entraîner et progresser',
+  court: 'Progresser',
+  volet: 'pratique',
+  phase: 'progresser',
+  essentiel: {
+    idee: ['Les gestes s’apprennent en s’entraînant, du facile au difficile.', 'Puis en revenant sur chaque essai.'],
+    gestes,
+  },
+  outils: ['profil', 'carnet'],
+  illustration: {
+    id: 'carte-cinq-lignes',
+    src: 'art/carte-cinq-lignes.svg',
+    alt: 'La carte de cinq lignes, à garder sur soi. Avant : mon état. Mon but, mon seuil, mon plan sans accord. Pendant : écouter, faire redire. Agrandir avant de partager. Conclure : qui fait quoi, pour quand, redit par l’autre. Après : ce qui a marché, ce que je change. Réparer. Toujours : l’accepterais-je contre moi ? Sinon, je renonce. Un aide-mémoire, sans mesure de son effet.',
+    legende: 'Un aide-mémoire du guide.',
+    conclusion: 'Cinq lignes, une par étape du cycle, et le filtre éthique.',
+  },
+  lecture: [
+    {
+      id: 'jeu-de-role',
+      titre: 'Le jeu de rôle gradué',
+      resume: 'Moins d’anxiété, plus de performance sous pression.',
+      lines: [
+        'Une [[meta-analyse]] réunit 37 études sur l’entraînement au stress.',
+        'Apprendre des gestes, puis les essayer dans des situations de plus en plus difficiles.',
+        'Cet entraînement réduit l’anxiété, et améliore la performance sous pression.',
+        'En pratique : un collègue joue l’autre. D’abord calme, puis en colère, puis pressé.',
+        'Après chaque essai, une minute de retour : ce qui a marché, ce qui change.',
+      ],
+      sources: ['saunders-1996'],
+    },
+    {
+      id: 'comparer',
+      titre: 'Comparer, observer',
+      resume: 'Deux cas apprennent plus qu’un.',
+      lines: [
+        'Dans deux expériences, comparer deux cas a fait appliquer la bonne stratégie environ trois fois plus souvent.',
+        'En négociation, l’analogie et l’observation apprennent plus que l’expérience seule.',
+        'En pratique : prendre deux négociations, une réussie et une ratée. Chercher ce qui les sépare.',
+      ],
+      sources: ['loewenstein-1999', 'nadler-2003'],
+    },
+    {
+      id: 'pratique',
+      titre: 'L’expérience ne suffit pas',
+      resume: 'Répéter aide moins que prévu.',
+      vitesse: 'complet',
+      lines: [
+        'Une méta-analyse mesure le poids de la pratique dans la performance.',
+        'Elle explique 26 % des différences dans les jeux, 18 % dans le sport.',
+        'Dans les professions, moins de 1 %.',
+        'Se sentir sûr de soi ne prouve pas que l’intuition est juste.',
+        'L’intuition fiable demande un retour sur ce qui s’est passé, essai après essai.',
+      ],
+      sources: ['macnamara-2014', 'kahneman-klein-2009'],
+    },
+  ],
+  exemples: [
+    {
+      id: 'permission',
+      contexte: 'equipe-soignante',
+      titre: 'Le refus de permission',
+      situation: [
+        'Inès, infirmière, doit annoncer à un patient que sa permission de sortie est refusée.',
+        'La décision vient du médecin. Le patient attendait cette sortie depuis une semaine.',
+      ],
+      maladroit: {
+        lines: ['Inès n’a pas préparé. Le patient se met en colère.', 'Inès : « Bon, je vais voir ce que je peux faire. »'],
+        suite: ['Le patient croit que la permission est accordée.', 'Le soir, la déception est plus forte encore.'],
+      },
+      reussi: {
+        lines: [
+          'La veille, Inès s’entraîne avec Malo, trois fois : un patient déçu, puis en colère, puis qui menace de partir.',
+          'Le jour venu, elle explique la décision et sa raison.',
+          'Elle écoute la colère du patient. Elle propose de revoir le médecin avec lui, le lendemain.',
+        ],
+        suite: ['Le refus tient. Le patient se sent entendu.', 'Le lendemain, il parle avec le médecin d’une prochaine date.'],
+      },
+      debrief: [
+        'Sans préparation, la colère a fait céder Inès.',
+        'Trois essais, du facile au difficile, ont préparé la vraie scène.',
+        'Le patient a gardé une voie : revoir le médecin.',
+      ],
+    },
+    {
+      id: 'deux-cas',
+      contexte: 'startup',
+      titre: 'Deux contrats perdus',
+      situation: ['Sam a perdu deux contrats ce trimestre.', 'Sam pense : « Pas de chance. »'],
+      maladroit: {
+        lines: ['Sam passe à la suite sans y revenir.'],
+        suite: ['Un troisième contrat est perdu de la même façon.'],
+      },
+      reussi: {
+        lines: [
+          'Sam compare les deux contrats perdus avec un contrat gagné.',
+          'Dans les deux échecs, le prix a été donné avant de connaître le besoin du client.',
+          'Sam note la règle dans le carnet : « D’abord le besoin, ensuite le prix. »',
+        ],
+        suite: ['Le contrat suivant commence par trois questions sur le besoin.'],
+      },
+      debrief: [
+        'Un cas seul ressemblait à de la malchance.',
+        'Deux cas comparés ont montré une règle.',
+        'La règle notée a changé le geste suivant.',
+      ],
+    },
+  ],
+  faireEviter: {
+    lignes: [
+      {
+        situation: 'Pour s’entraîner',
+        faire: ['Un jeu de rôle, du facile au difficile.', 'Une minute de retour après chaque essai.'],
+        eviter: ['Commencer par le cas le plus dur.', 'Répéter sans retour.'],
+      },
+      {
+        situation: 'Pour apprendre de l’expérience',
+        faire: ['Comparer deux cas, en tirer une règle.', 'Trois lignes dans le carnet.'],
+        eviter: ['« Pas de chance », et passer à la suite.', 'Noter des noms de personnes.'],
+      },
+    ],
+  },
+  diapos,
+};

@@ -150,6 +150,7 @@ export const ficheDebriefer: Fiche = {
   court: 'Débriefer',
   volet: 'negociation',
   phase: 'apres',
+  outils: ['carnet'],
   essentiel: {
     idee: ['Quelques minutes de débriefing font progresser.', 'Une relation abîmée se répare tôt : reconnaître, puis changer.'],
     gestes,

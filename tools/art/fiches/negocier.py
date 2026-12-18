@@ -1211,6 +1211,62 @@ DESC_CAS = ("Tableau comparatif, Munich 1972 et Cuba 1962. Qui parle, qui décid
             "entre Washington et Moscou. En bas : Cuba a aussi eu de la chance, et une concession tenue secrète des années.")
 
 
+# ------------------------------------------------------------------ fiche 24 : la carte de cinq lignes
+
+CARTE = [("Avant", "Mon état. Mon but, mon seuil, mon plan sans accord.", "sauge"),
+         ("Pendant", "Écouter, faire redire. Agrandir avant de partager.", "ciel"),
+         ("Conclure", "Qui fait quoi, pour quand. Redit par l'autre.", "sable"),
+         ("Après", "Ce qui a marché, ce que je change. Réparer.", "peche"),
+         ("Toujours", "L'accepterais-je contre moi ? Sinon, je renonce.", "lavande")]
+
+
+CARTE_H = [["Mon état.", "Mon but, mon seuil, mon plan sans accord."],
+           ["Écouter, faire redire.", "Agrandir avant de partager."],
+           ["Qui fait quoi, pour quand.", "Redit par l'autre."],
+           ["Ce qui a marché, ce que je change.", "Réparer."],
+           ["L'accepterais-je contre moi ?", "Sinon, je renonce."]]
+
+
+def carte_large():
+    W, H = 1100, 700
+    t = Toile(W, H, seed=221)
+    texte(t, 30, 50, "La carte de cinq lignes", 30, 800)
+    texte(t, 30, 84, "À garder sur soi, et à relire avant une négociation importante.", 19, 500)
+    boite(t, 60, 120, 1040, 560, None, w=2.8)
+    for k, (titre, ligne, coul) in enumerate(CARTE):
+        y = 150 + k * 80
+        boite(t, 90, y, 260, y + 56, coul, w=2.0)
+        texte(t, 175, y + 37, titre, 22, 800, "middle")
+        texte(t, 290, y + 37, ligne, 22, 600)
+    bande(t, 30, 590, 1070, 680, "gris")
+    texte(t, 50, 628, "Chaque ligne renvoie à une partie du guide : avant, pendant, conclure, après, le filtre éthique.", 19, 600)
+    texte(t, 50, 660, "Une carte, sans mesure de son effet : un aide-mémoire.", 17, 500)
+    return t
+
+
+def carte_haute():
+    W, H = 600, 1300
+    t = Toile(W, H, seed=222)
+    lignes(t, 24, 50, ["La carte", "de cinq lignes"], 32, 800)
+    lignes(t, 24, 140, ["À garder sur soi, et à relire avant", "une négociation importante."], 21, 500)
+    boite(t, 24, 190, 576, 1010, None, w=2.8)
+    for k, (titre, ligne, coul) in enumerate(CARTE):
+        y = 214 + k * 158
+        boite(t, 48, y, 230, y + 50, coul, w=2.0)
+        texte(t, 139, y + 34, titre, 22, 800, "middle")
+        lignes(t, 48, y + 86, CARTE_H[k], 21, 600)
+    bande(t, 24, 1040, 576, 1276, "gris")
+    lignes(t, 44, 1080, ["Chaque ligne renvoie à une partie", "du guide : avant, pendant, conclure,", "après, le filtre éthique."], 21, 600)
+    lignes(t, 44, 1206, ["Un aide-mémoire, sans mesure", "de son effet."], 20, 500)
+    return t
+
+
+DESC_CARTE = ("La carte de cinq lignes, à garder sur soi. Avant : mon état ; mon but, mon seuil, mon plan sans accord. Pendant : écouter, "
+              "faire redire ; agrandir avant de partager. Conclure : qui fait quoi, pour quand, redit par l'autre. Après : ce qui a "
+              "marché, ce que je change ; réparer. Toujours : l'accepterais-je contre moi ? Sinon, je renonce. Un aide-mémoire, sans "
+              "mesure de son effet.")
+
+
 if __name__ == "__main__":
     exporter(reperes_large(), "trois-reperes", "Trois repères écrits avant de négocier un salaire", DESC_REPERES)
     exporter(reperes_haute(), "trois-reperes.haut", "Trois repères écrits avant de négocier un salaire", DESC_REPERES)
@@ -1248,4 +1304,6 @@ if __name__ == "__main__":
     exporter(cultures_haute(), "moyennes-personnes.haut", "Les moyennes diffèrent, les personnes se recoupent", DESC_CULTURES)
     exporter(cas_large(), "munich-cuba", "Munich 1972 et Cuba 1962, point par point", DESC_CAS)
     exporter(cas_haute(), "munich-cuba.haut", "Munich 1972 et Cuba 1962, point par point", DESC_CAS)
+    exporter(carte_large(), "carte-cinq-lignes", "La carte de cinq lignes", DESC_CARTE)
+    exporter(carte_haute(), "carte-cinq-lignes.haut", "La carte de cinq lignes", DESC_CARTE)
     print("ok")

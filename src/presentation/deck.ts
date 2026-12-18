@@ -110,6 +110,7 @@ export const MODULES: Module[] = [
   { id: 'diriger', titre: 'Diriger', ton: 'var(--tone-leadership)', accepte: (f) => f.phase === 'leadership' },
   { id: 'contextes', titre: 'Contextes', ton: 'var(--tone-pratique)', accepte: (f) => f.phase === 'contextes' },
   { id: 'cas', titre: 'Cas d’école', ton: 'var(--tone-pratique)', accepte: (f) => f.phase === 'cas' },
+  { id: 'progresser', titre: 'Progresser', ton: 'var(--tone-pratique)', accepte: (f) => f.phase === 'progresser' },
   {
     id: 'contextes',
     titre: 'Contextes',

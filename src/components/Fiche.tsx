@@ -10,6 +10,8 @@ import { Icon } from './Icon';
 import { IllustrationFigure } from './Media';
 import { Tableau } from './Tableau';
 import { VideoPlayer } from './VideoPlayer';
+import { MonProfil } from './MonProfil';
+import { Carnet } from './Carnet';
 import { Preuve, SourceLinks } from './Preuve';
 import { Crumbs, Pager, ViewTitle } from './ViewParts';
 
@@ -57,7 +59,14 @@ export function FicheView({ fiche, open, setOpen }: { fiche: Fiche; open: OpenMa
   const gestes = fiche.essentiel.gestes.filter(garde);
   const lecture = fiche.lecture.filter(garde);
 
+  const outils: Section[] = (fiche.outils ?? []).map((o) =>
+    o === 'profil'
+      ? { id: 'mon-profil', titre: 'Mon profil', resume: 'Dix questions, puis deux ou trois fiches pour commencer.', corps: <MonProfil /> }
+      : { id: 'carnet', titre: 'Mon carnet de débriefing', resume: 'Trois questions après une négociation importante.', corps: <Carnet /> },
+  );
+
   const sections: Section[] = [
+    ...outils,
     ...lecture.map((s) => ({
       id: s.id,
       titre: s.titre,

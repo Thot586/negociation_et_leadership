@@ -192,6 +192,8 @@ export type Fiche = {
   /** Autres dessins de la fiche, appelés par une section de lecture (`illustration`) ou une diapositive (`media.ref`). */
   illustrations?: Illustration[];
   video?: Video;
+  /** Outils interactifs qui restent sur l'appareil du lecteur : profil, carnet de débriefing. */
+  outils?: ('profil' | 'carnet')[];
   diapos: Diapo[];
 };
 

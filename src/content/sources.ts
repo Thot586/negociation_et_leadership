@@ -190,6 +190,15 @@ export const sources: Source[] = [
     doi: '10.1177/1077558705275416',
   },
   {
+    id: 'macnamara-2014',
+    texte:
+      'Macnamara, B. N., Hambrick, D. Z., & Oswald, F. L. (2014). Deliberate practice and performance in music, games, sports, education, and professions: A meta-analysis. Psychological Science, 25(8), 1608–1618. https://doi.org/10.1177/0956797614535810 (correction : 2018, 29(7), 1202–1204)',
+    // Résumé lu par PubMed (PMID 24986855) : la pratique délibérée explique 26 % des différences de performance dans les jeux, 21 % en musique, 18 % dans le sport, 4 % dans les études, moins de 1 % dans les professions. Une correction a été publiée en 2018.
+    type: 'meta-analyse',
+    niveau: 'A',
+    doi: '10.1177/0956797614535810',
+  },
+  {
     id: 'tannenbaum-2013',
     texte:
       'Tannenbaum, S. I., & Cerasoli, C. P. (2013). Do team and individual debriefs enhance performance? A meta-analysis. Human Factors, 55(1), 231–245. https://doi.org/10.1177/0018720812448394',
@@ -911,6 +920,24 @@ export const sources: Source[] = [
     // Lu (recherche/05) : quarantaine navale annoncée le 22 octobre, le mot évitant les conséquences d'un blocus ; deux lettres de Khrouchtchev, la seconde ajoutant la Turquie ; retrait annoncé le 28 octobre ; ligne directe ensuite. Page retirée depuis.
     type: 'article',
     niveau: 'D',
+  },
+  {
+    id: 'nadler-2003',
+    texte:
+      'Nadler, J., Thompson, L., & Van Boven, L. (2003). Learning negotiation skills: Four models of knowledge creation and transfer. Management Science, 49(4), 529–540. https://doi.org/10.1287/mnsc.49.4.529.14431',
+    // Lu (recherche/01 et 06) : en négociation, l'apprentissage vient mieux par analogie et par observation que par la seule expérience.
+    type: 'etude',
+    niveau: 'B',
+    doi: '10.1287/mnsc.49.4.529.14431',
+  },
+  {
+    id: 'kahneman-klein-2009',
+    texte:
+      'Kahneman, D., & Klein, G. (2009). Conditions for intuitive expertise: A failure to disagree. American Psychologist, 64(6), 515–526. https://doi.org/10.1037/a0016755',
+    // Résumé lu par PubMed (PMID 19739881) : une intuition d'expert fiable demande un environnement assez prévisible et la possibilité d'en apprendre les régularités ; se sentir sûr n'indique pas qu'on a raison.
+    type: 'article',
+    niveau: 'C',
+    doi: '10.1037/a0016755',
   },
   {
     id: 'curhan-2009',
