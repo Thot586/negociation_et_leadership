@@ -127,6 +127,14 @@ const diapos: Diapo[] = [
       'Cas fictif. Deux soignants, Inès et Malo, négocient leurs gardes de janvier. Première version : ils coupent tout en deux, et personne n’est satisfait. Seconde version : ils classent leurs priorités. Inès tient aux week-ends, pour la garde de ses enfants. Malo tient aux mardis, pour sa formation. Ils échangent, et chacun obtient ce qui compte pour lui.',
   },
   {
+    id: 'video-offres',
+    gabarit: 'video',
+    titre: 'Trois offres de même valeur, pas à pas',
+    media: { type: 'video', ref: 'premier-client' },
+    notes:
+      'La vidéo dure une minute, sans son. D’abord, Sam baisse son prix sans rien demander, et le client demande plus encore. Puis quatre étapes. Classer ses priorités. Préparer trois offres de même valeur. Laisser le client choisir : son choix montre que le prix compte plus que le délai. Demander en retour ce qui compte : une référence. Cas fictif.',
+  },
+  {
     id: 'faire-eviter',
     gabarit: 'compare',
     titre: 'À faire, à éviter',
@@ -165,6 +173,60 @@ export const ficheEchanger: Fiche = {
     munich: 'Les ravisseurs réclament plus de 200 prisonniers, puis un avion. Leurs chefs attendent aussi un succès de propagande.',
     cuba: 'L’échange public : le retrait des missiles, contre la promesse de ne pas envahir Cuba.',
     sources: ['bpb-2022', 'riegler-2022', 'frus-1962-d96'],
+  },
+  video: {
+    id: 'premier-client',
+    src: 'videos/trois-offres.mp4',
+    poster: 'videos/trois-offres.jpg',
+    portrait: { src: 'videos/trois-offres-portrait.mp4', poster: 'videos/trois-offres-portrait.jpg' },
+    title: 'Le premier client : trois offres de même valeur',
+    // Repères recalés sur tools/art/videos/trois_offres.py (début de chaque scène, en secondes).
+    steps: [
+      {
+        t: 3.5,
+        label: 'Avant',
+        title: 'Avant : céder sans rien demander',
+        lines: [
+          'Le premier client de Sam, une clinique, trouve le prix trop élevé.',
+          'Sam baisse le prix de 20 %, sans rien demander. Le client demande alors une livraison plus rapide. Sam accepte encore.',
+          'Le contrat ne couvre plus les coûts.',
+        ],
+      },
+      {
+        t: 13.5,
+        label: 'Priorités',
+        title: 'Étape 1 : classer ses priorités',
+        lines: ['Avant le rendez-vous, Sam classe ses priorités : couvrir les coûts, une référence pour la suite, puis le délai, qui compte peu.'],
+      },
+      {
+        t: 21.5,
+        label: 'Trois offres',
+        title: 'Étape 2 : préparer trois offres de même valeur',
+        lines: ['A : 12 000 euros, livré en 2 mois. B : 10 000 euros, livré en 4 mois. C : 14 000 euros, avec un an d’assistance. Toutes couvrent les coûts.'],
+      },
+      {
+        t: 30,
+        label: 'Son choix',
+        title: 'Étape 3 : laisser l’autre choisir',
+        lines: ['Sam : « Voici trois offres. Laquelle vous convient ? » Le client choisit B : le prix compte plus que le délai.'],
+      },
+      {
+        t: 39,
+        label: 'Échanger',
+        title: 'Étape 4 : demander en retour ce qui compte',
+        lines: ['Sam : « Avec B, est-il possible de citer votre clinique comme référence ? » Le client accepte.'],
+      },
+      {
+        t: 48,
+        label: 'Après',
+        title: 'Après : un contrat qui couvre les coûts',
+        lines: [
+          'Le contrat couvre les coûts. Sam obtient une référence utile pour les clients suivants.',
+          'Classer ses priorités : des expériences, niveau B. Trois offres de même valeur : six expériences, niveau B. Céder ce qui compte peu, contre ce qui compte beaucoup : avis de praticiens, niveau D.',
+          'Cas fictif.',
+        ],
+      },
+    ],
   },
   lecture: [
     {
