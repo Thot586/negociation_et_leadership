@@ -3210,3 +3210,12 @@ html[data-dir='prev']::view-transition-new(page) {
     gap: 0.1rem;
   }
 }
+
+/* Arrivée sur la bibliographie (#sources) : le titre se place juste sous les deux barres. */
+.sources {
+  scroll-margin-top: calc(var(--nav-h) + var(--sub-h) + 1rem);
+}
+
+.sources li[id] {
+  scroll-margin-top: calc(var(--nav-h) + var(--sub-h) + 1rem);
+}
