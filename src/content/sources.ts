@@ -101,6 +101,51 @@ export const sources: Source[] = [
     doi: '10.1037/ccp0000250',
   },
   {
+    id: 'pinquart-2017',
+    texte:
+      'Pinquart, M. (2017). Associations of parenting dimensions and styles with externalizing problems of children and adolescents: An updated meta-analysis. Developmental Psychology, 53(5), 873–932. https://doi.org/10.1037/dev0000295',
+    // Résumé lu par PubMed (PMID 28459276) : 1 435 études ; chaleur, cadre, autonomie laissée et style chaleureux et ferme vont avec un peu moins de troubles du comportement (effets très petits à petits) ; le contrôle dur et le contrôle psychologique vont avec le plus de troubles ; liens dans les deux sens.
+    type: 'meta-analyse',
+    niveau: 'A',
+    doi: '10.1037/dev0000295',
+  },
+  {
+    id: 'pinquart-kauser-2018',
+    texte:
+      'Pinquart, M., & Kauser, R. (2018). Do the associations of parenting styles with behavior problems and academic achievement vary by culture? Results from a meta-analysis. Cultural Diversity and Ethnic Minority Psychology, 24(1), 75–100. https://doi.org/10.1037/cdp0000149',
+    // Résumé lu par PubMed (PMID 28394165) : 428 études ; plus de ressemblances que de différences entre groupes et régions ; dans toutes les régions, le style chaleureux et ferme va avec au moins un résultat positif.
+    type: 'meta-analyse',
+    niveau: 'A',
+    doi: '10.1037/cdp0000149',
+  },
+  {
+    id: 'leijten-2019',
+    texte:
+      'Leijten, P., Gardner, F., Melendez-Torres, G. J., van Aar, J., Hutchings, J., Schulz, S., Knerr, W., & Overbeek, G. (2019). Meta-analyses: Key parenting program components for disruptive child behavior. Journal of the American Academy of Child and Adolescent Psychiatry, 58(2), 180–190. https://doi.org/10.1016/j.jaac.2018.07.900',
+    // Résumé lu par PubMed (PMID 30738545) : 154 essais ; sur 26 techniques, trois vont avec de meilleurs effets : le renforcement positif, surtout le compliment, et les conséquences naturelles ou logiques ; aucune technique ne va avec de meilleurs effets à long terme.
+    type: 'meta-analyse',
+    niveau: 'A',
+    doi: '10.1016/j.jaac.2018.07.900',
+  },
+  {
+    id: 'gershoff-2016',
+    texte:
+      'Gershoff, E. T., & Grogan-Kaylor, A. (2016). Spanking and child outcomes: Old controversies and new meta-analyses. Journal of Family Psychology, 30(4), 453–469. https://doi.org/10.1037/fam0000191',
+    // Résumé lu par PubMed (PMID 27055181) : 111 effets, 160 927 enfants ; 13 des 17 effets moyens lient la fessée à plus de risques pour l'enfant ; effets proches de ceux de la maltraitance physique, quel que soit le plan d'étude. Corrélations.
+    type: 'meta-analyse',
+    niveau: 'A',
+    doi: '10.1037/fam0000191',
+  },
+  {
+    id: 'van-dijk-2020',
+    texte:
+      'van Dijk, R., van der Valk, I. E., Deković, M., & Branje, S. (2020). A meta-analysis on interparental conflict, parenting, and child adjustment in divorced families: Examining mediation using meta-analytic structural equation models. Clinical Psychology Review, 79, 101861. https://doi.org/10.1016/j.cpr.2020.101861 (correction : 2021, 88, 102060)',
+    // Résumé lu par PubMed (PMID 32512420) : 115 échantillons, 24 854 familles séparées ; le conflit entre parents va avec plus de difficultés chez l'enfant (petits effets), en partie par une parentalité plus hostile, moins structurante, et la confusion des rôles. Correction publiée en 2021.
+    type: 'meta-analyse',
+    niveau: 'A',
+    doi: '10.1016/j.cpr.2020.101861',
+  },
+  {
     id: 'tannenbaum-2013',
     texte:
       'Tannenbaum, S. I., & Cerasoli, C. P. (2013). Do team and individual debriefs enhance performance? A meta-analysis. Human Factors, 55(1), 231–245. https://doi.org/10.1177/0018720812448394',
@@ -627,6 +672,33 @@ export const sources: Source[] = [
     type: 'etude',
     niveau: 'C',
     doi: '10.1192/bjp.bp.116.193862',
+  },
+  {
+    id: 'carrere-gottman-1999',
+    texte:
+      'Carrère, S., & Gottman, J. M. (1999). Predicting divorce among newlyweds from the first three minutes of a marital conflict discussion. Family Process, 38(3), 293–301. https://doi.org/10.1111/j.1545-5300.1999.00293.x',
+    // Résumé lu par PubMed (PMID 10526767) : 124 jeunes couples ; le climat des trois premières minutes d'une discussion de conflit va avec le devenir du couple six ans plus tard. Étude d'observation.
+    type: 'etude',
+    niveau: 'C',
+    doi: '10.1111/j.1545-5300.1999.00293.x',
+  },
+  {
+    id: 'heyman-slep-2001',
+    texte:
+      'Heyman, R. E., & Slep, A. M. S. (2001). The hazards of predicting divorce without crossvalidation. Journal of Marriage and Family, 63(2), 473–479. https://doi.org/10.1111/j.1741-3737.2001.00473.x',
+    // Lu (recherche/07) : les prédictions de divorce publiées n'étaient pas vérifiées sur d'autres couples ; dans leur démonstration, 90 % de bons classements dans l'échantillon de départ, environ 69 % sur un autre échantillon, et seulement 29 % des divorces annoncés se produisent.
+    type: 'article',
+    niveau: 'C',
+    doi: '10.1111/j.1741-3737.2001.00473.x',
+  },
+  {
+    id: 'ollendick-2016',
+    texte:
+      'Ollendick, T. H., Greene, R. W., Austin, K. E., Fraire, M. G., Halldorsdottir, T., Allen, K. B., Jarrett, M. A., Lewis, K. M., Whitmore Smith, M., Cunningham, N. R., Noguchi, R. J., Canavera, K., & Wolff, J. C. (2016). Parent management training and collaborative & proactive solutions: A randomized control trial for oppositional youth. Journal of Clinical Child and Adolescent Psychology, 45(5), 591–604. https://doi.org/10.1080/15374416.2015.1004681',
+    // Résumé lu par PubMed (PMID 25751000) : 134 jeunes de 7 à 14 ans avec un trouble oppositionnel ; la résolution de problème à deux fait aussi bien que l'entraînement des parents ; environ la moitié sans diagnostic après, contre aucun sur liste d'attente. Un des auteurs a créé la méthode.
+    type: 'etude',
+    niveau: 'B',
+    doi: '10.1080/15374416.2015.1004681',
   },
   {
     id: 'curhan-2009',

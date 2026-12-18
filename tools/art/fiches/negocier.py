@@ -961,6 +961,54 @@ DESC_REFUS = ("Cas fictif : un patient veut arrêter un traitement qui le fait g
               "48 essais montrent un avantage net, mais modeste, de l'entretien motivationnel.")
 
 
+# ------------------------------------------------------------------ fiche 20 : le même désaccord, deux entrées
+
+GAUCHE_F = [("Jo", ["« Tu ne fais jamais rien", "dans cette maison. »"], "sable"),
+            ("Alix", ["« Et toi, tu crois que", "tu fais tout ? »"], "gris")]
+DROITE_F = [("Jo", ["« Je suis épuisé ce soir.", "J'aimerais partager", "le rangement avec toi. »"], "sable"),
+            ("Alix", ["« D'accord. Je fais la", "cuisine, tu fais le linge ? »"], "ciel")]
+
+
+def entree_large():
+    W, H = 1100, 880
+    t = Toile(W, H, seed=181)
+    texte(t, 30, 50, "Le même désaccord, deux façons de commencer", 30, 800)
+    texte(t, 30, 84, "Cas fictif : Jo et Alix, un soir, devant la maison en désordre.", 19, 500)
+    reunion(t, 30, 120, 520, 600, "Une attaque", "gris", GAUCHE_F, ["La dispute monte.", "Rien n'est rangé."], 20)
+    reunion(t, 580, 120, 1070, 600, "Un fait, un ressenti, une demande", "sauge", DROITE_F, ["Le partage est fait", "en cinq minutes."], 20)
+    bande(t, 30, 620, 1070, 860, "gris")
+    lignes(t, 50, 658, ["Chez 124 jeunes couples, le climat des trois premières minutes",
+                        "d'une dispute allait avec le devenir du couple, six ans plus tard."], 21, 700)
+    lignes(t, 50, 744, ["Une corrélation, sans preuve de cause. Les prédictions de divorce « à 90 % »",
+                        "n'ont pas tenu sur d'autres couples. Un repère, jamais un verdict."], 19, 600)
+    texte(t, 50, 838, "Carrère et Gottman, 1999 : 124 couples. Heyman et Slep, 2001 : la vérification sur d'autres couples.", 17, 500)
+    return t
+
+
+def entree_haute():
+    W, H = 600, 1620
+    t = Toile(W, H, seed=182)
+    lignes(t, 24, 50, ["Le même désaccord,", "deux façons de commencer"], 32, 800)
+    lignes(t, 24, 140, ["Cas fictif : Jo et Alix, un soir,", "devant la maison en désordre."], 21, 500)
+    reunion(t, 24, 190, 576, 600, "Une attaque", "gris", GAUCHE_F, ["La dispute monte.", "Rien n'est rangé."], 22)
+    reunion(t, 24, 630, 576, 1080, "Un fait, un ressenti, une demande", "sauge", DROITE_F, ["Le partage est fait", "en cinq minutes."], 22)
+    bande(t, 24, 1110, 576, 1596, "gris")
+    lignes(t, 44, 1150, ["Chez 124 jeunes couples, le climat", "des trois premières minutes", "d'une dispute allait avec le devenir",
+                         "du couple, six ans plus tard."], 22, 700)
+    lignes(t, 44, 1302, ["Une corrélation, sans preuve", "de cause. Les prédictions de divorce", "« à 90 % » n'ont pas tenu sur",
+                         "d'autres couples. Un repère,", "jamais un verdict."], 21, 600)
+    lignes(t, 44, 1510, ["Carrère et Gottman, 1999.", "Heyman et Slep, 2001."], 20, 500)
+    return t
+
+
+DESC_ENTREE = ("Cas fictif : Jo et Alix, un soir, devant la maison en désordre. À gauche, une attaque : « Tu ne fais jamais rien dans "
+               "cette maison. » Alix : « Et toi, tu crois que tu fais tout ? » La dispute monte, rien n'est rangé. À droite, un fait, un "
+               "ressenti, une demande : « Je suis épuisé ce soir. J'aimerais partager le rangement avec toi. » Alix : « D'accord. Je fais "
+               "la cuisine, tu fais le linge ? » Le partage est fait en cinq minutes. En bas : chez 124 jeunes couples, le climat des "
+               "trois premières minutes d'une dispute allait avec le devenir du couple six ans plus tard. Une corrélation : les "
+               "prédictions de divorce à 90 % n'ont pas tenu sur d'autres couples.")
+
+
 if __name__ == "__main__":
     exporter(reperes_large(), "trois-reperes", "Trois repères écrits avant de négocier un salaire", DESC_REPERES)
     exporter(reperes_haute(), "trois-reperes.haut", "Trois repères écrits avant de négocier un salaire", DESC_REPERES)
@@ -990,4 +1038,6 @@ if __name__ == "__main__":
     exporter(appel_haute(), "appel-saed.haut", "Un appel de nuit, en quatre phrases", DESC_APPEL)
     exporter(refus_large(), "refus-traitement", "Un refus de traitement, deux réponses", DESC_REFUS)
     exporter(refus_haute(), "refus-traitement.haut", "Un refus de traitement, deux réponses", DESC_REFUS)
+    exporter(entree_large(), "deux-entrees", "Le même désaccord, deux façons de commencer", DESC_ENTREE)
+    exporter(entree_haute(), "deux-entrees.haut", "Le même désaccord, deux façons de commencer", DESC_ENTREE)
     print("ok")
