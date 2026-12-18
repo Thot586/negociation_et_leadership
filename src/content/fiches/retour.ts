@@ -108,6 +108,14 @@ const diapos: Diapo[] = [
       'Cas fictif. Lou, 16 ans, montre à Alix un exposé à rendre lundi. Le plan est bon, les sources manquent. Première version : Alix juge l’effort de Lou, et Lou abandonne. Seconde version : Alix dit ce qui va, ce qui manque et pourquoi, puis sa confiance. Lou ajoute les sources.',
   },
   {
+    id: 'video-retour',
+    gabarit: 'video',
+    titre: 'Un retour sur le travail, pas à pas',
+    media: { type: 'video', ref: 'dossiers-de-sortie' },
+    notes:
+      'La vidéo dure moins d’une minute, sans son. D’abord, la cheffe juge la personne : « Tu es vraiment désorganisée. » Rose se défend. Puis quatre étapes : un fait et son effet, l’exigence et la confiance, une question sur ce qui empêche, une aide concrète, l’agenda partagé. Les dossiers suivants sont complets. Cas fictif.',
+  },
+  {
     id: 'faire-eviter',
     gabarit: 'compare',
     titre: 'À faire, à éviter',
@@ -141,6 +149,61 @@ export const ficheRetour: Fiche = {
     alt: 'Cas fictif, deux retours sur le même oubli : la date du suivi manque dans trois dossiers de Rose, interne. À gauche, sur la personne : « Tu es vraiment désorganisée. » Rose se défend : « J’ai trop de patients ! » L’oubli continue. À droite, sur le travail, avec confiance : « La date du suivi manque dans trois dossiers. Je sais que tu peux y arriver. Qu’est-ce qui t’en empêche ? » Rose : « Je ne trouve pas les créneaux. » La cheffe lui montre l’agenda partagé. Les dossiers suivants sont complets. En bas, une barre : sur 607 résultats étudiés, plus d’un tiers des retours font baisser la performance.',
     legende: 'Cas fictif. Kluger et DeNisi, 1996. Yeager et coll., 2014.',
     conclusion: 'Rose a pu corriger l’oubli : la remarque visait les dossiers.',
+  },
+  video: {
+    id: 'dossiers-de-sortie',
+    src: 'videos/retour-travail.mp4',
+    poster: 'videos/retour-travail.jpg',
+    portrait: { src: 'videos/retour-travail-portrait.mp4', poster: 'videos/retour-travail-portrait.jpg' },
+    title: 'Un retour sur le travail, avec exigence et confiance',
+    // Repères recalés sur tools/art/videos/retour_travail.py (début de chaque scène, en secondes).
+    steps: [
+      {
+        t: 3.5,
+        label: 'Avant',
+        title: 'Avant : un jugement sur la personne',
+        lines: [
+          'Dans trois dossiers de sortie de Rose, interne, la date du suivi manque.',
+          'La cheffe de clinique : « Tu es vraiment désorganisée. »',
+          'Rose se sent jugée, et se défend : « J’ai trop de patients ! »',
+        ],
+      },
+      {
+        t: 12,
+        label: 'Un fait',
+        title: 'Étape 1 : un fait et son effet',
+        lines: ['La cheffe : « Dans trois dossiers, la date du suivi manque. Le patient ne sait pas quand revenir. »'],
+      },
+      {
+        t: 20,
+        label: 'Exigence',
+        title: 'Étape 2 : l’exigence et la confiance',
+        lines: ['« Je te le dis parce que j’attends beaucoup de tes dossiers, et je sais que tu peux y arriver. »', 'Ce message se dit seulement s’il est vrai.'],
+      },
+      {
+        t: 28.5,
+        label: 'Demander',
+        title: 'Étape 3 : demander ce qui empêche',
+        lines: ['« Qu’est-ce qui t’en empêche ? »', 'Rose : « Je ne trouve pas les créneaux de consultation. »'],
+      },
+      {
+        t: 37,
+        label: 'Aider',
+        title: 'Étape 4 : chercher la solution ensemble',
+        lines: ['La cheffe montre à Rose l’agenda partagé, avec un créneau libre.'],
+      },
+      {
+        t: 45,
+        label: 'Après',
+        title: 'Après : des dossiers complets',
+        lines: [
+          'Les dossiers suivants ont une date de suivi.',
+          'Un fait sur le travail : avis des auteurs d’une méta-analyse, niveau C. Exigence et confiance : une étude chez des collégiens, niveau C.',
+          'Demander ce qui empêche, chercher ensemble : avis de praticiens.',
+          'Cas fictif.',
+        ],
+      },
+    ],
   },
   lecture: [
     {

@@ -41,6 +41,7 @@ NOM = "appel-saed"
 ETAPES = [("Avant", "Avant : un appel sans ordre"), ("Situation", "Situation : ce qui se passe maintenant"),
           ("Antécédents", "Antécédents : ce qu'il faut savoir"), ("Évaluation", "Évaluation : ce que vous en pensez"),
           ("Demande", "Demande : quoi, et pour quand")]
+APRES = "Après : Rose arrive"
 CARTE = [("S", "Situation"), ("A", "Antécédents"), ("E", "Évaluation"), ("D", "Demande")]
 NOTES = ["Lit 12 : crie depuis 22 h", "Arrêt du traitement : 3 jours", "Pas violent, veut partir", "Venir avant 23 h 20"]
 
@@ -319,7 +320,7 @@ def barre(t, fmt, etape):
                 else:
                     texte(t, cx, yc + 9, "Avant" if i == 0 else str(i), 17 if i == 0 else 26, 800, "middle")
                 x += wi[i] + gap
-            lab = ETAPES[etape][1] if etape < n else "Après : Rose arrive"
+            lab = ETAPES[etape][1] if etape < n else APRES
             if etape > 0 and etape < n:
                 lab = f"Étape {etape} : " + lab
             texte(t, fmt.W / 2, y1 - 18, lab, 24, 700, "middle")
