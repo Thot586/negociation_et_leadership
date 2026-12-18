@@ -33,7 +33,9 @@ import ecouter_verifier as ev  # noqa: E402
 from ecouter_verifier import (FORMATS, PAPIER, ToileV, carton, coche, coupe, graine_fixe, k, largeur,  # noqa: E402
                               mix, polices, rond, sous_titre, texte)
 from feutre import ellipse  # noqa: E402
-from personnage import Personnage, Pose  # noqa: E402
+from personnage import Bras, Jambe, Personnage, Pose  # noqa: E402
+from a_table import bureau_droit, pose_table  # noqa: E402
+from objets import CM, chaise, tasse  # noqa: E402
 
 FPS = 12
 CACHE = os.path.join(tempfile.gettempdir(), "video-respirer")
@@ -176,8 +178,31 @@ def pose_camille(c):
         bouche = "neutre"
     else:
         bouche = "serree" if calme < 0.3 else ("neutre" if calme < 0.85 else "sourire")
+    # assise de face, le dos contre le dossier, les mains posées sur les cuisses, les pieds à plat
     return Pose(regard=0.0, inclinaison=0.0, epaule_g=(-1.02, hy), epaule_d=(1.02, hy),
-                ventre=0.16 * air, yeux="tirets", sourcils=sourcils, bouche=bouche, tension=calme < 0.5)
+                ventre=0.16 * air, yeux="tirets", sourcils=sourcils, bouche=bouche, tension=calme < 0.5,
+                hanche_g=(-0.5, 2.15), hanche_d=(0.5, 2.15),
+                bras_g=Bras((-1.3, hy + 1.12), (-0.88, 2.42), "posee", angle_main=72, pouce=1),
+                bras_d=Bras((1.3, hy + 1.12), (0.88, 2.42), "posee", angle_main=108, pouce=-1),
+                jambe_g=Jambe((-0.56, 2.62), (-0.6, 3.92), 0), jambe_d=Jambe((0.56, 2.62), (0.6, 3.92), 0),
+                devant=("g", "d"), cuisses_devant=True, taille_main=1.0)
+
+
+def chaise_face(t, x, sol, R, w):
+    """Chaise de réunion vue de face, derrière Camille : dossier jusqu'à 88 cm, assise à 45 cm, 4 pieds."""
+    u = R * CM
+    y_as = sol - 45 * u
+    dl = 21 * u
+    t.piece([(x - dl * 0.9, sol - 88 * u), (x + dl * 0.9, sol - 88 * u), (x + dl * 0.9, y_as - 6 * u), (x - dl * 0.9, y_as - 6 * u)],
+            "sable", w=w * 0.7, lisse=False)
+    for xx in (-0.78, 0.78):
+        t.piece([(x + xx * dl - 1.5 * u, y_as - 3 * u), (x + xx * dl + 1.5 * u, y_as - 3 * u), (x + xx * dl + 1.5 * u, sol - 3 * u),
+                 (x + xx * dl - 1.5 * u, sol - 3 * u)], "sable", w=w * 0.55, lisse=False)
+    t.piece([(x - dl * 0.92, y_as - 4 * u), (x + dl * 0.92, y_as - 4 * u), (x + dl, y_as), (x - dl, y_as)], "sable", w=w * 0.7, lisse=False)
+    t.piece([(x - dl, y_as), (x + dl, y_as), (x + dl, y_as + 3 * u), (x - dl, y_as + 3 * u)], "sable", w=w * 0.55, lisse=False)
+    for xx in (-0.94, 0.94):
+        t.piece([(x + xx * dl - 1.6 * u, y_as + 3 * u), (x + xx * dl + 1.6 * u, y_as + 3 * u), (x + xx * dl + 1.6 * u, sol),
+                 (x + xx * dl - 1.6 * u, sol)], "sable", w=w * 0.6, lisse=False)
 
 
 def camille(t, x, yN, R, c):
@@ -265,25 +290,32 @@ def scene_large(t, fmt, st):
     w = 3.2
     c = st["camille"]
     if fmt.nom == "large":
-        R, x, yN = 58, W * 0.42, 318
+        R, x, sol = 56, 300, 597
         horloge(t, 150, 190, 52, st["heure"], w)
-        porte(t, 960, 1150, 130, y1, w, 19)
+        porte(t, 960, 1150, 130, sol, w, 19)
         texte(t, 150, 272, f"{st['heure'][0]} h {st['heure'][1]:02d}".replace(" h 00", " h"), 22, 700, "middle")
+        bx0, bx1 = x + 1.3 * R, x + 7.2 * R
     else:
-        R, x, yN = 62, W * 0.36, 560
-        horloge(t, 120, 260, 56, st["heure"], w)
-        porte(t, 500, 690, 230, 820, w, 19)
-        texte(t, 120, 348, f"{st['heure'][0]} h {st['heure'][1]:02d}".replace(" h 00", " h"), 24, 700, "middle")
-    camille(t, x, yN, R, c)
-    yb = yN + 1.75 * R
-    bureau(t, x - 3.6 * R, x + 3.6 * R, yb, y1, w)
-    # le dossier de la réunion, posé sur le bureau
-    fx, fy = x + 1.2 * R, yb + 0.35 * R
-    t.piece([(fx, fy), (fx + 1.9 * R, fy - 0.05 * R), (fx + 1.95 * R, fy + 0.75 * R), (fx + 0.05 * R, fy + 0.8 * R)], "#FFFFFF",
-            w=w * 0.7, lisse=False)
-    for q in range(3):
-        t.trait([(fx + 0.25 * R, fy + (0.25 + 0.18 * q) * R), (fx + 1.6 * R, fy + (0.23 + 0.18 * q) * R)], w=1.3, lisse=False, tremble=0.1)
-    air_visible(t, x, yN - 0.88 * R, R, c, w)
+        R, x, sol = 60, 150, 922
+        horloge(t, 110, 260, 52, st["heure"], w)
+        porte(t, 520, 696, 330, sol, w, 19)
+        texte(t, 110, 344, f"{st['heure'][0]} h {st['heure'][1]:02d}".replace(" h 00", " h"), 24, 700, "middle")
+        bx0, bx1 = x + 1.3 * R, 500
+    t.trait([(0, sol), (W, sol)], w=2.4, tremble=0.5)
+    # le bureau à côté de Camille, avec sa tasse et le dossier de la réunion
+    y_top, prof = bureau_droit(t, bx0, bx1, sol, R)
+    u = R * CM
+    tasse(t, bx0 + 0.25 * (bx1 - bx0), y_top - prof * 0.45, R)
+    fx, fy = bx0 + 0.62 * (bx1 - bx0), y_top - prof * 0.45
+    t.piece([(fx - 12 * u, fy - 2.4 * u), (fx + 12 * u, fy - 2.8 * u), (fx + 12 * u, fy + 1.2 * u), (fx - 12 * u, fy + 1.4 * u)], "#FFFFFF",
+            w=w * 0.5, lisse=False)
+    chaise(t, x - 0.1 * R, sol, R, 1)
+    yN = sol - 4.2 * R
+    p = pose_camille(c)
+    q = pose_table("posees", regard=0.6, sourcils=p.sourcils, bouche=p.bouche, tension=p.tension)
+    q.epaule_g, q.epaule_d, q.ventre = (-0.96, p.epaule_g[1] + 0.02), (1.04, p.epaule_d[1]), p.ventre
+    Personnage(t, x, yN, R, "ciel", q, tour=0.55).dessiner()
+    air_visible(t, x + 0.3 * R, yN - 0.88 * R, R, c, w)
 
 
 def scene_rapproche(t, fmt, st):
@@ -460,8 +492,8 @@ def dessiner(fmt_nom, st, graine):
 
 def _version():
     h = hashlib.md5()
-    for f in (os.path.abspath(__file__), os.path.join(ICI, "ecouter_verifier.py"),
-              *(os.path.join(ART, n) for n in ("feutre.py", "personnage.py"))):
+    for f in (os.path.abspath(__file__), os.path.join(ICI, "ecouter_verifier.py"), os.path.join(ICI, "a_table.py"),
+              *(os.path.join(ART, n) for n in ("feutre.py", "personnage.py", "objets.py"))):
         with open(f, "rb") as fh:
             h.update(fh.read())
     return h.hexdigest()[:10]

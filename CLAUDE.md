@@ -124,3 +124,5 @@ Recherche : `recherche/01` à `08` (sources), `recherche/09-synthese.md` (tri, b
 - Pictogrammes, personnages et scènes au feutre noir avec aplat pastel décalé.
 - Mains : modèle 3D, ombres calculées, rendues en 2D avec le trait de feutre (`tools/art/mains.py`).
   Ni personnages ni scènes en 3D.
+- Personnages en corps entiers, avec leurs mains, dans les illustrations et les vidéos : assis à une vraie table ou sur une chaise, debout.
+  Un buste seulement dans un gros plan voulu (visages, respiration). Outils communs : `tools/art/videos/a_table.py`.

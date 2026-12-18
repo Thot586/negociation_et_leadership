@@ -30,7 +30,9 @@ import ecouter_verifier as ev  # noqa: E402
 from ecouter_verifier import (FORMATS, PAPIER, ToileV, carton, coche, coupe, graine_fixe, k, largeur,  # noqa: E402
                               polices, rond, sous_titre, texte)
 from feutre import ellipse  # noqa: E402
-from personnage import Bras, Personnage, Pose  # noqa: E402
+from personnage import Bras, Personnage, Pose, miroir  # noqa: E402
+from a_table import SOL_DEBOUT, bureau_droit, pose_debout, pose_table  # noqa: E402
+from objets import CM, chaise  # noqa: E402
 from respirer import bureau, horloge  # noqa: E402
 
 FPS = 12
@@ -171,8 +173,16 @@ def bulle(t, rect, cible, couleur, lignes, taille, w):
             texte(t, x0 + 18, y0 + taille * 1.25 + i * taille * 1.22, l, taille, 600)
 
 
-def bulle_auto(t, x0, x1, y0, cible, couleur, s, taille, w):
+def bulle_auto(t, x0, x1, y0, cible, couleur, s, taille, w, equilibre=False):
     lignes = coupe(s, taille, x1 - x0 - 36, 600)
+    if equilibre and len(lignes) > 1:   # même nombre de lignes, plus étroites : pas de mot seul en dernière ligne
+        n = len(lignes)
+        while x1 - x0 > 200 and len(coupe(s, taille, x1 - x0 - 8 - 36, 600)) == n:
+            x1 -= 8
+        if cible[0] > x1 - 20:          # la bulle se rapproche de qui parle
+            d = min(cible[0] - (x1 - 40), 10_000)
+            x0, x1 = x0 + d, x1 + d
+        lignes = coupe(s, taille, x1 - x0 - 36, 600)
     h = taille * 0.75 + len(lignes) * taille * 1.22
     bulle(t, (x0, y0, x1, y0 + h), cible, couleur, lignes, taille, w)
 
@@ -201,81 +211,138 @@ def bloc_notes(t, x0, y0, x1, y1, notes, taille, w):
                 texte(t, x0 + 10, y, NOTES[i], taille, 500, couleur="#1f3f8f")
 
 
+def assis_au_telephone(t, x, sol, R, couleur, v, cote, w, geste="posees"):
+    """Assis au bout de son bureau, corps entier, le téléphone à l'oreille du côté du spectateur.
+    cote -1 : à gauche de l'image, tourné vers la droite ; +1 : à droite, tourné vers la gauche."""
+    p = pose_table(geste, regard=0.6, sourcils=v["sourcils"], bouche=v["bouche"])
+    p.bras_g = Bras((-1.55, 0.95), (-0.98, -0.35), "aucune")
+    p.inclinaison = 4
+    if cote > 0:
+        p = miroir(p)
+    yN = sol - 4.2 * R
+    chaise(t, x - cote * 0.1 * R, sol, R, -cote)
+    Personnage(t, x, yN, R, couleur, p, tour=-0.55 * cote).dessiner()
+    telephone(t, x - 0.06 * R * cote, yN, R, cote, w, couleur)
+    return yN
+
+
 def scene_appel(t, fmt, st):
+    """Écran partagé : Malo au poste de soins, la carte affichée au mur au-dessus de son bureau ;
+    Rose dans la chambre de garde, qui note sur un bloc posé sur son bureau (gros plan dans un encadré)."""
     y0, y1 = fmt.scene
     W = fmt.W
     w = 3.0
     if fmt.nom == "large":
         mid = W / 2
         t.trait([(mid, y0 + 10), (mid, y1 - 10)], w=2.0, lisse=False, tremble=0.4)
-        R, yN = 60, 380
-        xm, xr = 200, W - 200
+        R, sol = 54, 597
         with graine_fixe(t, 13):
             texte(t, 30, y0 + 34, "Poste de soins, 23 h", 20, 700)
             texte(t, W - 30, y0 + 34, "Chambre de garde", 20, 700, "end")
-        personne(t, xm, yN, R, "sauge", st["malo"], -1, w)
-        personne(t, xr, yN, R, "lavande", st["rose"], 1, w)
-        bureau(t, 30, mid - 30, yN + 1.75 * R, y1, w, tasse=False)
-        bureau(t, mid + 30, W - 30, yN + 1.75 * R, y1, w, tasse=False)
-        carte_saed(t, 330, 300, 600, 470, st["coches"], 21, w)
-        bloc_notes(t, mid + 60, 360, mid + 330, 480, st["notes"], 15, w)
+        t.trait([(0, sol), (mid - 12, sol)], w=2.4, tremble=0.5)
+        t.trait([(mid + 12, sol), (W, sol)], w=2.4, tremble=0.5)
+        # gauche : Malo
+        bx0, bx1 = 262, 600
+        carte_saed(t, 318, 236, 588, 392, st["coches"], 20, w)
+        y_top, prof = bureau_droit(t, bx0, bx1, sol, R)
+        yNm = assis_au_telephone(t, bx0 - 1.3 * R, sol, R, "sauge", st["malo"], -1, w)
+        # droite : Rose, le bloc-notes sur son bureau, lisible dans l'encadré
+        cx0, cx1 = mid + 40, mid + 378
+        u = R * CM
+        bloc = (cx0 + 0.45 * (cx1 - cx0), y_top - prof * 0.45)
+        t.trait([((cx0 + cx1) / 2 - 20, 388), bloc], w=1.4, lisse=False, tremble=0.2)
+        t.piece(rond((mid + 52, 236, mid + 370, 388), 16), "#FFFFFF", w=w * 0.7)
+        bloc_notes(t, mid + 70, 250, mid + 352, 374, st["notes"], 15, w)
+        bureau_droit(t, cx0, cx1, sol, R)
+        t.piece([(bloc[0] - 10 * u, bloc[1] - 2 * u), (bloc[0] + 10 * u, bloc[1] - 2.4 * u), (bloc[0] + 10 * u, bloc[1] + 1 * u),
+                 (bloc[0] - 10 * u, bloc[1] + 1.2 * u)], "sable", w=w * 0.5, lisse=False)
+        yNr = assis_au_telephone(t, cx1 + 1.3 * R, sol, R, "lavande", st["rose"], 1, w)
+        xm, xr = bx0 - 1.3 * R, cx1 + 1.3 * R
         tb = 21
         if st["bulle_m"]:
-            bulle_auto(t, 40, mid - 40, y0 + 56, (xm + 0.4 * R, yN - 2.0 * R), "sauge", st["bulle_m"], tb, w)
+            bulle_auto(t, 30, mid - 30, y0 + 56, (xm, yNm - 2.0 * R), "sauge", st["bulle_m"], tb, w, equilibre=True)
         if st["bulle_r"]:
-            bulle_auto(t, mid + 40, W - 40, y0 + 56, (xr - 0.4 * R, yN - 2.0 * R), "lavande", st["bulle_r"], tb, w)
+            bulle_auto(t, mid + 30, W - 30, y0 + 56, (xr, yNr - 2.0 * R), "lavande", st["bulle_r"], tb, w, equilibre=True)
     else:
         mid = (y0 + y1) / 2
         t.trait([(10, mid), (W - 10, mid)], w=2.0, lisse=False, tremble=0.4)
-        R = 52
+        R = 42
         for haut, (qui, coul, v, lab, cote) in enumerate((("malo", "sauge", st["malo"], "Poste de soins, 23 h", -1),
                                                           ("rose", "lavande", st["rose"], "Chambre de garde", 1))):
             ya, yb = (y0, mid) if haut == 0 else (mid, y1)
-            yN = yb - 1.75 * R - 70
-            x = W * 0.22 if cote < 0 else W * 0.78
+            sol = yb - 10
             with graine_fixe(t, 13 + haut):
                 texte(t, 24 if cote < 0 else W - 24, ya + 34, lab, 22, 700, "start" if cote < 0 else "end")
-            personne(t, x, yN, R, coul, v, cote, w)
-            bureau(t, 20, W - 20, yN + 1.75 * R, yb - 8, w, tasse=False)
+            t.trait([(10, sol), (W - 10, sol)], w=2.2, tremble=0.5)
             if cote < 0:
-                carte_saed(t, W * 0.46, yN - 0.4 * R, W - 30, yN + 1.6 * R, st["coches"], 21, w)
+                bx0, bx1 = 150, W - 40
+                carte_saed(t, W * 0.42, sol - 2.96 * R - 135, W - 44, sol - 2.96 * R - 31, st["coches"], 17, w)
+                bureau_droit(t, bx0, bx1, sol, R)
+                x = bx0 - 1.3 * R
+                yN = assis_au_telephone(t, x, sol, R, coul, v, cote, w)
                 if st["bulle_m"]:
-                    bulle_auto(t, 24, W - 24, ya + 52, (x + 0.3 * R, yN - 2.0 * R), "sauge", st["bulle_m"], 23, w)
+                    bulle_auto(t, 24, W - 24, ya + 50, (x, yN - 2.0 * R), "sauge", st["bulle_m"], 22, w, equilibre=True)
             else:
-                bloc_notes(t, 30, yN + 0.1 * R, W * 0.52, yN + 1.6 * R, st["notes"], 15, w)
+                bx0, bx1 = 40, W - 150
+                y_top = sol - 2.96 * R
+                u = R * CM
+                bloc = (bx0 + 0.6 * (bx1 - bx0), y_top - 70 * u * 0.22 * 0.45)
+                t.trait([(W * 0.3, sol - 2.96 * R - 32), bloc], w=1.4, lisse=False, tremble=0.2)
+                t.piece(rond((30, sol - 2.96 * R - 156, W * 0.6, sol - 2.96 * R - 32), 16), "#FFFFFF", w=w * 0.7)
+                bloc_notes(t, 46, sol - 2.96 * R - 146, W * 0.6 - 16, sol - 2.96 * R - 42, st["notes"], 15, w)
+                bureau_droit(t, bx0, bx1, sol, R)
+                t.piece([(bloc[0] - 10 * u, bloc[1] - 2 * u), (bloc[0] + 10 * u, bloc[1] - 2.4 * u), (bloc[0] + 10 * u, bloc[1] + 1 * u),
+                         (bloc[0] - 10 * u, bloc[1] + 1.2 * u)], "sable", w=w * 0.5, lisse=False)
+                x = bx1 + 1.3 * R
+                yN = assis_au_telephone(t, x, sol, R, coul, v, cote, w)
                 if st["bulle_r"]:
-                    bulle_auto(t, 24, W - 24, ya + 52, (x - 0.3 * R, yN - 2.0 * R), "lavande", st["bulle_r"], 23, w)
+                    bulle_auto(t, 24, W - 24, ya + 50, (x, yN - 2.0 * R), "lavande", st["bulle_r"], 22, w, equilibre=True)
 
 
 def porte_poste(t, x0, x1, y0, y1, w):
     t.piece([(x0 - 10, y0 - 10), (x1 + 10, y0 - 10), (x1 + 10, y1), (x0 - 10, y1)], "gris", w=w, lisse=False)
     t.piece([(x0, y0), (x1, y0), (x1, y1), (x0, y1)], "#FFFFFF", w=w, lisse=False)
+    # poignée, à 105 cm du sol environ
+    yp = y1 - (y1 - y0) * 0.48
+    t.piece(rond((x0 + 14, yp - 5, x0 + 44, yp + 5), 4), "gris", w=w * 0.6)
 
 
 def scene_arrivee(t, fmt, st):
-    """23 h 15 : Rose arrive au poste de soins, son bloc-notes à la main ; Malo l'accueille."""
+    """23 h 15 : Rose arrive au poste de soins ; Malo l'accueille, debout. Le bloc-notes de Rose,
+    rempli pendant l'appel, est posé sur le bureau ; l'encadré le rend lisible."""
     y0, y1 = fmt.scene
     W = fmt.W
     w = 3.0
     if fmt.nom == "large":
-        R, yN = 58, 330
+        R, sol = 56, 597
         horloge(t, 130, y0 + 110, 50, st["heure"], w)
         with graine_fixe(t, 17):
             texte(t, 130, y0 + 190, "23 h 15", 22, 700, "middle")
-        xm, xr = 470, 820
-        porte_poste(t, 930, 1130, y0 + 70, y1, w)
+        xm, xr = 420, 860
+        porte_poste(t, 960, 1160, y0 + 70, sol, w)
+        bx0, bx1 = 500, 780
+        enc = (528, y0 + 150, 752, y0 + 290)
     else:
-        R, yN = 64, 560
+        R, sol = 58, 922
         horloge(t, 110, y0 + 120, 54, st["heure"], w)
         with graine_fixe(t, 17):
             texte(t, 110, y0 + 204, "23 h 15", 24, 700, "middle")
-        xm, xr = W * 0.3, W * 0.72
-        porte_poste(t, W * 0.58, W * 0.92, y0 + 150, y1, w)
-    Personnage(t, xm, yN, R, "sauge", Pose(regard=0.7, sourcils="calmes", bouche="sourire"), tour=0.35).dessiner()
-    Personnage(t, xr, yN, R, "lavande", Pose(regard=-0.7, sourcils="hauts", bouche="neutre"), tour=-0.35, carrure=0.95).dessiner()
-    # le comptoir du poste de soins ; Rose y pose son bloc-notes, rempli pendant l'appel
-    bureau(t, xm - 2.6 * R, xr + 2.0 * R, yN + 1.75 * R, y1, w, tasse=False)
-    bloc_notes(t, xr - 1.9 * R, yN + 2.0 * R, xr + 1.9 * R, yN + 3.7 * R, 4, 15 if fmt.nom == "large" else 16, w)
+        xm, xr = W * 0.17, W * 0.83
+        porte_poste(t, W * 0.6, W * 0.92, y0 + 150, sol, w)
+        bx0, bx1 = W * 0.3, W * 0.7
+        enc = (W * 0.22, y0 + 280, W * 0.78, y0 + 420)
+    t.trait([(0, sol), (W, sol)], w=2.4, tremble=0.5)
+    y_top, prof = bureau_droit(t, bx0, bx1, sol, R)
+    u = R * CM
+    bloc = ((bx0 + bx1) / 2, y_top - prof * 0.45)
+    t.trait([((enc[0] + enc[2]) / 2, enc[3]), bloc], w=1.4, lisse=False, tremble=0.2)
+    t.piece(rond(enc, 16), "#FFFFFF", w=w * 0.7)
+    bloc_notes(t, enc[0] + 14, enc[1] + 12, enc[2] - 14, enc[3] - 12, 4, 15 if fmt.nom == "large" else 16, w)
+    t.piece([(bloc[0] - 10 * u, bloc[1] - 2 * u), (bloc[0] + 10 * u, bloc[1] - 2.4 * u), (bloc[0] + 10 * u, bloc[1] + 1 * u),
+             (bloc[0] - 10 * u, bloc[1] + 1.2 * u)], "sable", w=w * 0.5, lisse=False)
+    yN = sol - SOL_DEBOUT * R
+    Personnage(t, xm, yN, R, "sauge", pose_debout(regard=0.7, sourcils="calmes", bouche="sourire"), tour=0.35).dessiner()
+    Personnage(t, xr, yN, R, "lavande", miroir(pose_debout(regard=0.7, sourcils="hauts", bouche="neutre")), tour=-0.35, carrure=0.95).dessiner()
 
 
 def barre(t, fmt, etape):
@@ -424,7 +491,7 @@ def dessiner(fmt_nom, st, graine):
 def _version():
     h = hashlib.md5()
     for f in (os.path.abspath(__file__), os.path.join(ICI, "ecouter_verifier.py"), os.path.join(ICI, "respirer.py"),
-              *(os.path.join(ART, n) for n in ("feutre.py", "personnage.py"))):
+              os.path.join(ICI, "a_table.py"), *(os.path.join(ART, n) for n in ("feutre.py", "personnage.py"))):
         with open(f, "rb") as fh:
             h.update(fh.read())
     return h.hexdigest()[:10]

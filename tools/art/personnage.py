@@ -54,6 +54,7 @@ class Pose:
     devant: tuple = ("d",)      # bras dessinés devant le buste
     jambe_devant: str = "d"   # jambe dessinée en dernier : celle du côté spectateur
     taille_main: float = 1.25  # hauteur de la main, en R
+    cuisses_devant: bool = False   # assis vu de face : les cuisses viennent vers le spectateur, devant le bas du buste
     # visage
     yeux: str = "tirets"        # tirets, points, fermes, ronds, haut
     sourcils: str = "calmes"    # calmes, hauts, fronces, inquiets, un_haut, aucun
@@ -361,11 +362,16 @@ class Personnage:
     def _dessiner(self):
         p = self.p
         derriere = [c for c in ("g", "d") if c not in p.devant]
-        for c in (("d", "g") if p.jambe_devant == "g" else ("g", "d")):
-            self.jambe(c)
+        ordre_jambes = ("d", "g") if p.jambe_devant == "g" else ("g", "d")
+        if not p.cuisses_devant:
+            for c in ordre_jambes:
+                self.jambe(c)
         for c in derriere:
             self.bras(c)
         self.buste()
+        if p.cuisses_devant:
+            for c in ordre_jambes:
+                self.jambe(c)
         c, a = self.tete()
         self.visage(c, a)
         for c in p.devant:
