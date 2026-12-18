@@ -204,8 +204,8 @@ def plan_visite(t, fmt, st):
         horloge(t, 110, y0 + 190, 32, (8, 30), w)
     else:
         R, sol = 48, 922
-        xs = {"med": 96, "ines": 470, "malo": 630}
-        bx0, bx1 = 170, 400
+        xs = {"med": 92, "ines": 440, "malo": 638}   # assez d'écart pour que le geste de Malo ne touche pas Inès
+        bx0, bx1 = 162, 362
         tb, haut0, pas_l, zone = 22, y0 + 330, 72, (24, W - 24)
         if not st["affiche"]:
             horloge(t, W / 2, y0 + 110, 40, (8, 30), w)
