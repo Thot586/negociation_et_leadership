@@ -29,6 +29,51 @@ export const sources: Source[] = [
     doi: '10.1037/0033-2909.119.2.254',
   },
   {
+    id: 'lu-2012',
+    texte:
+      'Lu, L., Yuan, Y. C., & McLeod, P. L. (2012). Twenty-five years of hidden profiles in group decision making: A meta-analysis. Personality and Social Psychology Review, 16(1), 54–75. https://doi.org/10.1177/1088868311417243',
+    // Résumé lu par PubMed (PMID 21896790) : 65 études, 3 189 groupes ; les groupes citent deux écarts types de plus d'informations communes que d'informations propres à un membre ; avec un profil caché, ils trouvent huit fois moins souvent la solution ; partager l'information propre va avec de meilleures décisions.
+    type: 'meta-analyse',
+    niveau: 'A',
+    doi: '10.1177/1088868311417243',
+  },
+  {
+    id: 'mesmer-magnus-2009',
+    texte:
+      'Mesmer-Magnus, J. R., & DeChurch, L. A. (2009). Information sharing and team performance: A meta-analysis. Journal of Applied Psychology, 94(2), 535–546. https://doi.org/10.1037/a0013773',
+    // Résumé lu par PubMed (PMID 19271807) : 72 études, 4 795 groupes ; le partage d'information prédit la performance, la cohésion et la satisfaction ; une discussion structurée et la coopération le favorisent.
+    type: 'meta-analyse',
+    niveau: 'A',
+    doi: '10.1037/a0013773',
+  },
+  {
+    id: 'de-dreu-weingart-2003',
+    texte:
+      'De Dreu, C. K. W., & Weingart, L. R. (2003). Task versus relationship conflict, team performance, and team member satisfaction: A meta-analysis. Journal of Applied Psychology, 88(4), 741–749. https://doi.org/10.1037/0021-9010.88.4.741',
+    // Résumé lu par PubMed (PMID 12940412) : conflits de relation et de tâche liés négativement à la performance et à la satisfaction, contrairement à l'idée qu'un conflit de tâche aide ; moins nuisible quand il reste séparé du conflit de relation.
+    type: 'meta-analyse',
+    niveau: 'A',
+    doi: '10.1037/0021-9010.88.4.741',
+  },
+  {
+    id: 'mullen-1994',
+    texte:
+      'Mullen, B., Anthony, T., Salas, E., & Driskell, J. E. (1994). Group cohesiveness and quality of decision making: An integration of tests of the groupthink hypothesis. Small Group Research, 25(2), 189–204. https://doi.org/10.1177/1046496494252003',
+    // Résumé lu (recherche/03, via un agrégateur) : la cohésion n'a pas d'effet global sur la qualité de la décision ; elle nuit avec un responsable directif, et quand elle repose sur l'attirance entre membres.
+    type: 'meta-analyse',
+    niveau: 'A',
+    doi: '10.1177/1046496494252003',
+  },
+  {
+    id: 'lee-willis-tian-2018',
+    texte:
+      'Lee, A., Willis, S., & Tian, A. W. (2018). Empowering leadership: A meta-analytic examination of incremental contribution, mediation, and moderation. Journal of Organizational Behavior, 39(3), 306–325. https://doi.org/10.1002/job.2220',
+    // Lu (recherche/03) : 105 échantillons ; un responsable qui donne de l'autonomie va avec plus de performance, d'entraide et de créativité, au-delà des autres styles ; la confiance et le sentiment de maîtrise font le lien.
+    type: 'meta-analyse',
+    niveau: 'A',
+    doi: '10.1002/job.2220',
+  },
+  {
     id: 'tannenbaum-2013',
     texte:
       'Tannenbaum, S. I., & Cerasoli, C. P. (2013). Do team and individual debriefs enhance performance? A meta-analysis. Human Factors, 55(1), 231–245. https://doi.org/10.1177/0018720812448394',
@@ -457,6 +502,15 @@ export const sources: Source[] = [
     // Compte rendu lu (recherche/03) : trois déclencheurs qui bloquent l'écoute d'un retour, sur le fond, sur la relation, sur l'identité. Livre de praticiens, sans données propres.
     type: 'ouvrage',
     niveau: 'D',
+  },
+  {
+    id: 'schulz-hardt-2006',
+    texte:
+      'Schulz-Hardt, S., Brodbeck, F. C., Mojzisch, A., Kerschreiter, R., & Frey, D. (2006). Group decision making in hidden profile situations: Dissent as a facilitator for decision quality. Journal of Personality and Social Psychology, 91(6), 1080–1093. https://doi.org/10.1037/0022-3514.91.6.1080',
+    // Résumé lu par PubMed (PMID 17144766) : 135 groupes de trois, un choix de recrutement ; sans désaccord de départ, presque aucun groupe ne trouve la solution ; avec un désaccord, nettement plus, même si aucun avis de départ n'était juste ; l'effet passe par une discussion plus intense.
+    type: 'etude',
+    niveau: 'B',
+    doi: '10.1037/0022-3514.91.6.1080',
   },
   {
     id: 'curhan-2009',

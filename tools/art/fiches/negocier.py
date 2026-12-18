@@ -750,6 +750,80 @@ DESC_RETOURS = ("Cas fictif, deux retours sur le même oubli : la date du suivi 
                 "En bas : sur 607 résultats étudiés, plus d'un tiers des retours font baisser la performance.")
 
 
+# ------------------------------------------------------------------ fiche 17 : ce que chacun est seul à savoir
+
+SEULS = [("Inès seule sait :", ["Il dort mal depuis", "deux nuits."], "ciel"),
+         ("Malo seul sait :", ["Il sera seul tout", "le week-end."], "peche"),
+         ("Rose seule sait :", ["Une prise de sang", "est prévue lundi."], "sable")]
+
+
+def seuls(t, x0, y0, larg, haut, gap, taille, colonne=False):
+    for k, (qui, info, coul) in enumerate(SEULS):
+        if colonne:
+            xa, ya = x0, y0 + k * (haut + gap)
+        else:
+            xa, ya = x0 + k * (larg + gap), y0
+        boite(t, xa, ya, xa + larg, ya + haut, coul, w=2.2)
+        texte(t, xa + 18, ya + taille * 1.5, qui, taille, 800)
+        lignes(t, xa + 18, ya + taille * 2.9, info, taille, 600)
+
+
+def profil_large():
+    W, H = 1100, 860
+    t = Toile(W, H, seed=151)
+    texte(t, 30, 50, "Ce que chacun est seul à savoir", 30, 800)
+    texte(t, 30, 84, "Cas fictif : au staff, le patient du lit 7 peut-il sortir samedi ?", 19, 500)
+    bande(t, 30, 110, 1070, 170, "sauge")
+    texte(t, 50, 148, "Ce que tous savent : il va mieux, et il veut sortir.", 21, 700)
+    seuls(t, 30, 196, 330, 120, 25, 20)
+    boite(t, 30, 350, 530, 620, "gris", w=2.4)
+    texte(t, 50, 390, "Discussion libre", 21, 800)
+    lignes(t, 50, 436, ["La discussion tourne autour", "de ce que tous savent.", "Les trois faits restent tus."], 20, 600)
+    lignes(t, 50, 568, ["Décision : sortie samedi."], 20, 800)
+    boite(t, 570, 350, 1070, 620, "sauge", w=2.4)
+    texte(t, 590, 390, "Avis écrits, puis une question", 21, 800)
+    lignes(t, 590, 436, ["« Qu'est-ce que toi seul sais ? »", "Les trois faits sortent."], 20, 600)
+    lignes(t, 590, 544, ["Décision : sortie mardi,", "après la prise de sang."], 20, 800)
+    bande(t, 30, 650, 1070, 840, "gris")
+    lignes(t, 50, 690, ["Quand l'information est répartie entre les membres,",
+                        "les groupes trouvent huit fois moins souvent la bonne solution."], 21, 700)
+    texte(t, 50, 784, "Partager ce que chacun est seul à savoir va avec de meilleures décisions.", 19, 600)
+    texte(t, 50, 818, "Lu et coll., 2012 : méta-analyse de 65 études, surtout en laboratoire.", 17, 500)
+    return t
+
+
+def profil_haute():
+    W, H = 600, 1560
+    t = Toile(W, H, seed=152)
+    lignes(t, 24, 50, ["Ce que chacun", "est seul à savoir"], 32, 800)
+    lignes(t, 24, 140, ["Cas fictif : au staff, le patient", "du lit 7 peut-il sortir samedi ?"], 21, 500)
+    bande(t, 24, 180, 576, 270, "sauge")
+    lignes(t, 44, 216, ["Ce que tous savent : il va mieux,", "et il veut sortir."], 21, 700)
+    seuls(t, 24, 296, 552, 116, 16, 21, colonne=True)
+    boite(t, 24, 690, 576, 900, "gris", w=2.4)
+    texte(t, 44, 730, "Discussion libre", 22, 800)
+    lignes(t, 44, 774, ["La discussion tourne autour", "de ce que tous savent."], 21, 600)
+    texte(t, 44, 870, "Décision : sortie samedi.", 21, 800)
+    boite(t, 24, 924, 576, 1170, "sauge", w=2.4)
+    texte(t, 44, 964, "Avis écrits, puis une question", 22, 800)
+    lignes(t, 44, 1008, ["« Qu'est-ce que toi seul sais ? »", "Les trois faits sortent."], 21, 600)
+    lignes(t, 44, 1110, ["Décision : sortie mardi,", "après la prise de sang."], 21, 800)
+    bande(t, 24, 1196, 576, 1536, "gris")
+    lignes(t, 44, 1236, ["Quand l'information est répartie,", "les groupes trouvent huit fois",
+                         "moins souvent la bonne solution."], 22, 700)
+    lignes(t, 44, 1366, ["Partager ce que chacun est seul", "à savoir va avec de meilleures", "décisions."], 21, 600)
+    lignes(t, 44, 1478, ["Lu et coll., 2012 : 65 études,", "surtout en laboratoire."], 20, 500)
+    return t
+
+
+DESC_PROFIL = ("Cas fictif : au staff, le patient du lit 7 peut-il sortir samedi ? Tous savent qu'il va mieux et qu'il veut sortir. "
+               "Inès seule sait qu'il dort mal depuis deux nuits. Malo seul sait qu'il sera seul tout le week-end. "
+               "Rose seule sait qu'une prise de sang est prévue lundi. En discussion libre, la discussion tourne autour de ce que tous "
+               "savent, et la sortie est décidée pour samedi. Avec des avis écrits, puis la question « Qu'est-ce que toi seul sais ? », "
+               "les trois faits sortent : la sortie est reportée à mardi, après la prise de sang. Quand l'information est répartie, "
+               "les groupes trouvent huit fois moins souvent la bonne solution, d'après une méta-analyse de 65 études.")
+
+
 if __name__ == "__main__":
     exporter(reperes_large(), "trois-reperes", "Trois repères écrits avant de négocier un salaire", DESC_REPERES)
     exporter(reperes_haute(), "trois-reperes.haut", "Trois repères écrits avant de négocier un salaire", DESC_REPERES)
@@ -773,4 +847,6 @@ if __name__ == "__main__":
     exporter(reunions_haute(), "deux-reunions.haut", "Deux réunions, la même erreur possible", DESC_REUNIONS)
     exporter(retours_large(), "deux-retours", "Deux retours sur le même oubli", DESC_RETOURS)
     exporter(retours_haute(), "deux-retours.haut", "Deux retours sur le même oubli", DESC_RETOURS)
+    exporter(profil_large(), "seul-a-savoir", "Ce que chacun est seul à savoir", DESC_PROFIL)
+    exporter(profil_haute(), "seul-a-savoir.haut", "Ce que chacun est seul à savoir", DESC_PROFIL)
     print("ok")
