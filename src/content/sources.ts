@@ -28,7 +28,64 @@ export const sources: Source[] = [
     doi: '10.1016/S0065-2601(06)38002-1',
   },
 
+  {
+    id: 'bosshard-gomez-2024',
+    texte:
+      'Bosshard, M., & Gomez, P. (2024). Effectiveness of stress arousal reappraisal and stress-is-enhancing mindset interventions on task performance outcomes: A meta-analysis of randomized controlled trials. Scientific Reports, 14, Article 7923. https://doi.org/10.1038/s41598-024-58408-w',
+    type: 'meta-analyse',
+    niveau: 'A',
+    doi: '10.1038/s41598-024-58408-w',
+  },
+  {
+    id: 'fincham-2023',
+    texte:
+      'Fincham, G. W., Strauss, C., Montero-Marin, J., & Cavanagh, K. (2023). Effect of breathwork on stress and mental health: A meta-analysis of randomised-controlled trials. Scientific Reports, 13, Article 432. https://doi.org/10.1038/s41598-022-27247-y',
+    type: 'meta-analyse',
+    niveau: 'A',
+    doi: '10.1038/s41598-022-27247-y',
+  },
+  {
+    id: 'saunders-1996',
+    texte:
+      'Saunders, T., Driskell, J. E., Johnston, J. H., & Salas, E. (1996). The effect of stress inoculation training on anxiety and performance. Journal of Occupational Health Psychology, 1(2), 170–186. https://doi.org/10.1037/1076-8998.1.2.170',
+    type: 'meta-analyse',
+    niveau: 'A',
+    doi: '10.1037/1076-8998.1.2.170',
+  },
+  {
+    id: 'webb-2012',
+    texte:
+      'Webb, T. L., Miles, E., & Sheeran, P. (2012). Dealing with feeling: A meta-analysis of the effectiveness of strategies derived from the process model of emotion regulation. Psychological Bulletin, 138(4), 775–808. https://doi.org/10.1037/a0027600',
+    type: 'meta-analyse',
+    niveau: 'A',
+    doi: '10.1037/a0027600',
+  },
+
   // B
+  {
+    id: 'brooks-2014',
+    texte:
+      'Brooks, A. W. (2014). Get excited: Reappraising pre-performance anxiety as excitement. Journal of Experimental Psychology: General, 143(3), 1144–1158. https://doi.org/10.1037/a0035325',
+    type: 'etude',
+    niveau: 'B',
+    doi: '10.1037/a0035325',
+  },
+  {
+    id: 'brooks-schweitzer-2011',
+    texte:
+      'Brooks, A. W., & Schweitzer, M. E. (2011). Can Nervous Nelly negotiate? How anxiety causes negotiators to make low first offers, exit early, and earn less profit. Organizational Behavior and Human Decision Processes, 115(1), 43–54. https://doi.org/10.1016/j.obhdp.2011.01.008',
+    type: 'etude',
+    niveau: 'B',
+    doi: '10.1016/j.obhdp.2011.01.008',
+  },
+  {
+    id: 'kross-2014',
+    texte:
+      'Kross, E., Bruehlman-Senecal, E., Park, J., Burson, A., Dougherty, A., Shablack, H., Bremner, R., Moser, J., & Ayduk, O. (2014). Self-talk as a regulatory mechanism: How you do it matters. Journal of Personality and Social Psychology, 106(2), 304–324. https://doi.org/10.1037/a0035173',
+    type: 'etude',
+    niveau: 'B',
+    doi: '10.1037/a0035173',
+  },
   {
     id: 'curhan-2022',
     texte:
@@ -72,6 +129,67 @@ export const sources: Source[] = [
   },
 
   // C
+  {
+    id: 'arnsten-2009',
+    texte:
+      'Arnsten, A. F. T. (2009). Stress signalling pathways that impair prefrontal cortex structure and function. Nature Reviews Neuroscience, 10(6), 410–422. https://doi.org/10.1038/nrn2648',
+    // Revue narrative : mécanismes surtout chez l'animal, effets sur la pensée aussi chez l'humain.
+    type: 'article',
+    niveau: 'C',
+    doi: '10.1038/nrn2648',
+  },
+  {
+    id: 'balban-2023',
+    texte:
+      'Balban, M. Y., Neri, E., Kogon, M. M., Weed, L., Nouriani, B., Jo, B., Holl, G., Zeitzer, J. M., Spiegel, D., & Huberman, A. D. (2023). Brief structured respiration practices enhance mood and reduce physiological arousal. Cell Reports Medicine, 4(1), Article 100895. https://doi.org/10.1016/j.xcrm.2022.100895',
+    // Un essai exploratoire de 108 personnes, enregistré après coup.
+    type: 'etude',
+    niveau: 'C',
+    doi: '10.1016/j.xcrm.2022.100895',
+  },
+  {
+    id: 'grossman-2026',
+    texte:
+      'Grossman, P., Ackland, G. L., Allen, A. M., Berntson, G. G., Booth, L. C., Burghardt, G. M., et al. (2026). Why the polyvagal theory is untenable: An international expert evaluation of the polyvagal theory and commentary upon Porges, S. W. (2025). Clinical Neuropsychiatry, 23(1), 100–112. https://doi.org/10.36131/cnfioritieditore20260110',
+    // Avis de 39 spécialistes, réunis par le premier auteur. Débat en cours.
+    type: 'article',
+    niveau: 'C',
+    doi: '10.36131/cnfioritieditore20260110',
+  },
+  {
+    id: 'levy-gigi-2022',
+    texte:
+      'Levy-Gigi, E., & Shamay-Tsoory, S. (2022). Affect labeling: The role of timing and intensity. PLOS ONE, 17(12), e0279303. https://doi.org/10.1371/journal.pone.0279303',
+    type: 'etude',
+    niveau: 'C',
+    doi: '10.1371/journal.pone.0279303',
+  },
+  {
+    id: 'lieberman-2007',
+    texte:
+      'Lieberman, M. D., Eisenberger, N. I., Crockett, M. J., Tom, S. M., Pfeifer, J. H., & Way, B. M. (2007). Putting feelings into words: Affect labeling disrupts amygdala activity in response to affective stimuli. Psychological Science, 18(5), 421–428. https://doi.org/10.1111/j.1467-9280.2007.01916.x',
+    type: 'etude',
+    niveau: 'C',
+    doi: '10.1111/j.1467-9280.2007.01916.x',
+  },
+  {
+    id: 'porges-2026',
+    texte:
+      'Porges, S. W. (2026). When a critique becomes untenable: A scholarly response to Grossman et al.’s evaluation of polyvagal theory. Clinical Neuropsychiatry, 23(1), 113–128. https://doi.org/10.36131/cnfioritieditore20260111',
+    // Réponse de l'auteur de la théorie : pas une évaluation indépendante.
+    type: 'article',
+    niveau: 'C',
+    doi: '10.36131/cnfioritieditore20260111',
+  },
+  {
+    id: 'poynter-2025',
+    texte:
+      'Poynter, M., & Smith Pasqualini, M. (2025). Getting excited about public speaking: A replication. Psychology of Language and Communication, 29(1), 254–265. https://doi.org/10.58734/plc-2025-0011',
+    // Réplication directe de l'étude 2 de Brooks (2014). Résumé lu ; effectif non obtenu.
+    type: 'etude',
+    niveau: 'C',
+    doi: '10.58734/plc-2025-0011',
+  },
   {
     id: 'kluger-itzchakov-2022',
     texte:
@@ -135,6 +253,15 @@ export const sources: Source[] = [
   },
 
   // D
+  {
+    id: 'nordanger-braarud-2014',
+    texte:
+      'Nordanger, D. Ø., & Braarud, H. C. (2014). Regulering som nøkkelbegrep og toleransevinduet som modell i en ny traumepsykologi. Tidsskrift for Norsk psykologforening. https://www.psykologtidsskriftet.no/asset/article/2014/07/Regulering-som-nokkelbegrep-og-toleransevinduet-som-modell-i-en-ny-traumepsykologi/Regulering-som-nokkelbegrep-og-toleransevinduet-som-modell-i-en-ny-traumepsykologi.pdf',
+    // Article théorique : la fenêtre de tolérance est un modèle clinique, peu testé. Volume et pages non confirmés.
+    type: 'article',
+    niveau: 'D',
+    url: 'https://www.psykologtidsskriftet.no/asset/article/2014/07/Regulering-som-nokkelbegrep-og-toleransevinduet-som-modell-i-en-ny-traumepsykologi/Regulering-som-nokkelbegrep-og-toleransevinduet-som-modell-i-en-ny-traumepsykologi.pdf',
+  },
   {
     id: 'fisher-ury-patton-2011',
     texte:

@@ -59,6 +59,37 @@ export const glossaire: Terme[] = [
     ],
   },
   {
+    id: 'cortex-prefrontal',
+    mot: 'Cortex préfrontal',
+    definition: [
+      'La partie du cerveau située derrière le front.',
+      'Elle sert à réfléchir, à prévoir et à changer d’avis.',
+      'Le stress la gêne vite.',
+    ],
+  },
+  {
+    id: 'fenetre-de-tolerance',
+    mot: 'Fenêtre de tolérance',
+    definition: [
+      'Une image utilisée par des cliniciens.',
+      'Dans la fenêtre, une personne peut réfléchir et écouter.',
+      'Au-dessus, elle est trop agitée. En dessous, elle est éteinte.',
+      'Elle aide à se repérer.',
+      'Aucune étude ne la mesure.',
+    ],
+  },
+  {
+    id: 'inoculation-du-stress',
+    mot: 'Entraînement au stress',
+    full: 'inoculation du stress',
+    definition: [
+      'Un entraînement en trois étapes.',
+      'Comprendre ce qui va arriver.',
+      'Apprendre des gestes pour faire face.',
+      'S’exercer peu à peu, dans des conditions proches du réel.',
+    ],
+  },
+  {
     id: 'plan-si-alors',
     mot: 'Plan « si… alors… »',
     definition: [
@@ -75,6 +106,15 @@ export const glossaire: Terme[] = [
       'Ici, un négociateur, un soignant ou un formateur.',
       'Ses conseils viennent de son expérience.',
       'Des études ne les ont pas toujours testés.',
+    ],
+  },
+  {
+    id: 'reevaluer',
+    mot: 'Réévaluer',
+    definition: [
+      'Chercher une autre lecture d’une situation.',
+      'Par exemple : « Il est en retard, peut-être qu’il a eu un souci. »',
+      'Changer de lecture change un peu l’émotion.',
     ],
   },
   {
@@ -109,6 +149,15 @@ export const glossaire: Terme[] = [
       'Recherche de toutes les études publiées sur une question.',
       'Les auteurs suivent une méthode fixée à l’avance.',
       'Ils jugent aussi la qualité de chaque étude.',
+    ],
+  },
+  {
+    id: 'soupir-cyclique',
+    mot: 'Soupir cyclique',
+    definition: [
+      'Une façon de respirer.',
+      'Deux inspirations par le nez, la seconde plus courte.',
+      'Puis une longue expiration par la bouche.',
     ],
   },
   {

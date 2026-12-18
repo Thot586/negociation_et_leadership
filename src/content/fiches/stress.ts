@@ -1,0 +1,477 @@
+import type { Diapo, Fiche, Geste } from '../types';
+
+/**
+ * Fiche 2, socle commun : le stress. Repérer son état, puis redescendre ou se relancer.
+ *
+ * Niveaux de preuve et chiffres : recherche/11-sources-fiches-1-2.md (fiche 2).
+ * La fenêtre de tolérance est présentée comme une carte, jamais comme une mesure.
+ * La théorie polyvagale n'est citée que pour dire que le guide ne s'en sert pas.
+ * Les avis de praticiens, niveau D, et les gestes les plus fragiles ne figurent que dans la version complète.
+ */
+
+const gestes: Geste[] = [
+  {
+    id: 'reperer',
+    texte:
+      'Avant de parler du fond, repérer votre état et celui de l’autre. Trop agité ? Prêt à réfléchir ? Éteint ? La [[fenetre-de-tolerance|fenêtre de tolérance]] donne une image pour se repérer. Ce n’est pas une mesure.',
+    court: 'Repérer son état avant le fond : agité, prêt, éteint.',
+    preuve: 'D',
+    sources: ['nordanger-braarud-2014', 'arnsten-2009'],
+  },
+  {
+    id: 'pause',
+    texte:
+      'Si l’un de vous est submergé, proposer une pause avec l’heure de reprise. Par exemple : « Faisons une pause. Reprenons à 16 h. » Sous un stress fort, la réflexion se dégrade.',
+    court: 'Submergé : pause, avec l’heure de reprise.',
+    preuve: 'D',
+    sources: ['arnsten-2009'],
+  },
+  {
+    id: 'relire',
+    texte:
+      '[[reevaluer|Relire la situation]] autrement : « Quelle autre explication est possible ? » Changer de lecture calme un peu l’émotion. Se mettre à la place de l’autre aussi.',
+    court: 'Chercher une autre lecture de la situation.',
+    preuve: 'A',
+    sources: ['webb-2012'],
+  },
+  {
+    id: 'prenom',
+    texte:
+      'Se parler à soi-même par son prénom : « Camille, qu’est-ce que tu vas faire ? » Cela aide à prendre du recul avant une épreuve.',
+    court: 'Se parler par son prénom.',
+    preuve: 'B',
+    sources: ['kross-2014'],
+  },
+  {
+    id: 'respirer',
+    texte:
+      'Respirer lentement, avec une expiration plus longue que l’inspiration. Pratiquée chaque jour, la respiration lente réduit un peu le stress.',
+    court: 'Respirer lentement, expiration longue.',
+    preuve: 'A',
+    sources: ['fincham-2023', 'balban-2023'],
+  },
+  {
+    id: 'nommer',
+    texte:
+      'Nommer votre émotion, pour vous : « Je suis en colère. » Cela aide quand l’émotion est forte. Quand l’émotion est faible, cela peut l’augmenter.',
+    court: 'Émotion forte : la nommer pour soi.',
+    preuve: 'C',
+    sources: ['lieberman-2007', 'levy-gigi-2022'],
+    vitesse: 'complet',
+  },
+  {
+    id: 'excite',
+    texte:
+      'Avant de prendre la parole, vous dire : « Mon cœur bat vite : mon corps se prépare. » Chercher à se calmer aide moins. Le gain reste petit et incertain.',
+    court: 'Avant de parler : « Mon corps se prépare. »',
+    preuve: 'A',
+    sources: ['bosshard-gomez-2024', 'brooks-2014'],
+    vitesse: 'complet',
+  },
+  {
+    id: 'repeter',
+    texte:
+      'S’entraîner plusieurs fois à voix haute, avant une rencontre difficile. Un entraînement complet réduit le trac. Une seule répétition n’a pas été testée.',
+    court: 'S’entraîner à voix haute, plusieurs fois.',
+    preuve: 'C',
+    sources: ['saunders-1996'],
+    vitesse: 'complet',
+  },
+];
+
+const parId = Object.fromEntries(gestes.map((g) => [g.id, g]));
+
+/** Puce de diapositive tirée du geste : rien n'est écrit deux fois. */
+const puce = (id: string) => `${parId[id].court} Preuve ${parId[id].preuve}.`;
+
+const diapos: Diapo[] = [
+  {
+    id: 'titre',
+    gabarit: 'titre',
+    titre: 'Le stress : repérer, redescendre, se relancer',
+    puces: ['Socle commun de la négociation et du leadership.'],
+    notes:
+      'Cette fiche porte sur l’état dans lequel vous abordez un échange difficile. D’abord repérer cet état. Puis choisir un geste pour redescendre, ou pour vous relancer.',
+  },
+  {
+    id: 'idee',
+    gabarit: 'idee',
+    titre: 'Submergé, la réflexion se dégrade',
+    puces: ['Stress fort : réflexion dégradée.', 'Anxieux : offres plus basses, départ plus tôt.'],
+    etapes: 2,
+    notes:
+      'La partie du cerveau qui sert à réfléchir est très sensible au stress. Même un stress modéré peut la gêner vite, surtout quand la personne n’a pas de prise sur la situation. En négociation, des étudiants rendus anxieux font des offres plus basses. Ils quittent la table plus tôt et gagnent moins.',
+  },
+  {
+    id: 'carte',
+    gabarit: 'liste',
+    titre: 'Une carte pour se repérer',
+    puces: ['Trop agité : le fond attend.', 'Prêt à réfléchir : le fond est possible.', 'Éteint : se relancer d’abord.'],
+    etapes: 3,
+    notes:
+      'La fenêtre de tolérance est une image venue de la clinique. Au milieu, la personne pense de façon souple. Au-dessus, elle est trop agitée. En dessous, elle est éteinte. Cette image aide à se repérer. Aucune étude ne la mesure. Elle ne sert jamais à juger quelqu’un.',
+  },
+  {
+    id: 'gestes-moment',
+    gabarit: 'liste',
+    titre: 'Sur le moment',
+    puces: [puce('reperer'), puce('pause'), puce('relire')],
+    etapes: 3,
+    notes:
+      'Repérer son état et celui de l’autre avant le fond : c’est un repère de clinicien, niveau D. Proposer une pause avec l’heure de reprise : niveau D aussi. Sans heure de retour, la pause peut être vécue comme un abandon. Relire la situation autrement calme un peu l’émotion. Une méta-analyse de 306 comparaisons l’appuie, niveau A.',
+  },
+  {
+    id: 'gestes-soi',
+    gabarit: 'liste',
+    titre: 'Pour soi, avant ou pendant',
+    puces: [puce('prenom'), puce('respirer'), puce('nommer')],
+    etapes: 3,
+    notes:
+      'Se parler par son prénom aide à prendre du recul : plusieurs expériences d’une même équipe, niveau B. La respiration lente, pratiquée chaque jour, réduit un peu le stress : niveau A, avec des essais de qualité moyenne. Nommer son émotion aide quand elle est forte, pas quand elle est faible : niveau C.',
+  },
+  {
+    id: 'se-relancer',
+    gabarit: 'liste',
+    titre: 'Se relancer avant de parler',
+    puces: [puce('excite'), puce('repeter')],
+    etapes: 2,
+    notes:
+      'Avant une prise de parole, se dire que le corps se prépare. Chercher à se calmer aide moins. Une méta-analyse trouve un petit gain. Corrigé des études non publiées, il devient très petit. S’entraîner plusieurs fois à voix haute réduit le trac quand l’entraînement est complet. Une seule répétition avec un collègue n’a pas été testée.',
+  },
+  {
+    id: 'cas-garde',
+    gabarit: 'cas',
+    titre: 'La relève tendue',
+    puces: [
+      'Relève de 14 h : « Vous me laissez tout ! »',
+      'Argumenter : la dispute s’envenime.',
+      'Repérer, proposer une pause, reprendre à 14 h 30.',
+      'Le vrai souci : une sortie mal préparée.',
+    ],
+    etapes: 4,
+    notes:
+      'Cas fictif. À la relève de 14 h, Sacha crie que tout le travail lui retombe dessus. Première version : Camille argumente, point par point. La dispute s’envenime devant l’équipe. Seconde version : Camille voit que Sacha est submergé. Camille propose une pause et une reprise à 14 h 30. À la reprise, Sacha explique le vrai souci : une sortie de patient mal préparée.',
+  },
+  {
+    id: 'ecarte',
+    gabarit: 'liste',
+    titre: 'Ce que ce guide n’utilise pas',
+    puces: ['Théorie polyvagale : experts en désaccord.', '« Cerveau reptilien » : image dépassée.', 'Juger quelqu’un « hors fenêtre ».'],
+    etapes: 3,
+    notes:
+      'La théorie polyvagale est très citée dans les formations. En 2026, 39 spécialistes du nerf vague jugent ses principes non soutenus. Son auteur conteste cette évaluation. Le débat reste ouvert. Aucun geste de cette fiche n’en a besoin. L’image du cerveau reptilien est dépassée. Enfin, la fenêtre de tolérance ne sert pas à étiqueter une personne.',
+  },
+  {
+    id: 'faire-eviter',
+    gabarit: 'compare',
+    titre: 'À faire, à éviter',
+    colonnes: ['À faire', 'À éviter'],
+    puces: [
+      'Repérer son état avant le fond.',
+      'Pause avec heure de reprise.',
+      'Chercher une autre lecture.',
+      'Argumenter avec quelqu’un submergé.',
+      'Répondre à chaud, par écrit.',
+      'Promettre un effet garanti.',
+    ],
+    notes:
+      'À faire : repérer votre état avant de parler du fond. Proposer une pause avec l’heure de reprise. Chercher une autre lecture de la situation. À éviter : argumenter avec quelqu’un de submergé. Répondre à chaud à un message écrit. Présenter un geste comme un effet garanti : les effets mesurés sont petits à moyens.',
+  },
+  {
+    id: 'conclusion',
+    gabarit: 'idee',
+    titre: 'D’abord l’état, ensuite le fond',
+    puces: ['Repérer.', 'Redescendre ou se relancer.', 'Puis parler du fond.'],
+    etapes: 3,
+    notes:
+      'Un échange difficile commence par l’état des personnes. Repérer cet état. Choisir un geste pour redescendre ou pour se relancer. Parler du fond quand chacun peut réfléchir.',
+  },
+];
+
+export const ficheStress: Fiche = {
+  id: 'stress',
+  titre: 'Le stress : repérer son état, redescendre ou se relancer',
+  court: 'Le stress',
+  volet: 'socle',
+  phase: 'socle',
+  essentiel: {
+    idee: ['Quand vous êtes submergé, vous réfléchissez moins bien.', 'Repérez votre état, puis choisissez un geste avant de parler du fond.'],
+    gestes,
+  },
+  lecture: [
+    {
+      id: 'carte',
+      titre: 'La fenêtre de tolérance, une carte pour se repérer',
+      resume: 'Trois états : trop agité, prêt à réfléchir, éteint. Aucune étude ne mesure cette image.',
+      lines: [
+        'Des cliniciens utilisent une image : la [[fenetre-de-tolerance|fenêtre de tolérance]].',
+        '**Au milieu : prêt à réfléchir**',
+        'La personne écoute, pèse, change d’avis si besoin.',
+        'Le fond peut se discuter.',
+        '**Au-dessus : trop agité**',
+        'La voix monte, les phrases se coupent, le cœur bat vite.',
+        'Le fond attend : d’abord redescendre.',
+        '**En dessous : éteint**',
+        'La personne se tait, se fige ou décroche.',
+        'Le fond attend aussi : d’abord se relancer.',
+        '**Les limites de cette image**',
+        'Aucune étude ne mesure cette fenêtre.',
+        'Ses frontières ne sont pas nettes.',
+        'Elle aide à se repérer.',
+        'Elle ne sert jamais à juger une personne.',
+      ],
+      sources: ['nordanger-braarud-2014'],
+    },
+    {
+      id: 'pourquoi',
+      titre: 'Ce que le stress change, d’après la recherche',
+      resume: 'La réflexion se dégrade. En négociation, l’anxiété fait perdre.',
+      lines: [
+        '**La réflexion**',
+        'Une région à l’avant du cerveau sert à réfléchir et à s’adapter : le [[cortex-prefrontal|cortex préfrontal]].',
+        'C’est la région la plus sensible au stress.',
+        'Même un stress modéré peut la gêner vite.',
+        'L’effet est plus fort quand la personne n’a pas de prise sur la situation.',
+        'Les mécanismes viennent surtout d’études sur des rats et des singes.',
+        'Des études sur des humains vont dans le même sens.',
+        '**La négociation**',
+        'Dans 4 expériences, des étudiants sont rendus anxieux par des extraits de films.',
+        'Leurs premières offres sont plus basses.',
+        'Ils quittent la négociation plus tôt.',
+        'Ils gagnent moins.',
+        'La confiance en soi réduit cet effet.',
+        'Ces expériences se font en laboratoire, avec des étudiants d’une seule université.',
+      ],
+      sources: ['arnsten-2009', 'brooks-schweitzer-2011'],
+    },
+    {
+      id: 'redescendre',
+      titre: 'Redescendre : quatre gestes et leurs preuves',
+      resume: 'Relire, se parler par son prénom, respirer lentement, nommer. Des effets petits à moyens.',
+      lines: [
+        '**Relire la situation**',
+        '« Quelle autre explication est possible ? »',
+        '« Comment le verrait un collègue que j’estime ? »',
+        'Une [[meta-analyse]] réunit 306 comparaisons, en laboratoire.',
+        'Changer de lecture calme l’émotion de façon petite à moyenne.',
+        'Se mettre à la place de l’autre donne l’effet le plus net.',
+        'Cacher son émotion sur le visage calme un peu.',
+        'Chasser ses pensées ne calme pas.',
+        '**Se parler par son prénom**',
+        '« Camille, tu as déjà géré pire. Qu’est-ce que tu vas faire ? »',
+        'Dans des expériences, des étudiants préparent un discours de cette façon.',
+        'Des observateurs jugent leur discours meilleur.',
+        'Ils ressentent moins de honte et ressassent moins après.',
+        'Ces expériences viennent d’une même équipe.',
+        '**Respirer lentement**',
+        'Inspirer par le nez, puis expirer longtemps par la bouche.',
+        'Une méta-analyse réunit 12 essais sur le stress.',
+        'Pratiquée chaque jour, la respiration lente réduit un peu le stress.',
+        'Les essais sont de qualité moyenne.',
+        'Chez les personnes qui souffrent d’un trouble anxieux ou dépressif, l’effet n’est pas net.',
+        'Un essai teste le [[soupir-cyclique|soupir cyclique]] : deux inspirations, puis une longue expiration.',
+        '5 minutes par jour pendant un mois améliorent l’humeur, plus que la méditation.',
+        'Cet essai est petit et exploratoire : niveau C.',
+        'L’effet juste avant une conversation n’a pas été mesuré.',
+        'En cas de crise de panique, ne forcez pas la respiration.',
+      ],
+      sources: ['webb-2012', 'kross-2014', 'fincham-2023', 'balban-2023'],
+    },
+    {
+      id: 'nommer',
+      titre: 'Nommer son émotion : utile quand elle est forte',
+      resume: 'Une étude d’imagerie et deux expériences : l’effet dépend de l’intensité.',
+      lines: [
+        'Dire pour soi : « Je suis en colère. » « J’ai peur de rater. »',
+        'Dans une étude d’imagerie, 30 personnes nomment l’émotion de visages.',
+        'Une région du cerveau liée à la peur réagit moins.',
+        'Cette étude ne mesure pas ce que ressentent les personnes.',
+        'Deux expériences plus récentes réunissent 142 personnes.',
+        'Devant des images très pénibles, nommer son émotion réduit la détresse.',
+        'Devant des images peu pénibles, la détresse augmente.',
+        'Nommer aide donc surtout quand l’émotion est forte.',
+      ],
+      sources: ['lieberman-2007', 'levy-gigi-2022'],
+      vitesse: 'complet',
+    },
+    {
+      id: 'se-relancer',
+      titre: 'Se relancer avant une prise de parole',
+      resume: 'Se dire que le corps se prépare, et s’entraîner. Des gains petits, à essayer.',
+      lines: [
+        '**« Mon corps se prépare »**',
+        'Avant de parler en public, le cœur bat vite.',
+        'Une idée : lire ce signal comme une préparation, pas comme un danger.',
+        'Par exemple : « Mon cœur bat vite : mon corps se prépare. »',
+        'Une méta-analyse réunit 44 résultats d’essais, surtout avec des étudiants.',
+        'Elle trouve un petit gain de performance.',
+        'Corrigé des études restées dans les tiroirs, le gain devient très petit.',
+        'Une étude future pourrait ne trouver aucun effet.',
+        'Une étude refaite en 2025 retrouve un meilleur ressenti, sans meilleur discours.',
+        '**S’entraîner à l’avance**',
+        'L’[[inoculation-du-stress|entraînement au stress]] combine trois étapes.',
+        'Comprendre ce qui va arriver.',
+        'Apprendre des gestes pour faire face.',
+        'S’exercer peu à peu, dans des conditions de plus en plus proches du réel.',
+        'Une méta-analyse de 37 études trouve moins d’anxiété et une meilleure performance.',
+        'Une seule répétition avec un collègue n’a pas été testée.',
+      ],
+      sources: ['bosshard-gomez-2024', 'brooks-2014', 'poynter-2025', 'saunders-1996'],
+      vitesse: 'complet',
+    },
+    {
+      id: 'ecarte',
+      titre: 'Ce que ce guide n’utilise pas',
+      resume: 'Une théorie débattue, une image dépassée, et l’étiquetage des personnes.',
+      lines: [
+        '**La théorie polyvagale**',
+        'Elle est très citée dans les formations sur le stress.',
+        'En 2026, 39 spécialistes du nerf vague jugent ses principes non soutenus.',
+        'Son auteur répond que cette critique vise une version déformée de sa théorie.',
+        'Le débat reste ouvert.',
+        'Aucun geste de cette fiche n’a besoin de cette théorie.',
+        '**Le « cerveau reptilien »**',
+        'Cette image d’un cerveau en trois étages est dépassée.',
+        '**Étiqueter une personne**',
+        '« Tu es hors de ta fenêtre » blesse et ne règle rien.',
+        'Parler de soi aide davantage : « Je suis trop agité pour bien discuter. »',
+      ],
+      sources: ['grossman-2026', 'porges-2026'],
+      vitesse: 'complet',
+    },
+  ],
+  exemples: [
+    {
+      id: 'releve',
+      contexte: 'equipe-soignante',
+      titre: 'La relève tendue',
+      situation: [
+        'Il est 14 h, c’est la relève dans un service de psychiatrie.',
+        'Sacha, infirmier du matin, a eu deux admissions et une crise.',
+        'Sacha crie : « Vous me laissez tout ! »',
+        'Camille encadre l’équipe.',
+      ],
+      maladroit: {
+        lines: [
+          'Camille répond point par point.',
+          '« Tout le monde a eu une matinée chargée. »',
+          '« Et le dossier de la chambre 4 n’est pas rempli. »',
+          'Sacha : « Évidemment, c’est encore moi le problème ! »',
+        ],
+        suite: ['La dispute continue devant l’équipe.', 'Une sortie de patient est oubliée.', 'Le patient attend son ordonnance jusqu’à 18 h.'],
+      },
+      reussi: {
+        lines: [
+          'Camille voit la voix qui monte et les mains qui tremblent.',
+          'Camille dit : « Vous avez eu une matinée très lourde. »',
+          '« Faisons une pause de 15 minutes. »',
+          '« Reprenons à 14 h 30, tous les deux, au bureau. »',
+          'À 14 h 30, Sacha est plus calme.',
+          'Camille demande : « Qu’est-ce qui vous inquiète le plus ? »',
+          'Sacha : « La sortie de M. Leroy. Rien n’est prêt. »',
+        ],
+        suite: ['Camille prépare l’ordonnance de sortie avec Sacha.', 'Le patient part à 16 h.'],
+      },
+      debrief: [
+        'Argumenter avec une personne submergée a durci la dispute.',
+        'La pause avait une heure de reprise : Sacha savait que le sujet reviendrait.',
+        'Après la pause, le vrai souci est apparu : une sortie mal préparée.',
+      ],
+    },
+    {
+      id: 'courriel',
+      contexte: 'startup',
+      titre: 'Le courriel d’un investisseur',
+      situation: [
+        'Alex dirige une jeune entreprise.',
+        'À 23 h, un investisseur écrit : « Vos chiffres ne sont pas sérieux. »',
+        'Alex sent la colère monter.',
+      ],
+      maladroit: {
+        lines: [
+          'Alex répond tout de suite, en trois paragraphes.',
+          '« Vous n’avez visiblement pas lu notre dossier. »',
+          'Alex envoie à 23 h 20.',
+        ],
+        suite: ['L’investisseur ne répond plus.', 'Le rendez-vous de la semaine suivante est annulé.'],
+      },
+      reussi: {
+        lines: [
+          'Alex écrit une réponse, sans l’envoyer.',
+          'Alex se dit : « Alex, tu es en colère. Tu relis demain. »',
+          'Le lendemain matin, Alex relit le courriel de l’investisseur.',
+          'Alex cherche une autre lecture : « Il manque peut-être une donnée. »',
+          'Alex demande : « Quels chiffres vous posent question ? »',
+          'L’investisseur : « Le coût d’acquisition des clients. »',
+        ],
+        suite: ['Alex envoie le détail du calcul.', 'Le rendez-vous est maintenu.'],
+      },
+      debrief: [
+        'La réponse à chaud a fermé la porte.',
+        'Se parler par son prénom a aidé Alex à prendre du recul.',
+        'Relire le courriel autrement a fait apparaître une question précise.',
+      ],
+    },
+    {
+      id: 'vacances',
+      contexte: 'famille',
+      titre: 'Une dispute tard le soir',
+      situation: [
+        'Il est 23 h.',
+        'Dom et Sam, un couple, parlent des vacances d’été.',
+        'Chacun veut aller dans sa propre famille.',
+        'Le ton monte.',
+      ],
+      maladroit: {
+        lines: [
+          'Dom : « Tu fais toujours passer ta famille d’abord. »',
+          'Sam : « C’est faux, et tu le sais. »',
+          'La dispute dure jusqu’à 1 h du matin.',
+        ],
+        suite: ['Rien n’est décidé.', 'Le lendemain, chacun boude.'],
+      },
+      reussi: {
+        lines: [
+          'Dom respire lentement.',
+          'Dom dit : « Je suis trop fatigué pour bien en parler. »',
+          '« Reprenons demain soir, à 19 h, après le dîner ? »',
+          'Sam : « D’accord. »',
+          'Le lendemain, à 19 h, Dom demande : « Qu’est-ce qui compte pour toi cet été ? »',
+          'Sam : « Voir ma grand-mère. Elle a 92 ans. »',
+        ],
+        suite: ['Ils partent une semaine chez la grand-mère de Sam.', 'Puis une semaine chez les parents de Dom.'],
+      },
+      debrief: [
+        'La fatigue rendait la discussion stérile.',
+        'Dom a parlé de son propre état, sans accuser Sam.',
+        'L’heure de reprise a rendu la pause acceptable.',
+        'Le lendemain, une question a fait apparaître ce qui comptait.',
+      ],
+    },
+  ],
+  faireEviter: {
+    lignes: [
+      {
+        situation: 'Quand vous montez en pression',
+        faire: ['Le dire : « Je suis trop agité pour bien discuter. »', 'Respirer lentement, avec une longue expiration.'],
+        eviter: ['Continuer le fond comme si de rien n’était.', 'Répondre à chaud, surtout par écrit.'],
+      },
+      {
+        situation: 'Quand l’autre est submergé',
+        faire: ['Proposer une pause, avec l’heure de reprise.', 'Reprendre à l’heure dite.'],
+        eviter: ['Argumenter point par point.', 'Lui dire qu’il est « hors de sa fenêtre ».'],
+      },
+      {
+        situation: 'Avant une prise de parole',
+        faire: ['S’entraîner à voix haute, plusieurs fois.', 'Se dire : « Mon corps se prépare. »'],
+        eviter: ['Se répéter « calme-toi ».', 'Promettre aux autres un effet garanti.'],
+      },
+      {
+        situation: 'Quand vous êtes éteint',
+        faire: ['Le remarquer, puis repousser le fond si possible.', 'Se lever, marcher, boire un verre d’eau : des repères de praticiens.'],
+        eviter: ['Accepter une proposition pour en finir.', 'Prendre une décision importante dans cet état.'],
+      },
+    ],
+  },
+  diapos,
+};
