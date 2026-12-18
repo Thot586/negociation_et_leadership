@@ -825,6 +825,94 @@ export const sources: Source[] = [
     doi: '10.11604/pamj.2018.29.1.11168',
   },
   {
+    id: 'oberloskamp-2022',
+    texte:
+      'Oberloskamp, E. (2022). Terrorismusbekämpfung nach Olympia. Aus Politik und Zeitgeschichte, 36/2022. Bundeszentrale für politische Bildung. https://www.bpb.de/shop/zeitschriften/apuz/muenchen-1972-2022/512571/terrorismusbekaempfung-nach-olympia/',
+    // Lu (recherche/05) : ni plan de crise, ni unité spéciale, ni négociateur formé ; décisions confuses, forces mal préparées ; la police relevait de la Bavière ; l'armée, qui avait des tireurs entraînés, ne pouvait pas intervenir ; création du GSG 9 en 1972 et 1973.
+    type: 'article',
+    niveau: 'D',
+  },
+  {
+    id: 'riegler-2022',
+    texte:
+      'Riegler, T. (2022). Schwarzer September. Aus Politik und Zeitgeschichte, 36/2022. Bundeszentrale für politische Bildung. https://www.bpb.de/shop/zeitschriften/apuz/muenchen-1972-2022/512569/schwarzer-september/',
+    // Lu (recherche/05) : Septembre noir, couverture du Fatah ; premiers Jeux diffusés en direct, environ 900 millions de spectateurs ; les planificateurs attendaient un succès de propagande ; demandes : prisonniers, deux militants allemands, un avion.
+    type: 'article',
+    niveau: 'D',
+  },
+  {
+    id: 'bpb-2022',
+    texte:
+      'Bundeszentrale für politische Bildung. (2022). Münchner Olympia-Attentat von 1972. https://www.bpb.de/kurz-knapp/hintergrund-aktuell/512600/muenchner-olympia-attentat-von-1972/',
+    // Lu le 18 décembre 2026 : deux membres de l'équipe israélienne tués sur place, neuf otages ; plus de 200 prisonniers réclamés, puis un avion pour Le Caire ; neuf otages israéliens tués à Fürstenfeldbruck, avec cinq des huit assaillants et un policier ; trois assaillants arrêtés, libérés ensuite par un détournement d'avion ; accord de 2022 : 28 millions d'euros.
+    type: 'article',
+    niveau: 'D',
+  },
+  {
+    id: 'bundesregierung-2022',
+    texte:
+      'Bundesregierung. (2022). Gedenken an die Opfer des Olympia-Attentats von 1972. https://www.bundesregierung.de/breg-de/service/archiv-bundesregierung/jahrestag-oympia-attentat-72-2082112',
+    // Lu le 18 décembre 2026 : onze membres de l'équipe israélienne et un policier tués ; en 2022, le président demande pardon pour le manque de protection et de clarification ; la ministre de l'Intérieur reconnaît des enquêtes trop lentes ; commission d'historiens annoncée.
+    type: 'article',
+    niveau: 'D',
+  },
+  {
+    id: 'wolff-2002',
+    texte:
+      'Wolff, A. (2002, 25 août). When the terror began. Time. https://time.com/archive/6893253/when-the-terror-began',
+    // Lu (recherche/05), journalisme : entrée vers 4 h du matin, le 5 septembre ; les mêmes responsables parlaient au chef du commando, décidaient, et certains se sont offerts comme otages ; échéances repoussées ; ruses sans moyens de les tenir.
+    type: 'article',
+    niveau: 'D',
+  },
+  {
+    id: 'welch-blight-1987',
+    texte:
+      'Welch, D. A., & Blight, J. G. (1987). An introduction to the ExComm transcripts. International Security, 12(3), 5–29. https://www.jstor.org/stable/2538800',
+    // Lu (recherche/05) : le 16 octobre, beaucoup de discussion sur une frappe ; le 27, presque personne ne la défend ; Kennedy réunit un comité et s'absente de certaines séances ; réponse à la première lettre, la seconde ignorée ; enregistrements incomplets.
+    type: 'article',
+    niveau: 'D',
+  },
+  {
+    id: 'frus-1962-d96',
+    texte:
+      'Kennedy, R. F. (1962, 30 octobre). Memorandum from Attorney General Kennedy to Secretary of State Rusk. Foreign Relations of the United States, 1961–1963, vol. XI, document 96. https://history.state.gov/historicaldocuments/frus1961-63v11/d96',
+    // Lu le 18 décembre 2026, source primaire : le 27 octobre, les bases doivent partir ; un engagement demandé pour le lendemain ; « pas un ultimatum », un constat ; pas d'invasion en échange ; sur la Turquie, « aucun marché », l'OTAN décidera.
+    type: 'article',
+    niveau: 'D',
+  },
+  {
+    id: 'hershberg-1995',
+    texte:
+      'Hershberg, J. G. (1995). Rencontre Dobrynin et Robert Kennedy, 27 octobre 1962. Cold War International History Project Bulletin, 5. Reproduit par le National Security Archive. https://nsarchive2.gwu.edu/nsa/cuba_mis_cri/moment.htm',
+    // Lu (recherche/05) : une assurance orale sur le retrait des missiles américains de Turquie, hors de l'accord public, longtemps niée ; pression et concession ont joué ensemble. Titre exact non confirmé.
+    type: 'article',
+    niveau: 'D',
+  },
+  {
+    id: 'sherwin-2012',
+    texte:
+      'Sherwin, M. J. (2012). Essai sur la crise des missiles de Cuba. Prologue, 44(2). National Archives. https://www.archives.gov/publications/prologue/2012/fall/cuban-missiles.html',
+    // Lu (recherche/05) : la chance a joué, un sous-marin près de tirer une torpille nucléaire, un avion abattu sans ordre de Moscou ; les chefs d'état-major voulaient bombarder. Titre exact non confirmé.
+    type: 'article',
+    niveau: 'D',
+  },
+  {
+    id: 'white-2007',
+    texte:
+      'White, M. (2007). Robert Kennedy and the Cuban Missile Crisis: A reinterpretation. American Diplomacy. https://americandiplomacy.web.unc.edu/2007/09/robert-kennedy-and-the-cuban-missile-crisis-a-reinterpretation/',
+    // Lu (recherche/05) : l'idée de répondre à la première lettre est attribuée à plusieurs conseillers ; la version héroïque est discutée.
+    type: 'article',
+    niveau: 'D',
+  },
+  {
+    id: 'state-historian-cuba',
+    texte:
+      'Office of the Historian, U.S. Department of State. (s. d.). The Cuban Missile Crisis, October 1962. Milestones in the history of U.S. foreign relations. https://history.state.gov/milestones/1961-1968/cuban-missile-crisis',
+    // Lu (recherche/05) : quarantaine navale annoncée le 22 octobre, le mot évitant les conséquences d'un blocus ; deux lettres de Khrouchtchev, la seconde ajoutant la Turquie ; retrait annoncé le 28 octobre ; ligne directe ensuite. Page retirée depuis.
+    type: 'article',
+    niveau: 'D',
+  },
+  {
     id: 'curhan-2009',
     texte:
       'Curhan, J. R., Elfenbein, H. A., & Kilduff, G. J. (2009). Getting off on the right foot: Subjective value versus economic value in predicting longitudinal job outcomes from job offer negotiations. Journal of Applied Psychology, 94(2), 524–534. https://doi.org/10.1037/a0013746',

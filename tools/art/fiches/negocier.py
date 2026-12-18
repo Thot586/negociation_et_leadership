@@ -1150,6 +1150,67 @@ DESC_CULTURES = ("Schéma sans mesure : deux courbes en cloche, une bleue pour l
                  "prouvés en Asie ni au Moyen-Orient, et aucune de ces études ne porte sur l'Afrique.")
 
 
+# ------------------------------------------------------------------ fiche 23 : Munich 1972 et Cuba 1962, point par point
+
+LIGNES_CAS = [("Qui parle, qui décide ?", ["Les mêmes ministres parlent,", "décident, s'offrent en otages."], ["Un groupe délibère. Un frère", "porte les messages discrets."]),
+              ("Que veut l'autre ?", ["Le but du commando, l'écho", "mondial, n'est pas analysé."], ["L'autre doit pouvoir annoncer", "une issue chez lui."]),
+              ("Quel plan B ?", ["Un plan improvisé, des forces", "mal préparées."], ["Un geste ferme et réversible :", "la quarantaine navale."]),
+              ("Quelle sortie pour l'autre ?", ["Une promesse de départ,", "jamais tenue."], ["Non-invasion de Cuba, et une", "assurance discrète sur la Turquie."]),
+              ("Et après ?", ["Dossiers niés. Pardon officiel", "cinquante ans plus tard."], ["Une ligne directe entre", "Washington et Moscou."])]
+
+
+def cas_large():
+    W, H = 1100, 900
+    t = Toile(W, H, seed=211)
+    texte(t, 30, 50, "Munich 1972 et Cuba 1962, point par point", 30, 800)
+    texte(t, 30, 84, "Deux crises, les mêmes questions. Un cas historique illustre : il ne prouve pas.", 19, 500)
+    x_q, x_m, x_c = 30, 360, 720
+    boite(t, x_m, 112, x_m + 350, 160, "peche", w=2.2)
+    texte(t, x_m + 175, 145, "Munich 1972 : échec", 21, 800, "middle")
+    boite(t, x_c, 112, x_c + 350, 160, "sauge", w=2.2)
+    texte(t, x_c + 175, 145, "Cuba 1962 : réussite", 21, 800, "middle")
+    for k, (q, m, c) in enumerate(LIGNES_CAS):
+        y = 200 + k * 108
+        texte(t, x_q, y + 22, q, 20, 800)
+        lignes(t, x_m + 12, y + 22, m, 19, 600)
+        lignes(t, x_c + 12, y + 22, c, 19, 600)
+        t.trait([(30, y + 78), (1070, y + 78)], w=1.4, lisse=False)
+    bande(t, 30, 760, 1070, 880, "gris")
+    lignes(t, 50, 796, ["Cuba a aussi eu de la chance, et une concession tenue secrète des années."], 20, 700)
+    texte(t, 50, 858, "Oberloskamp, Riegler, 2022. Bundesregierung, 2022. Welch et Blight, 1987. Kennedy, 1962. Hershberg, 1995.", 16.5, 500)
+    return t
+
+
+def cas_haute():
+    W, H = 600, 2060
+    t = Toile(W, H, seed=212)
+    lignes(t, 24, 50, ["Munich 1972 et Cuba 1962,", "point par point"], 32, 800)
+    lignes(t, 24, 140, ["Deux crises, les mêmes questions.", "Un cas historique illustre : il ne prouve pas."], 21, 500)
+    y = 200
+    for q, m, c in LIGNES_CAS:
+        texte(t, 24, y + 8, q, 22, 800)
+        boite(t, 24, y + 26, 576, y + 120, "peche", w=2.0)
+        texte(t, 40, y + 54, "Munich", 20, 800)
+        lignes(t, 140, y + 54, m, 20, 600)
+        boite(t, 24, y + 134, 576, y + 228, "sauge", w=2.0)
+        texte(t, 40, y + 162, "Cuba", 20, 800)
+        lignes(t, 140, y + 162, c, 20, 600)
+        y += 270
+    bande(t, 24, y + 10, 576, y + 230, "gris")
+    lignes(t, 44, y + 52, ["Cuba a aussi eu de la chance,", "et une concession tenue secrète", "des années."], 22, 700)
+    lignes(t, 44, y + 172, ["Oberloskamp, Riegler, 2022.", "Welch et Blight, 1987."], 20, 500)
+    return t
+
+
+DESC_CAS = ("Tableau comparatif, Munich 1972 et Cuba 1962. Qui parle, qui décide ? À Munich, les mêmes ministres parlent, décident "
+            "et s'offrent en otages ; à Cuba, un groupe délibère et un frère porte les messages discrets. Que veut l'autre ? À Munich, "
+            "le but du commando, l'écho mondial, n'est pas analysé ; à Cuba, l'autre doit pouvoir annoncer une issue chez lui. Quel plan B ? "
+            "Munich : un plan improvisé, des forces mal préparées ; Cuba : un geste ferme et réversible, la quarantaine navale. "
+            "Quelle sortie pour l'autre ? Munich : une promesse de départ jamais tenue ; Cuba : la non-invasion de Cuba et une assurance "
+            "discrète sur la Turquie. Et après ? Munich : dossiers niés, pardon officiel cinquante ans plus tard ; Cuba : une ligne directe "
+            "entre Washington et Moscou. En bas : Cuba a aussi eu de la chance, et une concession tenue secrète des années.")
+
+
 if __name__ == "__main__":
     exporter(reperes_large(), "trois-reperes", "Trois repères écrits avant de négocier un salaire", DESC_REPERES)
     exporter(reperes_haute(), "trois-reperes.haut", "Trois repères écrits avant de négocier un salaire", DESC_REPERES)
@@ -1185,4 +1246,6 @@ if __name__ == "__main__":
     exporter(associes_haute(), "questions-associes.haut", "Cinq questions à régler par écrit, le premier mois", DESC_ASSOCIES)
     exporter(cultures_large(), "moyennes-personnes", "Les moyennes diffèrent, les personnes se recoupent", DESC_CULTURES)
     exporter(cultures_haute(), "moyennes-personnes.haut", "Les moyennes diffèrent, les personnes se recoupent", DESC_CULTURES)
+    exporter(cas_large(), "munich-cuba", "Munich 1972 et Cuba 1962, point par point", DESC_CAS)
+    exporter(cas_haute(), "munich-cuba.haut", "Munich 1972 et Cuba 1962, point par point", DESC_CAS)
     print("ok")
