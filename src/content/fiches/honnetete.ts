@@ -152,7 +152,7 @@ export const ficheHonnetete: Fiche = {
   titre: 'Honnêteté, confiance et filtre éthique',
   court: 'Honnêteté',
   volet: 'negociation',
-  phase: 'transversal',
+  phase: 'pendant',
   essentiel: {
     idee: ['Un mensonge coûte cher, et longtemps.', 'Vérifier les faits, sans deviner sur un visage.'],
     gestes,

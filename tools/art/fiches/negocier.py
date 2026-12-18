@@ -511,6 +511,77 @@ DESC_CONFIANCE = ("Schéma de deux courbes de confiance dans le temps, sans mesu
                   "plus et remonte sans revenir au niveau de départ, même après une promesse. Une expérience, 262 personnes.")
 
 
+# ------------------------------------------------------------------ fiche 13 : l'accord redit et coché
+
+LIGNES_ACCORD = [
+    ("Inès", "les nuits du 24 et du 25", "décembre", True),
+    ("Malo", "le 31 au soir", "décembre", True),
+    ("La cadre", "affiche le planning", "demain, 9 h", True),
+    ("?", "la garde du 26", "?", False),
+]
+
+
+def coche(t, cx, cy, ok, r=17):
+    t.piece(ellipse(cx, cy, r, r), "sauge" if ok else "peche", w=2.4, lisse=False)
+    if ok:
+        t.trait([(cx - 8, cy + 1), (cx - 2, cy + 7), (cx + 9, cy - 7)], w=3, lisse=False)
+    else:
+        texte(t, cx, cy + 8, "?", 22, 800, "middle")
+
+
+def tableau_accord(t, x0, y0, cols, haut_ligne, taille):
+    """Tableau qui, quoi, quand, redit. cols : abscisses des colonnes et largeur totale."""
+    xq, xw, xd, xr, x1 = cols
+    boite(t, x0, y0, x1, y0 + haut_ligne, "sable", w=2.4)
+    for x, nom in ((xq, "Qui"), (xw, "Quoi"), (xd, "Quand"), (xr, "Redit")):
+        texte(t, x, y0 + haut_ligne * 0.64, nom, taille, 800)
+    for k, (qui, quoi, quand, ok) in enumerate(LIGNES_ACCORD):
+        y = y0 + haut_ligne * (k + 1)
+        boite(t, x0, y, x1, y + haut_ligne, "gris" if ok else "peche", w=2.0)
+        texte(t, xq, y + haut_ligne * 0.62, qui, taille, 700)
+        texte(t, xw, y + haut_ligne * 0.62, quoi, taille, 600)
+        texte(t, xd, y + haut_ligne * 0.62, quand, taille, 600)
+        coche(t, xr + 22, y + haut_ligne * 0.5, ok)
+
+
+def accord_large():
+    W, H = 1100, 640
+    t = Toile(W, H, seed=111)
+    texte(t, 30, 50, "L'accord, redit et coché avant de partir", 30, 800)
+    texte(t, 30, 84, "Cas fictif : une équipe de soins décide du planning des fêtes.", 19, 500)
+    tableau_accord(t, 30, 120, (50, 230, 600, 860, 1070), 66, 20)
+    texte(t, 1070, 470, "Un point flou : réglé avant de partir.", 19, 700, "end")
+    bande(t, 30, 500, 1070, 618, "gris")
+    texte(t, 50, 538, "Chaque point dit qui fait quoi, et pour quand. Chacun redit le sien.", 21, 700)
+    texte(t, 50, 596, "Talevski et coll., 2020 : faire redire. Gollwitzer et Sheeran, 2006 : plans précis. Extension à la négociation : preuve C.", 17, 500)
+    return t
+
+
+def accord_haute():
+    W, H = 600, 1180
+    t = Toile(W, H, seed=112)
+    lignes(t, 24, 50, ["L'accord, redit et coché", "avant de partir"], 32, 800)
+    lignes(t, 24, 140, ["Cas fictif : une équipe de soins", "décide du planning des fêtes."], 21, 500)
+    y = 200
+    for k, (qui, quoi, quand, ok) in enumerate(LIGNES_ACCORD):
+        y0 = y + k * 170
+        boite(t, 24, y0, 576, y0 + 150, "gris" if ok else "peche", w=2.2)
+        texte(t, 44, y0 + 40, f"Qui : {qui}", 22, 800)
+        texte(t, 44, y0 + 78, f"Quoi : {quoi}", 21, 600)
+        texte(t, 44, y0 + 114, f"Quand : {quand}", 21, 600)
+        coche(t, 530, y0 + 44, ok)
+    texte(t, 24, 890, "Un point flou : réglé avant de partir.", 21, 700)
+    bande(t, 24, 920, 576, 1156, "gris")
+    lignes(t, 44, 958, ["Chaque point dit qui fait quoi,", "et pour quand. Chacun redit", "le sien."], 22, 700)
+    lignes(t, 44, 1070, ["Talevski et coll., 2020.", "Gollwitzer et Sheeran, 2006."], 20, 500)
+    return t
+
+
+DESC_ACCORD = ("Cas fictif. Le tableau d'accord du planning des fêtes, en colonnes : qui, quoi, quand, redit. Inès, les nuits "
+               "du 24 et du 25 décembre, redit. Malo, le 31 au soir, redit. La cadre affiche le planning demain à 9 h, redit. "
+               "La garde du 26 : personne n'est noté, point flou, à régler avant de partir.")
+
+
 if __name__ == "__main__":
     exporter(reperes_large(), "trois-reperes", "Trois repères écrits avant de négocier un salaire", DESC_REPERES)
     exporter(reperes_haute(), "trois-reperes.haut", "Trois repères écrits avant de négocier un salaire", DESC_REPERES)
@@ -526,4 +597,6 @@ if __name__ == "__main__":
     exporter(roles_haute(), "qui-parle-qui-decide.haut", "Une personne parle, une autre décide", DESC_ROLES)
     exporter(confiance_large(), "confiance-mensonge", "La confiance après une erreur, et après un mensonge", DESC_CONFIANCE)
     exporter(confiance_haute(), "confiance-mensonge.haut", "La confiance après une erreur, et après un mensonge", DESC_CONFIANCE)
+    exporter(accord_large(), "accord-coche", "L'accord, redit et coché avant de partir", DESC_ACCORD)
+    exporter(accord_haute(), "accord-coche.haut", "L'accord, redit et coché avant de partir", DESC_ACCORD)
     print("ok")

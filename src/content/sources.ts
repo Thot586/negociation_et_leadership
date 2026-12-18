@@ -359,6 +359,24 @@ export const sources: Source[] = [
 
   // C
   {
+    id: 'curhan-2009',
+    texte:
+      'Curhan, J. R., Elfenbein, H. A., & Kilduff, G. J. (2009). Getting off on the right foot: Subjective value versus economic value in predicting longitudinal job outcomes from job offer negotiations. Journal of Applied Psychology, 94(2), 524–534. https://doi.org/10.1037/a0013746',
+    // Résumé lu par PubMed (PMID 19271806) : enquête suivie sur un an ; le ressenti prédit la satisfaction et l'envie de rester, le gain économique n'a pas d'effet apparent.
+    type: 'etude',
+    niveau: 'C',
+    doi: '10.1037/a0013746',
+  },
+  {
+    id: 'curhan-2006',
+    texte:
+      'Curhan, J. R., Elfenbein, H. A., & Xu, H. (2006). What do people value when they negotiate? Mapping the domain of subjective value in negotiation. Journal of Personality and Social Psychology, 91(3), 493–512. https://doi.org/10.1037/0022-3514.91.3.493',
+    // Résumé lu (recherche/01 et version de travail du MIT) : 4 études ; ressenti sur le résultat, sur soi, sur le déroulé, sur la relation.
+    type: 'etude',
+    niveau: 'C',
+    doi: '10.1037/0022-3514.91.3.493',
+  },
+  {
     id: 'schweitzer-2006',
     texte:
       'Schweitzer, M. E., Hershey, J. C., & Bradlow, E. T. (2006). Promises and lies: Restoring violated trust. Organizational Behavior and Human Decision Processes, 101(1), 1–19. https://doi.org/10.1016/j.obhdp.2006.05.005',
