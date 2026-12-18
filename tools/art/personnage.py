@@ -52,6 +52,8 @@ class Pose:
     jambe_g: Jambe | None = None
     jambe_d: Jambe | None = None
     devant: tuple = ("d",)      # bras dessinés devant le buste
+    jambe_devant: str = "d"   # jambe dessinée en dernier : celle du côté spectateur
+    taille_main: float = 1.25  # hauteur de la main, en R
     # visage
     yeux: str = "tirets"        # tirets, points, fermes, ronds, haut
     sourcils: str = "calmes"    # calmes, hauts, fronces, inquiets, un_haut, aucun
@@ -237,7 +239,7 @@ class Personnage:
         if b.main != "aucune":
             d = c[-1] - c[-6]
             ang = math.atan2(d[1], d[0]) if b.angle_main is None else math.radians(b.angle_main)
-            self.main_detaillee(c[-1] - d / np.linalg.norm(d) * R * 0.04, ang, b.main, b.pouce)
+            self.main_detaillee(c[-1] - d / np.linalg.norm(d) * R * 0.04, ang, b.main, b.pouce, H=R * p.taille_main)
 
     def main_detaillee(self, o, ang, forme="ouverte", pouce=1, ecrase=1.0, H=None):
         """Main à doigts (module mains) à la taille du personnage."""
@@ -359,8 +361,8 @@ class Personnage:
     def _dessiner(self):
         p = self.p
         derriere = [c for c in ("g", "d") if c not in p.devant]
-        self.jambe("g")
-        self.jambe("d")
+        for c in (("d", "g") if p.jambe_devant == "g" else ("g", "d")):
+            self.jambe(c)
         for c in derriere:
             self.bras(c)
         self.buste()

@@ -31,6 +31,7 @@ from ecouter_verifier import (FORMATS, PAPIER, ToileV, carton, coupe, graine_fix
                               sous_titre, texte)
 from feutre import ellipse  # noqa: E402
 from personnage import Personnage, Pose  # noqa: E402
+from a_table import pose_table, scene_table  # noqa: E402
 from respirer import bureau, horloge  # noqa: E402
 
 FPS = 12
@@ -59,7 +60,7 @@ SCENES = [
     ("c3", 2.0, "consult", 3, ("Étape 3", "Laisser l'autre choisir"), []),
     ("e3", 7.0, "consult", 3, None, [(0, 3.5, "Le client choisit B."), (3.5, 7.0, "Son choix montre ce qui compte : | le prix, plus que le délai.")]),
     ("c4", 2.0, "consult", 4, ("Étape 4", "Demander en retour ce qui compte"), []),
-    ("e4", 7.0, "consult", 4, None, [(0, 3.5, "Sam demande en retour | ce qui compte pour l'entreprise."), (3.5, 7.0, "Une référence : peu pour le client, | beaucoup pour Sam.")]),
+    ("e4", 7.0, "consult", 4, None, [(0, 3.5, "Sam demande en retour | ce qui compte pour l'entreprise."), (3.5, 7.0, "Une référence : | peu pour le client, | beaucoup pour Sam.")]),
     ("apres", 5.5, "consult", 5, None, [(0, 5.5, "Le contrat couvre les coûts. | Sam a une référence.")]),
     ("fin", 6.5, "fin", 5, None, []),
 ]
@@ -96,13 +97,13 @@ def etat(i, fmt_nom):
         pat.update(bouche="sourire")
     elif nom == "avant":
         if tau < 3.4:
-            psy.update(sourcils="inquiets", bouche=parle if tau < 2.8 else "neutre")
+            psy.update(sourcils="inquiets", bouche=parle if tau < 2.8 else "neutre", geste="propose")
             bulles["psy"] = "D'accord, je baisse le prix de 20 %."
         elif tau < 6.7:
-            pat.update(sourcils="hauts", bouche=parle if tau < 6.0 else "neutre")
+            pat.update(sourcils="hauts", bouche=parle if tau < 6.0 else "neutre", geste="parle")
             bulles["pat"] = "Et vous pouvez livrer plus vite ?"
         else:
-            psy.update(sourcils="inquiets", bouche="ondulee", tension=True)
+            psy.update(sourcils="inquiets", bouche="ondulee", tension=True, geste="serrees")
             pat.update(bouche="sourire")
             bulles["psy"] = "Bon, d'accord."
     elif nom in ("c1", "e1"):
@@ -113,21 +114,22 @@ def etat(i, fmt_nom):
     elif nom in ("c3", "e3"):
         if nom == "e3":
             if tau < 2.4:
-                psy.update(sourcils="hauts", bouche=parle)
+                psy.update(sourcils="hauts", bouche=parle, geste="propose")
                 bulles["psy"] = "Voici trois offres. Laquelle vous convient ?"
             else:
-                pat.update(sourcils="calmes", bouche=parle if tau < 5.0 else "sourire")
+                pat.update(sourcils="calmes", bouche=parle if tau < 5.0 else "sourire", geste="montre")
                 bulles["pat"] = "La B : le prix compte plus que le délai."
     elif nom in ("c4", "e4"):
         if nom == "e4":
             if tau < 3.4:
-                psy.update(sourcils="hauts", bouche=parle)
+                psy.update(sourcils="hauts", bouche=parle, geste="parle")
                 bulles["psy"] = "Avec B, est-il possible de citer votre clinique comme référence ?"
             else:
-                pat.update(bouche=parle if tau < 5.0 else "sourire")
+                pat.update(bouche=parle if tau < 5.0 else "sourire", geste="propose")
                 bulles["pat"] = "Oui, sans problème."
                 psy.update(bouche="sourire")
-    st.update(psy=psy, pat=pat, bulles=bulles, lignes=lignes, offres=offres, choix=False, present=present, date=date)
+    devis = nom in ("c3", "e3", "c4", "e4", "apres")
+    st.update(psy=psy, pat=pat, bulles=bulles, lignes=lignes, offres=offres, choix=False, present=present, date=date, devis=devis)
     return st
 
 
@@ -165,40 +167,47 @@ def plan_feuille(t, fmt, st):
     stylo(t, x1 + 30 if fmt.nom == "large" else x1 - 190, yb - 40 if fmt.nom == "large" else yb + 60, 150, w)
 
 
+def feuille_sur_table(t, cx, yc, b, R, w):
+    """Le devis de Sam, une feuille A4 posée à plat (21 x 29,7 cm), trois lignes pour les trois offres."""
+    u = R * 0.04
+    fl, fp = 21 * u, 29.7 * u * 0.15
+    x = cx + 0.1 * R
+    pts = [(x - fl / 2 + 1.5 * u, yc - fp * 0.55), (x + fl / 2 + 1.5 * u, yc - fp * 0.6), (x + fl / 2, yc + fp * 0.5), (x - fl / 2, yc + fp * 0.55)]
+    t.piece(pts, "#FFFFFF", w=w * 0.6, lisse=False)
+    for k in (-0.25, 0.05, 0.35):
+        t.trait([(x - fl * 0.32, yc + fp * k), (x + fl * 0.3, yc + fp * (k - 0.03))], w=w * 0.35, lisse=False, tremble=0.03)
+
+
 def plan_consult(t, fmt, st):
     y0, y1 = fmt.scene
     W = fmt.W
     w = 3.0
     if fmt.nom == "large":
-        R, yN, xp, xa = 60, 380, 330, 900
-        horloge(t, 1150, y0 + 112, 34, (11, 0), w)
-        with graine_fixe(t, 35):
-            pass
-        tb, haut0, pas_l, zone = 22, y0 + 92, 64, (30, 1060)
-        table = (130, 1150)
+        R, sol, cx = 66, 597, W / 2
+        horloge(t, 1150, y0 + 100, 34, (11, 0), w)
+        tb, haut0, pas_l, zone = 22, y0 + 58, 64, (30, 1060)
     else:
-        R, yN, xp, xa = 58, 700, W * 0.27, W * 0.73
+        R, sol, cx = 74, 922, W / 2
         if not st["affiche"]:
-            horloge(t, W * 0.5, y0 + 110, 40, (11, 0), w)
-            with graine_fixe(t, 35):
-                pass
-        tb, haut0, pas_l, zone = 23, y0 + 300, 84, (24, W - 24)
-        table = (20, W - 20)
+            horloge(t, W - 70, y0 + 64, 36, (11, 0), w)
+        tb, haut0, pas_l, zone = 23, y0 + 150, 84, (24, W - 24)
+    t.trait([(0, sol), (W, sol)], w=2.4, tremble=0.5)
     p, q = st["psy"], st["pat"]
-    Personnage(t, xp, yN, R, "ciel", Pose(regard=0.6, sourcils=p["sourcils"], bouche=p["bouche"], tension=p.get("tension", False)),
-               tour=0.35).dessiner()
-    if st["present"]:
-        Personnage(t, xa, yN, R, "peche", Pose(regard=-0.6, sourcils=q["sourcils"], bouche=q["bouche"], tension=q.get("tension", False)),
-                   tour=-0.35, carrure=1.08).dessiner()
-    yt = yN + 1.75 * R
-    bureau(t, table[0], table[1], yt, y1, w, tasse=False)
+    tetes = scene_table(
+        t, cx, sol, R,
+        dict(couleur="ciel", pose=pose_table(p.get("geste", "posees"), sourcils=p["sourcils"], bouche=p["bouche"],
+                                              tension=p.get("tension", False))),
+        dict(couleur="peche", pose=pose_table(q.get("geste", "posees"), sourcils=q["sourcils"], bouche=q["bouche"],
+                                               tension=q.get("tension", False)), carrure=1.08, present=st["present"]),
+        sur_table=lambda t_, x0, x1, yc, b: feuille_sur_table(t_, cx, yc, b, R, w) if st.get("devis") else None)
     rang = 0
-    for k_, x, coul in (("psy", xp, "ciel"), ("pat", xa, "peche")):
+    for k_, cote, coul in (("psy", "gauche", "ciel"), ("pat", "droite", "peche")):
         if k_ in st["bulles"]:
             txt = st["bulles"][k_]
+            x, yt = tetes[cote]
             lb = min(zone[1] - zone[0], largeur(txt, tb, 600) + 56)
             x0b = min(max(zone[0], x - lb / 2), zone[1] - lb)
-            base.bulle_auto(t, x0b, x0b + lb, haut0 + rang * pas_l, (x, yN - 2.0 * R), coul, txt, tb, w)
+            base.bulle_auto(t, x0b, x0b + lb, haut0 + rang * pas_l, (x, yt), coul, txt, tb, w)
             rang += 1
 
 

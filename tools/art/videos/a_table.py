@@ -1,0 +1,109 @@
+"""Deux personnes assises face à face à une table, corps entiers, mains sur la table.
+
+Remplace les bustes derrière un bureau des premières vidéos. Outil commun aux vidéos
+des fiches où l'échange se passe à une table (rendez-vous, entretien, consultation, réunion).
+
+Fiche de la scène (skill details-vrais) :
+- table ronde de réunion, plateau de 110 cm de diamètre à 74 cm du sol, épaisseur 3 cm,
+  pied central de 8 cm, piétement en croix de 4 branches de 32 cm, patins au sol ;
+- chaises de réunion, assise à 45 cm, de part et d'autre de la table ;
+- chaque personne assise à une vingtaine de centimètres du bord, avant-bras posés sur le plateau,
+  genoux sous le plateau, loin du pied central.
+
+Positions en unités de R, relatives au cou, comme dans personnage.py. Une pose est écrite
+tournée vers la droite (personne à gauche de la table) ; miroir() donne celle de droite.
+"""
+from __future__ import annotations
+
+import numpy as np
+
+from objets import CM, chaise
+from personnage import Bras, Jambe, Personnage, Pose, miroir
+
+# hauteur du plateau sous le cou : sol à 4,2 R, plateau à 74 cm
+Y_PLATEAU = 4.2 - 74 * CM
+BORD = 0.78          # bout de la table, devant le cou
+
+
+def V(*a):
+    return np.array(a, float)
+
+
+POSEE_ARRIERE = ((0.98, 0.84), (1.85, 0.8), "posee", 6, 1)
+GESTES = {
+    # bras avant (côté spectateur), bras arrière : coude, poignet, forme, angle de la main, côté du pouce
+    "posees": (((0.66, 0.98), (1.55, 0.92), "posee", 8, 1), POSEE_ARRIERE),
+    "propose": (((0.62, 0.98), (1.5, 0.7), "ouverte", -30, -1), POSEE_ARRIERE),
+    "montre": (((0.66, 0.98), (1.6, 0.9), "montre", 6, 1), POSEE_ARRIERE),
+    "serrees": (((0.62, 1.0), (1.4, 0.92), "poing", 6, 1), ((0.95, 0.86), (1.72, 0.82), "poing", 4, 1)),
+    "parle": (((0.58, 1.0), (1.3, 0.58), "levee", -60, -1), POSEE_ARRIERE),
+}
+
+
+def pose_table(geste="posees", regard=0.8, **visage) -> Pose:
+    """Assis à une table, tourné vers la droite, avant-bras sur le plateau."""
+    (ca, pa, fa, aa, sa), (cb, pb, fb, ab, sb) = GESTES[geste]
+    return Pose(regard=regard, inclinaison=4,
+                epaule_g=(-0.96, 0.44), epaule_d=(1.04, 0.42),
+                hanche_g=(-0.45, 2.15), hanche_d=(0.45, 2.15),
+                bras_g=Bras(ca, pa, fa, angle_main=aa, pouce=sa),
+                bras_d=Bras(cb, pb, fb, angle_main=ab, pouce=sb),
+                jambe_g=Jambe((1.5, 2.3), (1.42, 3.9), 1),
+                jambe_d=Jambe((1.82, 2.2), (1.78, 3.86), 1),
+                devant=("g",), jambe_devant="g", taille_main=0.95, **visage)
+
+
+def _table(t, cx, y_sol, R, diametre=110, couleur="sable", w=None):
+    """Table ronde vue de face, un peu d'en haut ; renvoie le haut du plateau (bord avant) et sa demi-profondeur vue."""
+    u = R * CM
+    w = w or max(1.2, R * 0.07)
+    wf = w * 0.7
+    y_top = y_sol - 74 * u
+    a = diametre / 2 * u
+    b = a * 0.15
+    ep = 3 * u
+    yc = y_top - b
+    # piétement en croix : branche gauche, droite, et celle qui vient vers le spectateur, raccourcie
+    br, hb = 32 * u, 4 * u
+    t.piece([V(cx - br, y_sol - hb - 2 * u), V(cx + br, y_sol - hb - 2 * u), V(cx + br, y_sol - 2 * u), V(cx - br, y_sol - 2 * u)],
+            couleur, w=wf, lisse=False)
+    for xx in (cx - br, cx + br):
+        t.piece([V(xx - 3 * u, y_sol - 2.5 * u), V(xx + 3 * u, y_sol - 2.5 * u), V(xx + 3 * u, y_sol), V(xx - 3 * u, y_sol)],
+                "gris", w=wf * 0.8, lisse=False)
+    col = 4 * u
+    t.piece([V(cx - col, yc + b + ep), V(cx + col, yc + b + ep), V(cx + col * 1.15, y_sol - hb - 1 * u), V(cx - col * 1.15, y_sol - hb - 1 * u)],
+            couleur, w=wf, lisse=False)
+    t.piece([V(cx - 5 * u, y_sol - hb - 2 * u), V(cx + 5 * u, y_sol - hb - 2 * u), V(cx + 4 * u, y_sol + 1 * u), V(cx - 4 * u, y_sol + 1 * u)],
+            couleur, w=wf, lisse=False)
+    # plateau : chant (moitié avant de l'ellipse, épaisse), puis dessus
+    ang = np.linspace(0, np.pi, 40)
+    bas = np.column_stack([cx + a * np.cos(ang), yc + b * np.sin(ang)])
+    t.piece(list(bas) + list((bas + V(0, ep))[::-1]), couleur, w=wf, lisse=False)
+    tour = np.linspace(0, 2 * np.pi, 72, endpoint=False)
+    t.piece(list(np.column_stack([cx + a * np.cos(tour), yc + b * np.sin(tour)])), couleur, w=w * 0.85, lisse=False)
+    return y_top, b
+
+
+def scene_table(t, cx, sol, R, gauche, droite, diametre=110, sur_table=None, w=None):
+    """gauche, droite : dict(couleur, pose, carrure=1, taille=1, present=True).
+    sur_table(t, x0, x1, yc, b) : dessine ce qui est posé sur le plateau (milieu yc, demi-profondeur b), sous les mains.
+    Renvoie les points des têtes, pour placer les bulles."""
+    u = R * CM
+    hw = diametre / 2 * u
+    x0, x1 = cx - hw, cx + hw
+    yN = sol - 4.2 * R
+    xg, xd = x0 - BORD * R, x1 + BORD * R
+    if gauche.get("present", True):
+        chaise(t, xg - 0.1 * R, sol, R, 1)
+    if droite.get("present", True):
+        chaise(t, xd + 0.1 * R, sol, R, -1)
+    y_top, b = _table(t, cx, sol, R, diametre, w=w)
+    if sur_table:
+        sur_table(t, x0, x1, y_top - b, b)
+    if gauche.get("present", True):
+        Personnage(t, xg, yN, R, gauche["couleur"], gauche["pose"], tour=0.55,
+                   carrure=gauche.get("carrure", 1.0), taille=gauche.get("taille", 1.0)).dessiner()
+    if droite.get("present", True):
+        Personnage(t, xd, yN, R, droite["couleur"], miroir(droite["pose"]), tour=-0.55,
+                   carrure=droite.get("carrure", 1.0), taille=droite.get("taille", 1.0)).dessiner()
+    return {"gauche": (xg, yN - 2.0 * R), "droite": (xd, yN - 2.0 * R), "x0": x0, "x1": x1, "y_top": y_top}
