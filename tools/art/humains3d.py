@@ -112,6 +112,47 @@ class Humain:
         bm.from_mesh(g.data)
         # les coutures de texture dédoublent les sommets : on les soude, sinon le tissu se déchire
         bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-5)
+        # le corps a de petites pièces à part (tétons, etc.) posées dans un trou : sur le tissu, on retire
+        # ces îlots et on bouche les petits trous (sinon la peau se voit par un point)
+        bm.faces.index_update()
+        vus, ilots = set(), []
+        for f0 in bm.faces:
+            if f0.index in vus:
+                continue
+            pile, ilot = [f0], []
+            vus.add(f0.index)
+            while pile:
+                f = pile.pop()
+                ilot.append(f)
+                for e in f.edges:
+                    for f2 in e.link_faces:
+                        if f2.index not in vus:
+                            vus.add(f2.index)
+                            pile.append(f2)
+            ilots.append(ilot)
+        if len(ilots) > 1:
+            ilots.sort(key=len)
+            petits = [f for il in ilots[:-1] if len(il) < 60 for f in il]
+            bmesh.ops.delete(bm, geom=petits, context="FACES")
+        bord = [e for e in bm.edges if e.is_boundary]
+        boucles, vus_e = [], set()
+        for e0 in bord:
+            if e0 in vus_e:
+                continue
+            pile, b_ = [e0], []
+            vus_e.add(e0)
+            while pile:
+                e = pile.pop()
+                b_.append(e)
+                for v in e.verts:
+                    for e2 in v.link_edges:
+                        if e2.is_boundary and e2 not in vus_e:
+                            vus_e.add(e2)
+                            pile.append(e2)
+            boucles.append(b_)
+        petits_trous = [e for b_ in boucles if sum(e.calc_length() for e in b_) < 0.08 for e in b_]
+        if petits_trous:
+            bmesh.ops.holes_fill(bm, edges=petits_trous, sides=0)
         for p, n in coupes:
             po = Mi @ Vector(p)
             no = (Mi.to_3x3() @ Vector(n)).normalized()
@@ -193,7 +234,7 @@ class Humain:
             if len(boucle) > 8:
                 pts = [M @ v.co for v in boucle]
                 n_b = len(pts)
-                for _ in range(60):
+                for _ in range(25):
                     pts = [pts[i] * 0.5 + (pts[i - 1] + pts[(i + 1) % n_b]) * 0.25 for i in range(n_b)]
                 for v, q in zip(boucle, pts):
                     # le lissage fait rentrer la courbe : on la remet sur le cylindre
@@ -208,13 +249,39 @@ class Humain:
                 for _ in range(3):
                     front = {e.other_vert(v) for v in front for e in v.link_edges} - fixes - rangs
                     rangs |= front
+                # détente seulement le long de la surface : vers l'intérieur, le tissu passerait sous la peau
+                bm.normal_update()
+                nrm0 = {v: v.normal.copy() for v in rangs}
                 for _ in range(15):
                     nouv = {}
                     for v in rangs:
                         moy = sum((e.other_vert(v).co for e in v.link_edges), Vector()) / max(1, len(v.link_edges))
-                        nouv[v] = v.co * 0.5 + moy * 0.5
+                        dv = (moy - v.co) * 0.5
+                        nouv[v] = v.co + dv - nrm0[v] * min(0.0, dv.dot(nrm0[v]))
                     for v, c_ in nouv.items():
                         v.co = c_
+        if trou is not None:
+            # la découpe du haut peut laisser un morceau isolé sous le menton : on ne garde que la pièce principale
+            bm.faces.index_update()
+            vus, ilots = set(), []
+            for f0 in bm.faces:
+                if f0.index in vus:
+                    continue
+                pile, ilot = [f0], []
+                vus.add(f0.index)
+                while pile:
+                    f = pile.pop()
+                    ilot.append(f)
+                    for e in f.edges:
+                        for f2 in e.link_faces:
+                            if f2.index not in vus:
+                                vus.add(f2.index)
+                                pile.append(f2)
+                ilots.append(ilot)
+            if len(ilots) > 1:
+                ilots.sort(key=len)
+                bmesh.ops.delete(bm, geom=[f for il in ilots[:-1] for f in il], context="FACES")
+                bmesh.ops.delete(bm, geom=[v for v in bm.verts if not v.link_faces], context="VERTS")
         # positions d'origine (avant comblement) : elles servent à savoir quelle peau est couverte
         if not hasattr(self, "_orig"):
             self._orig = {}
@@ -264,40 +331,51 @@ class Humain:
                 derriere = np.clip((Pc[:, 1] - y_o) / 0.03, 0, 1)
                 w_h = np.where(dl0 >= 0, np.clip((0.22 - dl0) / 0.08, 0, 1) * (0.6 + 0.4 * np.clip(dl0 / 0.05, 0, 1)),
                                0.6 * derriere * np.clip((Pc[:, 2] - z_bas_h) / 0.04, 0, 1))
-                sel = np.where(w_h > 0)[0]
-                pas = 0.01
-                tr = np.floor(Pc[sel, 2] / pas).astype(int)
-                for t in np.unique(tr):
-                    ids = sel[tr == t]
-                    if len(ids) < 8:
-                        continue
-                    xy = Pc[ids, :2]
-                    try:
-                        hull = ConvexHull(xy)
-                    except Exception:
-                        continue
-                    H_ = xy[hull.vertices]
-                    c_ = H_.mean(axis=0)
-                    A_ = H_ - c_
-                    B_ = np.roll(H_, -1, axis=0) - c_
-                    for k_, i_ in enumerate(ids):
-                        u = xy[k_] - c_
-                        ru = np.hypot(*u)
-                        if ru < 1e-6:
+                def envelopper(Pc, w_h):
+                    sel = np.where(w_h > 0)[0]
+                    pas = 0.01
+                    tr = np.floor(Pc[sel, 2] / pas).astype(int)
+                    for t in np.unique(tr):
+                        ids = sel[tr == t]
+                        if len(ids) < 8:
                             continue
-                        u = u / ru
-                        # rayon de l'enveloppe dans la direction u : intersection avec chaque arête
-                        E = B_ - A_
-                        den = u[0] * E[:, 1] - u[1] * E[:, 0]
-                        with np.errstate(divide="ignore", invalid="ignore"):
-                            tt = (A_[:, 0] * E[:, 1] - A_[:, 1] * E[:, 0]) / den
-                            ss = (A_[:, 0] * u[1] - A_[:, 1] * u[0]) / den
-                        ok = (np.abs(den) > 1e-12) & (ss >= -1e-6) & (ss <= 1 + 1e-6) & (tt > 0)
-                        if not ok.any():
+                        xy = Pc[ids, :2]
+                        try:
+                            hull = ConvexHull(xy)
+                        except Exception:
                             continue
-                        r_env = tt[ok].min()
-                        gain = min(0.05, max(0.0, r_env - ru)) * w_h[i_]
-                        Pc[i_, :2] += u * gain
+                        H_ = xy[hull.vertices]
+                        c_ = H_.mean(axis=0)
+                        A_ = H_ - c_
+                        B_ = np.roll(H_, -1, axis=0) - c_
+                        for k_, i_ in enumerate(ids):
+                            u = xy[k_] - c_
+                            ru = np.hypot(*u)
+                            if ru < 1e-6:
+                                continue
+                            u = u / ru
+                            # rayon de l'enveloppe dans la direction u : intersection avec chaque arête
+                            E = B_ - A_
+                            den = u[0] * E[:, 1] - u[1] * E[:, 0]
+                            with np.errstate(divide="ignore", invalid="ignore"):
+                                tt = (A_[:, 0] * E[:, 1] - A_[:, 1] * E[:, 0]) / den
+                                ss = (A_[:, 0] * u[1] - A_[:, 1] * u[0]) / den
+                            ok = (np.abs(den) > 1e-12) & (ss >= -1e-6) & (ss <= 1 + 1e-6) & (tt > 0)
+                            if not ok.any():
+                                continue
+                            r_env = tt[ok].min()
+                            gain = min(0.05, max(0.0, r_env - ru)) * w_h[i_]
+                            Pc[i_, :2] += u * gain
+                envelopper(Pc, w_h)
+                if trou is not None:
+                    # poitrine : le tissu passe d'un sein à l'autre, sans entrer entre les deux (devant seulement,
+                    # entre les aisselles : au repos, les bras sont à l'horizontale plus haut)
+                    z_c = trou[0][2]
+                    y_c = trou[0][1]
+                    # (fondu sur les côtés : un bord net de la zone tirerait le tissu en pointe)
+                    devant = np.clip((y_c - 0.02 - Pc[:, 1]) / 0.03, 0, 1) * np.clip((0.16 - np.abs(Pc[:, 0])) / 0.05, 0, 1)
+                    haut_b = np.clip((Pc[:, 2] - (z_c - 0.30)) / 0.04, 0, 1) * np.clip(((z_c - 0.08) - Pc[:, 2]) / 0.04, 0, 1)
+                    envelopper(Pc, devant * haut_b)
                 P = Pc - N * creux[:, None]   # P + N * creux redonne la forme comblée
             if ourlet is not None:
                 # sur la couture de l'ourlet, le comblement est lissé le long de la couture : elle reste régulière
@@ -310,8 +388,8 @@ class Humain:
                     c2 = np.array([c2[[i] + vb[i]].mean() if bande[i] else c2[i] for i in range(len(c2))])
                 creux = np.where(bande, np.maximum(c2, np.where(sur, 0, creux * 0.5)), creux)
                 # vers l'ourlet, le haut revient sur le pantalon : pas de basque qui se décolle du corps
-                f_o = np.clip(np.abs(dl) / 0.09, 0, 1)
-                creux *= 0.15 + 0.85 * f_o * f_o
+                f_o = np.clip(np.abs(dl) / 0.14, 0, 1)
+                creux *= 0.05 + 0.95 * f_o * f_o
             P2 = P + N * creux[:, None]
             for v, q in zip(bm.verts, P2):
                 v.co = Mi @ Vector(tuple(q))
@@ -410,7 +488,14 @@ class Humain:
             for v in g.data.vertices:
                 dz = dvals[v.index]
                 if dz >= 0.0:
-                    vgd.add([v.index], float(min(1.0, 0.55 + dz / 0.02)), "REPLACE")
+                    k_c = 1.0
+                    if trou is not None:
+                        # au col, le haut reste près du cou : pas de fente sombre entre le tissu et la nuque
+                        (cx, cy, cz), r, pente = trou
+                        q = M @ v.co
+                        d_c = math.hypot(q.x - cx, (q.y - cy) + (q.z - cz) * pente) - r if q.z - cz > -0.15 else 1.0
+                        k_c = min(1.0, 0.7 + max(d_c, 0.0) / 0.05)
+                    vgd.add([v.index], float(min(1.0, 0.55 + dz / 0.02) * k_c), "REPLACE")
             de = g.modifiers.new("dessus", "DISPLACE")
             de.strength = 0.007
             de.mid_level = 0.0
@@ -496,7 +581,7 @@ class Humain:
         r_cou = 0.082 if self.sexe == "Male" else 0.072
         pieces = []
         # une seule coque, du cou aux chevilles : le haut et le pantalon ne se chevauchent jamais
-        pieces.append(self._piece("tenue", [((0, 0, z_cou + 0.02), (0, 0, -1)), ((0, 0, cheville), (0, 0, 1)),
+        pieces.append(self._piece("tenue", [((0, 0, z_cou + 0.06), (0, 0, -1)), ((0, 0, cheville), (0, 0, 1)),
                                             ((x_manche, 0, 0), (-1, 0, 0)), ((-x_manche, 0, 0), (1, 0, 0))],
                                   lambda p: True, 0.013, haut, lissage=14,
                                   trou=((0, cou.y + 0.005, z_cou - 0.03), r_cou, 0.3), ourlet=(hem_haut, bas, self.os_monde("pelvis").y, 0.35), combler=160))
@@ -529,13 +614,28 @@ class Humain:
             # poids : le plus fort parmi les vêtements qui couvrent ce point (bande de recouvrement comprise)
             w = 0.0
             for kp, kb in arbres:
-                if kp.find(q)[2] < 1e-4:
+                # (tolérance : près du col, le tissu a été détendu et ne coïncide plus exactement avec la peau)
+                if kp.find(q)[2] < 0.015:
                     w = max(w, min(1.0, kb.find(q)[2] / 0.03))
             if q.z < z_cheville + 0.02:
                 pieds.append(v.index)    # pied : rentré plus loin, dans la chaussure
                 continue
             if w > 0:
                 vg.add([v.index], w, "REPLACE")
+        # aux aisselles, le bras baissé pince la peau contre le tissu : elle rentre davantage
+        epaules = [self.os_monde("upperarm_l"), self.os_monde("upperarm_r")]
+        va = c.vertex_groups.new(name="aisselles")
+        for v in c.data.vertices:
+            q = M @ v.co
+            dmin = min((q - e).length for e in epaules)
+            if dmin < 0.11 and any(e_.group == vg.index and e_.weight > 0.3 for e_ in v.groups):
+                va.add([v.index], float(min(1.0, (0.11 - dmin) / 0.04)), "REPLACE")
+        da = c.modifiers.new("aisselles", "DISPLACE")
+        da.strength = -0.03
+        da.mid_level = 0.0
+        da.direction = "NORMAL"
+        da.vertex_group = "aisselles"
+        c.modifiers.move(c.modifiers.find("aisselles"), 0)
         d = c.modifiers.new("retrait", "DISPLACE")
         d.strength = -0.05
         d.mid_level = 0.0
@@ -944,6 +1044,34 @@ def atteindre(h: "Humain", cote, cible, coude=None, angle_pole=None):
         p.location = coude
         ik.pole_target = p
         ik.pole_angle = math.radians(angle_pole if angle_pole is not None else (-90 if cote == "r" else 90))
+    bpy.context.view_layer.update()
+
+
+def orienter_main(h: "Humain", cote, doigts, paume):
+    """Oriente une main dans le monde : doigts (direction des doigts tendus), paume (direction vers laquelle
+    regarde l'intérieur de la main). À appeler après atteindre(), qui place le poignet."""
+    import bpy
+    from mathutils import Matrix, Vector
+    bpy.context.view_layer.update()
+    pb = h.arm.pose.bones[f"hand_{cote}"]
+    R_arm = h.arm.matrix_world.to_3x3().normalized()
+    R_inv = R_arm.inverted()
+    # au repos (bras à l'horizontale), les paumes regardent le sol
+    R_rest = pb.bone.matrix_local.to_3x3().normalized()
+    y_loc = Vector((0, 1, 0))
+    n_loc = R_rest.transposed() @ (R_inv @ Vector((0, 0, -1)))
+    n_loc = (n_loc - y_loc * n_loc.dot(y_loc)).normalized()
+    x_loc = y_loc.cross(n_loc)
+    d = (R_inv @ Vector(doigts)).normalized()
+    n = R_inv @ Vector(paume)
+    n = (n - d * n.dot(d)).normalized()
+    x = d.cross(n)
+    A = Matrix((x, d, n)).transposed()
+    B = Matrix((x_loc, y_loc, n_loc)).transposed()
+    R = A @ B.transposed()
+    M = R.to_4x4()
+    M.translation = pb.matrix.to_translation()
+    pb.matrix = M
     bpy.context.view_layer.update()
 
 

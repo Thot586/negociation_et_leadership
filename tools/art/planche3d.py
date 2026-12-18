@@ -9,7 +9,7 @@ from pathlib import Path
 import bpy
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from humains3d import Humain, assis, atteindre, expression, main, reinitialiser, tete   # noqa: E402
+from humains3d import Humain, assis, atteindre, expression, main, orienter_main, reinitialiser, tete   # noqa: E402
 from objets3d import chaise, planche_pince, table, telephone              # noqa: E402
 from perso3d import camera, scene_vide                                     # noqa: E402
 
@@ -86,11 +86,15 @@ def posture(nom, h):
         tete(h, penche=6, incline=6)
         expression(h, "attentif")
     elif nom == "tendu":
-        # bras croisés serrés contre la poitrine, mains sous les bras opposés
-        atteindre(h, "r", (0.21, -0.08, 1.22), coude=(-0.14, -0.24, 1.08), angle_pole=-90)
-        atteindre(h, "l", (-0.21, -0.12, 1.18), coude=(0.14, -0.26, 1.06), angle_pole=-90)
-        main(h, "r", "serre"); main(h, "l", "serre")
-        expression(h, "fache")
+        # tension : épaules remontées, bras raides le long du corps, poings serrés, tête un peu rentrée
+        # (pas de bras croisés : on leur prête à tort un sens fixe)
+        h.tourner("clavicle_l", (0, 1, 0), -9)
+        h.tourner("clavicle_r", (0, 1, 0), 9)
+        h.tourner("upperarm_l", (0, 1, 0), 5)
+        h.tourner("upperarm_r", (0, 1, 0), -5)
+        main(h, "r", "poing"); main(h, "l", "poing")
+        tete(h, penche=-3)
+        expression(h, "inquiet")
     elif nom == "affirme":
         atteindre(h, "r", (-0.01, -0.13, 1.3), coude=(-0.3, 0.0, 1.1))
         main(h, "r", "posee"); main(h, "l", "detendue")
@@ -150,14 +154,18 @@ a = personne("camille")
 b = personne("sacha")
 b.arm.rotation_mode = "XYZ"
 b.arm.rotation_euler = (0, 0, math.pi)
-b.arm.location = (0, -0.75, 0)
+b.arm.location = (0, -0.56, 0)
 a.bras_le_long(); b.bras_le_long()
-atteindre(a, "r", (-0.03, -0.40, 1.0), coude=(-0.32, 0.0, 0.95))
-atteindre(b, "r", (0.03, -0.35, 1.0), coude=(0.32, -0.75, 0.95))
+# les deux paumes se rencontrent au milieu, pouces en haut ; les doigts entourent la main de l'autre
+m = (0.0, -0.28, 1.08)
+atteindre(a, "r", (m[0] - 0.02, m[1] + 0.07, m[2]), coude=(-0.35, 0.05, 0.8))
+atteindre(b, "r", (m[0] + 0.02, m[1] - 0.07, m[2]), coude=(0.35, -0.61, 0.8))
+orienter_main(a, "r", (0, -1, -0.1), (1, 0, 0))
+orienter_main(b, "r", (0, 1, -0.1), (-1, 0, 0))
 main(a, "r", "serre"); main(b, "r", "serre")
 expression(a, "content"); expression(b, "content")
-lumieres(sc, (0, -0.37, 1.0))
-camera((0.75, -0.38, 1.12), (0.0, -0.37, 1.02), focale=50)
+lumieres(sc, m)
+camera((0.75, -0.30, 1.16), (0.0, -0.28, 1.06), focale=50)
 rendre(sc, "main-poignee")
 
 # 4. scène de base : face à face, et les objets
