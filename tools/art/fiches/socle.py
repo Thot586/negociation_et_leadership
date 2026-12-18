@@ -1,4 +1,4 @@
-"""Illustrations des fiches 2, 4 et 5 du socle commun : schémas et graphiques au feutre.
+"""Illustrations des fiches 1, 2, 4 et 5 du socle commun : schémas et graphiques au feutre.
 
 python3 fiches/socle.py : écrit dans src/art/ les SVG du site (version large et version haute)
 et dans /tmp/art/socle/ des aperçus PNG en clair et en sombre.
@@ -11,7 +11,9 @@ import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
-from feutre import Toile  # noqa: E402
+import math  # noqa: E402
+
+from feutre import Toile, ellipse  # noqa: E402
 
 RACINE = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
 SORTIE_SITE = os.path.join(RACINE, "src", "art")
@@ -92,7 +94,7 @@ def fenetre_large():
     bande(t, 30, 560, 970, 680, "gris")
     lignes(t, 50, 596, ["Une image venue de la clinique. Aucune étude ne la mesure,",
                         "ses frontières ne sont pas nettes. Elle ne sert jamais à juger une personne."], 19, 600)
-    texte(t, 50, 664, "Nordanger et Braarud, 2014. Preuve D : modèle clinique.", 16, 500)
+    texte(t, 50, 664, "Nordanger et Braarud, 2014. Preuve D : modèle clinique.", 17, 500)
     return t
 
 
@@ -105,7 +107,7 @@ def fenetre_haute():
     bande(t, 24, 800, 576, 1090, "gris")
     lignes(t, 44, 840, ["Une image venue de la clinique.", "Aucune étude ne la mesure.", "Ses frontières ne sont pas nettes.",
                         "Elle ne sert jamais à juger", "une personne."], 22, 600)
-    lignes(t, 44, 1040, ["Nordanger et Braarud, 2014.", "Preuve D : modèle clinique."], 17, 500)
+    lignes(t, 44, 1040, ["Nordanger et Braarud, 2014.", "Preuve D : modèle clinique."], 20, 500)
     return t
 
 
@@ -161,7 +163,7 @@ def regulation_large():
     barres_webb(t, 30, 460, 120, 380, 72, 18)
     bande(t, 30, 545, 970, 620)
     texte(t, 50, 577, "Chasser une émotion ne la calme pas. Changer de regard sur la situation aide un peu.", 19, 700)
-    texte(t, 50, 604, "Webb, Miles et Sheeran, 2012. Preuve A : méta-analyse, émotions provoquées en laboratoire.", 16, 500)
+    texte(t, 50, 604, "Webb, Miles et Sheeran, 2012. Preuve A : méta-analyse, émotions provoquées en laboratoire.", 17, 500)
     return t
 
 
@@ -171,10 +173,10 @@ def regulation_haute():
     lignes(t, 24, 50, ["Ce qui calme une émotion,", "en laboratoire"], 32, 800)
     lignes(t, 24, 140, ["306 comparaisons. Effet sur l'émotion", "mesurée tout de suite."], 21, 500)
     barres_webb(t, 24, 130, 250, 300, 110, 20, deux_lignes=True)
-    texte(t, 24, 800, "Le trait vertical marque zéro : aucun effet.", 18, 500)
+    texte(t, 24, 800, "Le trait vertical marque zéro : aucun effet.", 20, 500)
     bande(t, 24, 830, 576, 1050)
     lignes(t, 44, 870, ["Chasser une émotion ne la", "calme pas. Changer de regard", "sur la situation aide un peu."], 23, 700)
-    lignes(t, 44, 990, ["Webb, Miles et Sheeran, 2012.", "Preuve A, en laboratoire."], 18, 500)
+    lignes(t, 44, 990, ["Webb, Miles et Sheeran, 2012.", "Preuve A, en laboratoire."], 20, 500)
     return t
 
 
@@ -217,7 +219,7 @@ def comprendre_large():
     lignes(t, 680, 300, ["L'écart entre ressentir", "et comprendre ne l'est pas."], 20, 500)
     bande(t, 30, 565, 970, 640)
     texte(t, 50, 597, "Se mettre à la place de l'autre en pensée aide à trouver un accord, dans ces simulations.", 19, 700)
-    texte(t, 50, 624, "Galinsky et coll., 2008, étude 2. Preuve B : trois études d'une même équipe.", 16, 500)
+    texte(t, 50, 624, "Galinsky et coll., 2008, étude 2. Preuve B : trois études d'une même équipe.", 17, 500)
     return t
 
 
@@ -230,7 +232,7 @@ def comprendre_haute():
     lignes(t, 24, 740, ["Seul l'écart entre « sans consigne »", "et « comprendre » est solide."], 22, 700)
     bande(t, 24, 850, 576, 1070)
     lignes(t, 44, 890, ["Se mettre à la place de l'autre", "en pensée aide à trouver", "un accord, dans ces simulations."], 23, 700)
-    lignes(t, 44, 1010, ["Galinsky et coll., 2008, étude 2.", "Preuve B."], 18, 500)
+    lignes(t, 44, 1010, ["Galinsky et coll., 2008, étude 2.", "Preuve B."], 20, 500)
     return t
 
 
@@ -238,7 +240,122 @@ DESC_COMPRENDRE = ("Graphique en barres. Vente simulée entre étudiants en éco
                    "Sans consigne : 39 %. Consigne de ressentir ce que vit l'autre : 54 %. Consigne de comprendre ce qu'il pense : 76 %. "
                    "Seul l'écart entre sans consigne et comprendre est solide. Galinsky et coll., 2008, étude 2.")
 
+# ------------------------------------------------------------------ fiche 1 : avant de répondre
+
+def bulle(t, x0, y0, x1, y1, couleur, queue="gauche", r=22, w=2.6):
+    """Bulle de parole : rectangle arrondi, pointe vers le bas, à gauche ou à droite."""
+    pts = []
+    def arc(cx, cy, a0, a1):
+        for k in range(9):
+            a = a0 + (a1 - a0) * k / 8
+            pts.append((cx + r * math.cos(a), cy + r * math.sin(a)))
+    arc(x0 + r, y0 + r, math.pi, 1.5 * math.pi)
+    arc(x1 - r, y0 + r, 1.5 * math.pi, 2 * math.pi)
+    arc(x1 - r, y1 - r, 0, 0.5 * math.pi)
+    # bord du bas, de droite à gauche, avec la pointe
+    if queue == "droite":
+        pts += [(x1 - 40, y1), (x1 - 12, y1 + 30), (x1 - 70, y1)]
+    else:
+        pts += [(x0 + 70, y1), (x0 + 12, y1 + 30), (x0 + 40, y1)]
+    arc(x0 + r, y1 - r, 0.5 * math.pi, math.pi)
+    t.piece(pts, couleur, w=w, lisse=False)
+
+
+def compte(t, x, y, pas, rayon, taille):
+    """Trois secondes comptées : trois ronds numérotés, reliés par un trait pointillé."""
+    for k in range(3):
+        cx = x + k * pas
+        if k:
+            for d in range(3):
+                xa = cx - pas + rayon + 10 + d * (pas - 2 * rayon - 20) / 2.5
+                t.trait([(xa, y), (xa + 6, y)], w=2.4, lisse=False)
+        t.piece(ellipse(cx, y, rayon, rayon), "jaune", w=2.4, lisse=False)
+        texte(t, cx, y + taille * 0.36, str(k + 1), taille, 800, "middle")
+
+
+def etiquette(t, x, y, num, titre, preuve, taille, ancre="start"):
+    texte(t, x, y, f"{num}. {titre}", taille, 800, ancre)
+    texte(t, x, y + taille * 1.3, preuve, taille * 0.82, 500, ancre)
+
+
+PAROLE_AUTRE = ["Ce planning de décembre", "ne me va pas du tout.", "J'ai déjà fait Noël l'an dernier…"]
+PAROLE_MOI = ["Qu'est-ce qui compte", "le plus pour vous", "en décembre ?"]
+CONCLU = ["Dans 4 études en laboratoire, ces silences vont avec",
+          "de meilleurs accords pour les deux. Rien ne montre",
+          "que l'autre se sente intimidé."]
+LIMITE = "Limite : si les statuts sont très inégaux, seul le silence de la personne au statut le plus haut aide."
+REFS = "Itzchakov et coll., 2024. Curhan et coll., 2022. Huang et coll., 2017. Cas fictif."
+
+
+def avant_large():
+    W, H = 1100, 640
+    t = Toile(W, H, seed=31)
+    texte(t, 30, 50, "Avant de répondre : laisser finir, se taire, demander", 30, 800)
+    # légende des couleurs
+    boite(t, 30, 78, 54, 100, "ciel", w=2)
+    texte(t, 64, 96, "l'autre", 18, 600)
+    boite(t, 150, 78, 174, 100, "sauge", w=2)
+    texte(t, 184, 96, "vous", 18, 600)
+    texte(t, 1070, 96, "Preuve : de A, la plus solide, à D, avis de praticiens.", 17, 500, "end")
+    # 1. la parole de l'autre
+    bulle(t, 30, 140, 380, 268, "ciel", "gauche")
+    lignes(t, 52, 182, PAROLE_AUTRE, 20, 600)
+    etiquette(t, 30, 336, 1, "Laisser finir", "Preuve B", 21)
+    # 2. le silence
+    compte(t, 470, 206, 70, 24, 22)
+    etiquette(t, 540, 336, 2, "3 secondes de silence", "Preuve B", 21, "middle")
+    # 3. la question
+    bulle(t, 720, 140, 1070, 268, "sauge", "droite")
+    lignes(t, 742, 182, PAROLE_MOI, 20, 600)
+    etiquette(t, 1070, 336, 3, "Une question avant de proposer", "Preuve C", 21, "end")
+    # le temps
+    t.trait([(30, 400), (1060, 400)], w=3, lisse=False)
+    t.trait([(1046, 390), (1062, 400), (1046, 410)], w=3, lisse=False)
+    texte(t, 1062, 432, "le temps", 18, 600, "end")
+    # conclusion
+    bande(t, 30, 452, 1070, 616, "gris")
+    lignes(t, 50, 488, CONCLU, 20, 700)
+    texte(t, 50, 568, LIMITE, 17, 500)
+    texte(t, 50, 598, REFS, 17, 500)
+    return t
+
+
+def avant_haute():
+    W, H = 600, 1250
+    t = Toile(W, H, seed=32)
+    lignes(t, 24, 50, ["Avant de répondre :", "laisser finir, se taire,", "demander"], 32, 800)
+    boite(t, 24, 160, 48, 182, "ciel", w=2)
+    texte(t, 58, 178, "l'autre", 21, 600)
+    boite(t, 150, 160, 174, 182, "sauge", w=2)
+    texte(t, 184, 178, "vous", 21, 600)
+    lignes(t, 24, 216, ["Preuve : de A, la plus solide,", "à D, avis de praticiens."], 20, 500)
+    y = 270
+    bulle(t, 24, y, 440, y + 136, "ciel", "gauche")
+    lignes(t, 46, y + 42, PAROLE_AUTRE, 22, 600)
+    etiquette(t, 24, y + 200, 1, "Laisser finir", "Preuve B", 24)
+    compte(t, 230, y + 290, 70, 26, 24)
+    etiquette(t, 300, y + 366, 2, "3 secondes de silence", "Preuve B", 24, "middle")
+    bulle(t, 160, y + 428, 576, y + 564, "sauge", "droite")
+    lignes(t, 182, y + 470, PAROLE_MOI, 22, 600)
+    etiquette(t, 576, y + 628, 3, "Une question avant de proposer", "Preuve C", 24, "end")
+    bande(t, 24, y + 680, 576, 1228, "gris")
+    lignes(t, 44, y + 718, ["Dans 4 études en laboratoire,", "ces silences vont avec de meilleurs", "accords pour les deux.",
+                            "Rien ne montre que l'autre", "se sente intimidé."], 22, 700)
+    lignes(t, 44, y + 866, ["Limite : statuts très inégaux. Seul", "aide le silence du statut le plus haut."], 20, 500)
+    lignes(t, 44, y + 926, ["Itzchakov 2024, Curhan 2022,", "Huang 2017. Cas fictif."], 20, 500)
+    return t
+
+
+DESC_AVANT = ("Trois temps d'un échange, de gauche à droite. Une collègue dit : « Ce planning de décembre ne me va pas du tout. "
+              "J'ai déjà fait Noël l'an dernier. » 1, laisser finir, preuve B. 2, trois secondes de silence, comptées 1, 2, 3, preuve B. "
+              "3, une question avant de proposer : « Qu'est-ce qui compte le plus pour vous en décembre ? », preuve C. "
+              "Dans 4 études en laboratoire, ces silences vont avec de meilleurs accords pour les deux, sans air d'intimidation. "
+              "Limite : si les statuts sont très inégaux, seul le silence de la personne au statut le plus haut aide. Cas fictif.")
+
+
 if __name__ == "__main__":
+    exporter(avant_large(), "avant-de-repondre", "Avant de répondre : laisser finir, se taire, demander", DESC_AVANT)
+    exporter(avant_haute(), "avant-de-repondre.haut", "Avant de répondre : laisser finir, se taire, demander", DESC_AVANT)
     exporter(fenetre_large(), "fenetre-tolerance", "La fenêtre de tolérance, une carte pour se repérer", DESC_FENETRE)
     exporter(fenetre_haute(), "fenetre-tolerance.haut", "La fenêtre de tolérance, une carte pour se repérer", DESC_FENETRE)
     exporter(regulation_large(), "calmer-emotion", "Ce qui calme une émotion, en laboratoire", DESC_REGULATION)

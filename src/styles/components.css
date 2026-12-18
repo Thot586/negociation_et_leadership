@@ -2667,9 +2667,10 @@ html[data-dir='prev']::view-transition-new(page) {
 /* Version large ou version haute d'un dessin, selon la largeur de son conteneur */
 .art { container-type: inline-size; inline-size: 100%; }
 .art__haut { display: none; }
-@container (max-width: 34rem) {
+/* Seuil : la version large garde un texte d'au moins 12 px affichés ; la version haute ne grossit pas au-delà de sa taille. */
+@container (max-width: 48rem) {
   .art--2 .art__large { display: none; }
-  .art--2 .art__haut { display: block; }
+  .art--2 .art__haut { display: block; max-inline-size: 38rem; margin-inline: auto; }
 }
 .art__attente { aspect-ratio: 2 / 1; }
 

@@ -93,6 +93,14 @@ const diapos: Diapo[] = [
       'Premier geste : laisser l’autre finir son idée. Les expériences sur l’écoute lui donnent le niveau B. Deuxième geste : se taire environ 3 secondes avant de répondre. Une série de 4 études d’une même équipe l’appuie, niveau B. Troisième geste : poser une question avant de proposer. Poser des questions rend plus apprécié entre inconnus. L’ordre lui-même n’a pas été testé, d’où le niveau C.',
   },
   {
+    id: 'avant-de-repondre',
+    gabarit: 'schema',
+    titre: 'Avant de répondre',
+    media: { type: 'illustration', ref: 'avant-de-repondre' },
+    notes:
+      'Un exemple fictif. Une collègue dit que le planning de décembre ne lui va pas. Vous la laissez finir. Vous comptez jusqu’à 3 dans votre tête. Puis vous posez une question : qu’est-ce qui compte le plus pour elle en décembre ? Votre proposition vient après. Dans 4 études en laboratoire, ces silences vont avec de meilleurs accords pour les deux.',
+  },
+  {
     id: 'gestes-preparer',
     gabarit: 'liste',
     titre: 'Avant la rencontre',
@@ -169,6 +177,13 @@ export const fichePostureDepart: Fiche = {
   essentiel: {
     idee: ['Avant de répondre, prenez le temps de comprendre l’autre.', 'Votre but reste là : vous le mettez seulement de côté.'],
     gestes,
+  },
+  illustration: {
+    id: 'avant-de-repondre',
+    src: 'art/avant-de-repondre.svg',
+    alt: 'Trois temps d’un échange fictif. Une collègue dit que le planning de décembre ne lui va pas. 1, laisser finir. 2, trois secondes de silence. 3, une question avant de proposer : « Qu’est-ce qui compte le plus pour vous en décembre ? » Dans 4 études en laboratoire, ces silences vont avec de meilleurs accords pour les deux.',
+    legende: 'Itzchakov et coll., 2024. Curhan et coll., 2022. Huang et coll., 2017. Cas fictif.',
+    conclusion: '3 secondes de silence : de meilleurs accords pour les deux.',
   },
   lecture: [
     {
