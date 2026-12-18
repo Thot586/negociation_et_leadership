@@ -130,6 +130,14 @@ const diapos: Diapo[] = [
       'Cas fictif. Sam sait que le prototype aura un mois de retard. Première version : Sam dit que tout va bien. Le client l’apprend par un technicien, et rompt le contrat. Seconde version : Sam prévient tôt, explique la cause, et propose un nouveau calendrier. Le client reste.',
   },
   {
+    id: 'video-retard',
+    gabarit: 'video',
+    titre: 'Une mauvaise nouvelle, dite tôt, pas à pas',
+    media: { type: 'video', ref: 'retard-cache' },
+    notes:
+      'La vidéo dure une minute, sans son. D’abord, Sam cache un retard, et la clinique rompt le contrat. Puis quatre étapes. Prévenir tôt, sans attendre. Donner la cause. Proposer un plan daté. Tenir sa promesse. Cas fictif.',
+  },
+  {
     id: 'faire-eviter',
     gabarit: 'compare',
     titre: 'À faire, à éviter',
@@ -168,6 +176,68 @@ export const ficheHonnetete: Fiche = {
     munich: 'Un départ vers Le Caire est promis : une ruse, sans les moyens de la mener.',
     cuba: 'Une assurance orale sur la Turquie, tenue secrète puis niée des années. Ce n’est pas un modèle.',
     sources: ['wolff-2002', 'bpb-2022', 'hershberg-1995'],
+  },
+  video: {
+    id: 'retard-cache',
+    src: 'videos/retard-cache.mp4',
+    poster: 'videos/retard-cache.jpg',
+    portrait: { src: 'videos/retard-cache-portrait.mp4', poster: 'videos/retard-cache-portrait.jpg' },
+    title: 'Le retard caché : une mauvaise nouvelle, dite tôt',
+    // Repères recalés sur tools/art/videos/retard_cache.py (début de chaque scène, en secondes).
+    steps: [
+      {
+        t: 3.5,
+        label: 'Avant',
+        title: 'Avant : « Tout avance comme prévu »',
+        lines: [
+          'Sam doit livrer un prototype à une clinique. Un composant manque : le prototype aura un mois de retard.',
+          'La clinique appelle : « Tout va bien pour le prototype ? » Sam répond : « Tout avance comme prévu. »',
+          'La clinique apprend le retard ailleurs. Elle rompt le contrat : « Impossible de vous croire maintenant. »',
+        ],
+      },
+      {
+        t: 13.5,
+        label: 'Prévenir',
+        title: 'Étape 1 : prévenir tôt, sans attendre',
+        lines: [
+          'Sam appelle la clinique le premier, dès que le problème est connu : « Bonjour. J’ai une mauvaise nouvelle. »',
+          'La clinique l’apprend directement de Sam.',
+        ],
+      },
+      {
+        t: 22,
+        label: 'La cause',
+        title: 'Étape 2 : donner la cause',
+        lines: [
+          'Sam : « Un composant manque. Le prototype aura un mois de retard. »',
+          'La clinique sait à quoi s’attendre.',
+        ],
+      },
+      {
+        t: 30.5,
+        label: 'Un plan',
+        title: 'Étape 3 : proposer un plan daté',
+        lines: [
+          'Sam envoie un nouveau calendrier. Semaine 1 : le composant arrive. Semaines 2 à 4 : montage et essais. Fin du mois : prototype livré.',
+          'Sam ajoute un point avec la clinique chaque vendredi.',
+        ],
+      },
+      {
+        t: 39,
+        label: 'Tenir',
+        title: 'Étape 4 : tenir sa promesse',
+        lines: ['Sam appelle la clinique chaque vendredi, quatre fois de suite.', 'La promesse tenue renforce la confiance.'],
+      },
+      {
+        t: 47.5,
+        label: 'Après',
+        title: 'Après : la clinique reste',
+        lines: [
+          'La clinique : « Merci pour ces points chaque vendredi. »',
+          'Elle garde le contrat, et recommande Sam à une autre clinique.',
+        ],
+      },
+    ],
   },
   lecture: [
     {
