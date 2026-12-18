@@ -322,7 +322,7 @@ def stylo(t, x, y, L, w):
 def _version():
     h = hashlib.md5()
     for f in (os.path.abspath(__file__), os.path.join(ICI, "appel_saed.py"), os.path.join(ICI, "ecouter_verifier.py"),
-              os.path.join(ICI, "respirer.py"), *(os.path.join(ART, n) for n in ("feutre.py", "personnage.py"))):
+              os.path.join(ICI, "respirer.py"), os.path.join(ICI, "a_table.py"), *(os.path.join(ART, n) for n in ("feutre.py", "personnage.py"))):
         with open(f, "rb") as fh:
             h.update(fh.read())
     return h.hexdigest()[:10]

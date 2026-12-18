@@ -35,6 +35,7 @@ GESTES = {
     "posees": (((0.66, 0.98), (1.55, 0.92), "posee", 8, 1), POSEE_ARRIERE),
     "propose": (((0.62, 0.98), (1.5, 0.7), "ouverte", -30, -1), POSEE_ARRIERE),
     "montre": (((0.66, 0.98), (1.6, 0.9), "montre", 6, 1), POSEE_ARRIERE),
+    "insiste": (((0.58, 1.0), (1.42, 0.6), "montre", -16, 1), POSEE_ARRIERE),
     "serrees": (((0.62, 1.0), (1.4, 0.92), "poing", 6, 1), ((0.95, 0.86), (1.72, 0.82), "poing", 4, 1)),
     "parle": (((0.58, 1.0), (1.3, 0.58), "levee", -60, -1), POSEE_ARRIERE),
 }
@@ -85,7 +86,7 @@ def _table(t, cx, y_sol, R, diametre=110, couleur="sable", w=None):
 
 
 def scene_table(t, cx, sol, R, gauche, droite, diametre=110, sur_table=None, w=None):
-    """gauche, droite : dict(couleur, pose, carrure=1, taille=1, present=True).
+    """gauche, droite : dict(couleur, pose, carrure=1, taille=1, present=True) ; absent : la chaise reste vide.
     sur_table(t, x0, x1, yc, b) : dessine ce qui est posé sur le plateau (milieu yc, demi-profondeur b), sous les mains.
     Renvoie les points des têtes, pour placer les bulles."""
     u = R * CM
@@ -93,10 +94,8 @@ def scene_table(t, cx, sol, R, gauche, droite, diametre=110, sur_table=None, w=N
     x0, x1 = cx - hw, cx + hw
     yN = sol - 4.2 * R
     xg, xd = x0 - BORD * R, x1 + BORD * R
-    if gauche.get("present", True):
-        chaise(t, xg - 0.1 * R, sol, R, 1)
-    if droite.get("present", True):
-        chaise(t, xd + 0.1 * R, sol, R, -1)
+    chaise(t, xg - 0.1 * R, sol, R, 1)       # la chaise reste, même vide
+    chaise(t, xd + 0.1 * R, sol, R, -1)
     y_top, b = _table(t, cx, sol, R, diametre, w=w)
     if sur_table:
         sur_table(t, x0, x1, y_top - b, b)

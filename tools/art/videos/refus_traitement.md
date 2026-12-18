@@ -15,7 +15,8 @@ Aucun médicament n'est nommé : les options restent générales.
 ## Choix
 
 - La psychiatre en ciel, le patient en pêche.
-- Un gros plan sur la feuille posée sur le bureau : ce qui compte pour lui, puis les trois options, numérotées.
+- La psychiatre et le patient en corps entiers, assis à une table ronde (`a_table.py`) ; quand il argumente, le médecin pointe l'index vers le patient, qui serre les poings.
+- Un gros plan sur la feuille posée sur la table : ce qui compte pour lui, puis les trois options, numérotées.
 - L'horloge et le jour : lundi, 9 h 30 ; « Un mois plus tard » pour la chaise vide, puis pour le retour du patient.
 
 ## Déroulé (60 s)

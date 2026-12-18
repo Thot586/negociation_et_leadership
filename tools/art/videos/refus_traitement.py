@@ -31,6 +31,7 @@ from ecouter_verifier import (FORMATS, PAPIER, ToileV, carton, coupe, graine_fix
                               sous_titre, texte)
 from feutre import ellipse  # noqa: E402
 from personnage import Personnage, Pose  # noqa: E402
+from a_table import feuille, plan_table  # noqa: E402
 from respirer import bureau, horloge  # noqa: E402
 
 FPS = 12
@@ -49,7 +50,7 @@ OPTIONS = ["Baisser la dose.", "Changer de traitement.", "Un suivi diététique.
 SCENES = [
     ("affiche", 3.5, "consult", 0, None, [(0, 3.5, "Un patient veut arrêter | son traitement.")]),
     ("avant", 10.0, "consult", 0, None, [(0, 3.4, "Stabilisé depuis un an, il a pris | dix kilos et veut arrêter."),
-                                         (3.4, 6.7, "Argumenter ferme la discussion."),
+                                         (3.4, 6.7, "Argumenter | ferme la discussion."),
                                          (6.7, 10.0, "Il arrête seul, | et ne revient pas.")]),
     ("c1", 2.0, "consult", 1, ("Étape 1", "Chercher ses raisons à lui"), []),
     ("e1", 6.5, "consult", 1, None, [(0, 3.2, "Chercher ce qui le gêne, | sans le forcer."), (3.2, 6.5, "Sa raison : le poids.")]),
@@ -96,11 +97,11 @@ def etat(i, fmt_nom):
         date = "Un mois plus tard" if nom == "apres" else "Lundi"
     elif nom == "avant":
         if tau < 3.4:
-            pat.update(sourcils="inquiets", bouche=parle if tau < 2.6 else "serree")
+            pat.update(sourcils="inquiets", bouche=parle if tau < 2.6 else "serree", geste="parle")
             bulles["pat"] = "Je veux arrêter ce traitement."
         elif tau < 6.7:
-            psy.update(sourcils="fronces", bouche=parle if tau < 5.0 else "serree")
-            pat.update(sourcils="fronces", bouche="serree", tension=True)
+            psy.update(sourcils="fronces", bouche=parle if tau < 5.0 else "serree", geste="insiste")
+            pat.update(sourcils="fronces", bouche="serree", tension=True, geste="serrees")
             bulles["psy"] = "Vous devez le prendre, sinon vous rechuterez."
             if tau > 5.0:
                 bulles.pop("psy")
@@ -114,17 +115,21 @@ def etat(i, fmt_nom):
             if tau < 2.6:
                 psy.update(sourcils="hauts", bouche=parle)
                 bulles["psy"] = "Qu'est-ce qui vous gêne dans ce traitement ?"
+                psy.update(geste="propose")
             else:
                 pat.update(sourcils="inquiets", bouche=parle if tau < 4.4 else "neutre")
                 bulles["pat"] = "Les dix kilos."
+                pat.update(geste="parle")
     elif nom in ("c2", "e2"):
         if nom == "e2":
             if tau < 2.6:
                 psy.update(sourcils="hauts", bouche=parle)
                 bulles["psy"] = "Et qu'est-ce qui compte pour vous, en ce moment ?"
+                psy.update(geste="propose")
             else:
                 pat.update(sourcils="calmes", bouche=parle if tau < 4.4 else "neutre")
                 bulles["pat"] = "Garder mon travail."
+                pat.update(geste="parle")
     elif nom in ("c3", "e3"):
         lignes = 0 if nom == "c3" else min(3, 1 + int(tau / 1.4))
     elif nom in ("c4", "e4"):
@@ -132,14 +137,16 @@ def etat(i, fmt_nom):
             if tau < 2.8:
                 psy.update(bouche=parle)
                 bulles["psy"] = "C'est vous qui choisissez."
+                psy.update(geste="propose")
             else:
-                pat.update(bouche=parle if tau < 5.0 else "sourire")
+                pat.update(bouche=parle if tau < 5.0 else "sourire", geste="montre" if tau < 5.2 else "posees")
                 bulles["pat"] = "Je préfère changer de traitement."
                 psy.update(bouche="sourire" if tau > 5.2 else "neutre")
                 if tau > 5.2:
                     bulles["psy"] = "D'accord. Rendez-vous dans un mois."
                     bulles.pop("pat")
-    st.update(psy=psy, pat=pat, bulles=bulles, lignes=lignes, choix=choix, present=present, date=date)
+    options = nom in ("c4", "e4")
+    st.update(psy=psy, pat=pat, bulles=bulles, lignes=lignes, choix=choix, present=present, date=date, options=options)
     return st
 
 
@@ -171,40 +178,19 @@ def plan_feuille(t, fmt, st):
 
 
 def plan_consult(t, fmt, st):
-    y0, y1 = fmt.scene
-    W = fmt.W
-    w = 3.0
-    if fmt.nom == "large":
-        R, yN, xp, xa = 60, 380, 330, 900
-        horloge(t, 1150, y0 + 112, 34, (9, 30), w)
-        with graine_fixe(t, 35):
-            texte(t, 1150, y0 + 172, st["date"], 19, 700, "middle")
-        tb, haut0, pas_l, zone = 22, y0 + 92, 64, (30, 1060)
-        table = (130, 1150)
-    else:
-        R, yN, xp, xa = 58, 700, W * 0.27, W * 0.73
-        if not st["affiche"]:
-            horloge(t, W * 0.5, y0 + 110, 40, (9, 30), w)
-            with graine_fixe(t, 35):
-                texte(t, W * 0.5, y0 + 180, st["date"], 22, 700, "middle")
-        tb, haut0, pas_l, zone = 23, y0 + 300, 84, (24, W - 24)
-        table = (20, W - 20)
+    def horl(t_, x, y, r):
+        horloge(t_, x, y, r, (9, 30), 3.0)
+        with graine_fixe(t_, 35):
+            if fmt.nom == "large":
+                texte(t_, x, y + r + 38, st["date"], 19, 700, "middle")
+            else:
+                texte(t_, fmt.W - 24, y + r + 34, st["date"], 22, 700, "end")
+
     p, q = st["psy"], st["pat"]
-    Personnage(t, xp, yN, R, "ciel", Pose(regard=0.6, sourcils=p["sourcils"], bouche=p["bouche"], tension=p.get("tension", False)),
-               tour=0.35).dessiner()
-    if st["present"]:
-        Personnage(t, xa, yN, R, "peche", Pose(regard=-0.6, sourcils=q["sourcils"], bouche=q["bouche"], tension=q.get("tension", False)),
-                   tour=-0.35, carrure=1.08).dessiner()
-    yt = yN + 1.75 * R
-    bureau(t, table[0], table[1], yt, y1, w, tasse=False)
-    rang = 0
-    for k_, x, coul in (("psy", xp, "ciel"), ("pat", xa, "peche")):
-        if k_ in st["bulles"]:
-            txt = st["bulles"][k_]
-            lb = min(zone[1] - zone[0], largeur(txt, tb, 600) + 56)
-            x0b = min(max(zone[0], x - lb / 2), zone[1] - lb)
-            base.bulle_auto(t, x0b, x0b + lb, haut0 + rang * pas_l, (x, yN - 2.0 * R), coul, txt, tb, w)
-            rang += 1
+    bulles = [({"psy": "gauche", "pat": "droite"}[k], txt) for k, txt in st["bulles"].items()]
+    plan_table(t, fmt, dict(couleur="ciel", **p), dict(couleur="peche", carrure=1.08, present=st["present"], **q), bulles,
+               horloge_=horl, affiche=st["affiche"],
+               sur_table=(lambda t_, cx, yc, b, R, w: feuille(t_, cx, yc, b, R, w)) if st.get("options") else None)
 
 
 def affiche(t, fmt):
@@ -317,7 +303,7 @@ def stylo(t, x, y, L, w):
 def _version():
     h = hashlib.md5()
     for f in (os.path.abspath(__file__), os.path.join(ICI, "appel_saed.py"), os.path.join(ICI, "ecouter_verifier.py"),
-              os.path.join(ICI, "respirer.py"), *(os.path.join(ART, n) for n in ("feutre.py", "personnage.py"))):
+              os.path.join(ICI, "respirer.py"), os.path.join(ICI, "a_table.py"), *(os.path.join(ART, n) for n in ("feutre.py", "personnage.py"))):
         with open(f, "rb") as fh:
             h.update(fh.read())
     return h.hexdigest()[:10]
