@@ -59,6 +59,15 @@ export const glossaire: Terme[] = [
     ],
   },
   {
+    id: 'plan-si-alors',
+    mot: 'Plan « si… alors… »',
+    definition: [
+      'Une réaction préparée à l’avance pour une situation précise.',
+      'Par exemple : « Si l’autre dit non, alors je demande ce qui le gêne. »',
+      'Le moment venu, la réaction vient plus facilement.',
+    ],
+  },
+  {
     id: 'praticien',
     mot: 'Praticien',
     definition: [

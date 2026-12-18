@@ -19,7 +19,24 @@ export const sources: Source[] = [
     doi: '10.1007/s10869-023-09897-5',
   },
 
+  {
+    id: 'gollwitzer-sheeran-2006',
+    texte:
+      'Gollwitzer, P. M., & Sheeran, P. (2006). Implementation intentions and goal achievement: A meta-analysis of effects and processes. Advances in Experimental Social Psychology, 38, 69–119. https://doi.org/10.1016/S0065-2601(06)38002-1',
+    type: 'meta-analyse',
+    niveau: 'A',
+    doi: '10.1016/S0065-2601(06)38002-1',
+  },
+
   // B
+  {
+    id: 'curhan-2022',
+    texte:
+      'Curhan, J. R., Overbeck, J. R., Cho, Y., Zhang, T., & Yang, Y. (2022). Silence is golden: Extended silence, deliberative mindset, and value creation in negotiation. Journal of Applied Psychology, 107(1), 78–94. https://doi.org/10.1037/apl0000877',
+    type: 'etude',
+    niveau: 'B',
+    doi: '10.1037/apl0000877',
+  },
   {
     id: 'huang-2017',
     texte:
