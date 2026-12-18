@@ -1,0 +1,334 @@
+import type { Diapo, Fiche, Geste } from '../types';
+
+/**
+ * Fiche 15, diriger : autorité, influence et sécurité psychologique.
+ *
+ * Sources lues pendant la recherche (recherche/03-leadership.md) : Edmondson (1999), 51 équipes ;
+ * Frazier et coll. (2017), méta-analyse, 136 échantillons ; Nembhard et Edmondson (2006), 23 unités de réanimation
+ * néonatale ; Owens, Johnson et Mitchell (2013), huit échantillons ; Anderson et Kilduff (2009).
+ * Tous ces liens sont des corrélations : la causalité n'est pas démontrée, et c'est dit sur la page.
+ * Project Aristotle (Google) : non publié dans une revue à comité de lecture, non cité.
+ */
+
+const gestes: Geste[] = [
+  {
+    id: 'inviter',
+    texte:
+      'Inviter nommément les personnes qui parlent peu. « Inès, qu’en penses-tu ? » Dans des services de soins, un responsable qui invite à parler va avec une équipe qui ose davantage.',
+    court: 'Inviter nommément ceux qui parlent peu.',
+    preuve: 'C',
+    sources: ['nembhard-2006'],
+  },
+  {
+    id: 'remercier',
+    texte:
+      'Remercier la personne qui signale une erreur ou un doute, avant de corriger. « Merci de le dire. Je vérifie avec toi. »',
+    court: 'Remercier qui signale un doute.',
+    preuve: 'C',
+    sources: ['nembhard-2006'],
+  },
+  {
+    id: 'roles',
+    texte:
+      'Clarifier les rôles : qui décide quoi, qui fait quoi. Dans une méta-analyse, des rôles clairs vont fortement de pair avec une équipe où chacun ose parler.',
+    court: 'Des rôles clairs : qui décide, qui fait.',
+    preuve: 'A',
+    sources: ['frazier-2017'],
+  },
+  {
+    id: 'je-peux-me-tromper',
+    texte:
+      'Dire ce que vous ignorez, et demander : « Je peux me tromper. Qu’est-ce que je ne vois pas ? »',
+    court: '« Je peux me tromper. Que voyez-vous ? »',
+    preuve: 'C',
+    sources: ['owens-2013'],
+  },
+  {
+    id: 'assurance',
+    texte:
+      'Ne pas confondre assurance et compétence. Les personnes dominantes sont jugées plus compétentes par leur groupe, même quand elles ne le sont pas plus.',
+    court: 'L’assurance n’est pas la compétence.',
+    preuve: 'C',
+    sources: ['anderson-kilduff-2009'],
+    vitesse: 'complet',
+  },
+];
+
+const parId = Object.fromEntries(gestes.map((g) => [g.id, g]));
+
+/** Puce de diapositive tirée du geste : rien n'est écrit deux fois. */
+const puce = (id: string) => `${parId[id].court} Preuve ${parId[id].preuve}.`;
+
+const diapos: Diapo[] = [
+  {
+    id: 'titre',
+    gabarit: 'titre',
+    titre: 'Autorité, influence et sécurité psychologique',
+    puces: ['Diriger.'],
+    notes:
+      'Une équipe apprend quand chacun ose dire un doute, une erreur, une idée. Le responsable a beaucoup de poids sur ce climat.',
+  },
+  {
+    id: 'idee',
+    gabarit: 'idee',
+    titre: 'Oser parler, en équipe',
+    puces: ['Une équipe où chacun ose parler apprend plus.', 'Le responsable peut le rendre possible.'],
+    etapes: 2,
+    notes:
+      'Les chercheurs appellent cela la sécurité psychologique : la croyance partagée de pouvoir prendre un risque devant l’équipe, sans être humilié. Elle va de pair avec l’apprentissage et le partage d’information. Ce sont des corrélations : la cause n’est pas démontrée.',
+  },
+  {
+    id: 'gestes',
+    gabarit: 'liste',
+    titre: 'Ce que le responsable peut faire',
+    puces: [puce('inviter'), puce('remercier'), puce('roles'), puce('je-peux-me-tromper')],
+    etapes: 4,
+    notes:
+      'Premier geste : inviter nommément ceux qui parlent peu. Deuxième : remercier qui signale un doute, avant de corriger. Ces deux gestes définissent l’inclusion par le responsable, étudiée dans 23 services de réanimation néonatale. Troisième : clarifier les rôles. Une méta-analyse de 136 échantillons montre un lien fort avec la sécurité psychologique. Quatrième : dire ce que vous ignorez.',
+  },
+  {
+    id: 'deux-reunions',
+    gabarit: 'schema',
+    titre: 'Deux réunions, la même erreur',
+    media: { type: 'illustration', ref: 'deux-reunions' },
+    notes:
+      'Cas fictif. Dans les deux réunions, une infirmière a un doute sur une dose. À gauche, le médecin demande « Des questions ? » en rangeant ses papiers. Personne ne parle. À droite, il demande à Inès ce qu’elle en pense, et ce qu’il ne voit pas. Elle signale la dose. Il la remercie, puis vérifie.',
+  },
+  {
+    id: 'complet',
+    gabarit: 'liste',
+    titre: 'Pour aller plus loin',
+    puces: [puce('assurance'), 'Effet net sur l’apprentissage, faible sur la performance mesurée.'],
+    etapes: 2,
+    notes:
+      'Ne confondez pas assurance et compétence : les personnes dominantes sont jugées plus compétentes, même sans l’être. Et restez prudents sur les promesses : la sécurité psychologique va avec l’apprentissage. Son lien avec la performance mesurée objectivement est faible.',
+  },
+  {
+    id: 'cas',
+    gabarit: 'cas',
+    titre: 'La réunion du lundi',
+    puces: [
+      'Sam parle trente minutes. Personne ne pose de question.',
+      'Un bug connu de tous passe en production.',
+      '« Léo, qu’est-ce que je ne vois pas ? »',
+      'Le bug est signalé, et corrigé avant la mise en ligne.',
+    ],
+    etapes: 4,
+    notes:
+      'Cas fictif. Dans la jeune entreprise de Sam, la réunion du lundi est un monologue. Première version : un bug connu d’un développeur passe en production. Seconde version : Sam interroge chacun, en commençant par le plus récent. Léo signale le bug. Sam le remercie, et la mise en ligne est décalée d’un jour.',
+  },
+  {
+    id: 'faire-eviter',
+    gabarit: 'compare',
+    titre: 'À faire, à éviter',
+    colonnes: ['À faire', 'À éviter'],
+    puces: [
+      'Inviter ceux qui parlent peu.',
+      'Remercier, puis vérifier.',
+      'Clarifier les rôles.',
+      '« Des questions ? » en partant.',
+      'Corriger avant de remercier.',
+      'Prendre l’assurance pour la compétence.',
+    ],
+    notes:
+      'À faire : inviter ceux qui parlent peu. Remercier qui signale un doute, puis vérifier. Clarifier les rôles. À éviter : demander « des questions ? » en rangeant ses papiers. Corriger la personne avant de la remercier. Prendre l’assurance pour de la compétence.',
+  },
+];
+
+export const ficheSecuritePsychologique: Fiche = {
+  id: 'securite-psychologique',
+  titre: 'Autorité, influence et sécurité psychologique',
+  court: 'Oser parler',
+  volet: 'leadership',
+  phase: 'leadership',
+  essentiel: {
+    idee: ['Une équipe où chacun ose parler apprend plus.', 'Le responsable peut le rendre possible : inviter, remercier, clarifier les rôles.'],
+    gestes,
+  },
+  illustration: {
+    id: 'deux-reunions',
+    src: 'art/deux-reunions.svg',
+    alt: 'Cas fictif, deux réunions côte à côte. À gauche, le médecin demande « Des questions ? » en rangeant ses papiers. Personne ne répond, et le doute d’une infirmière sur une dose reste tu. À droite, il demande : « Inès, qu’est-ce que je ne vois pas ? » Inès répond : « La dose du lit 4 m’inquiète. » Il répond : « Merci de le dire. Vérifions. »',
+    legende: 'Cas fictif. Nembhard et Edmondson, 2006. Frazier et coll., 2017.',
+    conclusion: 'Une question nominative, puis un merci, rendent le doute dicible.',
+  },
+  lecture: [
+    {
+      id: 'definition',
+      titre: 'La sécurité psychologique',
+      resume: 'Pouvoir prendre un risque devant l’équipe, sans être humilié.',
+      lines: [
+        'La [[securite-psychologique|sécurité psychologique]] est une croyance partagée dans une équipe.',
+        'Chacun pense pouvoir dire un doute, une erreur, une idée, sans être humilié.',
+        'Une étude de 51 équipes, dans une entreprise, l’a mesurée.',
+        'Les équipes où chacun ose parler apprennent plus de leurs erreurs.',
+        'Cet apprentissage va avec une meilleure performance d’équipe.',
+        'Ce n’est pas de la gentillesse : une équipe peut être exigeante et sûre.',
+      ],
+      sources: ['edmondson-1999'],
+    },
+    {
+      id: 'chiffres',
+      titre: 'Ce que montrent les études, et leurs limites',
+      resume: 'Un lien net avec l’apprentissage, faible avec la performance mesurée.',
+      lines: [
+        'Une [[meta-analyse]] réunit 136 échantillons et plus de 22 000 personnes.',
+        'La sécurité psychologique va de pair avec l’apprentissage et le partage d’information.',
+        'Ce qui l’accompagne le plus : des rôles clairs, l’entraide entre collègues.',
+        'Une bonne relation avec le responsable compte aussi, un peu moins.',
+        '**Les limites**',
+        'Ce sont des corrélations : la cause n’est pas démontrée.',
+        'Le lien avec la performance est fort quand les personnes la jugent elles-mêmes.',
+        'Il est faible quand la performance est mesurée objectivement.',
+        'Une étude de Google, très citée, n’a pas été publiée dans une revue scientifique. Ce guide ne la cite pas.',
+      ],
+      sources: ['frazier-2017'],
+    },
+    {
+      id: 'soins',
+      titre: 'Dans un service de soins',
+      resume: 'Le responsable qui invite réduit l’écart entre les métiers.',
+      lines: [
+        'Une étude a suivi 23 services de réanimation néonatale.',
+        'Quand le responsable invite à parler et remercie les contributions, l’équipe ose plus.',
+        'L’écart entre médecins et infirmiers se réduit.',
+        'Les équipes où chacun ose parler s’engagent plus dans l’amélioration des soins.',
+        'En pratique : inviter nommément, surtout les personnes de statut moins élevé.',
+        'Puis remercier, avant de corriger.',
+      ],
+      sources: ['nembhard-2006'],
+    },
+    {
+      id: 'humilite',
+      titre: 'Dire ce que vous ignorez',
+      resume: 'L’humilité du responsable, une piste prometteuse.',
+      lines: [
+        'Un responsable humble montre qu’il apprend encore.',
+        'Il dit ce qu’il ignore, et reconnaît les forces des autres.',
+        'Dans huit échantillons, cette humilité va avec une équipe plus engagée et plus stable.',
+        'Ce sont des corrélations, dans quelques études : une piste à suivre, sans certitude.',
+        '« Je peux me tromper. Qu’est-ce que je ne vois pas ? »',
+      ],
+      sources: ['owens-2013'],
+    },
+    {
+      id: 'assurance',
+      titre: 'L’assurance n’est pas la compétence',
+      resume: 'Les personnes dominantes semblent plus compétentes, à tort.',
+      vitesse: 'complet',
+      lines: [
+        'Dans des groupes de travail, les personnes dominantes prennent plus d’influence.',
+        'Le groupe les juge plus compétentes, même quand elles ne le sont pas plus.',
+        'Le ton assuré passe pour un signe de compétence.',
+        'En réunion, la meilleure idée vient parfois de la personne la plus discrète.',
+        'Inviter chacun à parler corrige en partie ce biais.',
+      ],
+      sources: ['anderson-kilduff-2009'],
+    },
+  ],
+  exemples: [
+    {
+      id: 'dose',
+      contexte: 'equipe-soignante',
+      titre: 'La dose qui inquiète',
+      situation: [
+        'Lors de la visite du matin, Inès, infirmière, a un doute sur une dose prescrite.',
+        'Le médecin senior parle vite, et l’équipe est pressée.',
+      ],
+      maladroit: {
+        lines: ['Le médecin : « Des questions ? Non ? Parfait. »', 'Il range déjà ses papiers.', 'Inès se tait.'],
+        suite: ['La dose est donnée.', 'Le patient fait un malaise dans l’après-midi.'],
+      },
+      reussi: {
+        lines: [
+          'Le médecin : « Inès, tu connais bien ce patient. Qu’est-ce que je ne vois pas ? »',
+          'Inès : « La dose du lit 4 m’inquiète, avec son poids. »',
+          'Le médecin : « Merci de le dire. Vérifions. »',
+          'La dose est corrigée.',
+        ],
+        suite: ['Le patient va bien.', 'La semaine suivante, un autre infirmier signale un doute, sans attendre une question.'],
+      },
+      debrief: [
+        '« Des questions ? » en partant ne laissait pas de place à un doute.',
+        'Une question nominative a ouvert cette place.',
+        'Le merci, avant la vérification, a donné envie de recommencer.',
+      ],
+    },
+    {
+      id: 'lundi',
+      contexte: 'startup',
+      titre: 'La réunion du lundi',
+      situation: [
+        'Sam dirige une jeune entreprise de huit personnes.',
+        'Chaque lundi, Sam présente les priorités de la semaine.',
+        'Léo, développeur arrivé il y a un mois, ne parle jamais.',
+      ],
+      maladroit: {
+        lines: ['Sam parle trente minutes, puis : « Tout le monde est d’accord ? »', 'Silence.'],
+        suite: ['Un bug que Léo connaissait passe en production.', 'Un client important est touché.'],
+      },
+      reussi: {
+        lines: [
+          'Sam : « Je vais faire un tour de table, en commençant par Léo. »',
+          '« Léo, qu’est-ce que je ne vois pas ? »',
+          'Léo : « Il reste un bug dans le paiement. »',
+          'Sam : « Merci. Je préfère le savoir aujourd’hui. La mise en ligne attend un jour. »',
+        ],
+        suite: ['Le bug est corrigé avant la mise en ligne.', 'Léo propose deux idées la semaine suivante.'],
+      },
+      debrief: [
+        'La question « tout le monde est d’accord ? » appelait un oui.',
+        'Commencer par le plus récent a laissé parler celui qui savait.',
+        'Le remerciement a fait de l’alerte une contribution.',
+      ],
+    },
+    {
+      id: 'comite',
+      contexte: 'recherche',
+      titre: 'Le comité de suivi',
+      situation: [
+        'Une doctorante présente son plan d’analyse à son comité.',
+        'Elle pense qu’une méthode prévue par sa directrice ne convient pas.',
+        'Elle n’ose pas le dire.',
+      ],
+      maladroit: {
+        lines: ['La directrice : « La méthode est validée, avançons. »'],
+        suite: ['Six mois plus tard, les analyses doivent être refaites.'],
+      },
+      reussi: {
+        lines: [
+          'La directrice : « J’ai choisi cette méthode il y a deux ans. Je peux me tromper. »',
+          '« Qu’est-ce qui te pose question ? »',
+          'La doctorante explique le problème, avec un exemple.',
+          'La directrice : « Tu as raison. Merci. Changeons. »',
+        ],
+        suite: ['L’analyse est corrigée avant d’être lancée.', 'Six mois de travail sont épargnés.'],
+      },
+      debrief: [
+        'Le statut de la directrice rendait le doute difficile à dire.',
+        '« Je peux me tromper » a donné la permission de parler.',
+        'Reconnaître l’erreur a renforcé l’autorité de la directrice, au lieu de l’affaiblir.',
+      ],
+    },
+  ],
+  faireEviter: {
+    lignes: [
+      {
+        situation: 'En réunion',
+        faire: ['Inviter nommément ceux qui parlent peu.', 'Commencer le tour de table par le moins ancien.'],
+        eviter: ['« Des questions ? » en rangeant ses papiers.', 'Parler le premier, longtemps.'],
+      },
+      {
+        situation: 'Quand quelqu’un signale un doute',
+        faire: ['Remercier, puis vérifier ensemble.'],
+        eviter: ['Corriger avant de remercier.', 'Ironiser sur le doute.'],
+      },
+      {
+        situation: 'Pour l’équipe',
+        faire: ['Clarifier qui décide quoi, et qui fait quoi.', 'Dire ce que vous ignorez.'],
+        eviter: ['Prendre l’assurance pour de la compétence.', 'Promettre des miracles sur la performance.'],
+      },
+    ],
+  },
+  diapos,
+};

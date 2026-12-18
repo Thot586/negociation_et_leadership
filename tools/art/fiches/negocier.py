@@ -642,6 +642,60 @@ DESC_DEBRIEF = ("Une fiche de débriefing en trois questions, à remplir juste a
                 "la performance d'environ 20 à 25 %, seul ou en équipe, d'après une méta-analyse de 46 échantillons.")
 
 
+# ------------------------------------------------------------------ fiche 15 : deux réunions, la même erreur
+
+def reunion(t, x0, y0, x1, y1, titre, couleur, repliques, issue, taille):
+    boite(t, x0, y0, x1, y1, couleur, w=2.4)
+    texte(t, x0 + 20, y0 + 38, titre, taille * 1.05, 800)
+    y = y0 + 64
+    for k, (qui, mots, coul) in enumerate(repliques):
+        h = 42 + 27 * len(mots)
+        cote = "gauche" if k % 2 == 0 else "droite"
+        xa, xb = (x0 + 20, x1 - 60) if cote == "gauche" else (x0 + 60, x1 - 20)
+        bulle(t, xa, y, xb, y + h, coul, cote, r=16, w=2.2)
+        texte(t, xa + 16, y + 26, qui, taille * 0.85, 800)
+        lignes(t, xa + 16, y + 26 + taille * 1.15, mots, taille, 600)
+        y += h + 40
+    lignes(t, x0 + 20, y1 - 26 - (len(issue) - 1) * taille * 1.22, issue, taille, 700)
+
+
+GAUCHE = [("Le médecin", ["« Des questions ? Non ? »"], "sable"), ("Inès", ["…"], "gris")]
+DROITE = [("Le médecin", ["« Inès, qu'est-ce que", "je ne vois pas ? »"], "sable"),
+          ("Inès", ["« La dose du lit 4", "m'inquiète. »"], "ciel"),
+          ("Le médecin", ["« Merci de le dire.", "Vérifions. »"], "sable")]
+
+
+def reunions_large():
+    W, H = 1100, 770
+    t = Toile(W, H, seed=131)
+    texte(t, 30, 50, "Deux réunions, la même erreur possible", 30, 800)
+    texte(t, 30, 84, "Cas fictif : à la visite du matin, Inès a un doute sur une dose.", 19, 500)
+    reunion(t, 30, 120, 520, 650, "« Des questions ? » en partant", "gris", GAUCHE, ["Le doute reste tu.", "La dose est donnée."], 20)
+    reunion(t, 580, 120, 1070, 650, "Une question nominative, un merci", "sauge", DROITE, ["La dose est corrigée."], 20)
+    bande(t, 30, 670, 1070, 750, "gris")
+    texte(t, 50, 704, "Inviter et remercier : ce que fait un responsable inclusif.", 21, 700)
+    texte(t, 50, 734, "Nembhard et Edmondson, 2006 : 23 services de réanimation néonatale. Corrélations, preuve C.", 17, 500)
+    return t
+
+
+def reunions_haute():
+    W, H = 600, 1440
+    t = Toile(W, H, seed=132)
+    lignes(t, 24, 50, ["Deux réunions,", "la même erreur possible"], 32, 800)
+    lignes(t, 24, 140, ["Cas fictif : à la visite du matin,", "Inès a un doute sur une dose."], 21, 500)
+    reunion(t, 24, 190, 576, 560, "« Des questions ? » en partant", "gris", GAUCHE, ["Le doute reste tu.", "La dose est donnée."], 22)
+    reunion(t, 24, 590, 576, 1180, "Une question, un merci", "sauge", DROITE, ["La dose est corrigée."], 22)
+    bande(t, 24, 1210, 576, 1416, "gris")
+    lignes(t, 44, 1248, ["Inviter et remercier : ce que fait", "un responsable inclusif."], 22, 700)
+    lignes(t, 44, 1336, ["Nembhard et Edmondson, 2006.", "Corrélations, preuve C."], 20, 500)
+    return t
+
+
+DESC_REUNIONS = ("Cas fictif, deux réunions côte à côte. À gauche, le médecin demande « Des questions ? Non ? » en partant ; "
+                 "Inès se tait, la dose est donnée. À droite, il demande : « Inès, qu'est-ce que je ne vois pas ? » Inès répond : "
+                 "« La dose du lit 4 m'inquiète. » Il répond : « Merci de le dire. Vérifions. » La dose est corrigée.")
+
+
 if __name__ == "__main__":
     exporter(reperes_large(), "trois-reperes", "Trois repères écrits avant de négocier un salaire", DESC_REPERES)
     exporter(reperes_haute(), "trois-reperes.haut", "Trois repères écrits avant de négocier un salaire", DESC_REPERES)
@@ -661,4 +715,6 @@ if __name__ == "__main__":
     exporter(accord_haute(), "accord-coche.haut", "L'accord, redit et coché avant de partir", DESC_ACCORD)
     exporter(debrief_large(), "debriefing", "Trois questions pour débriefer, juste après", DESC_DEBRIEF)
     exporter(debrief_haute(), "debriefing.haut", "Trois questions pour débriefer, juste après", DESC_DEBRIEF)
+    exporter(reunions_large(), "deux-reunions", "Deux réunions, la même erreur possible", DESC_REUNIONS)
+    exporter(reunions_haute(), "deux-reunions.haut", "Deux réunions, la même erreur possible", DESC_REUNIONS)
     print("ok")

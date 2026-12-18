@@ -145,6 +145,15 @@ export const glossaire: Terme[] = [
     ],
   },
   {
+    id: 'securite-psychologique',
+    mot: 'Sécurité psychologique',
+    definition: [
+      'Dans une équipe, la confiance partagée de pouvoir parler sans être humilié.',
+      'Dire un doute, une erreur, une idée.',
+      'Ce n’est pas de la gentillesse : une équipe peut être exigeante et sûre.',
+    ],
+  },
+  {
     id: 'reevaluer',
     mot: 'Réévaluer',
     definition: [

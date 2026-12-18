@@ -11,6 +11,15 @@ import type { Source } from './types';
 export const sources: Source[] = [
   // A
   {
+    id: 'frazier-2017',
+    texte:
+      'Frazier, M. L., Fainshmidt, S., Klinger, R. L., Pezeshkan, A., & Vracheva, V. (2017). Psychological safety: A meta-analytic review and extension. Personnel Psychology, 70(1), 113–165. https://doi.org/10.1111/peps.12183',
+    // Lu (recherche/03) : 136 échantillons, plus de 22 000 personnes ; apprentissage 0,62, partage d'information 0,52 ; clarté des rôles 0,63, soutien des pairs 0,62 ; performance subjective 0,40, objective 0,07.
+    type: 'meta-analyse',
+    niveau: 'A',
+    doi: '10.1111/peps.12183',
+  },
+  {
     id: 'tannenbaum-2013',
     texte:
       'Tannenbaum, S. I., & Cerasoli, C. P. (2013). Do team and individual debriefs enhance performance? A meta-analysis. Human Factors, 55(1), 231–245. https://doi.org/10.1177/0018720812448394',
@@ -385,6 +394,42 @@ export const sources: Source[] = [
   },
 
   // C
+  {
+    id: 'edmondson-1999',
+    texte:
+      'Edmondson, A. (1999). Psychological safety and learning behavior in work teams. Administrative Science Quarterly, 44(2), 350–383. https://doi.org/10.2307/2666999',
+    // Lu (recherche/03) : 51 équipes d'une entreprise ; sécurité psychologique liée aux comportements d'apprentissage, eux-mêmes liés à la performance.
+    type: 'etude',
+    niveau: 'C',
+    doi: '10.2307/2666999',
+  },
+  {
+    id: 'nembhard-2006',
+    texte:
+      'Nembhard, I. M., & Edmondson, A. C. (2006). Making it safe: The effects of leader inclusiveness and professional status on psychological safety and improvement efforts in health care teams. Journal of Organizational Behavior, 27(7), 941–966. https://doi.org/10.1002/job.413',
+    // Lu (recherche/03) : 23 unités de réanimation néonatale ; l'inclusion par le responsable (inviter et apprécier les contributions) prédit la sécurité psychologique et réduit l'écart de statut.
+    type: 'etude',
+    niveau: 'C',
+    doi: '10.1002/job.413',
+  },
+  {
+    id: 'owens-2013',
+    texte:
+      'Owens, B. P., Johnson, M. D., & Mitchell, T. R. (2013). Expressed humility in organizations: Implications for performance, teams, and leadership. Organization Science, 24(5), 1517–1538. https://doi.org/10.1287/orsc.1120.0795',
+    // Lu (recherche/03) : huit échantillons, corrélationnels ; l'humilité exprimée prédit performance, satisfaction, rétention et engagement.
+    type: 'etude',
+    niveau: 'C',
+    doi: '10.1287/orsc.1120.0795',
+  },
+  {
+    id: 'anderson-kilduff-2009',
+    texte:
+      'Anderson, C., & Kilduff, G. J. (2009). Why do dominant personalities attain influence in face-to-face groups? The competence-signaling effects of trait dominance. Journal of Personality and Social Psychology, 96(2), 491–503. https://doi.org/10.1037/a0014201',
+    // Lu (recherche/03) : les personnes dominantes sont jugées plus compétentes par leur groupe, à compétence réelle égale.
+    type: 'etude',
+    niveau: 'C',
+    doi: '10.1037/a0014201',
+  },
   {
     id: 'curhan-2009',
     texte:
