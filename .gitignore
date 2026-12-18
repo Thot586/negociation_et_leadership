@@ -5,3 +5,5 @@ dist-single
 .DS_Store
 /qa/
 __pycache__/
+# Modèles 3D tiers (gros fichiers) : voir tools/art/modeles/LISEZMOI.md pour les récupérer
+tools/art/modeles/quaternius/

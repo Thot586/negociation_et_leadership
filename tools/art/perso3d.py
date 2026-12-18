@@ -272,7 +272,7 @@ def scene_vide(largeur=900, hauteur=900, echantillons=48):
     sc.cycles.samples = echantillons
     sc.cycles.use_denoising = True
     sc.view_settings.view_transform = "AgX"
-    sc.view_settings.look = "AgX - Base Contrast"
+    sc.view_settings.look = "AgX - Punchy"
     sc.render.film_transparent = True
     sc.render.resolution_x, sc.render.resolution_y = largeur, hauteur
     monde = bpy.data.worlds.new("monde")

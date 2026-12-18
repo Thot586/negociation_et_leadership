@@ -650,3 +650,37 @@ Statut : **lu** (résumé ou page ouverts), **Crossref** (existence vérifiée s
 211. Rochat, N., Delmas, H., Denault, V., Elissalde, B. et Demarchi, S. (2018). La synergologie révisée par les pairs. Analyse d'une publication. Revue québécoise de psychologie, 39(2), 271-290. doi:10.7202/1051231ar.
 212. Denault, V., Plusquellec, P., Jupe, L. M. et coll. (2020). The analysis of nonverbal communication: The dangers of pseudoscience in security and justice contexts. Anuario de Psicología Jurídica, 30, 1-12. doi:10.5093/apj2019a9. Article signé par de nombreux chercheurs du domaine : SPOT, entretien BAI et synergologie ne reflètent pas l'état de la science.
 
+
+## Corrections après vérification des sources (18 décembre 2026)
+
+Les fichiers `10`, `11` et `12` font foi pour les fiches 1 à 5 du plan validé (socle) ; ils remplacent les niveaux ci-dessus quand ils diffèrent. Numéros de fiche : plan validé à 24 fiches (CLAUDE.md).
+
+### Fiche 1, posture de départ (`11`)
+- Silence de trois secondes : source trouvée, Curhan et coll. 2022, J Appl Psychol 107(1), 78-94, doi:10.1037/apl0000877 (4 études, même équipe). Elle porte sur les pauses du négociateur, liées à plus de valeur créée ; « laisser l'autre finir » reste D.
+- Trame « si X alors Y » : le A de Gollwitzer et Sheeran 2006 [172] vaut pour les plans d'action dans des buts personnels, pas pour une trame de négociation. La trame reste D, inspirée de A.
+- Question ouverte : B pour « poser plus de questions », D pour la forme ouverte.
+- Répétition avec un collègue : D. Le A de Saunders 1996 [36] vaut pour l'entraînement complet à gérer le stress (37 études).
+
+### Fiche 2, le stress (`11`)
+- Soupir cyclique : C, et non B. Balban 2023 [35] : essai exploratoire, 108 personnes, enregistré après coup, 28 jours de pratique ; jamais testé juste avant une conversation.
+- Respiration lente : A en forme, confiance modérée. Fincham et coll. 2023, Sci Rep 13:432, doi:10.1038/s41598-022-27247-y (12 essais, 785 adultes, g = -0,35, aucun essai à faible risque de biais, rien chez les patients cliniques). À ajouter à la bibliographie.
+- « Je suis excité » : A mais fragile. Bosshard 2024 [39] : d = 0,23, puis 0,14 après correction du biais de publication ; intervalle de prédiction de -0,18 à 0,65. La réplication de Brooks (Poynter et Smith Pasqualini 2025) retrouve l'effet sur le ressenti, pas sur la performance jugée.
+- Fenêtre de tolérance : D, présentée comme une carte, pas une mesure. Aucune validation trouvée.
+- Théorie polyvagale : contestée, sans écrire « consensus » (le panel a été organisé par un seul auteur).
+- Stress en négociation : Brooks et Schweitzer 2011, l'anxiété induite donne des premières offres plus basses, une sortie plus rapide, moins de gain (B, étudiants).
+
+### Fiches 3 et 4, écouter, les émotions (`10`, `11`, `12`)
+- Nommer ses propres émotions : C avec réserve. Lieberman 2007 [40] : 30 adultes, imagerie, sans mesure de détresse déclarée. Levy-Gigi et Shamay-Tsoory 2022, PLOS ONE 17(12), e0279303 : nommer réduit la détresse devant des images très pénibles et l'augmente devant des images peu pénibles. Lieberman et coll. 2011 : nommer réduit aussi le plaisir devant des images positives.
+- Nommer l'émotion de l'autre : D.
+- Colère de l'autre : deux articles de Van Kleef 2004 à distinguer. 86(1) : on concède plus face à la colère ; 87(4), doi:10.1037/0022-3514.87.4.510 : l'effet disparaît sous pression de temps, avec du pouvoir, ou si l'autre a déjà beaucoup concédé.
+- Culture : Adam, Shirako et Maddux 2010, Psychol Sci, doi:10.1177/0956797610370755 : l'effet de la colère s'inverse chez des négociateurs asiatiques. Rien d'établi pour Madagascar : à écrire dans l'encadré.
+- Émotions négatives et concessions : Sharma et coll. 2020 (64 études), A, avec perte de confiance ; aucune taille d'effet dans le résumé.
+- « Préparer sa première offre par écrit » et « demander sa limite réelle » : D (déductions, pas des résultats). Brooks et Schweitzer 2011 seul est B.
+
+### Fiche 5, empathie et affirmation de soi (`12`)
+- Prendre la perspective de l'autre aide : B-. Galinsky et coll. 2008 [6] est plus fragile que prévu (étude 1 : p = 0,050 ; écart direct avec l'empathie non significatif dans les études 2 et 3) ; Gilin et coll. 2013 : le bénéfice dépend de la tâche. « Plus que l'empathie » : C. « L'empathie nuit » : non soutenu, ne pas l'écrire.
+- Fermeté : le A vient de De Dreu et coll. 2000 (28 études) et vaut pour le double souci (soi et l'autre), pas pour la fermeté seule. Speed et coll. 2018 : revue clinique narrative, C. Mnookin et coll. 1996 : essai, D.
+- « L'empathie épuise » : non établi (Klimecki 2014 : 53 femmes, imagerie, sans épuisement mesuré). Ne pas l'écrire.
+
+### Limite commune
+Presque tout vient d'expériences de laboratoire avec des étudiants nord-américains ou israéliens, sans test interculturel : à dire dans l'encadré Madagascar. Les chiffres lus sur des copies en accès libre ou des résumés sont à recouper avec les articles publiés avant d'être affichés (liste dans `11` et `12`).
