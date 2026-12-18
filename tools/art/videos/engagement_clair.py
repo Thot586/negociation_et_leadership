@@ -30,7 +30,9 @@ import appel_saed as base  # noqa: E402
 from ecouter_verifier import (FORMATS, PAPIER, ToileV, carton, coupe, graine_fixe, largeur, polices, rond,  # noqa: E402
                               sous_titre, texte)
 from feutre import ellipse  # noqa: E402
-from personnage import Personnage, Pose  # noqa: E402
+from personnage import Bras, Personnage, Pose, assis, miroir  # noqa: E402
+from a_table import SOL_DEBOUT, bureau_droit, pose_debout, scene_equipe  # noqa: E402
+from objets import chaise, tasse  # noqa: E402
 from respirer import bureau  # noqa: E402
 
 FPS = 12
@@ -49,7 +51,7 @@ LIGNES = [("24 nuit", "Inès", 1), ("25 nuit", "Inès", 1), ("26 nuit", "la cadr
 
 SCENES = [
     ("affiche", 3.5, "reunion", 0, None, [(0, 3.5, "Un accord clair, | point par point.")]),
-    ("avant", 8.5, "reunion", 0, None, [(0, 4.2, "En réunion, tout le monde dit oui. | Personne ne note rien."),
+    ("avant", 8.5, "reunion", 0, None, [(0, 4.2, "En réunion, tous disent oui. | Personne ne note rien."),
                                         (4.2, 8.5, "Le 24 au soir, il manque | une personne pour la nuit.")]),
     ("c1", 2.0, "reunion", 1, ("Étape 1", "Relire : qui fait quoi, pour quand"), []),
     ("e1", 6.0, "reunion", 1, None, [(0, 6.0, "Pour chaque point : | qui fait quoi, et pour quand.")]),
@@ -94,7 +96,7 @@ def etat(i, fmt_nom):
     bulles = {}
     ecrit, coches, affiche_ = 0, 0, False
     if nom == "avant":
-        v["cadre"] = dict(sourcils="hauts", bouche=parle if tau < 2.5 else "sourire")
+        v["cadre"] = dict(sourcils="hauts", bouche=parle if tau < 2.5 else "sourire", geste="propose")
         bulles["cadre"] = "Parfait, c'est réglé."
         if tau > 1.8:
             bulles["ines"] = "Oui."
@@ -102,37 +104,37 @@ def etat(i, fmt_nom):
             v["ines"] = dict(sourcils="calmes", bouche="sourire")
             v["malo"] = dict(sourcils="calmes", bouche="sourire")
     elif nom == "e1":
-        v["cadre"] = dict(sourcils="hauts", bouche=parle)
+        v["cadre"] = dict(sourcils="hauts", bouche=parle, geste="montre")
         bulles["cadre"] = "Je relis. Inès : nuits du 24 et du 25. Malo : le 31 au soir."
         ecrit = 1 if tau > 1.5 else 0
     elif nom == "e2":
         ecrit = 1
         if tau < 2.4:
-            v["cadre"] = dict(sourcils="hauts", bouche=parle)
+            v["cadre"] = dict(sourcils="hauts", bouche=parle, geste="propose")
             bulles["cadre"] = "Inès, tu peux me redire tes dates ?"
         elif tau < 4.8:
-            v["ines"] = dict(sourcils="hauts", bouche=parle)
+            v["ines"] = dict(sourcils="hauts", bouche=parle, geste="parle")
             bulles["ines"] = "Les nuits du 24 et du 25."
             coches = 2
         else:
-            v["malo"] = dict(sourcils="hauts", bouche=parle)
+            v["malo"] = dict(sourcils="hauts", bouche=parle, geste="parle")
             bulles["malo"] = "Moi, le 31 au soir."
             coches = 3
     elif nom == "e3":
         ecrit, coches = 1, 3
         if tau < 2.2:
-            v["cadre"] = dict(sourcils="hauts", bouche=parle)
+            v["cadre"] = dict(sourcils="hauts", bouche=parle, geste="propose")
             bulles["cadre"] = "Qu'est-ce qui vous gêne encore ?"
         elif tau < 4.6:
-            v["ines"] = dict(sourcils="inquiets", bouche=parle)
+            v["ines"] = dict(sourcils="inquiets", bouche=parle, geste="parle")
             bulles["ines"] = "Et la nuit du 26 ? Personne n'est noté."
         else:
-            v["cadre"] = dict(sourcils="calmes", bouche=parle)
+            v["cadre"] = dict(sourcils="calmes", bouche=parle, geste="montre")
             bulles["cadre"] = "Bien vu. Je prends le 26."
             ecrit = 3
     elif nom == "e4":
         ecrit, coches = 3, 3
-        v["cadre"] = dict(sourcils="calmes", bouche=parle)
+        v["cadre"] = dict(sourcils="calmes", bouche=parle, geste="propose")
         bulles["cadre"] = "Le planning sera affiché demain à 9 h."
         affiche_ = tau > 2.5
     elif nom in ("c2", "c3", "c4"):
@@ -190,67 +192,40 @@ def planning(t, x0, y0, x1, y1, ecrit, coches, support, taille, w, sol=None):
 
 
 def scene_reunion(t, fmt, st):
-    y0, y1 = fmt.scene
-    W = fmt.W
-    w = 3.0
+    """La salle de pause : Inès et Malo assis face au tableau blanc, la cadre debout à côté du tableau."""
     if fmt.nom == "large":
-        R, yN = 52, 400
-        xs = {"cadre": 200, "ines": 470, "malo": 740}
-        planning(t, 920, y0 + 150, 1220, y0 + 390, st["ecrit"], st["coches"], "tableau", 22, w)
-        tb = 21
+        tab = lambda t_: planning(t_, 985, fmt.scene[0] + 150, 1250, fmt.scene[0] + 380, st["ecrit"], st["coches"], "tableau", 21, 3.0)
     else:
-        R, yN = 50, 700
-        xs = {"cadre": W * 0.18, "ines": W * 0.5, "malo": W * 0.82}
         dy = 140 if st["affiche"] else 0
-        planning(t, W * 0.13, y0 + 36 + dy, W * 0.87, y0 + 296 + dy, st["ecrit"], st["coches"], "tableau", 25, w)
-        tb = 23
-    tours = {"cadre": 0.4, "ines": -0.1, "malo": -0.35}
-    for q, x in xs.items():
-        vq = st["v"][q]
-        Personnage(t, x, yN, R, COULEURS[q], Pose(regard=0.6 if q == "cadre" else -0.5, sourcils=vq["sourcils"], bouche=vq["bouche"]),
-                   tour=tours[q], carrure=1.05 if q == "malo" else 1.0).dessiner()
-    bureau(t, 30 if fmt.nom == "large" else 20, (860 if fmt.nom == "large" else W - 20), yN + 1.75 * R, y1, w, tasse=False)
-    # bulles au-dessus des têtes : la cadre sur une ligne, les deux autres côte à côte sur la suivante
-    if fmt.nom == "large":
-        haut0, pas_l, bord = y0 + 100, 64, 860
-    else:
-        haut0, pas_l, bord = y0 + 330, 70, W - 24
-    lignes_b = 0
-    if "cadre" in st["bulles"]:
-        txt = st["bulles"]["cadre"]
-        lb = min(bord - 30, largeur(txt, tb, 600) + 56)
-        base.bulle_auto(t, 30, 30 + lb, haut0, (xs["cadre"], yN - 2.0 * R), COULEURS["cadre"], txt, tb, w)
-        lignes_b = 1
-    for q in ("ines", "malo"):
-        if q in st["bulles"]:
-            txt = st["bulles"][q]
-            lb = min(bord - 30, largeur(txt, tb, 600) + 56)
-            x0b = min(max(30, xs[q] - lb / 2), bord - lb)
-            base.bulle_auto(t, x0b, x0b + lb, haut0 + lignes_b * pas_l, (xs[q], yN - 2.0 * R), COULEURS[q], txt, tb, w)
+        tab = lambda t_: planning(t_, fmt.W * 0.13, fmt.scene[0] + 36 + dy, fmt.W * 0.87, fmt.scene[0] + 296 + dy,
+                                  st["ecrit"], st["coches"], "tableau", 25, 3.0)
+    scene_equipe(t, fmt, st["v"], st["bulles"], COULEURS, ("ines", "malo", "cadre"), tab)
 
 
 def scene_nuit(t, fmt, st):
-    """Le 24 au soir : le planning est punaisé au mur du poste de soins ; Inès commence sa nuit, comme prévu."""
+    """Le 24 au soir : le planning est punaisé au mur du poste de soins ; Inès arrive pour sa nuit, comme prévu."""
     y0, y1 = fmt.scene
     W = fmt.W
     w = 3.0
     from respirer import horloge
     if fmt.nom == "large":
-        R, yN, xi = 66, 360, 470
+        R, sol, xi = 62, 597, 600
         planning(t, 780, y0 + 80, 1120, y0 + 330, 3, 3, "mur", 22, w)
         horloge(t, 150, y0 + 110, 46, (20, 0), w)
         with graine_fixe(t, 29):
             texte(t, 150, y0 + 186, "Le 24, 20 h", 21, 700, "middle")
-        xb0, xb1 = 200, 740
+        xb0, xb1 = 160, 470
     else:
-        R, yN, xi = 66, 760, W * 0.5
-        planning(t, W * 0.24, y0 + 230, W * 0.86, y0 + 470, 3, 3, "mur", 23, w)
+        R, sol, xi = 60, 922, W * 0.7
+        planning(t, W * 0.3, y0 + 110, W * 0.92, y0 + 350, 3, 3, "mur", 23, w)
         horloge(t, 90, y0 + 120, 44, (20, 0), w)
         with graine_fixe(t, 29):
             texte(t, 90, y0 + 194, "Le 24, 20 h", 22, 700, "middle")
-        xb0, xb1 = 40, W - 40
-    Personnage(t, xi, yN, R, "ciel", Pose(regard=0.5, sourcils="calmes", bouche="sourire"), tour=0.25).dessiner()
-    bureau(t, xb0, xb1, yN + 1.75 * R, y1, w, tasse=True)
+        xb0, xb1 = 30, W * 0.46
+    t.trait([(0, sol), (W, sol)], w=2.4, tremble=0.5)
+    y_top, prof = bureau_droit(t, xb0, xb1, sol, R)
+    tasse(t, xb0 + (xb1 - xb0) * 0.3, y_top - prof * 0.4, R)
+    Personnage(t, xi, sol - SOL_DEBOUT * R, R, "ciel", miroir(pose_debout(regard=0.5, sourcils="calmes", bouche="sourire")), tour=-0.3).dessiner()
 
 
 def affiche(t, fmt):
@@ -350,7 +325,7 @@ def dessiner(fmt_nom, st, graine):
 def _version():
     h = hashlib.md5()
     for f in (os.path.abspath(__file__), os.path.join(ICI, "appel_saed.py"), os.path.join(ICI, "ecouter_verifier.py"),
-              os.path.join(ICI, "respirer.py"), *(os.path.join(ART, n) for n in ("feutre.py", "personnage.py"))):
+              os.path.join(ICI, "respirer.py"), os.path.join(ICI, "a_table.py"), *(os.path.join(ART, n) for n in ("feutre.py", "personnage.py"))):
         with open(f, "rb") as fh:
             h.update(fh.read())
     return h.hexdigest()[:10]

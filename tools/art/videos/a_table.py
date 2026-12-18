@@ -18,7 +18,7 @@ from __future__ import annotations
 import numpy as np
 
 from objets import CM, chaise
-from personnage import Bras, Jambe, Personnage, Pose, miroir
+from personnage import Bras, Jambe, Personnage, Pose, assis, miroir
 
 # hauteur du plateau sous le cou : sol à 4,2 R, plateau à 74 cm
 Y_PLATEAU = 4.2 - 74 * CM
@@ -118,7 +118,7 @@ def feuille(t, x, yc, b, R, w, lignes=3):
         t.trait([(x - fl * 0.32, yc + fp * k), (x + fl * 0.3, yc + fp * (k - 0.03))], w=w * 0.35, lisse=False, tremble=0.03)
 
 
-def plan_table(t, fmt, gauche, droite, bulles, horloge_=None, sur_table=None, affiche=False):
+def plan_table(t, fmt, gauche, droite, bulles, horloge_=None, sur_table=None, affiche=False, haut_bulles=None, fond=None):
     """Plan commun des vidéos : deux personnes à la table, bulles au-dessus de la tête de qui parle.
     gauche, droite : dict(couleur, sourcils, bouche, tension, geste, carrure, present).
     bulles : liste de (cote, texte), dans l'ordre d'affichage.
@@ -139,7 +139,12 @@ def plan_table(t, fmt, gauche, droite, bulles, horloge_=None, sur_table=None, af
         if horloge_ and not affiche:
             horloge_(t, W - 70, y0 + 64, 36)
         tb, haut0, pas_l, zone = 23, y0 + 150, 84, (24, W - 24)
+    if haut_bulles is not None:
+        haut0 = haut_bulles
     t.trait([(0, sol), (W, sol)], w=2.4, tremble=0.5)
+    if fond:   # dessiné avant tout le reste : encadré de gros plan, objet au mur ; reçoit le milieu du plateau
+        y_top = sol - 74 * CM * R
+        fond(t, cx, y_top - 55 * CM * R * 0.15, R)
 
     def perso(d):
         return dict(couleur=d["couleur"], carrure=d.get("carrure", 1.0), present=d.get("present", True),
@@ -205,3 +210,79 @@ def clavier(t, x0, x1, y, R, w):
     t.piece([V(x0 + 1.5 * u, y - h), V(x1 - 1.5 * u, y - h), V(x1, y), V(x0, y)], "gris", w=w * 0.55, lisse=False)
     for k in (0.35, 0.65):
         t.trait([V(x0 + 3 * u, y - h * k), V(x1 - 3 * u, y - h * k)], w=w * 0.3, lisse=False, tremble=0.02)
+
+
+def pose_assis(geste="posees", **visage):
+    """Assis sur une chaise, sans table, tourné vers la droite : mains sur les genoux, ou une main levée qui parle."""
+    p = assis(**visage)
+    p.jambe_devant = "g"
+    p.taille_main = 1.0
+    if geste == "parle":
+        p.bras_g = Bras((0.25, 1.62), (1.05, 0.95), "levee", angle_main=-62, pouce=-1)
+    return p
+
+
+def pose_cadre(geste="posees", **visage):
+    """La cadre debout près du tableau, tournée vers l'équipe (vers la gauche une fois en miroir).
+    montre : le bras proche tendu vers le tableau, derrière elle ; propose : la main ouverte vers l'équipe."""
+    bras = {}
+    if geste == "montre":
+        bras["bras_g"] = Bras((-1.6, 0.95), (-2.25, 0.66), "montre", angle_main=192, pouce=1)
+    elif geste == "montre_haut":   # le tableau est au-dessus : le bras se lève vers lui
+        bras["bras_g"] = Bras((-1.4, 0.5), (-1.3, -0.5), "montre", angle_main=-78, pouce=1)
+    elif geste == "propose":
+        bras["bras_d"] = Bras((1.45, 1.35), (2.1, 0.95), "ouverte", angle_main=-30, pouce=-1)
+        bras["devant"] = ("d", "g")
+    return pose_debout(**visage, **bras)
+
+
+def scene_equipe(t, fmt, v, bulles, couleurs, noms, tableau):
+    """Deux personnes assises face au tableau blanc, la troisième debout à côté du tableau.
+    noms : (assis à gauche, assis au milieu, debout). v[nom] : sourcils, bouche, tension, geste.
+    tableau(t) dessine le tableau ; bulles : {nom: texte}, celle de qui est debout sur la première ligne."""
+    import appel_saed as base
+    from ecouter_verifier import coupe, largeur
+    y0, _ = fmt.scene
+    W = fmt.W
+    w = 3.0
+    a1, a2, deb = noms
+    if fmt.nom == "large":
+        R, sol = 54, 597
+        xs = {a1: 290, a2: 540, deb: 800}
+        tb, haut0, pas_l, zone = 21, y0 + 60, 64, (24, W - 24)
+    else:
+        R, sol = 52, 922
+        xs = {a1: 112, a2: 330, deb: 590}
+        tb, haut0, pas_l, zone = 23, y0 + 330, 70, (24, W - 24)
+    tableau(t)
+    t.trait([(0, sol), (W, sol)], w=2.4, tremble=0.5)
+    yN_assis, yN_debout = sol - 4.2 * R, sol - SOL_DEBOUT * R
+    for q in (a1, a2):
+        chaise(t, xs[q] - 0.1 * R, sol, R, 1)
+        vq = v[q]
+        Personnage(t, xs[q], yN_assis, R, couleurs[q],
+                   pose_assis(vq.get("geste", "posees"), regard=0.9, sourcils=vq["sourcils"], bouche=vq["bouche"],
+                              tension=vq.get("tension", False)),
+                   tour=0.5, carrure=1.06 if q == a2 else 1.0, taille=1.04 if q == a2 else 1.0).dessiner()
+    vc = v[deb]
+    geste = vc.get("geste", "posees")
+    if geste == "montre" and fmt.nom != "large":
+        geste = "montre_haut"
+    Personnage(t, xs[deb], yN_debout, R, couleurs[deb],
+               miroir(pose_cadre(geste, regard=vc.get("regard", 0.6), sourcils=vc["sourcils"], bouche=vc["bouche"],
+                                 tension=vc.get("tension", False))),
+               tour=-0.45).dessiner()
+    for q in (deb, a1, a2):
+        if q not in bulles:
+            continue
+        rang = 0 if q == deb or deb not in bulles else 1
+        txt = bulles[q]
+        yt = (yN_debout if q == deb else yN_assis) - 2.0 * R
+        zw = zone[1] - zone[0]
+        lb = min(zw, largeur(txt, tb, 600) + 56)
+        if lb >= zw:
+            n = len(coupe(txt, tb, zw - 36, 600))
+            while lb > 200 and len(coupe(txt, tb, lb - 44, 600)) == n:
+                lb -= 8
+        x0b = min(max(zone[0], xs[q] - lb / 2), zone[1] - lb)
+        base.bulle_auto(t, x0b, x0b + lb, haut0 + rang * pas_l, (xs[q], yt), couleurs[q], txt, tb, w)

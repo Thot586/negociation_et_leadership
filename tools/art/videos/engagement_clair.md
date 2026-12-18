@@ -14,6 +14,7 @@ Demander ce qui gêne : une étude sur des embauches (Curhan et coll.), niveau C
 
 ## Choix
 
+- Corps entiers : Inès et Malo assis sur des chaises face au tableau blanc, la cadre debout à côté du tableau ; elle le montre du bras quand elle relit, ouvre la main vers l'équipe quand elle demande. Après : Inès debout, arrivée pour sa nuit, près du planning punaisé.
 - La cadre en sable, Inès en ciel, Malo en sauge.
 - Le planning au tableau blanc de la salle de réunion : lignes vides avant, noms écrits au feutre bleu, coches quand chacun redit.
 - La nuit du 26 reste vide jusqu'à l'étape 3 : c'est le doute que la question fait apparaître.
