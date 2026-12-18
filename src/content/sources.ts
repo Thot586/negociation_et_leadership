@@ -20,6 +20,15 @@ export const sources: Source[] = [
     doi: '10.1111/peps.12183',
   },
   {
+    id: 'kluger-denisi-1996',
+    texte:
+      'Kluger, A. N., & DeNisi, A. (1996). The effects of feedback interventions on performance: A historical review, a meta-analysis, and a preliminary feedback intervention theory. Psychological Bulletin, 119(2), 254–284. https://doi.org/10.1037/0033-2909.119.2.254',
+    // Lu (recherche/03) : 607 effets, 23 663 observations ; effet moyen positif (d = 0,41), mais plus d'un tiers des interventions font baisser la performance ; selon la théorie provisoire des auteurs, l'effet baisse quand l'attention passe de la tâche à soi. Études surtout de laboratoire.
+    type: 'meta-analyse',
+    niveau: 'A',
+    doi: '10.1037/0033-2909.119.2.254',
+  },
+  {
     id: 'tannenbaum-2013',
     texte:
       'Tannenbaum, S. I., & Cerasoli, C. P. (2013). Do team and individual debriefs enhance performance? A meta-analysis. Human Factors, 55(1), 231–245. https://doi.org/10.1177/0018720812448394',
@@ -431,6 +440,23 @@ export const sources: Source[] = [
     type: 'etude',
     niveau: 'C',
     doi: '10.1037/a0014201',
+  },
+  {
+    id: 'yeager-2014',
+    texte:
+      'Yeager, D. S., Purdie-Vaughns, V., Garcia, J., Apfel, N., Brzustoski, P., Master, A., Hessert, W. T., Williams, M. E., & Cohen, G. L. (2014). Breaking the cycle of mistrust: Wise interventions to provide critical feedback across the racial divide. Journal of Experimental Psychology: General, 143(2), 804–824. https://doi.org/10.1037/a0033906',
+    // Résumé lu par PubMed (PMID 23937186) : 3 expériences randomisées en double aveugle chez des collégiens et lycéens ; un retour critique qui dit l'exigence haute et la conviction que l'élève peut l'atteindre augmente les révisions (étude 1) et la qualité du texte final (étude 2) ; effet plus fort chez les élèves qui se méfiaient de l'école.
+    type: 'etude',
+    niveau: 'B',
+    doi: '10.1037/a0033906',
+  },
+  {
+    id: 'stone-heen-2014',
+    texte:
+      'Stone, D., & Heen, S. (2014). Thanks for the feedback: The science and art of receiving feedback well. Viking.',
+    // Compte rendu lu (recherche/03) : trois déclencheurs qui bloquent l'écoute d'un retour, sur le fond, sur la relation, sur l'identité. Livre de praticiens, sans données propres.
+    type: 'ouvrage',
+    niveau: 'D',
   },
   {
     id: 'curhan-2009',

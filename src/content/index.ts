@@ -15,10 +15,11 @@ import { ficheHonnetete } from './fiches/honnetete';
 import { ficheEngagement } from './fiches/engagement';
 import { ficheDebriefer } from './fiches/debriefer';
 import { ficheSecuritePsychologique } from './fiches/securite-psychologique';
+import { ficheRetour } from './fiches/retour';
 export { vraiFaux } from './vrai-faux';
 
 /** Toutes les fiches, dans l'ordre de lecture. */
-export const fiches = [fichePostureDepart, ficheStress, ficheEcouterVerifier, ficheEmotions, ficheEmpathieAffirmation, ficheMonBut, ficheSansAccord, ficheLAutre, ficheEchanger, fichePremiereOffre, ficheSousPression, ficheHonnetete, ficheEngagement, ficheDebriefer, ficheSecuritePsychologique];
+export const fiches = [fichePostureDepart, ficheStress, ficheEcouterVerifier, ficheEmotions, ficheEmpathieAffirmation, ficheMonBut, ficheSansAccord, ficheLAutre, ficheEchanger, fichePremiereOffre, ficheSousPression, ficheHonnetete, ficheEngagement, ficheDebriefer, ficheSecuritePsychologique, ficheRetour];
 
 export const tousLesTermes = glossaire;
 export const toutesLesSources = sources;

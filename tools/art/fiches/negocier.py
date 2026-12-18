@@ -696,6 +696,60 @@ DESC_REUNIONS = ("Cas fictif, deux réunions côte à côte. À gauche, le méde
                  "« La dose du lit 4 m'inquiète. » Il répond : « Merci de le dire. Vérifions. » La dose est corrigée.")
 
 
+# ------------------------------------------------------------------ fiche 16 : deux retours sur le même oubli
+
+GAUCHE_R = [("La cheffe", ["« Tu es vraiment", "désorganisée. »"], "sable"), ("Rose", ["« J'ai trop de patients ! »"], "gris")]
+DROITE_R = [("La cheffe", ["« La date du suivi manque", "dans trois dossiers. Je sais", "que tu peux y arriver. »"], "sable"),
+            ("Rose", ["« Je ne trouve pas", "les créneaux. »"], "ciel"),
+            ("La cheffe", ["« Je te montre", "l'agenda partagé. »"], "sable")]
+
+
+def tiers(t, x0, y, larg, taille):
+    """Barre des résultats : plus d'un tiers montrent une baisse."""
+    boite(t, x0, y, x0 + larg, y + 28, "sauge", w=2.2)
+    boite(t, x0, y, x0 + larg * 0.36, y + 28, "peche", w=2.2)
+    texte(t, x0, y + 28 + taille * 1.3, "Plus d'un tiers : baisse", taille, 700)
+    texte(t, x0 + larg, y + 28 + taille * 1.3, "Les autres : hausse, ou aucun effet", taille, 500, "end")
+
+
+def retours_large():
+    W, H = 1100, 950
+    t = Toile(W, H, seed=141)
+    texte(t, 30, 50, "Deux retours sur le même oubli", 30, 800)
+    texte(t, 30, 84, "Cas fictif : la date du suivi manque dans trois dossiers de Rose, interne.", 19, 500)
+    reunion(t, 30, 120, 520, 700, "Sur la personne", "gris", GAUCHE_R, ["Rose se défend.", "L'oubli continue."], 20)
+    reunion(t, 580, 120, 1070, 700, "Sur le travail, avec confiance", "sauge", DROITE_R, ["Les dossiers suivants", "sont complets."], 20)
+    bande(t, 30, 720, 1070, 930, "gris")
+    texte(t, 50, 756, "Un retour peut nuire. Sur 607 résultats étudiés :", 21, 700)
+    tiers(t, 50, 778, 1000, 18)
+    texte(t, 50, 878, "Selon les auteurs, un retour qui vise la personne aide le moins.", 19, 600)
+    texte(t, 50, 910, "Kluger et DeNisi, 1996 : méta-analyse, surtout en laboratoire. Yeager et coll., 2014 : collégiens.", 17, 500)
+    return t
+
+
+def retours_haute():
+    W, H = 600, 1600
+    t = Toile(W, H, seed=142)
+    lignes(t, 24, 50, ["Deux retours", "sur le même oubli"], 32, 800)
+    lignes(t, 24, 140, ["Cas fictif : la date du suivi manque", "dans trois dossiers de Rose, interne."], 21, 500)
+    reunion(t, 24, 190, 576, 580, "Sur la personne", "gris", GAUCHE_R, ["Rose se défend.", "L'oubli continue."], 22)
+    reunion(t, 24, 610, 576, 1250, "Sur le travail, avec confiance", "sauge", DROITE_R, ["Les dossiers suivants", "sont complets."], 22)
+    bande(t, 24, 1280, 576, 1576, "gris")
+    lignes(t, 44, 1318, ["Un retour peut nuire.", "Sur 607 résultats étudiés :"], 22, 700)
+    boite(t, 44, 1372, 556, 1400, "sauge", w=2.2)
+    boite(t, 44, 1372, 44 + 512 * 0.36, 1400, "peche", w=2.2)
+    lignes(t, 44, 1436, ["Plus d'un tiers : baisse.", "Les autres : hausse, ou aucun effet."], 20, 700)
+    lignes(t, 44, 1512, ["Kluger et DeNisi, 1996.", "Yeager et coll., 2014 : collégiens."], 20, 500)
+    return t
+
+
+DESC_RETOURS = ("Cas fictif, deux retours sur le même oubli : la date du suivi manque dans trois dossiers de Rose, interne. "
+                "À gauche, sur la personne : « Tu es vraiment désorganisée. » Rose se défend, l'oubli continue. "
+                "À droite, sur le travail, avec confiance : « La date du suivi manque dans trois dossiers. Je sais que tu peux y arriver. » "
+                "Rose explique qu'elle ne trouve pas les créneaux, la cheffe lui montre l'agenda, les dossiers suivants sont complets. "
+                "En bas : sur 607 résultats étudiés, plus d'un tiers des retours font baisser la performance.")
+
+
 if __name__ == "__main__":
     exporter(reperes_large(), "trois-reperes", "Trois repères écrits avant de négocier un salaire", DESC_REPERES)
     exporter(reperes_haute(), "trois-reperes.haut", "Trois repères écrits avant de négocier un salaire", DESC_REPERES)
@@ -717,4 +771,6 @@ if __name__ == "__main__":
     exporter(debrief_haute(), "debriefing.haut", "Trois questions pour débriefer, juste après", DESC_DEBRIEF)
     exporter(reunions_large(), "deux-reunions", "Deux réunions, la même erreur possible", DESC_REUNIONS)
     exporter(reunions_haute(), "deux-reunions.haut", "Deux réunions, la même erreur possible", DESC_REUNIONS)
+    exporter(retours_large(), "deux-retours", "Deux retours sur le même oubli", DESC_RETOURS)
+    exporter(retours_haute(), "deux-retours.haut", "Deux retours sur le même oubli", DESC_RETOURS)
     print("ok")
