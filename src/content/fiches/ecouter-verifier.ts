@@ -8,6 +8,7 @@ import type { Diapo, Fiche, Geste } from '../types';
  * Les gestes sans vitesse figurent dans les deux versions. Les avis de praticiens, niveau D,
  * ne figurent que dans la version complète.
  *
+ * Vidéo pas à pas du cas « Une nuit chargée » : tools/art/videos/ecouter_verifier.py, repères recalés sur ses scènes.
  * Illustrations : la boucle d'écoute sous les gestes ; les deux graphiques dans leur section de lecture
  * (`illustrations`, appelés par `illustration` de la section et par `media.ref` des diapositives).
  * Les textes ne répètent pas ce que disent ces dessins.
@@ -129,6 +130,14 @@ const diapos: Diapo[] = [
       'Cas fictif. Sacha travaille de nuit et dit son inquiétude à Camille. Première version : Camille rassure et part. Sacha se tait. À 3 h, un patient tombe. Sacha s’inquiétait justement pour ce patient. Seconde version : Camille reformule et demande si c’est juste. Sacha corrige : le souci est un patient précis. Une question de suivi mène à une aide concrète. En redisant le plan, Sacha fait apparaître une erreur d’horaire.',
   },
   {
+    id: 'video-nuit',
+    gabarit: 'video',
+    titre: 'Une nuit chargée : écouter, puis vérifier',
+    media: { type: 'video', ref: 'nuit-chargee' },
+    notes:
+      'La vidéo dure une minute, sans son. Première version : Camille rassure sans s’arrêter, puis part. Sacha se tait. Seconde version : Camille s’arrête, écoute, redit, puis demande si c’est juste. Sacha corrige : le souci est le patient de la chambre 12. Camille propose l’aide de Noa à 1 h 30. En redisant le plan, Sacha se trompe d’horaire. L’erreur se corrige tout de suite. Cas fictif.',
+  },
+  {
     id: 'questions',
     gabarit: 'schema',
     titre: 'Poser des questions',
@@ -227,6 +236,96 @@ export const ficheEcouterVerifier: Fiche = {
       conclusion: 'Solide avec un patient, à essayer pour un accord.',
     },
   ],
+  video: {
+    id: 'nuit-chargee',
+    src: 'videos/ecouter-verifier.mp4',
+    poster: 'videos/ecouter-verifier.jpg',
+    portrait: { src: 'videos/ecouter-verifier-portrait.mp4', poster: 'videos/ecouter-verifier-portrait.jpg' },
+    title: 'Une nuit chargée : écouter, puis vérifier',
+    // Repères recalés sur tools/art/videos/ecouter_verifier.py (début de chaque scène, en secondes).
+    steps: [
+      {
+        t: 2,
+        label: 'Avant',
+        title: 'Version 1 : rassurer tout de suite',
+        lines: [
+          'Il est 20 h dans un service de médecine.',
+          'Sacha commence sa nuit.',
+          'Sacha dit à Camille : « Je ne sais pas comment tenir cette nuit. »',
+          'Camille encadre l’équipe.',
+          'Camille répond sans s’arrêter : « Ne vous inquiétez pas, ça va aller. »',
+          'Puis Camille part en réunion.',
+          'Sacha se tait.',
+          'Sacha pense au patient de la chambre 12.',
+          'Ce vrai souci reste caché.',
+        ],
+      },
+      {
+        t: 13.5,
+        label: 'Écouter',
+        title: 'Étape 1 : écouter sans couper',
+        lines: [
+          'Même début : Sacha dit son inquiétude.',
+          'Cette fois, Camille s’arrête et se tourne vers Sacha.',
+          'Camille s’approche et écoute jusqu’au bout.',
+          'Camille hoche la tête, sans couper la parole.',
+        ],
+      },
+      {
+        t: 20.7,
+        label: 'Redire',
+        title: 'Étape 2 : redire avec ses mots',
+        lines: ['Camille se penche un peu vers Sacha.', 'Camille redit avec ses mots : « Cette nuit vous inquiète. »'],
+      },
+      {
+        t: 25.2,
+        label: 'Demander',
+        title: 'Étape 3 : demander si c’est juste',
+        lines: ['Camille tend la main ouverte vers Sacha.', 'Camille demande : « C’est le nombre de patients ? »', 'Sacha peut dire oui, ou corriger.'],
+      },
+      {
+        t: 29.7,
+        label: 'Ajuster',
+        title: 'Étape 4 : laisser l’autre corriger, puis ajuster',
+        lines: [
+          'Sacha corrige : « Pas vraiment. C’est le patient de la chambre 12. »',
+          'Sacha montre la porte de la chambre 12.',
+          '« Il se lève seul la nuit. »',
+          'Camille montre le planning de la nuit.',
+          'Camille propose : « Noa peut venir avec vous à 1 h 30. »',
+        ],
+      },
+      {
+        t: 39.4,
+        label: 'Faire redire',
+        title: 'Étape 5 : faire redire ce qui est convenu',
+        lines: [
+          'Camille demande : « Pour vérifier, vous pouvez redire le plan ? »',
+          'Sacha répond : « Noa vient à 2 h. »',
+          'Sur le planning, 2 h est l’heure de la pause de Noa.',
+          'Camille corrige : « À 1 h 30, avant sa pause. »',
+          'Sacha : « D’accord, à 1 h 30. »',
+          'À 1 h 30, Noa et Sacha passent voir ce patient.',
+        ],
+      },
+      {
+        t: 53.7,
+        label: 'Résumé',
+        title: 'Écouter, puis vérifier',
+        lines: [
+          '1. Écouter sans couper.',
+          '2. Redire avec ses mots.',
+          '3. Demander si c’est juste.',
+          '4. Laisser l’autre corriger, puis ajuster.',
+          '5. Faire redire ce qui est convenu.',
+          'Vous redites ce que vous avez compris.',
+          'L’autre redit ce qui est convenu.',
+          'Écouter : preuve B. Redire et faire redire : preuve C.',
+          'Sacha, Camille et Noa sont des personnages fictifs.',
+        ],
+      },
+    ],
+  },
   lecture: [
     {
       id: 'reformuler',

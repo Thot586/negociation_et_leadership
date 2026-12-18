@@ -2335,9 +2335,10 @@ html[data-dir='prev']::view-transition-new(page) {
   max-width: calc((100vh - var(--nav-h) - var(--sub-h) - 12rem) * 16 / 9);
 }
 
+/* Version téléphone en 9:16 (720 x 1280). */
 .vid--portrait .vid__screen {
-  aspect-ratio: 1080 / 1180;
-  max-width: calc((100vh - var(--nav-h) - var(--sub-h) - 12rem) * 1080 / 1180);
+  aspect-ratio: 9 / 16;
+  max-width: calc((100vh - var(--nav-h) - var(--sub-h) - 12rem) * 9 / 16);
   margin-inline: auto;
   width: 100%;
 }
@@ -2348,11 +2349,12 @@ html[data-dir='prev']::view-transition-new(page) {
     overflow: visible;
   }
   .vid--portrait .vid__screen {
-    /* Jusqu'aux bords de la carte des sous-parties : la marge de page reste. */
-    width: calc(100vw - 2 * var(--gutter));
+    /* Toute la largeur de la carte des sous-parties, la marge de page restant ;
+       sur un écran bas, la hauteur visible limite la taille et la vidéo se centre. */
+    width: min(calc(100vw - 2 * var(--gutter)), calc((100svh - var(--nav-h) - var(--sub-h) - 1rem) * 9 / 16));
     max-width: none;
     max-height: none;
-    margin-inline: calc(50% - 50vw + var(--gutter));
+    margin-inline: max(calc(50% - 50vw + var(--gutter)), calc(50% - (100svh - var(--nav-h) - var(--sub-h) - 1rem) * 9 / 32));
     border-radius: 0;
     box-shadow: none;
   }

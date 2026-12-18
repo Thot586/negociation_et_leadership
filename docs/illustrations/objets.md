@@ -64,3 +64,41 @@ Une valeur sans source vérifiée est notée « choix de dessin, à confirmer »
 - Raison : l'accord conclu, l'engagement.
 - Pièces : 2 avant-bras aux teintes des 2 personnes, la main de droite devant, le pouce de la main de gauche par-dessus, les doigts de la main de gauche qui dépassent dessous.
 - Détails vrais : les 2 mains se serrent à hauteur égale, aucune ne domine.
+
+## Décor de la vidéo « Une nuit chargée » (couloir d'un service de médecine)
+
+Code : `tools/art/videos/ecouter_verifier.py`. Mêmes règles : raison, 3 questions, pièces, mesures.
+
+### Porte de chambre
+
+- Raison : la chambre 12, où dort le patient qui inquiète Sacha.
+- 3 questions : oui, dans tout service d'hospitalisation ; à la taille d'un passage de lit ; dans le mur du couloir.
+- Pièces : huisserie, semi-fixe de 30 cm avec son verrou haut, vantail de 90 cm, 3 paumelles, béquille et rosace
+  à 105 cm, cylindre, plaques de protection basses en inox, plaque du numéro au-dessus de la porte.
+- Mesures : 120 x 204 cm en tout (porte à un vantail et demi, pour le passage d'un lit : choix de dessin, à confirmer) ;
+  plaque de 36 x 24 cm entre 214 et 238 cm, lisible de loin dans le couloir.
+
+### Horloge murale
+
+- Raison : l'heure de la scène, 20 h puis 1 h 30.
+- 3 questions : oui, au poste de soins ; 32 cm de diamètre (choix de dessin, à confirmer) ; au mur, vers 2,3 m.
+- Pièces : boîtier, cadran, 12 index dont 4 plus longs, petite et grande aiguilles, axe.
+
+### Comptoir du poste de soins
+
+- Raison : situe le poste de soins, lieu de passage de l'équipe.
+- 3 questions : oui ; comptoir haut de 110 cm (repères du skill `details-vrais`) ; contre le mur du couloir.
+- Pièces : plateau débordant, façade en panneaux, plinthe en retrait ; posés dessus : dos d'un écran sur son pied
+  (l'écran est tourné vers le bureau, derrière), 2 dossiers à plat, pot à stylos.
+
+### Tableau d'affichage
+
+- Raison : un mur de service habité.
+- 3 questions : oui ; 100 x 64 cm (choix de dessin, à confirmer) ; au mur, entre 118 et 182 cm.
+- Pièces : cadre, liège, feuilles A4 et A5 punaisées. Aucun texte lisible : les textes qui changent ne se peignent pas.
+
+### Planning de nuit
+
+- Raison : le plan convenu, et l'erreur d'horaire qui se corrige.
+- Pièces : presse-papiers (voir plus haut), feuille titrée « Nuit », 4 lignes : heure en gras, tâche et prénom.
+- Détails vrais : la pause de Noa à 2 h explique l'erreur de Sacha, qui retient 2 h au lieu de 1 h 30.
