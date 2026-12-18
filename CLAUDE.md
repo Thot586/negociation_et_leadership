@@ -121,4 +121,6 @@ Recherche : `recherche/01` à `08` (sources), `recherche/09-synthese.md` (tri, b
   Graphiques compris : chiffres de la recherche, comparaisons, effets mesurés.
 - Tableaux (à faire et à éviter, comparaisons) et vidéos pas à pas pour chaque partie pratique.
 - Thèmes clair et sombre soignés, toute couleur passe par un jeton.
-- Pictogrammes et personnages au feutre noir avec aplat pastel décalé.
+- Pictogrammes, personnages et scènes au feutre noir avec aplat pastel décalé.
+- Mains : modèle 3D, ombres calculées, rendues en 2D avec le trait de feutre (`tools/art/mains.py`).
+  Ni personnages ni scènes en 3D.

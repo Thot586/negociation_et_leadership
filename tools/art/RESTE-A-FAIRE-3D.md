@@ -1,6 +1,8 @@
 # Personnages 3D : où on en est
 
-Mis en pause le 18 décembre 2026 pour avancer les fiches du guide.
+Arrêté le 18 décembre 2026 : personnages et scènes restent au feutre.
+Seules les mains gardent le modèle 3D, rendu au trait de feutre (`mains.py`).
+Ce fichier reste comme archive, si une scène en 3D devient un jour nécessaire.
 
 ## Ce qui marche
 
