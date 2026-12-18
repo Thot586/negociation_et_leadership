@@ -158,6 +158,12 @@ class ToileV(Toile):
                 x, y, s, taille, poids, ancre, police = data
                 out.append(f'<text x="{x:.1f}" y="{y:.1f}" font-family="{police}" font-size="{taille:.1f}" '
                            f'font-weight="{poids}" text-anchor="{ancre}" fill="{col}">{s}</text>')
+            elif kind == "image3d":   # mains rendues en 3D : ombrage posé sur la teinte de la personne
+                from feutre import _image3d
+                out.append(_image3d(data, "autre", col, False))
+            elif kind == "image":
+                from feutre import _image
+                out.append(_image(data, False))
             else:
                 out.append(f'<path d="{chemin(data)}" fill="{col}"/>')
         out.append("</svg>")

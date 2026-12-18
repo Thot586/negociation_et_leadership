@@ -148,6 +148,14 @@ const diapos: Diapo[] = [
       'Cas fictif. Un patient crie à l’accueil qu’il veut voir le médecin tout de suite. Première version : l’infirmière cède pour l’apaiser. Un patient prévu attend une heure de plus. Seconde version : elle nomme ce qu’elle entend et demande ce qui compte. Le patient attend le résultat d’une prise de sang. Elle le lui obtient en dix minutes.',
   },
   {
+    id: 'video-accueil',
+    gabarit: 'video',
+    titre: 'Le patient qui veut voir le médecin, pas à pas',
+    media: { type: 'video', ref: 'patient-accueil' },
+    notes:
+      'La vidéo dure une minute, sans son. D’abord, Camille cède au patient qui crie, et un patient prévu attend une heure de plus. Puis quatre étapes. Camille respire et met un mot sur son émotion. Elle voit la situation du côté du patient. Elle demande ce qui compte vraiment : un résultat de prise de sang. Elle garde la limite et propose ce qui est possible. Le patient repart rassuré. Cas fictif.',
+  },
+  {
     id: 'faire-eviter',
     gabarit: 'compare',
     titre: 'À faire, à éviter',
@@ -193,6 +201,64 @@ export const ficheEmotions: Fiche = {
       conclusion: 'Chasser une émotion ne la calme pas.',
     },
   ],
+  video: {
+    id: 'patient-accueil',
+    src: 'videos/emotions-accueil.mp4',
+    poster: 'videos/emotions-accueil.jpg',
+    portrait: { src: 'videos/emotions-accueil-portrait.mp4', poster: 'videos/emotions-accueil-portrait.jpg' },
+    title: 'Le patient qui veut voir le médecin',
+    // Repères recalés sur tools/art/videos/emotions_accueil.py (début de chaque scène, en secondes).
+    steps: [
+      {
+        t: 3.5,
+        label: 'Avant',
+        title: 'Avant : céder à l’intensité',
+        lines: [
+          'Un patient sans rendez-vous crie à l’accueil : « Je veux voir le médecin maintenant ! »',
+          'Camille, infirmière, gênée : « Bon, je vais voir ce que je peux faire. » Elle le fait passer avant les autres.',
+          'Un patient prévu attend une heure de plus.',
+        ],
+      },
+      {
+        t: 13.5,
+        label: 'Nommer',
+        title: 'Étape 1 : mettre un mot sur son émotion',
+        lines: ['Camille respire lentement. Elle se dit : « Je sens la pression monter. »'],
+      },
+      {
+        t: 22,
+        label: 'Son côté',
+        title: 'Étape 2 : voir la situation de son côté',
+        lines: ['Camille regarde la situation du côté du patient : « Vous êtes très inquiet. » Elle ne cède pas pour autant.'],
+      },
+      {
+        t: 30.5,
+        label: 'Le besoin',
+        title: 'Étape 3 : demander ce qui compte vraiment',
+        lines: [
+          'Camille : « Qu’est-ce qui compte le plus pour vous, là, maintenant ? »',
+          'Le patient : « Le résultat de ma prise de sang. Personne ne me rappelle. »',
+        ],
+      },
+      {
+        t: 40,
+        label: 'La limite',
+        title: 'Étape 4 : garder la limite, proposer',
+        lines: ['Camille : « Le médecin consulte jusqu’à midi. Je peux vérifier si le résultat est arrivé. »'],
+      },
+      {
+        t: 49.5,
+        label: 'Après',
+        title: 'Après : le patient repart rassuré',
+        lines: [
+          'Le résultat est arrivé, il est normal. Le médecin le confirme par écrit dans la journée. Le patient repart rassuré.',
+          'Mettre un mot sur son émotion : des expériences, niveau C. Changer de point de vue : une méta-analyse, en laboratoire, niveau A.',
+          'Ne pas céder à l’intensité, chercher le besoin : avis de praticiens, niveau D.',
+          'Cas fictif.',
+        ],
+      },
+    ],
+  },
   lecture: [
     {
       id: 'ma-colere',

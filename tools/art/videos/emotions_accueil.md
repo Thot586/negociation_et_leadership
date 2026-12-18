@@ -1,0 +1,36 @@
+# Le patient qui veut voir le médecin : scénario de la vidéo
+
+Cas fictif de la fiche 4, « Les émotions », exemple « Le patient qui veut voir le médecin ».
+Un patient sans rendez-vous crie à l'accueil d'une consultation. Camille, infirmière, est à l'accueil.
+Avant : gênée, Camille le fait passer avant les autres ; un patient prévu attend une heure de plus.
+Pendant : mettre un mot sur son émotion ; voir la situation du côté du patient ; demander ce qui compte vraiment ; garder la limite et proposer.
+Après : le résultat est arrivé, normal ; le médecin le confirme par écrit ; le patient repart rassuré.
+
+## Ce que la vidéo ne dit pas
+
+Mettre un mot sur son émotion : des expériences, niveau C.
+Changer de point de vue pour calmer sa colère : une méta-analyse, en laboratoire, niveau A.
+Ne pas céder à l'intensité, chercher le vrai besoin : avis de praticiens, niveau D. La dernière image le redit.
+
+## Choix
+
+- Camille garde son allure de la fiche 3 (ciel). Le patient en pêche (l'autre partie, la tension), le patient prévu en gris.
+- Camille est assise derrière le comptoir haut de l'accueil : on voit le haut de son corps ; le patient est debout devant.
+- L'horloge marque l'heure : 10 h, puis 11 h pour le patient qui attend, puis 10 h 20 à la fin.
+- Étape 1 : Camille ferme les yeux et souffle ; la phrase qu'elle se dit est dans le sous-titre, pas dans une bulle.
+- Le patient passe des sourcils froncés et de la main tendue aux mains jointes, puis au sourire.
+
+## Déroulé (62 s)
+
+| Scène | Ce qu'on voit | Sous-titres |
+| --- | --- | --- |
+| Affiche | L'accueil calme, titre | Sous la pression, garder le cap, et trouver le vrai besoin. |
+| Avant | « Je veux voir le médecin maintenant ! » « Bon, je vais voir ce que je peux faire. » ; 11 h, le patient prévu attend | Un patient sans rendez-vous exige de voir le médecin. / Camille, gênée, le fait passer avant les autres. / Un patient prévu attend une heure de plus. |
+| Nommer | Camille ferme les yeux et souffle | Camille respire lentement. / Elle se dit : « Je sens la pression monter. » |
+| Son côté | « Vous êtes très inquiet. » | Voir la situation du côté du patient. / Dire ce qu'il ressent, sans céder. |
+| Le besoin | « Qu'est-ce qui compte le plus pour vous, là, maintenant ? » « Le résultat de ma prise de sang. Personne ne me rappelle. » | Demander ce qui compte vraiment. / Le vrai besoin : un résultat. |
+| La limite | « Le médecin consulte jusqu'à midi. » « Je peux vérifier si le résultat est arrivé. » | Garder la limite : le médecin consulte jusqu'à midi. / Proposer ce qui est possible. |
+| Après | « Il est arrivé. Le médecin vous l'écrit aujourd'hui. » « Merci. » | Le résultat est arrivé, normal. / Le patient repart rassuré. |
+| Fin | Les quatre étapes, la conclusion, les niveaux de preuve, « Cas fictif » | |
+
+Repères du site : Avant 3,5 ; Nommer 13,5 ; Son côté 22 ; Le besoin 30,5 ; La limite 40 ; Après 49,5.
