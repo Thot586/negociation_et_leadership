@@ -177,9 +177,91 @@ DESC_PLAN = ("Cas fictif, avant et après. Au départ, Alix n'a qu'une piste de 
              "l'entreprise tient 10 mois : refuser devient possible. Un meilleur plan sans accord permet de dire non, sans menacer.")
 
 
+# ------------------------------------------------------------------ fiche 8 : la demande, le besoin, qui décide
+
+def iceberg(t, cx, y_eau, larg, h_haut, h_bas, taille, demande, besoin):
+    """Iceberg : la demande au-dessus de l'eau, le besoin dessous, bien plus gros. Contours anguleux de glace."""
+    L, H = larg / 2, h_bas
+    bas = [(cx - L * 0.34, y_eau), (cx - L * 0.62, y_eau + H * 0.12), (cx - L * 0.92, y_eau + H * 0.34),
+           (cx - L * 0.84, y_eau + H * 0.52), (cx - L * 0.98, y_eau + H * 0.7), (cx - L * 0.56, y_eau + H * 0.86),
+           (cx - L * 0.22, y_eau + H), (cx + L * 0.12, y_eau + H * 0.9), (cx + L * 0.5, y_eau + H * 0.94),
+           (cx + L * 0.86, y_eau + H * 0.66), (cx + L * 0.78, y_eau + H * 0.44), (cx + L * 0.96, y_eau + H * 0.26),
+           (cx + L * 0.6, y_eau + H * 0.08), (cx + L * 0.38, y_eau)]
+    t.piece(bas, "ciel", w=2.4, lisse=False)
+    # quelques arêtes de glace sous l'eau
+    t.trait([(cx - L * 0.62, y_eau + H * 0.12), (cx - L * 0.5, y_eau + H * 0.3)], w=1.8, lisse=False)
+    t.trait([(cx + L * 0.78, y_eau + H * 0.44), (cx + L * 0.62, y_eau + H * 0.58)], w=1.8, lisse=False)
+    t.trait([(cx - L * 0.56, y_eau + H * 0.86), (cx - L * 0.4, y_eau + H * 0.74)], w=1.8, lisse=False)
+    haut = [(cx - L * 0.36, y_eau + 2), (cx - L * 0.2, y_eau - h_haut * 0.55), (cx - L * 0.06, y_eau - h_haut),
+            (cx + L * 0.08, y_eau - h_haut * 0.72), (cx + L * 0.2, y_eau - h_haut * 0.86), (cx + L * 0.38, y_eau + 2)]
+    t.piece(haut, "gris", w=2.6, lisse=False)
+    t.trait([(cx - L * 0.06, y_eau - h_haut), (cx - L * 0.02, y_eau - h_haut * 0.35)], w=1.8, lisse=False)
+    # ligne d'eau, en vaguelettes
+    pts = []
+    x = cx - larg * 0.62
+    k = 0
+    while x <= cx + larg * 0.62:
+        pts.append((x, y_eau + (4 if k % 2 else -4)))
+        x += 22
+        k += 1
+    t.trait(pts, w=2.4)
+    texte(t, cx - larg * 0.62, y_eau - 14, "ce qui se dit", taille * 0.85, 600)
+    texte(t, cx - larg * 0.62, y_eau + 34, "ce qui compte", taille * 0.85, 600)
+    lignes(t, cx, y_eau - h_haut - 50, demande, taille, 800, "middle")
+    lignes(t, cx, y_eau + h_bas * 0.42, besoin, taille, 700, "middle")
+
+
+def cercles(t, cx, cy, r, taille, noms):
+    """Trois cercles emboîtés : décide au centre, parle autour, concernés dehors."""
+    for rr, coul in ((r, "jaune"), (r * 0.7, "menthe"), (r * 0.4, "sable")):
+        t.piece(ellipse(cx, cy, rr, rr), coul, w=2.4, lisse=False)
+    (r0, n0), (r1, n1), (r2, n2) = noms
+    lignes(t, cx, cy - 4, [r0, n0], taille * 0.9, 800, "middle")
+    lignes(t, cx, cy - r * 0.56 + 2, [r1, n1], taille * 0.85, 700, "middle")
+    lignes(t, cx, cy - r * 0.87 + 2, [r2, n2], taille * 0.85, 700, "middle")
+
+
+DEMANDE = ["« Pas de patient", "psychiatrique la nuit. »"]
+BESOIN = ["Ne pas rester seule", "avec un patient agité.", "Savoir qui appeler."]
+NOMS = [("Décide", "le chef de service"), ("Parle", "la cadre"), ("Concernés", "l'équipe de nuit")]
+
+
+def autre_large():
+    W, H = 1100, 700
+    t = Toile(W, H, seed=61)
+    texte(t, 30, 50, "Derrière la demande, un besoin. Derrière celle qui parle, qui décide.", 28, 800)
+    texte(t, 30, 84, "Cas fictif : un service de médecine refuse un patient suivi en psychiatrie.", 19, 500)
+    iceberg(t, 270, 290, 400, 90, 260, 20, DEMANDE, BESOIN)
+    cercles(t, 800, 340, 230, 20, NOMS)
+    bande(t, 30, 600, 1070, 684, "gris")
+    texte(t, 50, 634, "Demander ce que la demande permet. Savoir qui décide avant de conclure.", 21, 700)
+    texte(t, 50, 666, "Fisher, Ury et Patton, avis de praticiens. Thompson et Hrebec, 1996.", 17, 500)
+    return t
+
+
+def autre_haute():
+    W, H = 600, 1360
+    t = Toile(W, H, seed=62)
+    lignes(t, 24, 50, ["Derrière la demande, un besoin.", "Derrière celle qui parle,", "qui décide."], 30, 800)
+    lignes(t, 24, 170, ["Cas fictif : un service de médecine", "refuse un patient suivi en psychiatrie."], 21, 500)
+    iceberg(t, 300, 400, 420, 90, 270, 22, DEMANDE, BESOIN)
+    cercles(t, 300, 960, 250, 22, NOMS)
+    bande(t, 24, 1230, 576, 1340, "gris")
+    lignes(t, 44, 1266, ["Demander ce que la demande permet.", "Savoir qui décide avant de conclure."], 22, 700)
+    return t
+
+
+DESC_AUTRE = ("Cas fictif d'un hôpital. Un iceberg : au-dessus de l'eau, ce qui se dit, la demande de la cadre de médecine, "
+              "« Pas de patient psychiatrique la nuit ». Sous l'eau, ce qui compte, son besoin : ne pas rester seule avec un "
+              "patient agité, savoir qui appeler. Trois cercles emboîtés : au centre, décide, le chef de service ; autour, parle, "
+              "la cadre ; dehors, concernés, l'équipe de nuit. Demander ce que la demande permet, savoir qui décide avant de conclure.")
+
+
 if __name__ == "__main__":
     exporter(reperes_large(), "trois-reperes", "Trois repères écrits avant de négocier un salaire", DESC_REPERES)
     exporter(reperes_haute(), "trois-reperes.haut", "Trois repères écrits avant de négocier un salaire", DESC_REPERES)
     exporter(plan_large(), "plan-sans-accord", "Avant de négocier, améliorer son plan sans accord", DESC_PLAN)
     exporter(plan_haute(), "plan-sans-accord.haut", "Avant de négocier, améliorer son plan sans accord", DESC_PLAN)
+    exporter(autre_large(), "demande-et-decideurs", "Derrière la demande, un besoin. Derrière celle qui parle, qui décide.", DESC_AUTRE)
+    exporter(autre_haute(), "demande-et-decideurs.haut", "Derrière la demande, un besoin. Derrière celle qui parle, qui décide.", DESC_AUTRE)
     print("ok")

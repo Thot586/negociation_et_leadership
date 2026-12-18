@@ -11,6 +11,15 @@ import type { Source } from './types';
 export const sources: Source[] = [
   // A
   {
+    id: 'thompson-hrebec-1996',
+    texte:
+      'Thompson, L., & Hrebec, D. (1996). Lose-lose agreements in interdependent decision making. Psychological Bulletin, 120(3), 396–409. https://doi.org/10.1037/0033-2909.120.3.396',
+    // Résumé lu (page de l'université) : revue méta-analytique de 32 expériences.
+    type: 'meta-analyse',
+    niveau: 'A',
+    doi: '10.1037/0033-2909.120.3.396',
+  },
+  {
     id: 'zetik-stuhlmacher-2002',
     texte:
       'Zetik, D. C., & Stuhlmacher, A. F. (2002). Goal setting and negotiation performance: A meta-analysis. Group Processes & Intergroup Relations, 5(1), 35–52. https://doi.org/10.1177/1368430202005001537',
@@ -257,6 +266,15 @@ export const sources: Source[] = [
   },
 
   // C
+  {
+    id: 'amit-2020',
+    texte:
+      'Amit, A. (2020). Value from control: Subjective valuations of negotiations by principals and agents. Negotiation and Conflict Management Research, 13(4), 326–342. https://doi.org/10.1111/ncmr.12171',
+    // Résumé lu chez l'éditeur : 4 études en simulation, en ligne en 2019.
+    type: 'etude',
+    niveau: 'C',
+    doi: '10.1111/ncmr.12171',
+  },
   {
     id: 'amanatullah-2008',
     texte:
