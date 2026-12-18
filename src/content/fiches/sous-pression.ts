@@ -45,7 +45,7 @@ const gestes: Geste[] = [
   {
     id: 'feuille',
     texte:
-      'Garder sous les yeux votre feuille de préparation : but, seuil, plan sans accord. Un plan écrit d’avance aide à agir comme prévu.',
+      'Garder sous les yeux votre feuille de préparation : but, seuil, plan sans accord. Un plan prévu d’avance aide à passer à l’acte. Cela n’a pas été testé en négociation.',
     court: 'Ma feuille sous les yeux.',
     preuve: 'C',
     sources: ['gollwitzer-sheeran-2006'],

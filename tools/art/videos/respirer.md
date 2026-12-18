@@ -8,7 +8,7 @@ Après : le souffle est plus lent, les épaules descendent, les traits de tensio
 
 ## Ce que la vidéo ne dit pas
 
-La page dit : pratiquée chaque jour, la respiration lente réduit un peu le stress (une méta-analyse de 12 essais).
+La page dit : sur plusieurs séances, la respiration lente réduit un peu le stress (une méta-analyse de 12 essais).
 Le soupir cyclique vient d'un seul petit essai, exploratoire. L'effet juste avant une conversation n'a pas été mesuré.
 La vidéo montre donc le geste, et l'état de Camille pendant l'exercice. Elle ne promet pas une réunion réussie.
 La dernière image redit ces limites, et la consigne de la page : en cas de crise de panique, ne pas forcer.
@@ -33,7 +33,7 @@ La dernière image redit ces limites, et la consigne de la page : en cas de cris
 | Étape 2 | Rapproché | Inspiration, puis petite inspiration en plus : jauge pleine. | Ajoutez une petite inspiration, par le nez. / Deux inspirations : c'est le soupir cyclique. |
 | Étape 3 | Rapproché | Expiration par la bouche, jauge qui se vide en 6 temps. | Soufflez lentement par la bouche. / L'expiration dure plus longtemps que l'inspiration. |
 | Étape 4 | Rapproché | Deux cycles complets. La tension disparaît, les épaules descendent. | Recommencez, à votre rythme, sans forcer. / Dans un essai : 5 minutes par jour, pendant un mois. / En cas de crise de panique, ne forcez pas. |
-| Après | Large | 14 h. Camille respire lentement, épaules basses. | Pratiquée chaque jour, la respiration lente réduit un peu le stress. |
+| Après | Large | 14 h. Camille respire lentement, épaules basses. | Sur plusieurs séances, la respiration lente réduit un peu le stress. |
 | Fin | Résumé | Les 4 étapes, la consigne, les niveaux de preuve, cas fictif. | |
 
 ## Sources

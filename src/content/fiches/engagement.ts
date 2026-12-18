@@ -20,7 +20,7 @@ const gestes: Geste[] = [
   {
     id: 'qui-quoi-quand',
     texte:
-      'Pour chaque point, écrire qui fait quoi, et pour quand. Un plan précis aide à passer à l’acte.',
+      'Pour chaque point, écrire qui fait quoi, et pour quand. Un plan qui dit quand et comment agir aide à passer à l’acte. Cela a été montré pour des buts personnels, pas pour un accord négocié.',
     court: 'Qui fait quoi, pour quand, par écrit.',
     preuve: 'C',
     sources: ['gollwitzer-sheeran-2006'],

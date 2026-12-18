@@ -21,9 +21,9 @@ const gestes: Geste[] = [
   {
     id: 'les-deux',
     texte:
-      'Dire ce que vous avez compris. Puis, dans la même réponse, ce que vous ne pouvez pas accepter. Se soucier de l’autre aide, à condition de tenir vos objectifs.',
+      'Dire ce que vous avez compris. Puis, dans la même réponse, ce que vous ne pouvez pas accepter. Cette formule vient de praticiens. Une méta-analyse soutient l’idée : se soucier de l’autre aide, à condition de tenir vos objectifs.',
     court: 'Dire ce que j’ai compris, puis ma limite.',
-    preuve: 'A',
+    preuve: 'D',
     sources: ['de-dreu-2000', 'mnookin-1996'],
   },
   {
@@ -53,7 +53,7 @@ const gestes: Geste[] = [
   {
     id: 'compassion',
     texte:
-      'Face à la souffrance de l’autre, lui souhaiter du bien, sans partager toute sa douleur. Dans une étude, cette [[compassion]] laisse moins d’émotions pénibles. Chez les soignants, cela reste à confirmer.',
+      'Face à la souffrance de l’autre, lui souhaiter du bien, sans partager toute sa douleur. Dans une étude, chez des femmes en laboratoire, cette [[compassion]] laisse moins d’émotions pénibles. Chez les soignants, cela reste à confirmer.',
     court: 'Souffrance de l’autre : la compassion.',
     preuve: 'C',
     sources: ['klimecki-2014', 'singer-klimecki-2014'],
@@ -91,7 +91,7 @@ const diapos: Diapo[] = [
     puces: [puce('comprendre'), puce('les-deux'), puce('trop-ceder')],
     etapes: 3,
     notes:
-      'Chercher ce que l’autre veut, et pourquoi : trois études de simulation, niveau B. Dire ce que vous avez compris, puis votre limite : la méta-analyse de 28 études soutient ce double souci, niveau A. Repérer quand vous cédez pour garder le lien : une série d’études d’une équipe, niveau C.',
+      'Chercher ce que l’autre veut, et pourquoi : trois études de simulation, niveau B. Dire ce que vous avez compris, puis votre limite : une formule de praticiens, niveau D. Une méta-analyse de 28 études soutient l’idée de fond : se soucier de l’autre en tenant ses objectifs. Repérer quand vous cédez pour garder le lien : une série d’études d’une équipe, niveau C.',
   },
   {
     id: 'comprendre-ressentir',
@@ -100,7 +100,7 @@ const diapos: Diapo[] = [
     puces: ['Écart solide : sans consigne et comprendre.'],
     media: { type: 'illustration', ref: 'comprendre-ressentir' },
     notes:
-      'Une étude avec des étudiants en école de commerce. Les acheteurs reçoivent une consigne. Sans consigne, 39 % des duos concluent un accord. Avec la consigne de ressentir ce que vit le vendeur, 54 %. Avec la consigne de comprendre ce qu’il pense, 76 %. Seul ce dernier écart avec le groupe sans consigne est solide. L’écart entre ressentir et comprendre ne l’est pas.',
+      'Une étude, en simulation de négociation. Les acheteurs reçoivent une consigne. Sans consigne, 39 % des duos concluent un accord. Avec la consigne de ressentir ce que vit le vendeur, 54 %. Avec la consigne de comprendre ce qu’il pense, 76 %. Seul ce dernier écart avec le groupe sans consigne est solide. L’écart entre ressentir et comprendre ne l’est pas.',
   },
   {
     id: 'selon-tache',
@@ -183,9 +183,8 @@ export const ficheEmpathieAffirmation: Fiche = {
         '« Sans ingénieur, le projet ne tient pas. »',
         '3. Ouvrir une recherche commune.',
         '« Qu’est-ce qui serait possible pour vous ? »',
-        'Le mot « mais » entre les deux efface souvent la première partie.',
-        'Préférez deux phrases, ou « et ».',
-        'Ce conseil vient de [[praticien|praticiens]].',
+        'D’après des [[praticien|praticiens]], le mot « mais » entre les deux peut effacer la première partie.',
+        'Deux phrases, ou « et », évitent cet effet.',
       ],
       sources: ['mnookin-1996'],
     },
@@ -213,7 +212,7 @@ export const ficheEmpathieAffirmation: Fiche = {
         'Les chercheurs distinguent deux façons de se mettre à la place de l’autre.',
         'Comprendre ce qu’il pense et veut : la [[prise-de-perspective|prise de perspective]].',
         'Ressentir ce qu’il vit : l’[[empathie]].',
-        '**Trois études en école de commerce**',
+        '**Trois études en simulation**',
         'Avec la consigne de comprendre, les accords sont plus nombreux.',
         'Le gain total pour les deux est aussi plus élevé.',
         'Avec la consigne de ressentir, les résultats sont entre les deux.',
@@ -231,12 +230,12 @@ export const ficheEmpathieAffirmation: Fiche = {
     {
       id: 'trop-ceder',
       titre: 'Céder pour protéger le lien',
-      resume: 'Un coût pour celui qui cède, avec plus de satisfaction dans la relation.',
+      resume: 'Un coût pour celui qui cède.',
       lines: [
         'Certaines personnes s’oublient pour les autres et craignent d’abîmer la relation.',
-        'En négociation, elles font de plus grandes concessions.',
-        'Elles obtiennent moins.',
-        'Elles se disent pourtant plus satisfaites de la relation.',
+        'En négociation, elles font de plus grandes concessions, et obtiennent moins.',
+        'Quand les deux côtés ont ce trait, le gain commun baisse.',
+        'La satisfaction de la relation monte alors.',
         'Ces études portent sur un trait de personnalité.',
         'Elles ne testent pas l’empathie.',
         'Repérer ce réflexe permet de choisir de céder, ou pas.',
@@ -246,14 +245,14 @@ export const ficheEmpathieAffirmation: Fiche = {
     {
       id: 'affirmation',
       titre: 'S’affirmer : ce que disent les cliniciens',
-      resume: 'Un entraînement ancien, efficace en clinique, jamais testé en négociation.',
+      resume: 'Un entraînement ancien, utile en clinique, sans étude en négociation.',
       lines: [
         'L’entraînement à l’[[affirmation-de-soi|affirmation de soi]] est une méthode de thérapie ancienne.',
-        'Une revue de 2018 le juge efficace.',
-        'Pour l’anxiété, l’estime de soi et la vie de couple.',
+        'Une revue de 2018 le juge utile, surtout pour l’anxiété.',
+        'Les résultats sont plus rares pour l’estime de soi, la vie de couple et la dépression.',
         'Les essais datent surtout des années 1970 à 1990.',
         'La culture et le genre y sont peu étudiés.',
-        'Aucun essai ne porte sur la négociation.',
+        'La revue ne parle pas de négociation.',
       ],
       sources: ['speed-2018'],
       vitesse: 'complet',
@@ -266,7 +265,7 @@ export const ficheEmpathieAffirmation: Fiche = {
         'Les chercheurs distinguent deux réactions face à la souffrance.',
         'Partager la douleur de l’autre : l’[[empathie]].',
         'Lui souhaiter du bien, avec chaleur : la [[compassion]].',
-        'Dans une étude, 53 femmes suivent un entraînement.',
+        'Dans une étude, 25 femmes suivent un entraînement à l’empathie, puis à la compassion. 28 autres font un entraînement de mémoire.',
         'Après l’entraînement à l’empathie, les vidéos de souffrance les affectent davantage.',
         'Après l’entraînement à la compassion, ce poids baisse et l’émotion positive monte.',
         'L’ordre des entraînements n’a pas été inversé.',

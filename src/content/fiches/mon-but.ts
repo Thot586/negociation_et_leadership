@@ -30,7 +30,7 @@ const gestes: Geste[] = [
   {
     id: 'seuil',
     texte:
-      'Écrire votre [[seuil]] : le résultat le plus bas que vous acceptez. Il dépend de votre [[solution-de-rechange|solution de rechange]], votre plan sans accord.',
+      'Écrire votre [[seuil]] : le résultat le plus bas que vous acceptez. Il dépend de votre [[solution-de-rechange|solution de rechange]], votre plan sans accord. Fisher, Ury et Patton mettent en garde contre une limite trop rigide : ils comparent chaque offre à la solution de rechange.',
     court: 'Écrire mon seuil, et mon plan sans accord.',
     preuve: 'D',
     sources: ['fisher-ury-patton-2011'],

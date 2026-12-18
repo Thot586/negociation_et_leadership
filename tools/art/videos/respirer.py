@@ -64,7 +64,7 @@ SCENES = [
     ("e4", 19.0, "rapproche", 4, None, [(0, 6.0, "Recommencez, à votre rythme, | sans forcer."),
                                         (6.0, 12.5, "Dans un essai : 5 minutes par jour, | pendant un mois."),
                                         (12.5, 19.0, "En cas de crise de panique, | ne forcez pas.")]),
-    ("apres", 7.0, "large", 5, None, [(0, 7.0, "Pratiquée chaque jour, la respiration lente | réduit un peu le stress.")]),
+    ("apres", 7.0, "large", 5, None, [(0, 7.0, "Sur plusieurs séances, la respiration lente | réduit un peu le stress.")]),
     ("fin", 6.5, "fin", 5, None, []),
 ]
 
@@ -377,8 +377,8 @@ def affiche(t, fmt):
             texte(t, 60 + lw, 202, "Cas fictif", 24, 500)
 
 
-PREUVES_FIN = ["Respirer lentement chaque jour : une méta-analyse de 12 essais, effet modeste, niveau A.",
-               "Soupir cyclique : un petit essai exploratoire, niveau C.",
+PREUVES_FIN = ["Respiration lente : une méta-analyse de 12 essais, effet modeste, niveau A.",
+               "Expiration longue, soupir cyclique : un essai exploratoire, niveau C.",
                "Juste avant une conversation : effet non mesuré."]
 
 

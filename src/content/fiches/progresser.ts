@@ -12,9 +12,9 @@ const gestes: Geste[] = [
   {
     id: 'jeu-de-role',
     texte:
-      'S’entraîner en jeu de rôle, du plus facile au plus difficile, avec les gestes appris avant. S’entraîner ainsi au stress réduit l’anxiété et améliore la performance sous pression.',
+      'S’entraîner en jeu de rôle, du plus facile au plus difficile, avec les gestes appris avant. Un entraînement au stress en plusieurs étapes réduit l’anxiété et améliore la performance sous pression. Un jeu de rôle avec un collègue en est une version proche, non testée seule.',
     court: 'Un jeu de rôle, du facile au difficile.',
-    preuve: 'A',
+    preuve: 'C',
     sources: ['saunders-1996'],
   },
   {

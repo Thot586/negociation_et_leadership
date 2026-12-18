@@ -21,7 +21,7 @@ const gestes: Geste[] = [
   {
     id: 'autre-regard',
     texte:
-      'Quand la colère monte, vous demander comment l’autre voit la situation. En laboratoire, prendre le point de vue de l’autre calme l’émotion de façon moyenne.',
+      'Quand la colère monte, regarder la situation d’un autre point de vue, par exemple celui de l’autre. En laboratoire, sur des émotions variées, changer de point de vue calme l’émotion un peu, ou moyennement.',
     court: 'Se demander comment l’autre voit la situation.',
     preuve: 'A',
     sources: ['webb-2012'],
@@ -29,7 +29,7 @@ const gestes: Geste[] = [
   {
     id: 'cacher',
     texte:
-      'Si besoin, retenir l’expression de votre colère, un moment. Cela la calme un peu. Chasser le ressenti ou les pensées ne la calme pas.',
+      'Si besoin, retenir l’expression de votre colère, un moment. Cela diminue un peu ses signes. Chasser le ressenti ou les pensées ne la calme pas.',
     court: 'Retenir l’expression, un moment : possible.',
     preuve: 'A',
     sources: ['webb-2012'],
@@ -37,7 +37,7 @@ const gestes: Geste[] = [
   {
     id: 'colere-autre',
     texte:
-      'Face à la colère de l’autre, ne pas céder à l’intensité. Lui demander ce qui compte vraiment, et jusqu’où il peut aller. La colère pousse souvent à céder. Vous en déduisez une limite, parfois à tort.',
+      'Face à la colère de l’autre, ne pas céder à l’intensité. Lui demander ce qui compte vraiment, et jusqu’où il peut aller. La colère pousse souvent à céder, car elle fait croire que l’autre est à sa limite.',
     court: 'Colère de l’autre : demander sa vraie limite.',
     preuve: 'D',
     sources: ['van-kleef-2004a', 'sharma-2020'],
@@ -45,7 +45,7 @@ const gestes: Geste[] = [
   {
     id: 'pas-jouer',
     texte:
-      'Ne pas jouer la colère pour faire céder l’autre. En simulation, cela obtient parfois plus sur le moment. La confiance baisse, et l’effet change d’une culture à l’autre.',
+      'Ne pas jouer la colère pour faire céder l’autre. En simulation, cela obtient parfois plus sur le moment. La confiance baisse. Dans des études, l’effet s’inverse chez des négociateurs asiatiques et américains d’origine asiatique.',
     court: 'Ne pas jouer la colère : la confiance baisse.',
     preuve: 'A',
     sources: ['sharma-2020', 'adam-2010'],
@@ -100,7 +100,7 @@ const diapos: Diapo[] = [
     puces: [puce('nommer'), puce('autre-regard'), puce('cacher')],
     etapes: 3,
     notes:
-      'Nommer son émotion calme à peu près autant que relire la situation, dans des expériences avec des photos : niveau C. Prendre le point de vue de l’autre calme l’émotion de façon moyenne : une méta-analyse de laboratoire, niveau A. Retenir l’expression de sa colère la calme un peu. Chasser le ressenti ou les pensées ne marche pas. Même méta-analyse, niveau A.',
+      'Nommer son émotion calme à peu près autant que relire la situation, dans des expériences avec des photos : niveau C. Adopter un autre point de vue sur la situation calme l’émotion un peu, ou moyennement : une méta-analyse de laboratoire, niveau A. Retenir l’expression de sa colère la calme un peu. Chasser le ressenti ou les pensées ne marche pas. Même méta-analyse, niveau A.',
   },
   {
     id: 'calmer',
@@ -109,7 +109,7 @@ const diapos: Diapo[] = [
     puces: ['Mesuré tout de suite, en laboratoire.'],
     media: { type: 'illustration', ref: 'calmer-emotion' },
     notes:
-      'Une méta-analyse réunit 306 comparaisons, en laboratoire. Prendre le point de vue de l’autre a l’effet le plus net, un effet moyen. Relire la situation a un effet petit à moyen. Retenir l’expression sur le visage a un petit effet. Chasser le ressenti ou les pensées n’a aucun effet. Ces effets sont mesurés tout de suite, sur des émotions provoquées par des images ou des films.',
+      'Une méta-analyse réunit 306 comparaisons, en laboratoire. Adopter un autre point de vue sur la situation a l’effet le plus net, petit à moyen. Relire la situation a un effet petit à moyen. Retenir l’expression sur le visage a un petit effet. Chasser le ressenti ou les pensées n’a aucun effet. Ces effets sont mesurés tout de suite, sur des émotions provoquées par des images ou des films.',
   },
   {
     id: 'gestes-autre',
@@ -118,7 +118,7 @@ const diapos: Diapo[] = [
     puces: [puce('colere-autre'), puce('pas-jouer')],
     etapes: 2,
     notes:
-      'Dans des simulations, les personnes concèdent plus face à un adversaire en colère. Elles en déduisent sa limite. Une méta-analyse de 64 études le confirme. Elle montre aussi que la confiance baisse. Demander à l’autre sa vraie limite découle de ce mécanisme : c’est un avis, niveau D. Jouer la colère est écarté : la confiance baisse, et l’effet s’inverse dans certaines cultures.',
+      'Dans des simulations, les personnes concèdent plus à un adversaire en colère qu’à un adversaire content. Elles en déduisent sa limite. Une méta-analyse de 64 études le confirme. Elle montre aussi que la confiance baisse. Demander à l’autre sa vraie limite découle de ce mécanisme : c’est un avis, niveau D. Jouer la colère est écarté : la confiance baisse, et l’effet s’inverse dans certaines cultures.',
   },
   {
     id: 'conditions',
@@ -131,7 +131,7 @@ const diapos: Diapo[] = [
     ],
     etapes: 3,
     notes:
-      'L’effet de la colère a des limites. Il disparaît si l’autre a déjà fait de grosses concessions. Une personne pressée, ou en position de force, ignore la colère de l’autre. Dans trois études, des négociateurs asiatiques cèdent moins à la colère que des négociateurs américains d’origine européenne. Tout dépend de ce qui est jugé convenable. Aucune de ces études ne porte sur Madagascar.',
+      'L’effet de la colère a des limites. Il disparaît si l’autre a déjà fait de grosses concessions. Une personne pressée, ou en position de force, est moins influencée par la colère de l’autre. Dans trois études, des négociateurs asiatiques et américains d’origine asiatique cèdent moins à la colère que des Américains d’origine européenne. Une étude montre que la norme de ce qui est convenable explique l’écart. Aucune de ces études ne porte sur Madagascar.',
   },
   {
     id: 'cas-patient',
@@ -188,7 +188,7 @@ export const ficheEmotions: Fiche = {
     {
       id: 'calmer-emotion',
       src: 'art/calmer-emotion.svg',
-      alt: 'Graphique en barres, 306 comparaisons de laboratoire. Prendre le point de vue de l’autre : effet moyen. Relire la situation : petit à moyen. Retenir l’expression : petit. Chasser le ressenti ou les pensées : aucun effet.',
+      alt: 'Graphique en barres, 306 comparaisons de laboratoire. Adopter un autre point de vue sur la situation : petit à moyen. Relire la situation : petit à moyen. Retenir l’expression : petit. Chasser le ressenti ou les pensées : aucun effet.',
       legende: 'Webb, Miles et Sheeran, 2012.',
       conclusion: 'Chasser une émotion ne la calme pas.',
     },
@@ -202,20 +202,21 @@ export const ficheEmotions: Fiche = {
       lines: [
         '**Nommer**',
         'Dire pour vous : « Je sens de la colère. » « Je suis vexé. »',
-        'Une étude d’imagerie montre des visages émus.',
+        'Dans une étude d’imagerie, des personnes voient des images pénibles.',
         'Nommer leur émotion calme une région du cerveau liée à la peur.',
         'Dans d’autres expériences, nommer calme à peu près autant que relire la situation.',
         'Les personnes pensent à tort que cela ne les aidera pas.',
-        'Nommer calme aussi le plaisir, devant des images agréables.',
+        'Nommer diminue aussi le plaisir, devant des images agréables.',
         'Ces expériences utilisent des photos, pas de vrais conflits.',
         '**Relire la situation**',
         '« Comment l’autre voit-il ce moment ? »',
         '« Quelle autre explication est possible ? »',
         'Une [[meta-analyse]] réunit 306 comparaisons, en laboratoire.',
-        'Prendre le point de vue de l’autre calme l’émotion de façon moyenne.',
+        'Adopter un autre point de vue sur la situation la calme un peu, ou moyennement.',
+        'Ces expériences portent sur des émotions variées. Aucune ne porte sur un vrai conflit.',
         'Relire la situation la calme de façon petite à moyenne.',
         '**Retenir l’expression**',
-        'Retenir sa colère sur le visage la calme un peu, sur le moment.',
+        'Retenir sa colère sur le visage diminue un peu ses signes, sur le moment.',
         'Chasser le ressenti ou les pensées ne calme pas.',
         'Le coût dans la durée n’a pas été mesuré.',
         '**Choisir**',
@@ -232,16 +233,16 @@ export const ficheEmotions: Fiche = {
         '**Ce que montrent les études**',
         'Dans des négociations sur ordinateur, l’adversaire est simulé.',
         'Ses émotions sont annoncées par écrit.',
-        'Les personnes concèdent plus face à un adversaire en colère.',
+        'Les personnes concèdent plus à un adversaire en colère qu’à un adversaire content.',
         'Elles en déduisent sa limite, et baissent leurs demandes.',
         'Une méta-analyse de 64 études confirme cet effet en moyenne.',
         'Elle montre aussi que la confiance baisse.',
         '**Les conditions**',
         'L’effet disparaît si l’autre a déjà fait de gros efforts.',
-        'Une personne pressée par le temps ignore la colère de l’autre.',
-        'Une personne en position de force aussi.',
-        'Dans trois études, des négociateurs asiatiques cèdent moins à la colère.',
-        'Tout dépend de ce qui est jugé convenable dans chaque culture.',
+        'Une personne pressée par le temps est moins influencée par la colère de l’autre.',
+        'Chez une personne en position de force, l’effet n’apparaît pas.',
+        'Dans trois études, des négociateurs asiatiques et américains d’origine asiatique cèdent moins à la colère.',
+        'Une étude montre que la norme de ce qui est convenable explique l’écart.',
         'Aucune de ces études ne porte sur Madagascar.',
         '**Ce que la fiche en tire**',
         'La colère de l’autre vous renseigne sur ce qui compte pour lui.',
@@ -275,7 +276,7 @@ export const ficheEmotions: Fiche = {
         '**Jouer la colère**',
         'En simulation, une colère jouée obtient parfois plus.',
         'La confiance baisse.',
-        'L’effet s’inverse dans certaines cultures.',
+        'Dans des études, l’effet s’inverse chez des négociateurs asiatiques et américains d’origine asiatique.',
         'Feindre la colère est une manipulation : elle est écartée.',
         '**Lire l’émotion sur le corps**',
         'Un geste n’a pas de sens fixe.',

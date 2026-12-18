@@ -301,6 +301,7 @@ export const sources: Source[] = [
     id: 'kluger-2024',
     texte:
       'Kluger, A. N., Lehmann, M., Aguinis, H., Itzchakov, G., Gordoni, G., Zyberaj, J., & Bakaç, C. (2024). A meta-analytic systematic review and theory of the effects of perceived listening on work outcomes. Journal of Business and Psychology, 39(2), 295–344. https://doi.org/10.1007/s10869-023-09897-5',
+    // Lu le 18 décembre 2026 (texte intégral, page de l'éditeur) : méta-analyse de 122 articles, 144 échantillons, 664 tailles d'effet, environ 400 000 observations ; lien moyen r = 0,39 entre se sentir écouté et résultats au travail ; presque tout est corrélationnel, surtout des questionnaires auto-déclarés, ce qui gonfle les liens ; très peu d'expériences ; hétérogénéité forte.
     type: 'meta-analyse',
     niveau: 'A',
     doi: '10.1007/s10869-023-09897-5',
@@ -310,6 +311,7 @@ export const sources: Source[] = [
     id: 'gollwitzer-sheeran-2006',
     texte:
       'Gollwitzer, P. M., & Sheeran, P. (2006). Implementation intentions and goal achievement: A meta-analysis of effects and processes. Advances in Experimental Social Psychology, 38, 69–119. https://doi.org/10.1016/S0065-2601(06)38002-1',
+    // Lu le 18 décembre 2026 (résumé via Semantic Scholar, pas la page de l'éditeur) : méta-analyse de 94 tests indépendants ; les plans « si… alors… » ont un effet moyen à grand sur l'atteinte de buts (d = 0,65) ; deux mécanismes soutenus (opportunités plus accessibles, réponses automatisées). Population et domaines non lus.
     type: 'meta-analyse',
     niveau: 'A',
     doi: '10.1016/S0065-2601(06)38002-1',
@@ -319,6 +321,7 @@ export const sources: Source[] = [
     id: 'bosshard-gomez-2024',
     texte:
       'Bosshard, M., & Gomez, P. (2024). Effectiveness of stress arousal reappraisal and stress-is-enhancing mindset interventions on task performance outcomes: A meta-analysis of randomized controlled trials. Scientific Reports, 14, Article 7923. https://doi.org/10.1038/s41598-024-58408-w',
+    // Résumé lu par PubMed (PMID 38575696) et texte intégral le 18 décembre 2026 : méta-analyse d'essais randomisés, 44 tailles d'effet issues de 35 études (5 638 personnes non cliniques, âge moyen 22,6 ans, 65 % de femmes) ; petit gain de performance (d = 0,23) ; corrigé du biais de publication (trim-and-fill, 11 études manquantes) d = 0,14, IC 0,04 à 0,24 ; gain plus net pour les interventions mixtes (k = 5) ; hétérogénéité modérée (I² = 52,6 %) ; effets surtout à court terme.
     type: 'meta-analyse',
     niveau: 'A',
     doi: '10.1038/s41598-024-58408-w',
@@ -327,6 +330,7 @@ export const sources: Source[] = [
     id: 'fincham-2023',
     texte:
       'Fincham, G. W., Strauss, C., Montero-Marin, J., & Cavanagh, K. (2023). Effect of breathwork on stress and mental health: A meta-analysis of randomised-controlled trials. Scientific Reports, 13, Article 432. https://doi.org/10.1038/s41598-022-27247-y',
+    // Résumé lu par PubMed (PMID 36624160) et texte intégral le 18 décembre 2026 : méta-analyse de 12 essais randomisés (785 adultes) sur le stress déclaré ; effet petit à moyen (g = -0,35, IC -0,55 à -0,14) ; 10 essais sur 12 sur la respiration lente, 2 sur la respiration rapide ; risque de biais : 3 essais élevé, 9 avec réserves, aucun faible ; pas de sous-groupe par diagnostic, un seul essai en santé mentale (g = -0,26, non significatif) ; durée et fréquence variables.
     type: 'meta-analyse',
     niveau: 'A',
     doi: '10.1038/s41598-022-27247-y',
@@ -335,6 +339,7 @@ export const sources: Source[] = [
     id: 'saunders-1996',
     texte:
       'Saunders, T., Driskell, J. E., Johnston, J. H., & Salas, E. (1996). The effect of stress inoculation training on anxiety and performance. Journal of Occupational Health Psychology, 1(2), 170–186. https://doi.org/10.1037/1076-8998.1.2.170',
+    // Résumé lu par PubMed (PMID 9547044) le 18 décembre 2026 : méta-analyse de 37 études, 70 tests, 1 837 participants ; l'entraînement à l'inoculation du stress réduit l'anxiété de performance, l'anxiété d'état et améliore la performance sous stress ; aucun modérateur (expérience du formateur, cadre, population) ne limite l'effet. Publication ancienne (1996).
     type: 'meta-analyse',
     niveau: 'A',
     doi: '10.1037/1076-8998.1.2.170',
@@ -343,6 +348,7 @@ export const sources: Source[] = [
     id: 'webb-2012',
     texte:
       'Webb, T. L., Miles, E., & Sheeran, P. (2012). Dealing with feeling: A meta-analysis of the effectiveness of strategies derived from the process model of emotion regulation. Psychological Bulletin, 138(4), 775–808. https://doi.org/10.1037/a0027600',
+    // Résumé lu par PubMed (PMID 22582737) le 18 décembre 2026 : méta-analyse de 306 comparaisons expérimentales de stratégies de régulation des émotions ; déplacer l'attention : aucun effet (d = 0,00) ; moduler la réponse : petit (0,16) ; changer la lecture : petit à moyen (0,36) ; prise de perspective 0,45 ; distraction 0,27 ; supprimer l'expression 0,32 ; supprimer le ressenti (-0,04) ou les pensées (-0,12) : aucun effet ; résultats mesurés en laboratoire.
     type: 'meta-analyse',
     niveau: 'A',
     doi: '10.1037/a0027600',
@@ -470,6 +476,7 @@ export const sources: Source[] = [
     id: 'adam-2010',
     texte:
       'Adam, H., Shirako, A., & Maddux, W. W. (2010). Cultural variance in the interpersonal effects of anger in negotiations. Psychological Science, 21(6), 882–889. https://doi.org/10.1177/0956797610370755',
+    // Résumé lu par PubMed (PMID 20483822) le 18 décembre 2026 : trois études (un scénario hypothétique, une simulation par ordinateur, une manipulation des normes) ; exprimer de la colère obtient des concessions plus grandes d'Américains d'origine européenne et plus petites d'Asiatiques et d'Américains d'origine asiatique ; l'écart s'explique par des normes culturelles sur ce qui est convenable, car inverser la norme inverse l'effet.
     type: 'interculturel',
     niveau: 'B',
     doi: '10.1177/0956797610370755',
@@ -478,7 +485,7 @@ export const sources: Source[] = [
     id: 'galinsky-2008',
     texte:
       'Galinsky, A. D., Maddux, W. W., Gilin, D., & White, J. B. (2008). Why it pays to get inside the head of your opponent: The differential effects of perspective taking and empathy in negotiations. Psychological Science, 19(4), 378–384. https://doi.org/10.1111/j.1467-9280.2008.02096.x',
-    // Écart direct entre prise de perspective et empathie non significatif dans les études 2 et 3.
+    // Résumé lu par PubMed (PMID 18399891) le 18 décembre 2026 : trois études, mesures individuelles et manipulations ; la prise de perspective augmente la découverte d'accords cachés et la création et la prise de valeur ; l'empathie est moins avantageuse et parfois nuisible. Le test direct de l'écart est non significatif dans les études 2 et 3 (commentaire du dépôt, à confirmer dans le texte).
     type: 'etude',
     niveau: 'B',
     doi: '10.1111/j.1467-9280.2008.02096.x',
@@ -487,6 +494,7 @@ export const sources: Source[] = [
     id: 'gilin-2013',
     texte:
       'Gilin, D., Maddux, W. W., Carpenter, J., & Galinsky, A. D. (2013). When to use your head and when to use your heart: The differential value of perspective-taking versus empathy in competitive interactions. Personality and Social Psychology Bulletin, 39(1), 3–16. https://doi.org/10.1177/0146167212465320',
+    // Résumé lu par PubMed (PMID 23150199) le 18 décembre 2026 : quatre études ; la prise de perspective, pas l'empathie, prédit la performance dans un jeu de guerre qui demande de comprendre les intentions de l'adversaire ; l'empathie vaut mieux dans un jeu de coalition qui demande de jauger les liens entre personnes ; la prise de perspective est plus exacte pour comprendre ce que l'autre pense, l'empathie pour ce qu'il ressent ; le succès dépend de l'adéquation entre la tâche et la compétence.
     type: 'etude',
     niveau: 'B',
     doi: '10.1177/0146167212465320',
@@ -495,6 +503,7 @@ export const sources: Source[] = [
     id: 'van-kleef-2004a',
     texte:
       'Van Kleef, G. A., De Dreu, C. K. W., & Manstead, A. S. R. (2004). The interpersonal effects of anger and happiness in negotiations. Journal of Personality and Social Psychology, 86(1), 57–76. https://doi.org/10.1037/0022-3514.86.1.57',
+    // Résumé lu par PubMed (PMID 14717628) le 18 décembre 2026 : trois expériences de négociation par ordinateur où l'on apprend l'émotion de l'adversaire ; on cède plus à un adversaire en colère qu'à un adversaire content (les témoins sont entre les deux) ; effet dû à l'inférence de sa limite ; effet absent quand l'autre a déjà fait de grandes concessions ; la colère communiquée provoque de la peur.
     type: 'etude',
     niveau: 'B',
     doi: '10.1037/0022-3514.86.1.57',
@@ -503,6 +512,7 @@ export const sources: Source[] = [
     id: 'van-kleef-2004b',
     texte:
       'Van Kleef, G. A., De Dreu, C. K. W., & Manstead, A. S. R. (2004). The interpersonal effects of emotions in negotiations: A motivated information processing approach. Journal of Personality and Social Psychology, 87(4), 510–528. https://doi.org/10.1037/0022-3514.87.4.510',
+    // Résumé lu par PubMed (PMID 15491275) le 18 décembre 2026 : trois expériences de négociation par ordinateur ; on cède plus à un adversaire en colère qu'à un adversaire content, mais seulement avec un faible besoin de clôture cognitive, sous faible pression de temps et avec un faible pouvoir ; ces conditions favorisent le traitement de l'information.
     type: 'etude',
     niveau: 'B',
     doi: '10.1037/0022-3514.87.4.510',
@@ -511,6 +521,7 @@ export const sources: Source[] = [
     id: 'brooks-2014',
     texte:
       'Brooks, A. W. (2014). Get excited: Reappraising pre-performance anxiety as excitement. Journal of Experimental Psychology: General, 143(3), 1144–1158. https://doi.org/10.1037/a0035325',
+    // Résumé lu par PubMed (PMID 24364682) le 18 décembre 2026 : plusieurs études (chant en karaoké, prise de parole, mathématiques) ; relire l'anxiété comme de l'excitation (« je suis excité ») fait mieux ressentir l'excitation et améliore la performance, comparé à essayer de se calmer ; effet obtenu par un auto-message court ; nombre de personnes non lu dans le résumé.
     type: 'etude',
     niveau: 'B',
     doi: '10.1037/a0035325',
@@ -528,6 +539,7 @@ export const sources: Source[] = [
     id: 'kross-2014',
     texte:
       'Kross, E., Bruehlman-Senecal, E., Park, J., Burson, A., Dougherty, A., Shablack, H., Bremner, R., Moser, J., & Ayduk, O. (2014). Self-talk as a regulatory mechanism: How you do it matters. Journal of Personality and Social Psychology, 106(2), 304–324. https://doi.org/10.1037/a0035173',
+    // Résumé lu par PubMed (PMID 24467424) le 18 décembre 2026 : sept études (585 personnes) ; se parler avec son prénom ou « tu » plutôt que « je » donne plus de recul, une meilleure performance jugée par des observateurs lors d'une première impression et d'un discours, moins de détresse, moins de ruminations après, et une lecture plus « défi » que « menace » ; une méta-analyse interne montre que l'anxiété sociale ne change pas l'effet ; même équipe.
     type: 'etude',
     niveau: 'B',
     doi: '10.1037/a0035173',
@@ -536,6 +548,7 @@ export const sources: Source[] = [
     id: 'curhan-2022',
     texte:
       'Curhan, J. R., Overbeck, J. R., Cho, Y., Zhang, T., & Yang, Y. (2022). Silence is golden: Extended silence, deliberative mindset, and value creation in negotiation. Journal of Applied Psychology, 107(1), 78–94. https://doi.org/10.1037/apl0000877',
+    // Résumé lu par PubMed (PMID 33764081) le 18 décembre 2026 : quatre études de négociation à deux ; les pauses silencieuses d'au moins 3 secondes vont avec la création de valeur (étude 1, corrélation), demander d'en faire mène à créer de la valeur (étude 2) ; mécanisme : état d'esprit plus délibératif et moins de pensée « gâteau fixe » ; aucun lien trouvé entre silence et part de valeur prise ou satisfaction de l'autre ; le silence du statut le plus élevé aide, celui du statut le plus bas non (étude 3).
     type: 'etude',
     niveau: 'B',
     doi: '10.1037/apl0000877',
@@ -544,6 +557,7 @@ export const sources: Source[] = [
     id: 'huang-2017',
     texte:
       'Huang, K., Yeomans, M., Brooks, A. W., Minson, J., & Gino, F. (2017). It doesn’t hurt to ask: Question-asking increases liking. Journal of Personality and Social Psychology, 113(3), 430–452. https://doi.org/10.1037/pspi0000097. Correctif publié en 2025 : Journal of Personality and Social Psychology, 128(3), 669. https://doi.org/10.1037/pspi0000491',
+    // Résumé lu par PubMed (PMID 28447835) le 18 décembre 2026 : trois études de conversations en direct (deux en ligne entre inconnus, une de rencontres rapides) ; poser plus de questions, surtout de suivi, va avec être mieux apprécié ; demander de poser plus de questions augmente la perception de réceptivité ; les personnes n'anticipent pas cet effet ; l'étude 3 est contestée (kluger-malloy-2019). Un correctif a été publié en 2025.
     type: 'etude',
     niveau: 'B',
     doi: '10.1037/pspi0000097',
@@ -552,6 +566,7 @@ export const sources: Source[] = [
     id: 'itzchakov-2017',
     texte:
       'Itzchakov, G., Kluger, A. N., & Castro, D. R. (2017). I am aware of my inconsistencies but can tolerate them: The effect of high quality listening on speakers’ attitude ambivalence. Personality and Social Psychology Bulletin, 43(1), 105–120. https://doi.org/10.1177/0146167216675339. Erratum : Personality and Social Psychology Bulletin, 43(7), 1065. https://doi.org/10.1177/0146167217712522',
+    // Résumé lu par PubMed (PMID 27856728) le 18 décembre 2026 : quatre expériences de laboratoire qui manipulent l'écoute de qualité ; mieux écoutés, les orateurs voient plus leurs contradictions (ambivalence objective), tolèrent mieux ces contradictions et ont des attitudes moins extrêmes ; l'effet passerait par moins d'anxiété sociale et moins de défense (mécanismes proposés) ; effet plus fort pour les plus anxieux. Erratum publié en 2017.
     type: 'etude',
     niveau: 'B',
     doi: '10.1177/0146167216675339',
@@ -560,6 +575,7 @@ export const sources: Source[] = [
     id: 'itzchakov-2024',
     texte:
       'Itzchakov, G., Weinstein, N., Leary, M., Saluk, D., & Amar, M. (2024). Listening to understand: The role of high-quality listening on speakers’ attitude depolarization during disagreements. Journal of Personality and Social Psychology, 126(2), 213–239. https://doi.org/10.1037/pspa0000366',
+    // Résumé lu par PubMed (PMID 37917499) le 18 décembre 2026 : quatre expériences sur des désaccords ; écoute de qualité faible, moyenne ou haute manipulée par une vidéo (étude 1) puis en direct (études 2 à 4) ; mieux écouté, on se sent plus à l'aise et lié à l'autre, on réfléchit à son avis sans se défendre, et l'extrémité de l'avis baisse ; médiation sérielle ; effets généralisés à la certitude et à la moralité de l'avis.
     type: 'etude',
     niveau: 'B',
     doi: '10.1037/pspa0000366',
@@ -996,6 +1012,7 @@ export const sources: Source[] = [
     id: 'amanatullah-2008',
     texte:
       'Amanatullah, E. T., Morris, M. W., & Curhan, J. R. (2008). Negotiators who give too much: Unmitigated communion, relational anxieties, and economic costs in distributive and integrative bargaining. Journal of Personality and Social Psychology, 95(3), 723–738. https://doi.org/10.1037/a0012612',
+    // Résumé lu par PubMed (PMID 18729705) le 18 décembre 2026 : série d'études, dont des cadres d'entreprise ; la « communion non tempérée » (donner trop pour ne pas abîmer le lien) prédit les concessions ; en négociation distributive, elle baisse le résultat via l'anxiété relationnelle et des seuils plus bas ; en négociation intégrative, quand les deux côtés sont élevés, le gain commun baisse et la satisfaction relationnelle monte.
     type: 'etude',
     niveau: 'C',
     doi: '10.1037/a0012612',
@@ -1004,7 +1021,7 @@ export const sources: Source[] = [
     id: 'bonanno-burton-2013',
     texte:
       'Bonanno, G. A., & Burton, C. L. (2013). Regulatory flexibility: An individual differences perspective on coping and emotion regulation. Perspectives on Psychological Science, 8(6), 591–612. https://doi.org/10.1177/1745691613504116',
-    // Revue théorique : un cadre reconnu, peu d'essais directs.
+    // Résumé lu par PubMed (PMID 26173226) le 18 décembre 2026 : revue théorique ; critique de « l'erreur de l'efficacité uniforme » (croire qu'une stratégie est toujours bonne ou mauvaise) ; propose trois composantes de la flexibilité : sensibilité au contexte, répertoire varié de stratégies, réponse au retour obtenu ; limites méthodologiques de chaque composante discutées.
     type: 'article',
     niveau: 'C',
     doi: '10.1177/1745691613504116',
@@ -1013,7 +1030,7 @@ export const sources: Source[] = [
     id: 'klimecki-2014',
     texte:
       'Klimecki, O. M., Leiberg, S., Ricard, M., & Singer, T. (2014). Differential pattern of functional brain plasticity after compassion and empathy training. Social Cognitive and Affective Neuroscience, 9(6), 873–879. https://doi.org/10.1093/scan/nst060',
-    // 53 femmes, imagerie ; aucun épuisement mesuré.
+    // Résumé lu par PubMed (PMID 23576808) et texte intégral le 18 décembre 2026 : 53 femmes (25 entraînées à l'empathie puis à la compassion, 28 en groupe témoin de mémoire), imagerie ; l'entraînement à l'empathie augmente l'affect négatif et l'activité de l'insula et du cingulaire face à des vidéos de souffrance ; l'entraînement à la compassion inverse l'affect négatif et augmente l'affect positif ; ordre fixe ; aucun épuisement mesuré.
     type: 'etude',
     niveau: 'C',
     doi: '10.1093/scan/nst060',
@@ -1022,6 +1039,7 @@ export const sources: Source[] = [
     id: 'lieberman-2011',
     texte:
       'Lieberman, M. D., Inagaki, T. K., Tabibnia, G., & Crockett, M. J. (2011). Subjective responses to emotional stimuli during labeling, reappraisal, and distraction. Emotion, 11(3), 468–480. https://doi.org/10.1037/a0023503',
+    // Résumé lu par PubMed (PMID 21534661) le 18 décembre 2026 : quatre études ; nommer son émotion devant des images négatives baisse la détresse déclarée, autant que relire et autant que se distraire ; les personnes croient à tort que nommer ne les aidera pas ; avec des images positives (étude 4), nommer diminue le plaisir.
     type: 'etude',
     niveau: 'C',
     doi: '10.1037/a0023503',
@@ -1029,8 +1047,8 @@ export const sources: Source[] = [
   {
     id: 'speed-2018',
     texte:
-      'Speed, B. C., Goldstein, B. L., & Goldfried, M. R. (2018). Assertiveness training: A forgotten evidence-based treatment. Clinical Psychology: Science and Practice, 25(1). https://doi.org/10.1111/cpsp.12216',
-    // Revue narrative clinique ; pagination non confirmée ; rien sur la négociation.
+      'Speed, B. C., Goldstein, B. L., & Goldfried, M. R. (2018). Assertiveness training: A forgotten evidence-based treatment. Clinical Psychology: Science and Practice, 25(1), Article e12216. https://doi.org/10.1111/cpsp.12216',
+    // Lu le 18 décembre 2026 (texte intégral, PDF de l'université) : revue narrative qui défend un entraînement à l'affirmation de soi oublié, utile pour l'anxiété (surtout sociale), la dépression (peu d'essais), l'estime de soi, la vie de couple, certains troubles sévères (résultats mixtes) ; travaux surtout des années 1970 à 1990 ; genre, culture et origine peu étudiés ; la négociation n'est pas traitée.
     type: 'article',
     niveau: 'C',
     doi: '10.1111/cpsp.12216',
@@ -1039,6 +1057,7 @@ export const sources: Source[] = [
     id: 'torre-lieberman-2018',
     texte:
       'Torre, J. B., & Lieberman, M. D. (2018). Putting feelings into words: Affect labeling as implicit emotion regulation. Emotion Review, 10(2), 116–124. https://doi.org/10.1177/1754073917742706',
+    // Lu le 18 décembre 2026 (page de l'éditeur, résumé) : revue qui compare l'étiquetage des émotions à la réévaluation (effets sur le vécu, le corps autonome, le cerveau et le comportement) ; les profils d'effets se ressemblent, d'où l'idée d'une régulation implicite.
     type: 'article',
     niveau: 'C',
     doi: '10.1177/1754073917742706',
@@ -1047,7 +1066,7 @@ export const sources: Source[] = [
     id: 'arnsten-2009',
     texte:
       'Arnsten, A. F. T. (2009). Stress signalling pathways that impair prefrontal cortex structure and function. Nature Reviews Neuroscience, 10(6), 410–422. https://doi.org/10.1038/nrn2648',
-    // Revue narrative : mécanismes surtout chez l'animal, effets sur la pensée aussi chez l'humain.
+    // Résumé lu par PubMed (PMID 19455173) le 18 décembre 2026 : revue narrative ; le cortex préfrontal est la région la plus sensible aux effets du stress ; même un stress aigu modéré mais incontrôlable fait perdre vite des capacités préfrontales ; un stress prolongé change l'architecture des dendrites ; voies de signalisation décrites, surtout chez l'animal.
     type: 'article',
     niveau: 'C',
     doi: '10.1038/nrn2648',
@@ -1056,7 +1075,7 @@ export const sources: Source[] = [
     id: 'balban-2023',
     texte:
       'Balban, M. Y., Neri, E., Kogon, M. M., Weed, L., Nouriani, B., Jo, B., Holl, G., Zeitzer, J. M., Spiegel, D., & Huberman, A. D. (2023). Brief structured respiration practices enhance mood and reduce physiological arousal. Cell Reports Medicine, 4(1), Article 100895. https://doi.org/10.1016/j.xcrm.2022.100895',
-    // Un essai exploratoire de 108 personnes, enregistré après coup.
+    // Résumé et texte intégral lus par PubMed Central (PMC9873947) le 18 décembre 2026 : essai randomisé à distance, 108 personnes, 1 mois ; trois respirations de 5 minutes par jour (soupir cyclique, respiration en boîte, hyperventilation cyclique) contre 5 minutes de méditation de pleine conscience ; la respiration améliore plus l'humeur et baisse plus la fréquence respiratoire ; effets les plus nets avec le soupir cyclique, qui allie une double inspiration et une expiration prolongée ; étude exploratoire, enregistrée après coup, pratique non contrôlée à distance.
     type: 'etude',
     niveau: 'C',
     doi: '10.1016/j.xcrm.2022.100895',
@@ -1065,7 +1084,7 @@ export const sources: Source[] = [
     id: 'grossman-2026',
     texte:
       'Grossman, P., Ackland, G. L., Allen, A. M., Berntson, G. G., Booth, L. C., Burghardt, G. M., et al. (2026). Why the polyvagal theory is untenable: An international expert evaluation of the polyvagal theory and commentary upon Porges, S. W. (2025). Clinical Neuropsychiatry, 23(1), 100–112. https://doi.org/10.36131/cnfioritieditore20260110',
-    // Avis de 39 spécialistes, réunis par le premier auteur. Débat en cours.
+    // Résumé lu par PubMed Central le 18 décembre 2026 : le premier auteur a invité 39 experts de la physiologie du nerf vague, de l'évolution et du comportement social des vertébrés ; tous sauf un ont accepté ; ils concluent que les principes majeurs de la théorie polyvagale ne sont pas soutenus par les connaissances actuelles et que la théorie est intenable (arguments neurophysiologiques et évolutifs) ; commentaire d'un article de Porges de 2025.
     type: 'article',
     niveau: 'C',
     doi: '10.36131/cnfioritieditore20260110',
@@ -1074,6 +1093,7 @@ export const sources: Source[] = [
     id: 'levy-gigi-2022',
     texte:
       'Levy-Gigi, E., & Shamay-Tsoory, S. (2022). Affect labeling: The role of timing and intensity. PLOS ONE, 17(12), e0279303. https://doi.org/10.1371/journal.pone.0279303',
+    // Résumé lu par PubMed (PMID 36580454) le 18 décembre 2026 : deux expériences en laboratoire ; expérience 1 (63 personnes) : nommer l'émotion devant des images pénibles (choix entre deux étiquettes) baisse la détresse, que ce soit pendant, juste après ou 10 secondes après ; expérience 2 (79 personnes) : nommer baisse la détresse devant des images très pénibles et l'augmente devant des images peu pénibles.
     type: 'etude',
     niveau: 'C',
     doi: '10.1371/journal.pone.0279303',
@@ -1082,6 +1102,7 @@ export const sources: Source[] = [
     id: 'lieberman-2007',
     texte:
       'Lieberman, M. D., Eisenberger, N. I., Crockett, M. J., Tom, S. M., Pfeifer, J. H., & Way, B. M. (2007). Putting feelings into words: Affect labeling disrupts amygdala activity in response to affective stimuli. Psychological Science, 18(5), 421–428. https://doi.org/10.1111/j.1467-9280.2007.01916.x',
+    // Résumé lu par PubMed (PMID 17576282) le 18 décembre 2026 : étude d'imagerie ; nommer l'émotion diminue la réponse de l'amygdale et d'autres régions limbiques devant des images émotionnelles négatives, et augmente l'activité du cortex préfrontal ventrolatéral droit ; les deux sont liés via le cortex préfrontal médian. Nombre de personnes non lu dans le résumé.
     type: 'etude',
     niveau: 'C',
     doi: '10.1111/j.1467-9280.2007.01916.x',
@@ -1090,7 +1111,7 @@ export const sources: Source[] = [
     id: 'porges-2026',
     texte:
       'Porges, S. W. (2026). When a critique becomes untenable: A scholarly response to Grossman et al.’s evaluation of polyvagal theory. Clinical Neuropsychiatry, 23(1), 113–128. https://doi.org/10.36131/cnfioritieditore20260111',
-    // Réponse de l'auteur de la théorie : pas une évaluation indépendante.
+    // Résumé lu par PubMed Central le 18 décembre 2026 : réponse de l'auteur de la théorie à Grossman et coll. ; il dit que la critique vise une version déformée, confond neuroanatomie et neurophysiologie et réduit la théorie à des débats de mesure (arythmie sinusale respiratoire) ; les désaccords viendraient de préférences de mesure et de niveaux d'analyse.
     type: 'article',
     niveau: 'C',
     doi: '10.36131/cnfioritieditore20260111',
@@ -1108,7 +1129,7 @@ export const sources: Source[] = [
     id: 'kluger-itzchakov-2022',
     texte:
       'Kluger, A. N., & Itzchakov, G. (2022). The power of listening at work. Annual Review of Organizational Psychology and Organizational Behavior, 9(1), 121–146. https://doi.org/10.1146/annurev-orgpsych-012420-091013',
-    // Revue narrative qui propose une théorie : ni revue systématique ni méta-analyse.
+    // Lu le 18 décembre 2026 (Crossref, résumé reformulé) : revue narrative qui propose une théorie de l'écoute par épisodes ; l'écoute est dyadique et bénéficie à l'écoutant comme à l'orateur ; liens avec la performance, le leadership, la qualité de relation et le bien-être ; pas une revue systématique.
     type: 'article',
     niveau: 'C',
     doi: '10.1146/annurev-orgpsych-012420-091013',
@@ -1117,7 +1138,7 @@ export const sources: Source[] = [
     id: 'kluger-malloy-2019',
     texte:
       'Kluger, A. N., & Malloy, T. E. (2019). Question asking as a dyadic behavior. Journal of Personality and Social Psychology, 117(6), 1127–1138. https://doi.org/10.1037/pspi0000156',
-    // Critique de l'étude 3 de Huang et coll. (2017), avec une nouvelle analyse des données.
+    // Résumé lu par PubMed (PMID 31714108) le 18 décembre 2026 : critique de l'étude 3 de Huang et coll. (rencontres rapides) ; modèle des relations sociales : environ un tiers de la variance des questions vient du trait, un tiers du couple ; questions de suivi et questions de changement de sujet très proches ; demander des questions va plutôt avec moins de deuxièmes rendez-vous chez les hommes ; obtenir un deuxième rendez-vous n'égale pas apprécier.
     type: 'article',
     niveau: 'C',
     doi: '10.1037/pspi0000156',
@@ -1126,7 +1147,7 @@ export const sources: Source[] = [
     id: 'lamb-2007',
     texte:
       'Lamb, M. E., Orbach, Y., Hershkowitz, I., Esplin, P. W., & Horowitz, D. (2007). A structured forensic interview protocol improves the quality and informativeness of investigative interviews with children: A review of research using the NICHD Investigative Interview Protocol. Child Abuse & Neglect, 31(11–12), 1201–1231. https://doi.org/10.1016/j.chiabu.2007.03.021',
-    // Auditions d'enfants : C pour les questions ouvertes en audition, D pour leur transfert à la négociation.
+    // Résumé lu par PubMed (PMID 18023872) le 18 décembre 2026 : revue des recherches sur le protocole d'audition NICHD pour des enfants victimes présumés de maltraitance ; des études contrôlées montrent que la qualité des auditions s'améliore nettement avec le protocole ; aucune autre technique n'a montré un effet comparable ; l'effet vient du protocole entier.
     type: 'article',
     niveau: 'C',
     doi: '10.1016/j.chiabu.2007.03.021',
@@ -1135,6 +1156,7 @@ export const sources: Source[] = [
     id: 'oxburgh-2010',
     texte:
       'Oxburgh, G. E., Myklebust, T., & Grant, T. (2010). The question of question types in police interviews: A review of the literature from a psychological and linguistic perspective. International Journal of Speech, Language and the Law, 17(1), 45–66. https://doi.org/10.1558/ijsll.v17i1.45',
+    // Lu le 18 décembre 2026 (page de l'éditeur, résumé) : revue de la littérature psychologique et linguistique sur les types de questions dans les auditions policières d'enfants et d'adultes ; montre que les définitions des types de questions divergent ; le résumé ne donne pas de conclusion sur questions ouvertes contre fermées.
     type: 'article',
     niveau: 'C',
     doi: '10.1558/ijsll.v17i1.45',
@@ -1143,7 +1165,7 @@ export const sources: Source[] = [
     id: 'vecchi-2005',
     texte:
       'Vecchi, G. M., Van Hasselt, V. B., & Romano, S. J. (2005). Crisis (hostage) negotiation: Current strategies and issues in high-risk conflict resolution. Aggression and Violent Behavior, 10(5), 533–551. https://doi.org/10.1016/j.avb.2004.10.001',
-    // Revue narrative ; décrit le modèle de terrain du FBI en 5 étapes, sans test de l'ordre des étapes.
+    // Lu le 18 décembre 2026 (notice NCJRS, résumé) : revue sur la négociation de crise ; décrit le modèle « Behavioral Change Stairway » du FBI en cinq étapes (écoute active, empathie, lien de confiance, influence, changement de comportement) et le jeu de rôle comme outil d'évaluation et de formation ; pas de test de l'ordre des étapes.
     type: 'article',
     niveau: 'C',
     doi: '10.1016/j.avb.2004.10.001',
@@ -1152,6 +1174,7 @@ export const sources: Source[] = [
     id: 'weger-2014',
     texte:
       'Weger, H., Jr., Castle Bell, G., Minei, E. M., & Robinson, M. C. (2014). The relative effectiveness of active listening in initial interactions. International Journal of Listening, 28(1), 13–31. https://doi.org/10.1080/10904018.2013.813234',
+    // Lu le 18 décembre 2026 (texte de l'article) : expérience avec 115 étudiants de premier cycle, qui parlent à des complices formés à l'écoute active, au conseil ou à de simples signes d'écoute ; l'écoute active fait se sentir plus compris que les deux autres ; écoute active et conseil donnent un peu plus de satisfaction et d'attrait social que de simples signes d'écoute, à effets petits ; pas de différence entre écoute active et conseil ; limites : situation artificielle avec un inconnu, échantillon surtout jeune, blanc et féminin.
     type: 'etude',
     niveau: 'C',
     doi: '10.1080/10904018.2013.813234',
@@ -1160,7 +1183,7 @@ export const sources: Source[] = [
     id: 'yeomans-2019',
     texte:
       'Yeomans, M., Brooks, A. W., Huang, K., Minson, J., & Gino, F. (2019). It helps to ask: The cumulative benefits of asking follow-up questions. Journal of Personality and Social Psychology, 117(6), 1139–1144. https://doi.org/10.1037/pspi0000220',
-    // Réponse des auteurs à Kluger et Malloy (2019) : un commentaire, pas une nouvelle étude.
+    // Résumé lu par PubMed (PMID 31714109) le 18 décembre 2026 : réponse des auteurs à Kluger et Malloy (2019) ; ils jugent que la critique teste les mauvaises variables, fait des choix d'analyse non valides et déforme leurs résultats ; maintiennent que poser plus de questions, surtout de suivi, augmente l'appréciation ; commentaire, pas une nouvelle étude.
     type: 'article',
     niveau: 'C',
     doi: '10.1037/pspi0000220',
@@ -1180,7 +1203,7 @@ export const sources: Source[] = [
     id: 'mnookin-1996',
     texte:
       'Mnookin, R. H., Peppet, S. R., & Tulumello, A. S. (1996). The tension between empathy and assertiveness. Negotiation Journal, 12(3), 217–230. https://doi.org/10.1111/j.1571-9979.1996.tb00096.x',
-    // Essai de praticiens et de chercheurs, sans données.
+    // Lu le 18 décembre 2026 (notice de la bibliothèque de Harvard Law, résumé) : essai sur l'empathie (montrer qu'on comprend l'autre) et l'affirmation de soi (défendre ses intérêts) ; beaucoup les croient incompatibles, les auteurs suggèrent que les meilleurs négociateurs maîtrisent les deux ; pas de données.
     type: 'article',
     niveau: 'D',
     doi: '10.1111/j.1571-9979.1996.tb00096.x',
@@ -1189,7 +1212,7 @@ export const sources: Source[] = [
     id: 'singer-klimecki-2014',
     texte:
       'Singer, T., & Klimecki, O. M. (2014). Empathy and compassion. Current Biology, 24(18), R875–R878. https://doi.org/10.1016/j.cub.2014.06.054',
-    // Texte de définitions, pas une étude.
+    // Résumé lu par PubMed (PMID 25247366) le 18 décembre 2026 : texte de définitions (dossier Current Biology) ; distingue la prise de perspective (inférer ce que l'autre pense) de l'empathie (partager ce qu'il ressent, en gardant la distinction soi-autre) et de la contagion émotionnelle ; la partie sur la compassion n'apparaît pas dans le résumé.
     type: 'article',
     niveau: 'D',
     doi: '10.1016/j.cub.2014.06.054',
@@ -1198,7 +1221,7 @@ export const sources: Source[] = [
     id: 'nordanger-braarud-2014',
     texte:
       'Nordanger, D. Ø., & Braarud, H. C. (2014). Regulering som nøkkelbegrep og toleransevinduet som modell i en ny traumepsykologi. Tidsskrift for Norsk psykologforening. https://www.psykologtidsskriftet.no/asset/article/2014/07/Regulering-som-nokkelbegrep-og-toleransevinduet-som-modell-i-en-ny-traumepsykologi/Regulering-som-nokkelbegrep-og-toleransevinduet-som-modell-i-en-ny-traumepsykologi.pdf',
-    // Article théorique : la fenêtre de tolérance est un modèle clinique, peu testé. Volume et pages non confirmés.
+    // Lu le 18 décembre 2026 (PDF de la revue, résumé anglais) : article théorique en norvégien ; présente la fenêtre de tolérance comme modèle et langage commun des cliniciens pour le traumatisme développemental ; aucune donnée propre ; les auteurs disent que les applications cliniques sont peu testées.
     type: 'article',
     niveau: 'D',
     url: 'https://www.psykologtidsskriftet.no/asset/article/2014/07/Regulering-som-nokkelbegrep-og-toleransevinduet-som-modell-i-en-ny-traumepsykologi/Regulering-som-nokkelbegrep-og-toleransevinduet-som-modell-i-en-ny-traumepsykologi.pdf',
@@ -1207,6 +1230,7 @@ export const sources: Source[] = [
     id: 'fisher-ury-patton-2011',
     texte:
       'Fisher, R., Ury, W., & Patton, B. (2011). Getting to yes: Negotiating agreement without giving in (3rd ed.). Penguin Books. Traduction française : Comment réussir une négociation, Seuil.',
+    // Ouvrage de praticiens, non ouvert en ligne le 18 décembre 2026 (aucune page d'éditeur lisible) : idées citées comme avis (niveau D) ; à relire dans l'ouvrage avant d'attribuer un conseil précis.
     type: 'ouvrage',
     niveau: 'D',
   },
@@ -1214,6 +1238,7 @@ export const sources: Source[] = [
     id: 'voss-raz-2016',
     texte:
       'Voss, C., & Raz, T. (2016). Never split the difference: Negotiating as if your life depended on it. Harper Business. Traduction française : Ne coupez jamais la poire en deux.',
+    // Ouvrage de praticien, non ouvert en ligne le 18 décembre 2026 : idées citées comme avis (niveau D) ; à relire dans l'ouvrage.
     type: 'ouvrage',
     niveau: 'D',
   },

@@ -119,7 +119,7 @@ DESC_FENETRE = ("Schéma en trois bandes empilées. En haut, trop agité : voix 
 # ------------------------------------------------------------------ fiche 4 : quatre façons de calmer une émotion
 
 WEBB = [
-    ("Prendre le point de vue de l'autre", 0.45, "sauge", "effet moyen"),
+    ("Changer de point de vue", 0.45, "sauge", "petit à moyen"),
     ("Relire la situation autrement", 0.36, "sauge", "petit à moyen"),
     ("Retenir l'expression sur le visage", 0.32, "sable", "petit"),
     ("Chasser le ressenti", -0.04, "gris", "aucun effet"),
@@ -180,7 +180,7 @@ def regulation_haute():
     return t
 
 
-DESC_REGULATION = ("Graphique en barres horizontales, 306 comparaisons de laboratoire. Prendre le point de vue de l'autre : effet moyen. "
+DESC_REGULATION = ("Graphique en barres horizontales, 306 comparaisons de laboratoire. Changer de point de vue sur la situation : effet petit à moyen. "
                    "Relire la situation autrement : effet petit à moyen. Retenir l'expression sur le visage : petit effet. "
                    "Chasser le ressenti ou chasser ses pensées : aucun effet. Webb, Miles et Sheeran, 2012.")
 
