@@ -1541,3 +1541,13 @@
     display: none;
   }
 }
+
+/* Pastille du niveau de preuve dans une puce : à la taille du texte de la diapositive */
+.slide .preuve--small {
+  min-width: 1.6em;
+  height: 1.6em;
+  font-size: 0.72em;
+  border-radius: 0.38em;
+  margin-inline-start: 0.2em;
+  vertical-align: 0.08em;
+}

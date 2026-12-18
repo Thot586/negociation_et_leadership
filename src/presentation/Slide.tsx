@@ -1,6 +1,8 @@
 import { Fragment, type CSSProperties, type ReactNode } from 'react';
 import type { Diapo, Fiche, Illustration, Video } from '../content/types';
 import { Art, nomDessin } from '../components/Art';
+import { Preuve } from '../components/Preuve';
+import type { Preuve as NiveauPreuve } from '../content/types';
 import { Icon } from '../components/Icon';
 import { fr } from '../lib/text';
 import { ficheParId, moduleDe, type DiapoDeck } from './deck';
@@ -10,6 +12,15 @@ import { ficheParId, moduleDe, type DiapoDeck } from './deck';
  * Un lien vers le glossaire ferait quitter la présentation.
  */
 export function Texte({ s }: { s: string }): ReactNode {
+  // « … Preuve B. » en fin de puce : le niveau s'affiche en pastille, comme en lecture.
+  const fin = /\s*Preuve ([ABCD])\.?$/.exec(s);
+  if (fin) {
+    return (
+      <>
+        <Texte s={s.slice(0, fin.index)} /> <Preuve niveau={fin[1] as NiveauPreuve} small />
+      </>
+    );
+  }
   const morceaux = s.split(/(\*\*.+?\*\*|\[\[[a-z0-9-]+(?:\|[^\]]+)?\]\])/g);
   return (
     <>
