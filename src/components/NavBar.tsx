@@ -360,7 +360,7 @@ export function NavBar({
                   <StepNum v={view} done={false} />
                   <span className="pick__label">{fr(view.short)}</span>
                   <span className="pick__count">
-                    {view.num} sur {steps.length}
+                    {steps.findIndex((s) => s.id === view.id) + 1} sur {steps.length}
                   </span>
                 </>
               ) : (

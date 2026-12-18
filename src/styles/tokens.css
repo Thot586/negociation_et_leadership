@@ -117,7 +117,8 @@
 @media (max-height: 800px) and (min-width: 861px) {
   :root {
     --nav-h: 3.5rem;
-    --sub-h: 2.75rem;
+    /* 44 px de cible, plus le filet du haut */
+    --sub-h: 2.875rem;
   }
 }
 

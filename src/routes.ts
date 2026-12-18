@@ -24,9 +24,10 @@ export type View = {
 };
 
 /** `court` sert sur téléphone, où la barre n'a pas la place du libellé complet. */
+/** Ordre du plan : le socle commun d'abord (fiches 1 à 5), puis négocier, puis diriger. */
 export const VOLETS: { id: VoletId; label: string; court: string; title: string }[] = [
-  { id: 'negociation', label: 'Négociation', court: 'Négocier', title: 'Négocier' },
   { id: 'socle', label: 'Socle', court: 'Socle', title: 'Le socle commun : stress, écoute, émotions' },
+  { id: 'negociation', label: 'Négociation', court: 'Négocier', title: 'Négocier' },
   { id: 'leadership', label: 'Leadership', court: 'Diriger', title: 'Diriger' },
 ];
 
@@ -35,13 +36,16 @@ export const voletParId = Object.fromEntries(VOLETS.map((v) => [v.id, v])) as Re
 const fichesTriees = VOLETS.flatMap((v) => fiches.filter((f) => f.volet === v.id));
 
 /** Les vues d'un volet : ses fiches, puis son vrai ou faux. */
+/** Numéro d'une fiche dans tout le guide, comme dans le plan : 1 à 5 pour le socle, puis la suite. */
+const numero = (id: string) => fichesTriees.findIndex((f) => f.id === id) + 1;
+
 const vuesDuVolet = (v: VoletId): View[] => {
   const fs = fichesTriees.filter((f) => f.volet === v);
   return [
-    ...fs.map((f, i): View => ({ id: f.id, kind: 'fiche', volet: v, num: i + 1, title: f.titre, short: f.court, tone: `var(--tone-${v})` })),
+    ...fs.map((f): View => ({ id: f.id, kind: 'fiche', volet: v, num: numero(f.id), title: f.titre, short: f.court, tone: `var(--tone-${v})` })),
     ...vraiFaux
       .filter((q) => q.volet === v && fs.length > 0)
-      .map((q): View => ({ id: q.id, kind: 'vrai-faux', volet: v, num: fs.length + 1, title: q.titre, short: q.court, tone: `var(--tone-${v})` })),
+      .map((q): View => ({ id: q.id, kind: 'vrai-faux', volet: v, title: q.titre, short: q.court, tone: `var(--tone-${v})` })),
   ];
 };
 

@@ -11,6 +11,14 @@ import type { Source } from './types';
 export const sources: Source[] = [
   // A
   {
+    id: 'zetik-stuhlmacher-2002',
+    texte:
+      'Zetik, D. C., & Stuhlmacher, A. F. (2002). Goal setting and negotiation performance: A meta-analysis. Group Processes & Intergroup Relations, 5(1), 35–52. https://doi.org/10.1177/1368430202005001537',
+    type: 'meta-analyse',
+    niveau: 'A',
+    doi: '10.1177/1368430202005001537',
+  },
+  {
     id: 'bond-depaulo-2006',
     texte:
       'Bond, C. F., Jr., & DePaulo, B. M. (2006). Accuracy of deception judgments. Personality and Social Psychology Review, 10(3), 214–234. https://doi.org/10.1207/s15327957pspr1003_2',
@@ -87,6 +95,24 @@ export const sources: Source[] = [
   },
 
   // B
+  {
+    id: 'galinsky-mussweiler-medvec-2002',
+    texte:
+      'Galinsky, A. D., Mussweiler, T., & Medvec, V. H. (2002). Disconnecting outcomes and evaluations: The role of negotiator focus. Journal of Personality and Social Psychology, 83(5), 1131–1140. https://doi.org/10.1037/0022-3514.83.5.1131',
+    // Résumé lu par PubMed (PMID 12416917) : 3 expériences.
+    type: 'etude',
+    niveau: 'B',
+    doi: '10.1037/0022-3514.83.5.1131',
+  },
+  {
+    id: 'hossiep-2020',
+    texte:
+      'Hossiep, R., Harnack, K., & Bürkner, P.-C. (2020). Goal setting in distributive and integrative negotiations: A meta-analysis [Prépublication]. PsyArXiv. https://paulbuerkner.com/publications/pdf/2020__Hossiep_et_al__PsyArXiv.pdf',
+    // Texte intégral lu : 32 études, 180 effets. Méta-analyse non relue par des pairs, d'où le niveau B.
+    type: 'meta-analyse',
+    niveau: 'B',
+    url: 'https://paulbuerkner.com/publications/pdf/2020__Hossiep_et_al__PsyArXiv.pdf',
+  },
   {
     id: 'adam-2010',
     texte:

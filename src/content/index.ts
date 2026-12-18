@@ -5,10 +5,11 @@ import { fichePostureDepart } from './fiches/posture-depart';
 import { ficheStress } from './fiches/stress';
 import { ficheEmotions } from './fiches/emotions';
 import { ficheEmpathieAffirmation } from './fiches/empathie-affirmation';
+import { ficheMonBut } from './fiches/mon-but';
 export { vraiFaux } from './vrai-faux';
 
 /** Toutes les fiches, dans l'ordre de lecture. */
-export const fiches = [fichePostureDepart, ficheStress, ficheEcouterVerifier, ficheEmotions, ficheEmpathieAffirmation];
+export const fiches = [fichePostureDepart, ficheStress, ficheEcouterVerifier, ficheEmotions, ficheEmpathieAffirmation, ficheMonBut];
 
 export const tousLesTermes = glossaire;
 export const toutesLesSources = sources;

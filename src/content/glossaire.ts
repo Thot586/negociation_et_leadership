@@ -126,6 +126,25 @@ export const glossaire: Terme[] = [
     ],
   },
   {
+    id: 'seuil',
+    mot: 'Seuil',
+    definition: [
+      'Le résultat le plus bas que vous acceptez dans une négociation.',
+      'En dessous, vous préférez ne pas conclure.',
+      'Il se fixe avant la rencontre, par écrit.',
+    ],
+  },
+  {
+    id: 'solution-de-rechange',
+    mot: 'Solution de rechange',
+    full: '« BATNA » en anglais',
+    definition: [
+      'Ce que vous ferez si la négociation échoue.',
+      'Par exemple : garder votre poste, ou chercher un autre partenaire.',
+      'Plus elle est bonne, plus vous pouvez dire non.',
+    ],
+  },
+  {
     id: 'reevaluer',
     mot: 'Réévaluer',
     definition: [

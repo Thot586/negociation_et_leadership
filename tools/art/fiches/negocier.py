@@ -1,0 +1,116 @@
+"""Illustrations des fiches « Négocier » : schémas au feutre, version large et version haute.
+
+python3 fiches/negocier.py : écrit dans src/art/ les SVG du site et dans /tmp/art/negocier/ des aperçus PNG.
+Les textes des versions larges font au moins 17 px, ceux des versions hautes au moins 20 px :
+une fois affichés, ils restent au-dessus de 12 px.
+"""
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(__file__))
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
+
+import socle  # noqa: E402
+from feutre import Toile, ellipse  # noqa: E402
+from socle import bande, boite, lignes, texte  # noqa: E402
+
+socle.APERCU = "/tmp/art/negocier"
+os.makedirs(socle.APERCU, exist_ok=True)
+exporter = socle.exporter
+
+
+# ------------------------------------------------------------------ fiche 6 : trois repères
+
+def feuille(t, x0, y0, x1, y1, w=2.6):
+    """Une feuille de papier au coin plié."""
+    c = 34
+    t.piece([(x0, y0), (x1 - c, y0), (x1, y0 + c), (x1, y1), (x0, y1)], "sable", w=w, lisse=False)
+    t.trait([(x1 - c, y0), (x1 - c, y0 + c), (x1, y0 + c)], w=2.2, lisse=False)
+
+
+REPERES = [
+    ("Mon but", "48 000 €", "ambitieux, défendable"),
+    ("Mon seuil", "44 000 €", "en dessous, je refuse"),
+    ("Sans accord", "42 000 €", "je garde mon poste, à 1 h de chez moi"),
+]
+
+
+def contenu_feuille(t, x, y, pas, taille):
+    for k, (nom, somme, note) in enumerate(REPERES):
+        yy = y + k * pas
+        texte(t, x, yy, nom, taille, 800)
+        texte(t, x + taille * 8.2, yy, somme, taille, 800)
+        texte(t, x, yy + taille * 1.3, note, taille * 0.85, 500)
+
+
+def regle(t, x0, x1, y, taille, valeurs=(41, 49), haut=True):
+    """Axe des salaires, avec les repères et l'accord."""
+    v0, v1 = valeurs
+    X = lambda v: x0 + (v - v0) / (v1 - v0) * (x1 - x0)  # noqa: E731
+    # zone d'accord possible pour Camille : du seuil au but
+    boite(t, X(44), y - 26, X(48), y + 26, "sauge", w=2.2)
+    t.trait([(x0, y), (x1, y)], w=3, lisse=False)
+    t.trait([(x1 - 14, y - 10), (x1 + 2, y), (x1 - 14, y + 10)], w=3, lisse=False)
+    for v in range(v0 + 1, v1):
+        t.trait([(X(v), y - 8), (X(v), y + 8)], w=2, lisse=False)
+    marques = [(42, "peche", "Sans accord", "42 000"), (44, "jaune", "Seuil", "44 000"), (48, "ciel", "But", "48 000")]
+    for v, coul, nom, somme in marques:
+        t.piece(ellipse(X(v), y, 11, 11), coul, w=2.2, lisse=False)
+        texte(t, X(v), y - 44, nom, taille, 800, "middle")
+        texte(t, X(v), y + 52, somme, taille * 0.9, 600, "middle")
+    # l'accord obtenu
+    xa = X(46)
+    t.trait([(xa, y - 70), (xa, y - 16)], w=3, lisse=False)
+    t.trait([(xa - 9, y - 30), (xa, y - 14), (xa + 9, y - 30)], w=3, lisse=False)
+    texte(t, xa, y - 80, "Accord : 46 000", taille, 800, "middle")
+    texte(t, (X(44) + X(48)) / 2, y + 86, "zone acceptable pour elle", taille * 0.85, 600, "middle")
+    texte(t, x0, y + 86, "en euros par an", taille * 0.85, 500)
+
+
+def reperes_large():
+    W, H = 1100, 640
+    t = Toile(W, H, seed=41)
+    texte(t, 30, 50, "Trois repères écrits avant de négocier un salaire", 30, 800)
+    texte(t, 30, 84, "Cas fictif : Camille, embauchée par une jeune entreprise.", 19, 500)
+    feuille(t, 30, 120, 420, 420)
+    contenu_feuille(t, 56, 176, 88, 21)
+    regle(t, 490, 1060, 300, 20)
+    bande(t, 30, 470, 1070, 616, "gris")
+    lignes(t, 50, 508, ["Le seuil se place au-dessus de ce que donne la solution de rechange.",
+                        "À 46 000 €, l'accord déçoit face au but. Face au seuil, il réussit."], 21, 700)
+    texte(t, 50, 590, "But ambitieux : Zetik et Stuhlmacher, 2002. Seuil, solution de rechange : Fisher, Ury et Patton.", 17, 500)
+    return t
+
+
+def reperes_haute():
+    W, H = 600, 1160
+    t = Toile(W, H, seed=42)
+    lignes(t, 24, 50, ["Trois repères écrits avant", "de négocier un salaire"], 32, 800)
+    lignes(t, 24, 140, ["Cas fictif : Camille, embauchée", "par une jeune entreprise."], 21, 500)
+    feuille(t, 24, 200, 576, 500)
+    REPERES_H = [("Mon but", "48 000 €", "ambitieux, défendable"), ("Mon seuil", "44 000 €", "en dessous, je refuse"),
+                 ("Sans accord", "42 000 €", "mon poste, à 1 h de chez moi")]
+    for k, (nom, somme, note) in enumerate(REPERES_H):
+        yy = 262 + k * 92
+        texte(t, 52, yy, nom, 24, 800)
+        texte(t, 330, yy, somme, 24, 800)
+        texte(t, 52, yy + 30, note, 21, 500)
+    regle(t, 40, 560, 690, 21)
+    bande(t, 24, 820, 576, 1136, "gris")
+    lignes(t, 44, 860, ["Le seuil se place au-dessus", "de ce que donne la solution", "de rechange.",
+                        "À 46 000 €, l'accord déçoit face", "au but. Face au seuil, il réussit."], 22, 700)
+    lignes(t, 44, 1060, ["Zetik et Stuhlmacher, 2002.", "Fisher, Ury et Patton."], 20, 500)
+    return t
+
+
+DESC_REPERES = ("Cas fictif. Sur une feuille, trois lignes écrites avant de négocier un salaire : mon but, 48 000 euros, "
+                "ambitieux et défendable ; mon seuil, 44 000 euros, en dessous je refuse ; sans accord, 42 000 euros, "
+                "je garde mon poste, à une heure de chez moi. Sur un axe des salaires, la zone acceptable va du seuil au but. "
+                "L'accord tombe à 46 000 euros : il déçoit face au but, il réussit face au seuil. "
+                "Le seuil se place au-dessus de ce que donne la solution de rechange.")
+
+
+if __name__ == "__main__":
+    exporter(reperes_large(), "trois-reperes", "Trois repères écrits avant de négocier un salaire", DESC_REPERES)
+    exporter(reperes_haute(), "trois-reperes.haut", "Trois repères écrits avant de négocier un salaire", DESC_REPERES)
+    print("ok")
