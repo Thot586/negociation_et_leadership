@@ -162,6 +162,11 @@ export const ficheDebriefer: Fiche = {
     legende: 'Tannenbaum et Cerasoli, 2013 : 46 échantillons, 2 136 personnes.',
     conclusion: 'Trois questions, quelques minutes, après chaque négociation importante.',
   },
+  histoire: {
+    munich: 'En 2022 : des enquêtes jugées trop lentes, un pardon du président, une commission d’historiens.',
+    cuba: 'Après la crise, une ligne directe relie la Maison-Blanche et le Kremlin.',
+    sources: ['bundesregierung-2022', 'state-historian-cuba'],
+  },
   lecture: [
     {
       id: 'debrief',

@@ -164,6 +164,11 @@ export const ficheHonnetete: Fiche = {
     legende: 'Schweitzer, Hershey et Bradlow, 2006 : une expérience, 262 personnes. Courbes schématiques.',
     conclusion: 'Après un mensonge, la confiance ne revient pas en entier.',
   },
+  histoire: {
+    munich: 'Un départ vers Le Caire est promis : une ruse, sans les moyens de la mener.',
+    cuba: 'Une assurance orale sur la Turquie, tenue secrète puis niée des années. Ce n’est pas un modèle.',
+    sources: ['wolff-2002', 'bpb-2022', 'hershberg-1995'],
+  },
   lecture: [
     {
       id: 'mensonge',

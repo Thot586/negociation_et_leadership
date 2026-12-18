@@ -161,6 +161,11 @@ export const ficheSansAccord: Fiche = {
     legende: 'Cas fictif. Brett, Pinkley et Jackofsky, 1996. Magee et coll., 2007.',
     conclusion: 'Un meilleur plan sans accord permet de dire non.',
   },
+  histoire: {
+    munich: 'Sans accord, aucune unité prête : des décisions confuses, des forces mal préparées.',
+    cuba: 'Sans accord, une quarantaine navale. Le mot blocus aurait supposé la guerre.',
+    sources: ['oberloskamp-2022', 'state-historian-cuba'],
+  },
   lecture: [
     {
       id: 'plan',

@@ -1224,6 +1224,82 @@ DESC_CAS = ("Tableau, Munich en septembre 1972 et Cuba en octobre 1962, les mêm
             "Washington et Moscou. En bas : Cuba a aussi eu de la chance, et un secret gardé des années. Ces cas illustrent, sans prouver.")
 
 
+# ------------------------------------------------------------------ ouverture de la négociation : la frise de Munich
+
+FRISE = [("5 sept., vers 4 h", ["Huit membres", "de Septembre noir", "entrent dans le", "village olympique."],
+          "Avant", ["Ni plan de crise,", "ni négociateur", "formé."]),
+         ("Le même jour", ["Deux membres de", "l'équipe d'Israël", "sont tués. Neuf sont", "pris en otages."],
+          "Ceux qui comptent", ["Police de Bavière.", "L'armée ne peut", "pas intervenir."]),
+         ("Les demandes", ["Plus de 200", "prisonniers, puis", "un avion. Les", "échéances reculent."],
+          "Pendant", ["Les mêmes", "responsables parlent", "et décident."]),
+         ("Fürstenfeldbruck", ["Les neuf otages", "sont tués, avec", "un policier et cinq", "ravisseurs."],
+          "Conclure", ["Un départ promis :", "une ruse, sans les", "moyens de la mener."]),
+         ("En 2022", ["Pardon du président", "allemand. Une", "commission", "d'historiens."],
+          "Après", ["Des enquêtes", "jugées trop lentes."])]
+
+
+def frise_large():
+    W, H = 1200, 770
+    t = Toile(W, H, seed=231)
+    texte(t, 30, 50, "Munich, septembre 1972 : une prise d'otages", 30, 800)
+    texte(t, 30, 84, "Cinq moments, et ce que les historiens relèvent à chaque étape.", 19, 500)
+    pas, x0 = 228, 30
+    t.trait([(x0 + 20, 178), (x0 + 4 * pas + 200, 178)], w=2.8, lisse=False)
+    for k, (date, evt, etape, releve) in enumerate(FRISE):
+        x = x0 + k * pas
+        cx = x + 105
+        texte(t, cx, 150, date, 19, 800, "middle")
+        t.piece(ellipse(cx, 178, 10, 10), "peche", w=2.2, lisse=False)
+        boite(t, x, 206, x + 210, 340, None, w=2.0)
+        lignes(t, x + 14, 240, evt, 18, 600)
+        boite(t, x, 362, x + 210, 500, "lavande", w=2.0)
+        texte(t, x + 14, 394, etape, 18, 800)
+        lignes(t, x + 14, 428, releve, 18, 600)
+    texte(t, 30, 540, "En violet : ce que les historiens relèvent, étape par étape du cycle.", 18, 600)
+    bande(t, 30, 566, 1170, 748, "gris")
+    lignes(t, 50, 604, ["En mémoire des onze membres de l'équipe olympique d'Israël, et du policier tué."], 21, 700)
+    lignes(t, 50, 646, ["Ces manques reviennent dans les fiches du cycle, avec Cuba 1962 en regard.",
+                        "Un cas historique illustre : il ne prouve pas."], 19, 600)
+    texte(t, 50, 726, "Oberloskamp, Riegler, 2022. Agence fédérale d'éducation civique, 2022. Gouvernement fédéral allemand, 2022. Wolff, 2002.", 15.5, 500)
+    return t
+
+
+def frise_haute():
+    W, H = 600, 1900
+    t = Toile(W, H, seed=232)
+    lignes(t, 24, 50, ["Munich, septembre 1972 :", "une prise d'otages"], 32, 800)
+    lignes(t, 24, 140, ["Cinq moments, et ce que les historiens", "relèvent à chaque étape."], 21, 500)
+    y0, pas = 210, 272
+    t.trait([(46, y0 + 6), (46, y0 + 4 * pas + 30)], w=2.8, lisse=False)
+    for k, (date, evt, etape, releve) in enumerate(FRISE):
+        y = y0 + k * pas
+        t.piece(ellipse(46, y + 6, 11, 11), "peche", w=2.2, lisse=False)
+        texte(t, 76, y + 14, date, 22, 800)
+        boite(t, 76, y + 32, 576, y + 118, None, w=2.0)
+        lignes(t, 92, y + 66, [" ".join(evt[:2]), " ".join(evt[2:])], 20, 600)
+        boite(t, 76, y + 130, 576, y + 246, "lavande", w=2.0)
+        texte(t, 92, y + 162, etape, 20, 800)
+        lignes(t, 92, y + 196, [" ".join(releve[:2]), " ".join(releve[2:])] if len(releve) > 2 else [" ".join(releve)], 20, 600)
+    yb = y0 + 5 * pas
+    lignes(t, 24, yb + 10, ["En violet : ce que relèvent", "les historiens, étape par étape."], 20, 600)
+    bande(t, 24, yb + 70, 576, yb + 360, "gris")
+    lignes(t, 44, yb + 110, ["En mémoire des onze membres", "de l'équipe olympique d'Israël,", "et du policier tué."], 22, 700)
+    lignes(t, 44, yb + 214, ["Un cas historique illustre :", "il ne prouve pas."], 21, 600)
+    lignes(t, 44, yb + 304, ["Oberloskamp, Riegler, 2022.", "Gouvernement fédéral allemand, 2022."], 18, 500)
+    return t
+
+
+DESC_FRISE = ("Frise, Munich, septembre 1972, une prise d'otages, en cinq moments. Le 5 septembre, vers 4 h, huit membres de Septembre "
+              "noir entrent dans le village olympique. Le même jour, deux membres de l'équipe d'Israël sont tués, neuf sont pris en "
+              "otages. Les ravisseurs réclament plus de 200 prisonniers, puis un avion, et les échéances reculent. À la base de "
+              "Fürstenfeldbruck, les neuf otages sont tués, avec un policier et cinq ravisseurs. En 2022, le président allemand "
+              "demande pardon, et une commission d'historiens est annoncée. Sous chaque moment, ce que les historiens relèvent. Avant : "
+              "ni plan de crise, ni négociateur formé. Ceux qui comptent : la police relevait de la Bavière, l'armée ne pouvait pas "
+              "intervenir. Pendant : les mêmes responsables parlent et décident. Conclure : un départ promis, une ruse sans les moyens "
+              "de la mener. Après : des enquêtes jugées trop lentes. En bas : en mémoire des onze membres de l'équipe olympique "
+              "d'Israël, et du policier tué. Un cas historique illustre : il ne prouve pas.")
+
+
 # ------------------------------------------------------------------ fiche 24 : la carte de cinq lignes
 
 CARTE = [("Avant", "Mon état. Mon but, mon seuil, mon plan sans accord.", "sauge"),
@@ -1315,6 +1391,8 @@ if __name__ == "__main__":
     exporter(associes_haute(), "questions-associes.haut", "Cinq questions à régler par écrit, le premier mois", DESC_ASSOCIES)
     exporter(cultures_large(), "moyennes-personnes", "Les moyennes diffèrent, les personnes se recoupent", DESC_CULTURES)
     exporter(cultures_haute(), "moyennes-personnes.haut", "Les moyennes diffèrent, les personnes se recoupent", DESC_CULTURES)
+    exporter(frise_large(), "frise-munich", "Munich, septembre 1972 : une prise d'otages", DESC_FRISE)
+    exporter(frise_haute(), "frise-munich.haut", "Munich, septembre 1972 : une prise d'otages", DESC_FRISE)
     exporter(cas_large(), "munich-cuba", "Munich 1972 et Cuba 1962, point par point", DESC_CAS)
     exporter(cas_haute(), "munich-cuba.haut", "Munich 1972 et Cuba 1962, point par point", DESC_CAS)
     exporter(carte_large(), "carte-cinq-lignes", "La carte de cinq lignes", DESC_CARTE)

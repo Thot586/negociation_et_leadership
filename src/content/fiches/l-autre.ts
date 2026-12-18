@@ -151,6 +151,11 @@ export const ficheLAutre: Fiche = {
     legende: 'Cas fictif. Fisher, Ury et Patton, avis de praticiens. Thompson et Hrebec, 1996.',
     conclusion: 'Chercher le besoin, et savoir qui décide.',
   },
+  histoire: {
+    munich: 'Ceux qui comptent : la police relevait de la Bavière. L’armée ne pouvait pas intervenir.',
+    cuba: 'Deux lettres de Khrouchtchev, deux offres. La réponse porte sur la première.',
+    sources: ['oberloskamp-2022', 'welch-blight-1987', 'state-historian-cuba'],
+  },
   lecture: [
     {
       id: 'besoin',

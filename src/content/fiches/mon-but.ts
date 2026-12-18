@@ -161,6 +161,18 @@ export const ficheMonBut: Fiche = {
     legende: 'Cas fictif. But ambitieux : Zetik et Stuhlmacher, 2002. Seuil et solution de rechange : Fisher, Ury et Patton.',
     conclusion: 'Le seuil se place au-dessus de ce que donne la solution de rechange.',
   },
+  ouverture: {
+    id: 'frise-munich',
+    src: 'art/frise-munich.svg',
+    alt: 'Frise, Munich, septembre 1972, une prise d’otages, en cinq moments. Le 5 septembre, vers 4 h, huit membres de Septembre noir entrent dans le village olympique. Le même jour, deux membres de l’équipe d’Israël sont tués, neuf sont pris en otages. Les ravisseurs réclament plus de 200 prisonniers, puis un avion, et les échéances reculent. À la base de Fürstenfeldbruck, les neuf otages sont tués, avec un policier et cinq ravisseurs. En 2022, le président allemand demande pardon, et une commission d’historiens est annoncée. Sous chaque moment, ce que les historiens relèvent. Avant : ni plan de crise, ni négociateur formé. Ceux qui comptent : la police relevait de la Bavière, l’armée ne pouvait pas intervenir. Pendant : les mêmes responsables parlent et décident. Conclure : un départ promis, une ruse sans les moyens de la mener. Après : des enquêtes jugées trop lentes. En bas : en mémoire des onze membres de l’équipe olympique d’Israël, et du policier tué. Un cas historique illustre : il ne prouve pas.',
+    legende: 'Oberloskamp, Riegler, 2022. Agence fédérale d’éducation civique, 2022. Gouvernement fédéral allemand, 2022. Wolff, 2002.',
+    conclusion: 'Chaque fiche du cycle reprend une de ces étapes, avec Cuba 1962 en regard.',
+  },
+  histoire: {
+    munich: 'Avant la crise : ni plan, ni unité spéciale, ni négociateur formé.',
+    cuba: 'Un but redit jusqu’au bout : les bases de missiles doivent partir.',
+    sources: ['oberloskamp-2022', 'frus-1962-d96'],
+  },
   lecture: [
     {
       id: 'feuille',

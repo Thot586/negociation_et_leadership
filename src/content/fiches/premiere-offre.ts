@@ -162,6 +162,11 @@ export const fichePremiereOffre: Fiche = {
     legende: 'Cas fictif. Galinsky et Mussweiler, 2001. Petrowsky et coll., 2025.',
     conclusion: 'Face au premier chiffre, revenir à son but et à ses options.',
   },
+  histoire: {
+    munich: 'Les échéances sont repoussées plusieurs fois, sans autre option préparée.',
+    cuba: 'Le 16 octobre, le comité parle surtout d’une frappe. Le 27, presque personne ne la défend.',
+    sources: ['wolff-2002', 'oberloskamp-2022', 'welch-blight-1987'],
+  },
   lecture: [
     {
       id: 'agrandir',

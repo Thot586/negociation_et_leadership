@@ -90,7 +90,9 @@ export function FicheView({ fiche, open, setOpen }: { fiche: Fiche; open: OpenMa
   const allOpen = sections.every((s) => open[key(s.id)]);
 
   // Sources des gestes, puis celles des sections de lecture.
-  const used = [...new Set([...gestes.flatMap((g) => g.sources), ...lecture.flatMap((s) => s.sources ?? [])])].filter(
+  const used = [
+    ...new Set([...gestes.flatMap((g) => g.sources), ...lecture.flatMap((s) => s.sources ?? []), ...(fiche.histoire?.sources ?? [])]),
+  ].filter(
     (i) => sourceParId[i],
   );
 
@@ -115,6 +117,11 @@ export function FicheView({ fiche, open, setOpen }: { fiche: Fiche; open: OpenMa
       </header>
 
       <div className="part__body">
+        {fiche.ouverture && (
+          <div className="ouverture">
+            <IllustrationFigure ill={fiche.ouverture} />
+          </div>
+        )}
         {fiche.essentiel.gestes.some((g) => g.vitesse) || fiche.lecture.some((x) => x.vitesse) ? (
           <div className="vitesse" role="group" aria-label="Version de la fiche">
             {(['court', 'complet'] as const).map((v) => (
@@ -138,6 +145,25 @@ export function FicheView({ fiche, open, setOpen }: { fiche: Fiche; open: OpenMa
         </section>
 
         {fiche.illustration && <IllustrationFigure ill={fiche.illustration} />}
+
+        {fiche.histoire && (
+          <aside className="histoire" aria-labelledby={`histoire-${fiche.id}`}>
+            <p className="histoire__t" id={`histoire-${fiche.id}`}>
+              {fr('Munich 1972, Cuba 1962 : la même étape')}
+            </p>
+            <p className="histoire__l">
+              <span className="histoire__lieu">Munich</span>
+              <span>{fr(fiche.histoire.munich)}</span>
+            </p>
+            <p className="histoire__l">
+              <span className="histoire__lieu">Cuba</span>
+              <span>{fr(fiche.histoire.cuba)}</span>
+            </p>
+            <a className="histoire__lien" href="#munich-et-cuba">
+              {fr('Fiche 23 : Munich et Cuba, côte à côte')}
+            </a>
+          </aside>
+        )}
 
         <div className="part__tools">
           <button

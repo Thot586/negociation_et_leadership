@@ -158,6 +158,11 @@ export const ficheEngagement: Fiche = {
     legende: 'Cas fictif. Faire redire : Talevski et coll., 2020. Plans précis : Gollwitzer et Sheeran, 2006.',
     conclusion: 'Un point flou se précise avant de partir.',
   },
+  histoire: {
+    munich: 'Aucun accord n’est conclu. À Fürstenfeldbruck, les neuf otages sont tués.',
+    cuba: 'Le 28 octobre, le retrait des missiles est annoncé publiquement.',
+    sources: ['bpb-2022', 'state-historian-cuba'],
+  },
   lecture: [
     {
       id: 'point-par-point',

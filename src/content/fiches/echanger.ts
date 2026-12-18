@@ -161,6 +161,11 @@ export const ficheEchanger: Fiche = {
     legende: 'Cas fictif. Leonardelli et coll., 2019, six expériences.',
     conclusion: 'Le choix de l’autre montre ses priorités.',
   },
+  histoire: {
+    munich: 'Les ravisseurs réclament plus de 200 prisonniers, puis un avion. Leurs chefs attendent aussi un succès de propagande.',
+    cuba: 'L’échange public : le retrait des missiles, contre la promesse de ne pas envahir Cuba.',
+    sources: ['bpb-2022', 'riegler-2022', 'frus-1962-d96'],
+  },
   lecture: [
     {
       id: 'priorites',

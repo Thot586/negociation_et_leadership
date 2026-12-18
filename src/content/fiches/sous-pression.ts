@@ -151,6 +151,11 @@ export const ficheSousPression: Fiche = {
     legende: 'Cas fictif. Nelson, 2009 : une pratique des équipes de négociation de crise, avis de praticiens.',
     conclusion: 'Celle qui parle ne décide pas seule.',
   },
+  histoire: {
+    munich: 'Les mêmes responsables parlent au chef du commando et décident. Certains s’offrent comme otages.',
+    cuba: 'Robert Kennedy demande un engagement pour le lendemain. Il écrit que ce n’est pas un ultimatum.',
+    sources: ['wolff-2002', 'frus-1962-d96'],
+  },
   lecture: [
     {
       id: 'temps',

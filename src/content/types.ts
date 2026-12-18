@@ -192,6 +192,13 @@ export type Fiche = {
   /** Autres dessins de la fiche, appelés par une section de lecture (`illustration`) ou une diapositive (`media.ref`). */
   illustrations?: Illustration[];
   video?: Video;
+  /** Écran d'ouverture d'une partie, avant les gestes : la frise de Munich en tête de la négociation. */
+  ouverture?: Illustration;
+  /**
+   * Encadré de deux lignes : la même étape du cycle à Munich en 1972 et à Cuba en 1962.
+   * La comparaison complète est dans la fiche 23. Un cas historique illustre, il ne prouve pas.
+   */
+  histoire?: { munich: string; cuba: string; sources: string[] };
   /** Outils interactifs qui restent sur l'appareil du lecteur : profil, carnet de débriefing. */
   outils?: ('profil' | 'carnet')[];
   diapos: Diapo[];
