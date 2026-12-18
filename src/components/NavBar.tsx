@@ -323,7 +323,7 @@ export function NavBar({
       <div className="nav__sub">
         <div className="nav__sub-inner">
           <p className="nav__volet">
-            {view.kind === 'glossaire' ? 'Glossaire et sources' : view.kind === 'accueil' ? 'Sommaire' : fr(voletInfo.title)}
+            {view.kind === 'glossaire' ? 'Glossaire et sources' : view.kind === 'accueil' ? 'Sommaire' : fr(voletInfo.title.split(' : ')[0])}
           </p>
 
           <nav className="steps-nav" aria-label={`Fiches : ${voletInfo.title}`}>
