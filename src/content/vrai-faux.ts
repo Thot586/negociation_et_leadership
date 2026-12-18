@@ -399,9 +399,9 @@ export const vraiFauxPratique: VraiFaux = {
   questions: [
     {
       id: 'motivationnel',
-      affirmation: 'En médecine, chercher avec le patient ses propres raisons de changer donne un avantage net.',
+      affirmation: 'En médecine, chercher avec le patient ses propres raisons de changer donne un avantage.',
       vrai: true,
-      court: 'Vrai. Un avantage net, mais modeste.',
+      court: 'Vrai. Un avantage modeste.',
       explication: ['Une méta-analyse de 48 essais randomisés le montre.', 'L’avantage reste modeste.'],
       fiche: 'avec-les-patients',
       sources: ['lundahl-2013'],
@@ -419,17 +419,17 @@ export const vraiFauxPratique: VraiFaux = {
       id: 'divorce',
       affirmation: 'Observer trois minutes de dispute permet de prédire un divorce à 90 %.',
       vrai: false,
-      court: 'Faux. Ces prédictions n’ont pas tenu sur d’autres couples.',
+      court: 'Faux. Elles n’avaient pas été vérifiées sur d’autres couples.',
       explication: [
         'Le début d’une dispute va avec le devenir du couple : c’est une corrélation.',
-        'Sur un autre groupe, 90 % de bons classements sont tombés à environ 69 %.',
+        'Dans une démonstration, 90 % de bons classements sont tombés à environ 69 % sur un autre groupe.',
       ],
       fiche: 'en-famille',
       sources: ['carrere-gottman-1999', 'heyman-slep-2001'],
     },
     {
       id: 'compliment',
-      affirmation: 'Dans les programmes pour parents, le compliment fait partie des techniques qui comptent le plus.',
+      affirmation: 'Dans les programmes pour parents, le compliment va avec de meilleurs effets.',
       vrai: true,
       court: 'Vrai. Avec les conséquences logiques.',
       explication: ['Une méta-analyse de 154 essais le montre.', 'Sur 26 techniques, trois vont avec de meilleurs effets.'],

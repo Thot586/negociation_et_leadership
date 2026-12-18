@@ -6,8 +6,9 @@ import type { Diapo, Fiche, Geste } from '../types';
  * Résumés PubMed lus le 18 décembre 2026 : Carrère et Gottman (1999) ; Pinquart (2017) ; Pinquart et Kauser (2018) ;
  * Leijten et coll. (2019) ; Gershoff et Grogan-Kaylor (2016) ; van Dijk et coll. (2020, avec sa correction) ;
  * Ollendick et coll. (2016). Heyman et Slep (2001), lu pendant la recherche (recherche/07).
- * Les travaux de Gottman sont des corrélations, et leurs prédictions de divorce n'ont pas tenu sur d'autres couples :
+ * Les travaux de Gottman sont des corrélations, et leurs prédictions de divorce n'avaient pas été vérifiées sur d'autres couples :
  * aucun chiffre « à 90 % », ni « 5 pour 1 », ni « quatre cavaliers » comme loi.
+ * Relu après la relecture du 18 décembre : réserve sur les violences conjugales (3919), niveaux et extensions signalés.
  * Une fiche de contexte renvoie aux gestes du cycle sans les réexpliquer.
  */
 
@@ -23,7 +24,7 @@ const gestes: Geste[] = [
   {
     id: 'regle',
     texte:
-      'Avec un enfant, écouter et garder la règle : « Je comprends que tu aies envie de jouer encore. Les écrans s’arrêtent à 19 h. » Chaleur et cadre vont avec un peu moins de troubles du comportement.',
+      'Avec un enfant, écouter et garder la règle : « Je comprends que tu aies envie de jouer encore. Les écrans s’arrêtent à 19 h. » Chaleur et cadre vont avec un peu moins de troubles du comportement. C’est un lien, dans les deux sens.',
     court: 'Écouter, et garder la règle.',
     preuve: 'A',
     sources: ['pinquart-2017', 'pinquart-kauser-2018'],
@@ -31,7 +32,7 @@ const gestes: Geste[] = [
   {
     id: 'compliment',
     texte:
-      'Relever ce qui va bien, précisément : « Tu as rangé tes chaussures sans que je le demande. Merci. » Et annoncer une conséquence logique, sans violence, puis l’appliquer.',
+      'Relever ce qui va bien, précisément : « Tu as rangé tes chaussures sans que je le demande. Merci. » Et appliquer une conséquence logique, liée à l’acte, sans violence.',
     court: 'Un compliment précis, une conséquence logique.',
     preuve: 'A',
     sources: ['leijten-2019'],
@@ -39,7 +40,7 @@ const gestes: Geste[] = [
   {
     id: 'jamais-frapper',
     texte:
-      'Ne jamais frapper. La fessée va avec plus de risques pour l’enfant. Trop en colère, faire une pause annoncée : « Je suis trop en colère pour parler. Je reviens dans cinq minutes. »',
+      'Ne jamais frapper. La fessée va avec plus de risques pour l’enfant. D’après des praticiens, trop en colère, faire une pause annoncée : « Je suis trop en colère pour parler. Je reviens dans cinq minutes. »',
     court: 'Jamais de tape : une pause annoncée.',
     preuve: 'A',
     sources: ['gershoff-2016'],
@@ -49,7 +50,7 @@ const gestes: Geste[] = [
     texte:
       'Avec un enfant de 7 à 14 ans qui s’oppose souvent, trois temps : « J’ai remarqué que… » « Qu’est-ce qui est difficile pour toi ? » « Comment s’y prendre, pour toi et pour moi ? »',
     court: 'Remarquer, demander, chercher ensemble.',
-    preuve: 'B',
+    preuve: 'C',
     sources: ['ollendick-2016'],
     vitesse: 'complet',
   },
@@ -94,7 +95,7 @@ const diapos: Diapo[] = [
     puces: [puce('entree'), puce('regle'), puce('compliment'), puce('jamais-frapper')],
     etapes: 4,
     notes:
-      'Premier geste : commencer un désaccord par un fait, un ressenti et une demande. Deuxième : avec un enfant, écouter et garder la règle. Troisième : un compliment précis, et une conséquence logique annoncée puis appliquée. Dans 154 essais de programmes pour parents, ce sont les techniques qui comptent le plus. Quatrième : ne jamais frapper. Trop en colère, faire une pause annoncée.',
+      'Premier geste : commencer un désaccord par un fait, un ressenti et une demande. Deuxième : avec un enfant, écouter et garder la règle. Troisième : un compliment précis, et une conséquence logique annoncée puis appliquée. Dans 154 essais de programmes pour parents, ces techniques vont avec de meilleurs effets. Quatrième : ne jamais frapper. Trop en colère, des praticiens conseillent une pause annoncée.',
   },
   {
     id: 'entree',
@@ -102,7 +103,7 @@ const diapos: Diapo[] = [
     titre: 'Le même désaccord, deux façons de commencer',
     media: { type: 'illustration', ref: 'deux-entrees' },
     notes:
-      'Cas fictif. Jo rentre épuisé, la maison est en désordre. À gauche, Jo attaque : « Tu ne fais jamais rien. » Alix contre-attaque, et la dispute monte. À droite, Jo dit un fait, un ressenti et une demande. Le partage est fait en cinq minutes. Chez 124 jeunes couples, le début d’une dispute allait avec le devenir du couple. Mais les prédictions de divorce n’ont pas tenu sur d’autres couples. C’est un repère. Ce n’est pas un verdict.',
+      'Cas fictif. Jo rentre épuisé, la maison est en désordre. À gauche, Jo attaque : « Tu ne fais jamais rien. » Alix contre-attaque, et la dispute monte. À droite, Jo dit un fait, un ressenti et une demande. Le partage est fait en cinq minutes. Chez 124 jeunes couples, le début d’une dispute allait avec le devenir du couple. Mais ces prédictions de divorce n’avaient pas été vérifiées sur d’autres couples. C’est un repère. Ce n’est pas un verdict. Ce conseil ne vaut pas si une personne a peur de l’autre : en France, le 3919 écoute les femmes victimes de violences.',
   },
   {
     id: 'complet',
@@ -111,7 +112,7 @@ const diapos: Diapo[] = [
     puces: [puce('trois-temps'), puce('hors-du-milieu')],
     etapes: 2,
     notes:
-      'Avec un enfant de 7 à 14 ans qui s’oppose souvent, trois temps : ce que vous avez remarqué, ce qui est difficile pour lui, comment s’y prendre ensemble. Deux essais trouvent cette méthode aussi efficace que l’entraînement classique des parents. Et après une séparation, gardez l’enfant hors du conflit des adultes.',
+      'Avec un enfant de 7 à 14 ans qui s’oppose souvent, trois temps : ce que vous avez remarqué, ce qui est difficile pour lui, comment s’y prendre ensemble. Un essai, chez des jeunes avec un trouble oppositionnel, trouve cette méthode aussi efficace que l’entraînement classique des parents. Et après une séparation, gardez l’enfant hors du conflit des adultes.',
   },
   {
     id: 'cas',
@@ -121,7 +122,7 @@ const diapos: Diapo[] = [
       '« Arrête tout de suite, ou je te prive de tout ! »',
       'Mia hurle. La menace n’est pas tenue.',
       '« Je comprends. Les écrans s’arrêtent à 19 h. »',
-      'Le minuteur sonne. Mia range, Alix reste avec elle.',
+      'Mia râle, puis range avec Alix.',
     ],
     etapes: 4,
     notes:
@@ -158,15 +159,15 @@ export const ficheFamille: Fiche = {
   illustration: {
     id: 'deux-entrees',
     src: 'art/deux-entrees.svg',
-    alt: 'Cas fictif : Jo et Alix, un soir, devant la maison en désordre. À gauche, une attaque : « Tu ne fais jamais rien dans cette maison. » Alix : « Et toi, tu crois que tu fais tout ? » La dispute monte, rien n’est rangé. À droite, un fait, un ressenti, une demande : « Je suis épuisé ce soir. J’aimerais partager le rangement avec toi. » Alix : « D’accord. Je fais la cuisine, tu fais le linge ? » Le partage est fait en cinq minutes. En bas : chez 124 jeunes couples, le climat des trois premières minutes d’une dispute allait avec le devenir du couple six ans plus tard. Une corrélation : les prédictions de divorce à 90 % n’ont pas tenu sur d’autres couples.',
+    alt: 'Cas fictif : Jo et Alix, un soir, devant la maison en désordre. À gauche, une attaque : « Tu ne fais jamais rien dans cette maison. » Alix : « Et toi, tu crois que tu fais tout ? » La dispute monte, rien n’est rangé. À droite, un fait, un ressenti, une demande : « Je suis épuisé ce soir. J’aimerais partager le rangement avec toi. » Alix : « D’accord. Je fais la cuisine, tu fais le linge ? » Le partage est fait en cinq minutes. En bas : chez 124 jeunes couples, le climat des trois premières minutes d’une dispute allait avec le devenir du couple six ans plus tard. Une corrélation. Ces prédictions n’avaient pas été vérifiées sur d’autres couples. Un repère, jamais un verdict.',
     legende: 'Cas fictif. Carrère et Gottman, 1999. Heyman et Slep, 2001.',
-    conclusion: 'Le début d’une dispute compte. C’est un repère. Ce n’est pas un verdict sur le couple.',
+    conclusion: 'Le début d’une dispute va avec la suite. C’est un repère. Ce n’est pas un verdict sur le couple.',
   },
   lecture: [
     {
       id: 'couple',
       titre: 'Dans le couple',
-      resume: 'Le début d’une dispute compte. Les prédictions, beaucoup moins.',
+      resume: 'Le début d’une dispute va avec la suite. Les prédictions tiennent mal.',
       lines: [
         'Une étude a filmé 124 jeunes couples pendant une dispute.',
         'Le climat des trois premières minutes allait avec le devenir du couple, six ans plus tard.',
@@ -174,36 +175,41 @@ export const ficheFamille: Fiche = {
         '**Les limites**',
         'Des chiffres comme « 90 % de divorces prédits » circulent.',
         'Ces prédictions n’avaient pas été vérifiées sur d’autres couples.',
-        'Dans une démonstration, 90 % de bons classements sont tombés à environ 69 % sur un autre groupe.',
-        'Seulement 29 % des divorces annoncés se sont produits.',
+        'Dans une démonstration, un modèle à 90 % de bons classements est tombé à environ 69 % sur un autre groupe.',
+        'Dans cette démonstration, seulement 29 % des divorces annoncés se sont produits.',
         'En pratique : un début sans attaque est un repère utile. Ce n’est pas un verdict.',
+        '**Si vous avez peur**',
+        'Ces conseils supposent deux personnes en sécurité. Ils ne conviennent pas si vous avez peur de votre conjoint.',
+        'En France, le 3919 écoute et oriente les femmes victimes de violences, et leur entourage. C’est gratuit, anonyme, à toute heure.',
+        'En danger immédiat : le 17.',
       ],
-      sources: ['carrere-gottman-1999', 'heyman-slep-2001'],
+      sources: ['carrere-gottman-1999', 'heyman-slep-2001', 'info-gouv-3919'],
     },
     {
       id: 'enfants',
       titre: 'Avec les enfants : chaleur et cadre',
-      resume: 'Un style chaleureux et ferme, partout dans le monde.',
+      resume: 'Chaleur et cadre, dans toutes les régions étudiées.',
       lines: [
         'Une [[meta-analyse]] réunit 1 435 études.',
         'La chaleur, un cadre clair et une part d’autonomie vont avec un peu moins de troubles du comportement.',
-        'Le contrôle dur et le chantage affectif vont avec le plus de troubles.',
+        'Le contrôle dur et le contrôle psychologique, comme le chantage affectif, vont avec le plus de troubles.',
         'Ces liens vont dans les deux sens : un enfant difficile pousse aussi les parents à durcir.',
         'Une autre méta-analyse réunit 428 études, dans plusieurs régions du monde.',
         'Elle trouve plus de ressemblances que de différences entre les cultures.',
+        'Dans toutes les régions étudiées, le style chaleureux et ferme va avec au moins un résultat positif.',
         'Ce sont des corrélations, avec de petits effets.',
       ],
       sources: ['pinquart-2017', 'pinquart-kauser-2018'],
     },
     {
       id: 'techniques',
-      titre: 'Ce qui compte le plus',
+      titre: 'Les techniques qui vont avec de meilleurs effets',
       resume: 'Le compliment, et la conséquence logique.',
       lines: [
         'Une méta-analyse réunit 154 essais de programmes pour parents.',
-        'Ces programmes réduisent les troubles du comportement des enfants.',
+        'Leurs effets sur les troubles du comportement sont faibles en prévention, plus nets en traitement.',
         'Sur 26 techniques, trois vont avec de meilleurs effets.',
-        'Le renforcement positif, surtout le compliment. Et les conséquences naturelles ou logiques.',
+        'Le renforcement positif, le compliment en particulier, et les conséquences naturelles ou logiques.',
         'Une conséquence logique est liée à l’acte : « Les chaussures restent au milieu ? Elles vont au placard jusqu’à demain. »',
         'Aucune technique ne va avec de meilleurs effets à long terme.',
       ],
@@ -217,9 +223,8 @@ export const ficheFamille: Fiche = {
         'Une méta-analyse réunit 111 résultats, sur plus de 160 000 enfants.',
         'Sur 17 effets moyens, 13 lient la fessée à plus de risques pour l’enfant.',
         'Ces effets ressemblent à ceux de la maltraitance physique.',
-        'Ce sont des corrélations : un essai par [[tirage-au-sort|tirage au sort]] serait contraire à l’éthique.',
-        'Trop en colère, faire une pause annoncée, puis revenir.',
-        'Après un emportement, revenir vers l’enfant : voir la fiche « Débriefer et réparer ».',
+        'Ce sont des corrélations. Elles se retrouvent quel que soit le type d’étude.',
+        'D’après des praticiens : trop en colère, faire une pause annoncée, puis revenir.',
       ],
       sources: ['gershoff-2016'],
     },
@@ -229,10 +234,11 @@ export const ficheFamille: Fiche = {
       resume: 'Aussi efficace que l’entraînement des parents, de 7 à 14 ans.',
       vitesse: 'complet',
       lines: [
-        'Un essai a réuni 134 jeunes de 7 à 14 ans, avec un trouble oppositionnel.',
+        'Un essai par [[tirage-au-sort|tirage au sort]] a réuni 134 jeunes de 7 à 14 ans, avec un trouble oppositionnel.',
         'Une méthode de résolution de problème à deux a fait aussi bien que l’entraînement classique des parents.',
         'Après le traitement, environ la moitié n’avait plus le diagnostic. Aucun sur la liste d’attente.',
         'Un des auteurs a créé la méthode.',
+        'Pour un désaccord ordinaire, sans trouble, c’est une extension.',
         'En pratique : « J’ai remarqué que le matin est tendu. Qu’est-ce qui est difficile pour toi ? Comment s’y prendre ? »',
       ],
       sources: ['ollendick-2016'],
@@ -246,10 +252,22 @@ export const ficheFamille: Fiche = {
         'Une méta-analyse réunit 115 échantillons, près de 25 000 familles séparées.',
         'Le conflit entre parents va avec plus de difficultés chez l’enfant. Les effets sont petits.',
         'Une partie du lien passe par une parentalité plus hostile, ou moins structurante.',
-        'Et par la confusion des rôles : l’enfant devient confident, ou messager.',
+        'Et par la confusion des rôles entre parent et enfant.',
         '« Ce sujet est entre ton père et moi. Ce n’est pas à toi de le régler. »',
       ],
       sources: ['van-dijk-2020'],
+    },
+    {
+      id: 'cycle',
+      titre: 'Les gestes du cycle, en famille',
+      resume: 'Les mêmes gestes, avec ses proches.',
+      lines: [
+        'Repérer son propre état : voir la fiche « Le stress : repérer son état, redescendre ou se relancer ».',
+        'Écouter et faire redire : voir la fiche « Écouter et vérifier ».',
+        'Tenir une règle sans crier : voir la fiche « Tenir sous pression ».',
+        'Après un emportement, revenir vers l’autre : voir la fiche « Débriefer et réparer ».',
+      ],
+      sources: [],
     },
   ],
   exemples: [
@@ -257,7 +275,7 @@ export const ficheFamille: Fiche = {
       id: 'rangement',
       contexte: 'famille',
       titre: 'Le rangement du soir',
-      situation: ['Jo rentre épuisé. La maison est en désordre.', 'Alix vient de rentrer, elle aussi.'],
+      situation: ['Jo rentre épuisé. La maison est en désordre.', 'Alix vient aussi de rentrer.'],
       maladroit: {
         lines: ['Jo : « Tu ne fais jamais rien dans cette maison. »', 'Alix : « Et toi, tu crois que tu fais tout ? »'],
         suite: ['La dispute monte.', 'Rien n’est rangé, et la soirée est gâchée.'],
@@ -301,24 +319,24 @@ export const ficheFamille: Fiche = {
       id: 'matin',
       contexte: 'famille',
       titre: 'Le matin tendu',
-      situation: ['Chaque matin, Lou, 16 ans, est en retard pour le bus.', 'Les cris se répètent.'],
+      situation: ['Chaque matin, Mia, 8 ans, est en retard pour l’école.', 'Les cris se répètent.'],
       maladroit: {
         lines: ['Alix, en criant : « Tu le fais exprès ! Demain, tu te débrouilles ! »'],
-        suite: ['Lou claque la porte.', 'Le lendemain, même retard.'],
+        suite: ['Mia pleure dans la voiture.', 'Le lendemain, même retard.'],
       },
       reussi: {
         lines: [
           'Le soir, au calme : « J’ai remarqué que les matins sont tendus. »',
           '« Qu’est-ce qui est difficile pour toi, le matin ? »',
-          'Lou : « Je cherche mes affaires partout. »',
-          '« Comment s’y prendre, pour toi et pour moi ? » Lou propose de préparer son sac la veille.',
+          'Mia : « Je cherche mes affaires partout. »',
+          '« Comment s’y prendre, pour toi et pour moi ? » Mia propose de préparer son cartable la veille.',
         ],
-        suite: ['Lou prépare son sac le soir.', 'Les matins se calment en une semaine.'],
+        suite: ['Mia prépare son cartable le soir.', 'Les matins se calment en une semaine.'],
       },
       debrief: [
         'Crier sur le moment a ajouté de la tension.',
         'Le soir, au calme, la vraie difficulté est apparue.',
-        'La solution venait de Lou : Lou l’a tenue.',
+        'La solution venait de Mia : elle l’a tenue.',
       ],
     },
   ],

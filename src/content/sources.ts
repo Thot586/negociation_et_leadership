@@ -122,7 +122,7 @@ export const sources: Source[] = [
     id: 'leijten-2019',
     texte:
       'Leijten, P., Gardner, F., Melendez-Torres, G. J., van Aar, J., Hutchings, J., Schulz, S., Knerr, W., & Overbeek, G. (2019). Meta-analyses: Key parenting program components for disruptive child behavior. Journal of the American Academy of Child and Adolescent Psychiatry, 58(2), 180–190. https://doi.org/10.1016/j.jaac.2018.07.900',
-    // Résumé lu par PubMed (PMID 30738545) : 154 essais ; sur 26 techniques, trois vont avec de meilleurs effets : le renforcement positif, surtout le compliment, et les conséquences naturelles ou logiques ; aucune technique ne va avec de meilleurs effets à long terme.
+    // Résumé relu par PubMed (PMID 30738545) le 18 décembre 2026 : 154 essais ; les effets des programmes sur les troubles du comportement croissent de la prévention (d = 0,21) au traitement (d = 0,69) ; sur 26 techniques, trois vont avec de meilleurs effets : le renforcement positif, le compliment en particulier, et les conséquences naturelles ou logiques ; aucune technique ne va avec de meilleurs effets à long terme (42 essais).
     type: 'meta-analyse',
     niveau: 'A',
     doi: '10.1016/j.jaac.2018.07.900',
@@ -910,6 +910,14 @@ export const sources: Source[] = [
     texte:
       'White, M. (2007). Robert Kennedy and the Cuban Missile Crisis: A reinterpretation. American Diplomacy. https://americandiplomacy.web.unc.edu/2007/09/robert-kennedy-and-the-cuban-missile-crisis-a-reinterpretation/',
     // Lu (recherche/05) : l'idée de répondre à la première lettre est attribuée à plusieurs conseillers ; la version héroïque est discutée.
+    type: 'article',
+    niveau: 'D',
+  },
+  {
+    id: 'info-gouv-3919',
+    texte:
+      'Gouvernement français. (2025, 24 novembre). Violences faites aux femmes : quels recours pour les victimes ? info.gouv.fr. https://www.info.gouv.fr/actualite/violences-faites-aux-femmes-quels-recours-pour-les-victimes',
+    // Lu le 18 décembre 2026 : le 3919, Violences Femmes Info, numéro national d'écoute et d'orientation des femmes victimes de violences, anonyme et gratuit ; ce n'est pas un numéro d'urgence ; en urgence, appeler les forces de sécurité (le 17). Accessible à toute heure depuis 2021.
     type: 'article',
     niveau: 'D',
   },

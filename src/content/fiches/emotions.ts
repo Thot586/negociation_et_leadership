@@ -363,22 +363,22 @@ export const ficheEmotions: Fiche = {
       id: 'enfant',
       contexte: 'famille',
       titre: 'Un enfant qui crie',
-      situation: ['Noé a 8 ans.', 'Il est 20 h, l’heure du coucher.', 'Noé crie : « Je ne veux pas dormir ! »', 'Alix, son parent, est épuisé.'],
+      situation: ['Mia a 8 ans.', 'Il est 20 h, l’heure du coucher.', 'Mia crie : « Je ne veux pas dormir ! »', 'Alix, son parent, est à bout de forces.'],
       maladroit: {
         lines: ['Alix crie à son tour : « Tu vas au lit, un point c’est tout ! »'],
-        suite: ['Noé pleure pendant une demi-heure.', 'Alix s’en veut toute la soirée.'],
+        suite: ['Mia pleure pendant une demi-heure.', 'Alix s’en veut toute la soirée.'],
       },
       reussi: {
         lines: [
           'Alix se dit : « Je suis à bout. »',
-          'Alix s’accroupit à côté de Noé.',
+          'Alix s’accroupit à côté de Mia.',
           'Alix : « Tu as l’air très en colère. »',
           '« Qu’est-ce qui ne va pas ? »',
-          'Noé : « Je n’ai pas fini mon château de briques. »',
+          'Mia : « Je n’ai pas fini mon château de briques. »',
           'Alix : « Le coucher reste à 20 h. »',
           '« Demain matin, tu as dix minutes pour le finir. »',
         ],
-        suite: ['Noé va se coucher, en grognant un peu.', 'Le lendemain, le château est fini avant l’école.'],
+        suite: ['Mia va se coucher, en grognant un peu.', 'Le lendemain, le château est fini avant l’école.'],
       },
       debrief: [
         'Répondre au cri par un cri a fait monter les deux colères.',

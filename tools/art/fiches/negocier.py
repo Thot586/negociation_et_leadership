@@ -980,8 +980,8 @@ def entree_large():
     bande(t, 30, 620, 1070, 860, "gris")
     lignes(t, 50, 658, ["Chez 124 jeunes couples, le climat des trois premières minutes",
                         "d'une dispute allait avec le devenir du couple, six ans plus tard."], 21, 700)
-    lignes(t, 50, 744, ["Une corrélation, sans preuve de cause. Les prédictions de divorce « à 90 % »",
-                        "n'ont pas tenu sur d'autres couples. Un repère, jamais un verdict."], 19, 600)
+    lignes(t, 50, 744, ["Une corrélation, sans preuve de cause. Ces prédictions n'avaient pas été vérifiées",
+                        "sur d'autres couples. Un repère, jamais un verdict."], 19, 600)
     texte(t, 50, 838, "Carrère et Gottman, 1999 : 124 couples. Heyman et Slep, 2001 : la vérification sur d'autres couples.", 17, 500)
     return t
 
@@ -996,8 +996,8 @@ def entree_haute():
     bande(t, 24, 1110, 576, 1596, "gris")
     lignes(t, 44, 1150, ["Chez 124 jeunes couples, le climat", "des trois premières minutes", "d'une dispute allait avec le devenir",
                          "du couple, six ans plus tard."], 22, 700)
-    lignes(t, 44, 1302, ["Une corrélation, sans preuve", "de cause. Les prédictions de divorce", "« à 90 % » n'ont pas tenu sur",
-                         "d'autres couples. Un repère,", "jamais un verdict."], 21, 600)
+    lignes(t, 44, 1302, ["Une corrélation, sans preuve", "de cause. Ces prédictions n'avaient", "pas été vérifiées sur d'autres",
+                         "couples. Un repère,", "jamais un verdict."], 21, 600)
     lignes(t, 44, 1510, ["Carrère et Gottman, 1999.", "Heyman et Slep, 2001."], 20, 500)
     return t
 
@@ -1006,8 +1006,8 @@ DESC_ENTREE = ("Cas fictif : Jo et Alix, un soir, devant la maison en désordre.
                "cette maison. » Alix : « Et toi, tu crois que tu fais tout ? » La dispute monte, rien n'est rangé. À droite, un fait, un "
                "ressenti, une demande : « Je suis épuisé ce soir. J'aimerais partager le rangement avec toi. » Alix : « D'accord. Je fais "
                "la cuisine, tu fais le linge ? » Le partage est fait en cinq minutes. En bas : chez 124 jeunes couples, le climat des "
-               "trois premières minutes d'une dispute allait avec le devenir du couple six ans plus tard. Une corrélation : les "
-               "prédictions de divorce à 90 % n'ont pas tenu sur d'autres couples.")
+               "trois premières minutes d'une dispute allait avec le devenir du couple six ans plus tard. Une corrélation. Ces "
+               "prédictions n'avaient pas été vérifiées sur d'autres couples. Un repère, jamais un verdict.")
 
 
 # ------------------------------------------------------------------ fiche 21 : les questions du premier mois
