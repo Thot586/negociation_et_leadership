@@ -633,6 +633,7 @@ class Humain:
 
         vg = c.vertex_groups.new(name="retrait")
         pieds = []
+        poids_r = {}
         for v in c.data.vertices:
             q = M @ v.co
             # poids : le plus fort parmi les vêtements qui couvrent ce point (bande de recouvrement comprise)
@@ -653,8 +654,20 @@ class Humain:
             if q.z < z_cheville + 0.02:
                 pieds.append(v.index)    # pied : rentré plus loin, dans la chaussure
                 continue
-            if w > 0:
-                vg.add([v.index], w, "REPLACE")
+            poids_r[v.index] = w
+        # poids lissés sur la peau : deux voisins aux poids très différents froisseraient la surface
+        voisins_c = {i: [] for i in poids_r}
+        for e in c.data.edges:
+            a_, b_ = e.vertices
+            if a_ in voisins_c and b_ in voisins_c:
+                voisins_c[a_].append(b_)
+                voisins_c[b_].append(a_)
+        for _ in range(4):
+            poids_r = {i: (0.5 * w + 0.5 * sum(poids_r[j] for j in voisins_c[i]) / len(voisins_c[i])) if voisins_c[i] else w
+                       for i, w in poids_r.items()}
+        for i, w in poids_r.items():
+            if w > 0.002:
+                vg.add([i], float(w), "REPLACE")
         # aux aisselles, le bras baissé pince la peau contre le tissu : elle rentre davantage
         epaules = [self.os_monde("upperarm_l"), self.os_monde("upperarm_r")]
         va = c.vertex_groups.new(name="aisselles")
