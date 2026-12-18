@@ -1,0 +1,394 @@
+import type { Diapo, Fiche, Geste } from '../types';
+
+/**
+ * Fiche 4, socle commun : les émotions. La sienne, et celle de l'autre.
+ *
+ * Niveaux de preuve et chiffres : recherche/12-sources-fiches-4-5.md (fiche 4).
+ * Aucune lecture du corps ou du visage pour deviner l'émotion d'autrui : les faits cités portent
+ * sur ce qui est dit, annoncé par écrit, ou mesuré chez soi.
+ * Jouer la colère pour faire céder est écarté pour des raisons éthiques, avec ce qu'en disent les données.
+ */
+
+const gestes: Geste[] = [
+  {
+    id: 'nommer',
+    texte:
+      'Mettre un mot sur votre émotion, pour vous : « Je sens de la colère. » Dans des expériences, nommer son émotion calme à peu près autant que relire la situation.',
+    court: 'Mettre un mot sur son émotion.',
+    preuve: 'C',
+    sources: ['lieberman-2007', 'lieberman-2011', 'torre-lieberman-2018'],
+  },
+  {
+    id: 'autre-regard',
+    texte:
+      'Quand la colère monte, vous demander comment l’autre voit la situation. En laboratoire, prendre le point de vue de l’autre calme l’émotion de façon moyenne.',
+    court: 'Se demander comment l’autre voit la situation.',
+    preuve: 'A',
+    sources: ['webb-2012'],
+  },
+  {
+    id: 'cacher',
+    texte:
+      'Si besoin, retenir l’expression de votre colère, un moment. Cela la calme un peu. Chasser le ressenti ou les pensées ne la calme pas.',
+    court: 'Retenir l’expression, un moment : possible.',
+    preuve: 'A',
+    sources: ['webb-2012'],
+  },
+  {
+    id: 'colere-autre',
+    texte:
+      'Face à la colère de l’autre, ne pas céder à l’intensité. Lui demander ce qui compte vraiment, et jusqu’où il peut aller. La colère pousse souvent à céder. Vous en déduisez une limite, parfois à tort.',
+    court: 'Colère de l’autre : demander sa vraie limite.',
+    preuve: 'D',
+    sources: ['van-kleef-2004a', 'sharma-2020'],
+  },
+  {
+    id: 'pas-jouer',
+    texte:
+      'Ne pas jouer la colère pour faire céder l’autre. En simulation, cela obtient parfois plus sur le moment. La confiance baisse, et l’effet change d’une culture à l’autre.',
+    court: 'Ne pas jouer la colère : la confiance baisse.',
+    preuve: 'A',
+    sources: ['sharma-2020', 'adam-2010'],
+  },
+  {
+    id: 'offre-ecrite',
+    texte:
+      'Anxieux avant une négociation ? Écrire votre première offre à l’avance. L’anxiété pousse à demander moins. Ce remède vient de [[praticien|praticiens]].',
+    court: 'Anxieux : écrire sa première offre à l’avance.',
+    preuve: 'D',
+    sources: ['brooks-schweitzer-2011'],
+    vitesse: 'complet',
+  },
+  {
+    id: 'plusieurs-gestes',
+    texte:
+      'Garder plusieurs gestes en réserve et choisir selon la situation. Aucun geste ne convient partout.',
+    court: 'Plusieurs gestes, choisis selon la situation.',
+    preuve: 'C',
+    sources: ['bonanno-burton-2013'],
+    vitesse: 'complet',
+  },
+];
+
+const parId = Object.fromEntries(gestes.map((g) => [g.id, g]));
+
+/** Puce de diapositive tirée du geste : rien n'est écrit deux fois. */
+const puce = (id: string) => `${parId[id].court} Preuve ${parId[id].preuve}.`;
+
+const diapos: Diapo[] = [
+  {
+    id: 'titre',
+    gabarit: 'titre',
+    titre: 'Les émotions',
+    puces: ['Socle commun de la négociation et du leadership.'],
+    notes:
+      'Cette fiche porte sur deux émotions : la vôtre et celle de l’autre. Une émotion donne une information. Son intensité ne dit pas qui a raison.',
+  },
+  {
+    id: 'idee',
+    gabarit: 'idee',
+    titre: 'Une information, sans force de loi',
+    puces: ['Mon émotion : la nommer, la relire.', 'Celle de l’autre : chercher ce qui compte.'],
+    etapes: 2,
+    notes:
+      'Votre émotion vous renseigne sur ce qui compte pour vous. Vous pouvez la nommer et chercher une autre lecture. L’émotion de l’autre renseigne sur ce qui compte pour lui. Une colère forte ne prouve pas qu’il a raison, ni qu’il ne peut pas bouger.',
+  },
+  {
+    id: 'gestes-soi',
+    gabarit: 'liste',
+    titre: 'Ma propre émotion',
+    puces: [puce('nommer'), puce('autre-regard'), puce('cacher')],
+    etapes: 3,
+    notes:
+      'Nommer son émotion calme à peu près autant que relire la situation, dans des expériences avec des photos : niveau C. Prendre le point de vue de l’autre calme l’émotion de façon moyenne : une méta-analyse de laboratoire, niveau A. Retenir l’expression de sa colère la calme un peu. Chasser le ressenti ou les pensées ne marche pas. Même méta-analyse, niveau A.',
+  },
+  {
+    id: 'gestes-autre',
+    gabarit: 'liste',
+    titre: 'La colère de l’autre',
+    puces: [puce('colere-autre'), puce('pas-jouer')],
+    etapes: 2,
+    notes:
+      'Dans des simulations, les personnes concèdent plus face à un adversaire en colère. Elles en déduisent sa limite. Une méta-analyse de 64 études le confirme. Elle montre aussi que la confiance baisse. Demander à l’autre sa vraie limite découle de ce mécanisme : c’est un avis, niveau D. Jouer la colère est écarté : la confiance baisse, et l’effet s’inverse dans certaines cultures.',
+  },
+  {
+    id: 'conditions',
+    gabarit: 'liste',
+    titre: 'La colère fait céder, sous conditions',
+    puces: [
+      'Gros efforts déjà faits : plus d’effet.',
+      'Pressé ou en position de force : pas d’effet.',
+      'Négociateurs asiatiques : effet plus faible.',
+    ],
+    etapes: 3,
+    notes:
+      'L’effet de la colère a des limites. Il disparaît si l’autre a déjà fait de grosses concessions. Une personne pressée, ou en position de force, ignore la colère de l’autre. Dans trois études, des négociateurs asiatiques cèdent moins à la colère que des négociateurs américains d’origine européenne. Tout dépend de ce qui est jugé convenable. Madagascar n’a pas été étudié.',
+  },
+  {
+    id: 'cas-patient',
+    gabarit: 'cas',
+    titre: 'Le patient en colère',
+    puces: [
+      '« Je veux voir le médecin maintenant ! »',
+      'Céder pour apaiser : un rendez-vous de trop.',
+      'Nommer, demander ce qui compte.',
+      'Le vrai souci : un résultat attendu.',
+    ],
+    etapes: 4,
+    notes:
+      'Cas fictif. Un patient crie à l’accueil qu’il veut voir le médecin tout de suite. Première version : l’infirmière cède pour l’apaiser. Un patient prévu attend une heure de plus. Seconde version : elle nomme ce qu’elle entend et demande ce qui compte. Le patient attend le résultat d’une prise de sang. Elle le lui obtient en dix minutes.',
+  },
+  {
+    id: 'faire-eviter',
+    gabarit: 'compare',
+    titre: 'À faire, à éviter',
+    colonnes: ['À faire', 'À éviter'],
+    puces: [
+      'Nommer son émotion, pour soi.',
+      'Demander ce qui compte vraiment.',
+      'Écrire sa première offre.',
+      'Céder parce que l’autre crie.',
+      'Jouer la colère pour obtenir.',
+      'Deviner l’émotion sur un visage.',
+    ],
+    notes:
+      'À faire : nommer votre émotion, pour vous. Demander à l’autre ce qui compte vraiment. Écrire votre première offre avant de négocier, si vous êtes anxieux. À éviter : céder parce que l’autre crie. Jouer la colère pour obtenir quelque chose. Deviner l’émotion de l’autre à partir de son visage ou de sa posture : la recherche ne soutient pas ce décodage.',
+  },
+  {
+    id: 'conclusion',
+    gabarit: 'idee',
+    titre: 'L’intensité ne fait pas la limite',
+    puces: ['Nommer.', 'Relire.', 'Demander ce qui compte.'],
+    etapes: 3,
+    notes:
+      'Une émotion forte, la vôtre ou celle de l’autre, ne fixe pas la limite. Nommer l’émotion. Chercher une autre lecture. Demander ce qui compte vraiment.',
+  },
+];
+
+export const ficheEmotions: Fiche = {
+  id: 'emotions',
+  titre: 'Les émotions',
+  court: 'Les émotions',
+  volet: 'socle',
+  phase: 'socle',
+  essentiel: {
+    idee: ['Une émotion donne une information sur ce qui compte.', 'Son intensité ne dit pas qui a raison, ni jusqu’où l’autre peut aller.'],
+    gestes,
+  },
+  lecture: [
+    {
+      id: 'ma-colere',
+      titre: 'Quand la colère monte en vous',
+      resume: 'Nommer, relire, retenir l’expression un moment : trois gestes et leurs preuves.',
+      lines: [
+        '**Nommer**',
+        'Dire pour vous : « Je sens de la colère. » « Je suis vexé. »',
+        'Une étude d’imagerie montre des visages émus.',
+        'Nommer leur émotion calme une région du cerveau liée à la peur.',
+        'Dans d’autres expériences, nommer calme à peu près autant que relire la situation.',
+        'Les personnes pensent à tort que cela ne les aidera pas.',
+        'Nommer calme aussi le plaisir, devant des images agréables.',
+        'Ces expériences utilisent des photos, pas de vrais conflits.',
+        '**Relire la situation**',
+        '« Comment l’autre voit-il ce moment ? »',
+        '« Quelle autre explication est possible ? »',
+        'Une [[meta-analyse]] réunit 306 comparaisons, en laboratoire.',
+        'Prendre le point de vue de l’autre calme l’émotion de façon moyenne.',
+        'Relire la situation la calme de façon petite à moyenne.',
+        '**Retenir l’expression**',
+        'Retenir sa colère sur le visage la calme un peu, sur le moment.',
+        'Chasser le ressenti ou les pensées ne calme pas.',
+        'Le coût dans la durée n’a pas été mesuré.',
+        '**Choisir**',
+        'Aucun geste ne convient à toutes les situations.',
+        'Garder plusieurs gestes en réserve permet de choisir.',
+      ],
+      sources: ['lieberman-2007', 'lieberman-2011', 'torre-lieberman-2018', 'webb-2012', 'bonanno-burton-2013'],
+    },
+    {
+      id: 'colere-autre',
+      titre: 'Quand l’autre est en colère',
+      resume: 'La colère fait souvent céder, sous conditions. La confiance, elle, baisse.',
+      lines: [
+        '**Ce que montrent les études**',
+        'Dans des négociations sur ordinateur, l’adversaire est simulé.',
+        'Ses émotions sont annoncées par écrit.',
+        'Les personnes concèdent plus face à un adversaire en colère.',
+        'Elles en déduisent sa limite, et baissent leurs demandes.',
+        'Une méta-analyse de 64 études confirme cet effet en moyenne.',
+        'Elle montre aussi que la confiance baisse.',
+        '**Les conditions**',
+        'L’effet disparaît si l’autre a déjà fait de gros efforts.',
+        'Une personne pressée par le temps ignore la colère de l’autre.',
+        'Une personne en position de force aussi.',
+        'Dans trois études, des négociateurs asiatiques cèdent moins à la colère.',
+        'Tout dépend de ce qui est jugé convenable dans chaque culture.',
+        'Madagascar n’a pas été étudié.',
+        '**Ce que la fiche en tire**',
+        'La colère de l’autre vous renseigne sur ce qui compte pour lui.',
+        'Elle ne vous dit pas sa vraie limite.',
+        'D’où la question : « Qu’est-ce qui compte le plus pour vous ? »',
+        'Cette question découle du mécanisme étudié : c’est un avis, niveau D.',
+      ],
+      sources: ['van-kleef-2004a', 'van-kleef-2004b', 'sharma-2020', 'adam-2010'],
+    },
+    {
+      id: 'anxiete',
+      titre: 'L’anxiété fait demander moins',
+      resume: 'Des étudiants anxieux font de plus petites offres et partent plus tôt.',
+      lines: [
+        'Dans 4 expériences, des étudiants sont rendus anxieux par de la musique ou des films.',
+        'Leurs premières offres sont plus basses.',
+        'Ils quittent la négociation plus tôt.',
+        'Ils gagnent moins.',
+        'La confiance en soi réduit cet effet.',
+        'Écrire sa première offre à l’avance est un remède proposé par des [[praticien|praticiens]].',
+        'Ce remède n’a pas été testé.',
+      ],
+      sources: ['brooks-schweitzer-2011'],
+      vitesse: 'complet',
+    },
+    {
+      id: 'ecarte',
+      titre: 'Ce que ce guide écarte',
+      resume: 'Jouer la colère, et deviner l’émotion de l’autre sur son corps.',
+      lines: [
+        '**Jouer la colère**',
+        'En simulation, une colère jouée obtient parfois plus.',
+        'La confiance baisse.',
+        'L’effet s’inverse dans certaines cultures.',
+        'Ce guide ne le conseille pas : c’est une manipulation.',
+        '**Lire l’émotion sur le corps**',
+        'Un geste n’a pas de sens fixe.',
+        'Des bras croisés peuvent dire le froid, la fatigue ou le confort.',
+        'Pour connaître l’émotion de l’autre, une question vaut mieux qu’une supposition.',
+        '« Vous avez l’air contrarié. Je me trompe ? »',
+      ],
+      sources: ['sharma-2020', 'adam-2010'],
+    },
+  ],
+  exemples: [
+    {
+      id: 'patient',
+      contexte: 'patients',
+      titre: 'Le patient qui veut voir le médecin',
+      situation: [
+        'Un patient arrive à l’accueil d’une consultation.',
+        'Il crie : « Je veux voir le médecin maintenant ! »',
+        'Il n’a pas de rendez-vous.',
+        'Camille, infirmière, est à l’accueil.',
+      ],
+      maladroit: {
+        lines: [
+          'Camille, gênée, dit : « Bon, je vais voir ce que je peux faire. »',
+          'Elle fait passer le patient avant les autres.',
+        ],
+        suite: [
+          'Un patient prévu attend une heure de plus.',
+          'Le médecin n’avait rien à ajouter : le patient attendait un résultat.',
+          'La semaine suivante, le même patient crie de nouveau.',
+        ],
+      },
+      reussi: {
+        lines: [
+          'Camille respire lentement.',
+          'Elle se dit : « Je sens la pression monter. »',
+          'Puis elle dit : « Vous êtes très inquiet. »',
+          '« Qu’est-ce qui compte le plus pour vous, là, maintenant ? »',
+          'Le patient : « Le résultat de ma prise de sang. Personne ne me rappelle. »',
+          'Camille : « Le médecin est en consultation jusqu’à midi. »',
+          '« Je peux vérifier si le résultat est arrivé. »',
+        ],
+        suite: ['Le résultat est arrivé. Il est normal.', 'Le médecin le confirme par écrit dans la journée.', 'Le patient repart rassuré.'],
+      },
+      debrief: [
+        'Céder à l’intensité a coûté une heure à un autre patient.',
+        'Nommer sa propre émotion a aidé Camille à garder le cap.',
+        'La question a fait apparaître le vrai besoin : un résultat.',
+        'La limite est restée : le médecin consulte jusqu’à midi.',
+      ],
+    },
+    {
+      id: 'client',
+      contexte: 'startup',
+      titre: 'Un client qui hausse le ton',
+      situation: [
+        'Sam vend un logiciel pour une jeune entreprise.',
+        'Un client appelle : « Votre logiciel a bloqué toute ma matinée ! »',
+        '« Je veux trois mois gratuits, sinon j’arrête. »',
+      ],
+      maladroit: {
+        lines: ['Sam veut garder le client.', 'Sam accepte tout de suite les trois mois gratuits.'],
+        suite: ['Le client reste.', 'Deux autres clients apprennent le geste et le demandent aussi.', 'La trésorerie de l’entreprise souffre.'],
+      },
+      reussi: {
+        lines: [
+          'Sam : « Une matinée bloquée, c’est très pénible. »',
+          '« Qu’est-ce qui compte le plus pour vous aujourd’hui ? »',
+          'Le client : « Que ça ne recommence pas avant la clôture du mois. »',
+          'Sam propose un technicien dédié jusqu’à la clôture.',
+          'Puis un mois gratuit, pour la matinée perdue.',
+        ],
+        suite: ['Le client accepte.', 'Le problème est réglé en deux jours.'],
+      },
+      debrief: [
+        'La colère du client a fait croire à Sam qu’il n’y avait pas d’autre issue.',
+        'La question a fait apparaître ce qui comptait vraiment : la clôture du mois.',
+        'Le geste commercial est resté à la mesure du problème.',
+      ],
+    },
+    {
+      id: 'enfant',
+      contexte: 'famille',
+      titre: 'Un enfant qui crie',
+      situation: ['Noé a 8 ans.', 'Il est 20 h, l’heure du coucher.', 'Noé crie : « Je ne veux pas dormir ! »', 'Alix, son parent, est épuisé.'],
+      maladroit: {
+        lines: ['Alix crie à son tour : « Tu vas au lit, un point c’est tout ! »'],
+        suite: ['Noé pleure pendant une demi-heure.', 'Alix s’en veut toute la soirée.'],
+      },
+      reussi: {
+        lines: [
+          'Alix se dit : « Je suis à bout. »',
+          'Alix s’accroupit à côté de Noé.',
+          'Alix : « Tu as l’air très en colère. »',
+          '« Qu’est-ce qui ne va pas ? »',
+          'Noé : « Je n’ai pas fini mon château de briques. »',
+          'Alix : « Le coucher reste à 20 h. »',
+          '« Demain matin, tu as dix minutes pour le finir. »',
+        ],
+        suite: ['Noé va se coucher, en grognant un peu.', 'Le lendemain, le château est fini avant l’école.'],
+      },
+      debrief: [
+        'Répondre au cri par un cri a fait monter les deux colères.',
+        'Nommer sa propre fatigue a aidé Alix à ne pas crier.',
+        'La question a fait apparaître le vrai souci : un jeu pas fini.',
+        'La règle du coucher est restée.',
+      ],
+    },
+  ],
+  faireEviter: {
+    lignes: [
+      {
+        situation: 'Quand votre colère monte',
+        faire: ['Nommer l’émotion, pour vous.', 'Vous demander comment l’autre voit la situation.'],
+        eviter: ['Agir sur le coup.', 'Croire qu’il suffit de chasser vos pensées.'],
+      },
+      {
+        situation: 'Quand l’autre est en colère',
+        faire: ['Nommer ce que vous entendez, sous forme de question.', 'Demander ce qui compte vraiment.'],
+        eviter: ['Céder parce que le ton monte.', 'Répondre au cri par un cri.'],
+      },
+      {
+        situation: 'Pour obtenir quelque chose',
+        faire: ['Dire ce qui compte pour vous, calmement.', 'Proposer une solution précise.'],
+        eviter: ['Jouer la colère pour faire céder.', 'Menacer pour faire peur.'],
+      },
+      {
+        situation: 'Pour connaître l’émotion de l’autre',
+        faire: ['Poser la question : « Je me trompe ? »', 'Laisser l’autre confirmer ou corriger.'],
+        eviter: ['Lire l’émotion sur son visage ou sa posture.', 'Dire à l’autre ce qu’il ressent.'],
+      },
+    ],
+  },
+  diapos,
+};

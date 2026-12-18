@@ -3,9 +3,11 @@ import { sources } from './sources';
 import { ficheEcouterVerifier } from './fiches/ecouter-verifier';
 import { fichePostureDepart } from './fiches/posture-depart';
 import { ficheStress } from './fiches/stress';
+import { ficheEmotions } from './fiches/emotions';
+import { ficheEmpathieAffirmation } from './fiches/empathie-affirmation';
 
 /** Toutes les fiches, dans l'ordre de lecture. */
-export const fiches = [fichePostureDepart, ficheStress, ficheEcouterVerifier];
+export const fiches = [fichePostureDepart, ficheStress, ficheEcouterVerifier, ficheEmotions, ficheEmpathieAffirmation];
 
 export const tousLesTermes = glossaire;
 export const toutesLesSources = sources;

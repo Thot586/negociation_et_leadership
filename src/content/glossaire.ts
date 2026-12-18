@@ -7,9 +7,26 @@ import type { Terme } from './types';
  */
 export const glossaire: Terme[] = [
   {
+    id: 'affirmation-de-soi',
+    mot: 'Affirmation de soi',
+    definition: [
+      'Dire ce que vous pensez et ce que vous voulez.',
+      'Le dire clairement, sans agresser l’autre.',
+      'Et sans vous effacer.',
+    ],
+  },
+  {
     id: 'audition',
     mot: 'Audition',
     definition: ['Entretien mené par la police ou par un juge.', 'Il sert à recueillir un témoignage.'],
+  },
+  {
+    id: 'compassion',
+    mot: 'Compassion',
+    definition: [
+      'Souhaiter du bien à une personne qui souffre.',
+      'Avec chaleur, sans porter toute sa douleur.',
+    ],
   },
   {
     id: 'comite-ethique',
@@ -115,6 +132,14 @@ export const glossaire: Terme[] = [
       'Chercher une autre lecture d’une situation.',
       'Par exemple : « Il est en retard, peut-être qu’il a eu un souci. »',
       'Changer de lecture change un peu l’émotion.',
+    ],
+  },
+  {
+    id: 'prise-de-perspective',
+    mot: 'Prise de perspective',
+    definition: [
+      'Comprendre ce qu’une autre personne pense et veut.',
+      'Comme si vous deviez l’expliquer à sa place.',
     ],
   },
   {

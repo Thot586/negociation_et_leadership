@@ -26,7 +26,7 @@ const PHASES: Record<Phase, string> = {
 /** Une phrase par ligne (FALC), sans couper « coll. » ni les mots du glossaire. */
 function phrases(texte: string): string[] {
   return texte
-    .split(/(?<=[^.]{3}[.?!»])\s+(?=[«A-ZÀÂÇÉÈÊËÎÏÔÙÛÜ\[])/u)
+    .split(/(?<=[^.]{3}[.?!](?:[\s\u00a0\u202f]?»)?)\s+(?=[«A-ZÀÂÇÉÈÊËÎÏÔÙÛÜ\[])/u)
     .map((x) => x.trim())
     .filter(Boolean);
 }

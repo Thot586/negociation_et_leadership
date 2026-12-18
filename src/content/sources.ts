@@ -11,6 +11,23 @@ import type { Source } from './types';
 export const sources: Source[] = [
   // A
   {
+    id: 'de-dreu-2000',
+    texte:
+      'De Dreu, C. K. W., Weingart, L. R., & Kwon, S. (2000). Influence of social motives on integrative negotiation: A meta-analytic review and test of two theories. Journal of Personality and Social Psychology, 78(5), 889–905. https://doi.org/10.1037/0022-3514.78.5.889',
+    type: 'meta-analyse',
+    niveau: 'A',
+    doi: '10.1037/0022-3514.78.5.889',
+  },
+  {
+    id: 'sharma-2020',
+    texte:
+      'Sharma, S., Elfenbein, H. A., Sinha, R., & Bottom, W. P. (2020). The effects of emotional expressions in negotiation: A meta-analysis and future directions for research. Human Performance, 33(4), 331–353. https://doi.org/10.1080/08959285.2020.1783667',
+    // Résumé lu : tailles d'effet et sens des modérateurs non obtenus.
+    type: 'meta-analyse',
+    niveau: 'A',
+    doi: '10.1080/08959285.2020.1783667',
+  },
+  {
     id: 'kluger-2024',
     texte:
       'Kluger, A. N., Lehmann, M., Aguinis, H., Itzchakov, G., Gordoni, G., Zyberaj, J., & Bakaç, C. (2024). A meta-analytic systematic review and theory of the effects of perceived listening on work outcomes. Journal of Business and Psychology, 39(2), 295–344. https://doi.org/10.1007/s10869-023-09897-5',
@@ -62,6 +79,47 @@ export const sources: Source[] = [
   },
 
   // B
+  {
+    id: 'adam-2010',
+    texte:
+      'Adam, H., Shirako, A., & Maddux, W. W. (2010). Cultural variance in the interpersonal effects of anger in negotiations. Psychological Science, 21(6), 882–889. https://doi.org/10.1177/0956797610370755',
+    type: 'interculturel',
+    niveau: 'B',
+    doi: '10.1177/0956797610370755',
+  },
+  {
+    id: 'galinsky-2008',
+    texte:
+      'Galinsky, A. D., Maddux, W. W., Gilin, D., & White, J. B. (2008). Why it pays to get inside the head of your opponent: The differential effects of perspective taking and empathy in negotiations. Psychological Science, 19(4), 378–384. https://doi.org/10.1111/j.1467-9280.2008.02096.x',
+    // Écart direct entre prise de perspective et empathie non significatif dans les études 2 et 3.
+    type: 'etude',
+    niveau: 'B',
+    doi: '10.1111/j.1467-9280.2008.02096.x',
+  },
+  {
+    id: 'gilin-2013',
+    texte:
+      'Gilin, D., Maddux, W. W., Carpenter, J., & Galinsky, A. D. (2013). When to use your head and when to use your heart: The differential value of perspective-taking versus empathy in competitive interactions. Personality and Social Psychology Bulletin, 39(1), 3–16. https://doi.org/10.1177/0146167212465320',
+    type: 'etude',
+    niveau: 'B',
+    doi: '10.1177/0146167212465320',
+  },
+  {
+    id: 'van-kleef-2004a',
+    texte:
+      'Van Kleef, G. A., De Dreu, C. K. W., & Manstead, A. S. R. (2004). The interpersonal effects of anger and happiness in negotiations. Journal of Personality and Social Psychology, 86(1), 57–76. https://doi.org/10.1037/0022-3514.86.1.57',
+    type: 'etude',
+    niveau: 'B',
+    doi: '10.1037/0022-3514.86.1.57',
+  },
+  {
+    id: 'van-kleef-2004b',
+    texte:
+      'Van Kleef, G. A., De Dreu, C. K. W., & Manstead, A. S. R. (2004). The interpersonal effects of emotions in negotiations: A motivated information processing approach. Journal of Personality and Social Psychology, 87(4), 510–528. https://doi.org/10.1037/0022-3514.87.4.510',
+    type: 'etude',
+    niveau: 'B',
+    doi: '10.1037/0022-3514.87.4.510',
+  },
   {
     id: 'brooks-2014',
     texte:
@@ -129,6 +187,57 @@ export const sources: Source[] = [
   },
 
   // C
+  {
+    id: 'amanatullah-2008',
+    texte:
+      'Amanatullah, E. T., Morris, M. W., & Curhan, J. R. (2008). Negotiators who give too much: Unmitigated communion, relational anxieties, and economic costs in distributive and integrative bargaining. Journal of Personality and Social Psychology, 95(3), 723–738. https://doi.org/10.1037/a0012612',
+    type: 'etude',
+    niveau: 'C',
+    doi: '10.1037/a0012612',
+  },
+  {
+    id: 'bonanno-burton-2013',
+    texte:
+      'Bonanno, G. A., & Burton, C. L. (2013). Regulatory flexibility: An individual differences perspective on coping and emotion regulation. Perspectives on Psychological Science, 8(6), 591–612. https://doi.org/10.1177/1745691613504116',
+    // Revue théorique : un cadre reconnu, peu d'essais directs.
+    type: 'article',
+    niveau: 'C',
+    doi: '10.1177/1745691613504116',
+  },
+  {
+    id: 'klimecki-2014',
+    texte:
+      'Klimecki, O. M., Leiberg, S., Ricard, M., & Singer, T. (2014). Differential pattern of functional brain plasticity after compassion and empathy training. Social Cognitive and Affective Neuroscience, 9(6), 873–879. https://doi.org/10.1093/scan/nst060',
+    // 53 femmes, imagerie ; aucun épuisement mesuré.
+    type: 'etude',
+    niveau: 'C',
+    doi: '10.1093/scan/nst060',
+  },
+  {
+    id: 'lieberman-2011',
+    texte:
+      'Lieberman, M. D., Inagaki, T. K., Tabibnia, G., & Crockett, M. J. (2011). Subjective responses to emotional stimuli during labeling, reappraisal, and distraction. Emotion, 11(3), 468–480. https://doi.org/10.1037/a0023503',
+    type: 'etude',
+    niveau: 'C',
+    doi: '10.1037/a0023503',
+  },
+  {
+    id: 'speed-2018',
+    texte:
+      'Speed, B. C., Goldstein, B. L., & Goldfried, M. R. (2018). Assertiveness training: A forgotten evidence-based treatment. Clinical Psychology: Science and Practice, 25(1). https://doi.org/10.1111/cpsp.12216',
+    // Revue narrative clinique ; pagination non confirmée ; rien sur la négociation.
+    type: 'article',
+    niveau: 'C',
+    doi: '10.1111/cpsp.12216',
+  },
+  {
+    id: 'torre-lieberman-2018',
+    texte:
+      'Torre, J. B., & Lieberman, M. D. (2018). Putting feelings into words: Affect labeling as implicit emotion regulation. Emotion Review, 10(2), 116–124. https://doi.org/10.1177/1754073917742706',
+    type: 'article',
+    niveau: 'C',
+    doi: '10.1177/1754073917742706',
+  },
   {
     id: 'arnsten-2009',
     texte:
@@ -253,6 +362,24 @@ export const sources: Source[] = [
   },
 
   // D
+  {
+    id: 'mnookin-1996',
+    texte:
+      'Mnookin, R. H., Peppet, S. R., & Tulumello, A. S. (1996). The tension between empathy and assertiveness. Negotiation Journal, 12(3), 217–230. https://doi.org/10.1111/j.1571-9979.1996.tb00096.x',
+    // Essai de praticiens et de chercheurs, sans données.
+    type: 'article',
+    niveau: 'D',
+    doi: '10.1111/j.1571-9979.1996.tb00096.x',
+  },
+  {
+    id: 'singer-klimecki-2014',
+    texte:
+      'Singer, T., & Klimecki, O. M. (2014). Empathy and compassion. Current Biology, 24(18), R875–R878. https://doi.org/10.1016/j.cub.2014.06.054',
+    // Texte de définitions, pas une étude.
+    type: 'article',
+    niveau: 'D',
+    doi: '10.1016/j.cub.2014.06.054',
+  },
   {
     id: 'nordanger-braarud-2014',
     texte:
