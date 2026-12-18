@@ -129,6 +129,14 @@ const diapos: Diapo[] = [
       'Cas fictif. Mia, 8 ans, joue sur la tablette à 19 h. Première version : Alix crie et menace de tout lui retirer, puis cède. Seconde version : Alix reconnaît l’envie de Mia, rappelle la règle connue, et reste avec elle pour ranger. Le lendemain, Alix la félicite d’avoir arrêté à l’heure.',
   },
   {
+    id: 'video-matin',
+    gabarit: 'video',
+    titre: 'Le matin tendu, pas à pas',
+    media: { type: 'video', ref: 'matin-tendu' },
+    notes:
+      'La vidéo dure une minute, sans son. D’abord, Alix crie le matin, et le retard recommence. Puis quatre étapes, le soir, au calme. Dire ce qu’Alix a remarqué. Demander à Mia ce qui est difficile pour elle. Chercher ensemble comment faire : la solution vient de Mia. Le lendemain, relever ce qui va bien. Cas fictif.',
+  },
+  {
     id: 'faire-eviter',
     gabarit: 'compare',
     titre: 'À faire, à éviter',
@@ -162,6 +170,61 @@ export const ficheFamille: Fiche = {
     alt: 'Cas fictif : Jo et Alix, un soir, devant la maison en désordre. À gauche, une attaque : « Tu ne fais jamais rien dans cette maison. » Alix : « Et toi, tu crois que tu fais tout ? » La dispute monte, rien n’est rangé. À droite, un fait, un ressenti, une demande : « Je suis épuisé ce soir. J’aimerais partager le rangement avec toi. » Alix : « D’accord. Je fais la cuisine, tu fais le linge ? » Le partage est fait en cinq minutes. En bas : chez 124 jeunes couples, le climat des trois premières minutes d’une dispute allait avec le devenir du couple six ans plus tard. Une corrélation. Ces prédictions n’avaient pas été vérifiées sur d’autres couples. Un repère, jamais un verdict.',
     legende: 'Cas fictif. Carrère et Gottman, 1999. Heyman et Slep, 2001.',
     conclusion: 'Le début d’une dispute va avec la suite. C’est un repère. Ce n’est pas un verdict sur le couple.',
+  },
+  video: {
+    id: 'matin-tendu',
+    src: 'videos/matin-tendu.mp4',
+    poster: 'videos/matin-tendu.jpg',
+    portrait: { src: 'videos/matin-tendu-portrait.mp4', poster: 'videos/matin-tendu-portrait.jpg' },
+    title: 'Le matin tendu, repris le soir, au calme',
+    // Repères recalés sur tools/art/videos/matin_tendu.py (début de chaque scène, en secondes).
+    steps: [
+      {
+        t: 3.5,
+        label: 'Avant',
+        title: 'Avant : crier sur le moment',
+        lines: [
+          'Chaque matin, Mia, 8 ans, est en retard pour l’école.',
+          'Alix crie : « Tu le fais exprès ! Demain, tu te débrouilles ! »',
+          'Mia pleure. Le lendemain, même retard.',
+        ],
+      },
+      {
+        t: 13,
+        label: 'Remarquer',
+        title: 'Étape 1 : dire ce que j’ai remarqué',
+        lines: ['Le soir, au calme, Alix dit un fait, sans reproche : « J’ai remarqué que les matins sont tendus. »'],
+      },
+      {
+        t: 21,
+        label: 'Difficile',
+        title: 'Étape 2 : demander ce qui est difficile',
+        lines: ['Alix : « Qu’est-ce qui est difficile pour toi, le matin ? » Mia : « Je cherche mes affaires partout. »'],
+      },
+      {
+        t: 30,
+        label: 'Ensemble',
+        title: 'Étape 3 : chercher ensemble comment faire',
+        lines: ['Alix : « Comment s’y prendre, pour toi et pour moi ? » Mia : « Je prépare mon cartable le soir ! »'],
+      },
+      {
+        t: 39,
+        label: 'Merci',
+        title: 'Étape 4 : relever ce qui va bien',
+        lines: ['Le lendemain, Mia est prête à l’heure. Alix : « Tu étais prête à l’heure. Merci. »'],
+      },
+      {
+        t: 47.5,
+        label: 'Après',
+        title: 'Après : des matins plus calmes',
+        lines: [
+          'Mia prépare son cartable le soir. En une semaine, les matins se calment.',
+          'Les trois temps : un essai, avec des enfants de 7 à 14 ans qui s’opposent souvent, niveau C.',
+          'Relever ce qui va bien : une méta-analyse des programmes pour les parents, niveau A.',
+          'Cas fictif.',
+        ],
+      },
+    ],
   },
   lecture: [
     {
