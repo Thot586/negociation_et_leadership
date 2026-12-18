@@ -126,6 +126,14 @@ const diapos: Diapo[] = [
       'Cas fictif. Une université partenaire refuse de financer un poste d’ingénieur. Première version : Kim cède tout de suite pour garder le partenaire. Le projet perd sa pièce centrale. Seconde version : Kim redit la contrainte du partenaire, puis dit sa limite. Le projet ne tient pas sans ce poste. Ensemble, ils trouvent un mi-temps financé à deux.',
   },
   {
+    id: 'video-budget',
+    gabarit: 'video',
+    titre: 'Le budget refusé, pas à pas',
+    media: { type: 'video', ref: 'budget-refuse' },
+    notes:
+      'La vidéo dure une minute, sans son. D’abord, Kim comprend la contrainte du partenaire, et cède tout : l’outil prévu n’existe pas six mois plus tard. Puis quatre étapes. Redire ce qui a été compris, et vérifier. Dire sa limite, dans la même réponse. Demander ce qui serait possible. Construire la solution ensemble : le poste est financé à deux. Cas fictif.',
+  },
+  {
     id: 'faire-eviter',
     gabarit: 'compare',
     titre: 'À faire, à éviter',
@@ -171,6 +179,60 @@ export const ficheEmpathieAffirmation: Fiche = {
       conclusion: 'Seul l’écart entre « sans consigne » et « comprendre » est solide.',
     },
   ],
+  video: {
+    id: 'budget-refuse',
+    src: 'videos/budget-refuse.mp4',
+    poster: 'videos/budget-refuse.jpg',
+    portrait: { src: 'videos/budget-refuse-portrait.mp4', poster: 'videos/budget-refuse-portrait.jpg' },
+    title: 'Le budget refusé : comprendre, sans tout céder',
+    // Repères recalés sur tools/art/videos/budget_refuse.py (début de chaque scène, en secondes).
+    steps: [
+      {
+        t: 3.5,
+        label: 'Avant',
+        title: 'Avant : comprendre, et tout céder',
+        lines: [
+          'Le partenaire d’un projet de recherche : « Le poste d’ingénieur dépasse notre budget. »',
+          'Kim : « Je comprends tout à fait. Le projet se fera sans ingénieur. »',
+          'Six mois plus tard, l’outil prévu n’existe pas.',
+        ],
+      },
+      {
+        t: 13.5,
+        label: 'Redire',
+        title: 'Étape 1 : redire ce que j’ai compris',
+        lines: ['Kim : « Ce poste dépasse votre budget de cette année. C’est bien ça ? » Le partenaire : « Oui, notre budget est gelé jusqu’en septembre. »'],
+      },
+      {
+        t: 22.5,
+        label: 'Ma limite',
+        title: 'Étape 2 : dire ma limite, dans la même réponse',
+        lines: ['Kim : « Sans ingénieur, le projet ne tient pas. » Comprendre ne veut pas dire donner raison.'],
+      },
+      {
+        t: 30.5,
+        label: 'Possible',
+        title: 'Étape 3 : demander ce qui serait possible',
+        lines: ['Kim : « Qu’est-ce qui serait possible pour vous ? » Le partenaire : « Un mi-temps, à partir de septembre. »'],
+      },
+      {
+        t: 39.5,
+        label: 'Ensemble',
+        title: 'Étape 4 : construire la solution ensemble',
+        lines: ['Kim propose que son équipe finance le mi-temps jusqu’en septembre. L’université prend le relais ensuite.'],
+      },
+      {
+        t: 48,
+        label: 'Après',
+        title: 'Après : l’outil est prêt à l’été',
+        lines: [
+          'Le poste est pourvu à mi-temps, financé à deux. L’outil est prêt à l’été.',
+          'Chercher ce que l’autre veut, et pourquoi : plusieurs expériences, niveau B. Dire ce que j’ai compris, puis ma limite : avis de praticiens, niveau D.',
+          'Cas fictif.',
+        ],
+      },
+    ],
+  },
   lecture: [
     {
       id: 'la-phrase',
