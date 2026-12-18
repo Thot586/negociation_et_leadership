@@ -31,6 +31,8 @@ from ecouter_verifier import (FORMATS, PAPIER, ToileV, carton, coupe, graine_fix
                               sous_titre, texte)
 from feutre import ellipse  # noqa: E402
 from personnage import Personnage, Pose  # noqa: E402
+from a_table import pose_table, scene_table  # noqa: E402
+from objets import tasse  # noqa: E402
 from respirer import bureau, horloge  # noqa: E402
 
 FPS = 12
@@ -101,9 +103,9 @@ def etat(i, fmt_nom):
         moment, heure = "matin", (8, 15)
         if tau < 3.2:
             mia.update(sourcils="inquiets", bouche="ondulee", regard_y=0.6, regard=0.3)
-            alix.update(sourcils="fronces", bouche="serree", tension=True)
+            alix.update(sourcils="fronces", bouche="serree", tension=True, geste="serrees")
         elif tau < 6.4:
-            alix.update(sourcils="fronces", bouche=parle if tau < 5.6 else "serree", tension=True)
+            alix.update(sourcils="fronces", bouche=parle if tau < 5.6 else "serree", tension=True, geste="insiste")
             bulles["alix"] = "Tu le fais exprès ! Demain, tu te débrouilles !"
             mia.update(sourcils="inquiets", bouche="triste")
         else:
@@ -111,23 +113,23 @@ def etat(i, fmt_nom):
             alix.update(sourcils="inquiets", bouche="serree")
     elif nom in ("c1", "e1"):
         if nom == "e1":
-            alix.update(sourcils="calmes", bouche=parle if tau < 2.6 else "neutre")
+            alix.update(sourcils="calmes", bouche=parle if tau < 2.6 else "neutre", geste="propose")
             bulles["alix"] = "J'ai remarqué que les matins sont tendus."
     elif nom in ("c2", "e2"):
         if nom == "e2":
             if tau < 3.3:
-                alix.update(sourcils="hauts", bouche=parle if tau < 2.6 else "neutre")
+                alix.update(sourcils="hauts", bouche=parle if tau < 2.6 else "neutre", geste="propose")
                 bulles["alix"] = "Qu'est-ce qui est difficile pour toi, le matin ?"
             else:
-                mia.update(sourcils="inquiets", bouche=parle if tau < 5.6 else "neutre")
+                mia.update(sourcils="inquiets", bouche=parle if tau < 5.6 else "neutre", geste="parle")
                 bulles["mia"] = "Je cherche mes affaires partout."
     elif nom in ("c3", "e3"):
         if nom == "e3":
             if tau < 3.3:
-                alix.update(sourcils="hauts", bouche=parle if tau < 2.8 else "neutre")
+                alix.update(sourcils="hauts", bouche=parle if tau < 2.8 else "neutre", geste="propose")
                 bulles["alix"] = "Comment s'y prendre, pour toi et pour moi ?"
             else:
-                mia.update(sourcils="hauts", bouche=parle if tau < 5.4 else "sourire")
+                mia.update(sourcils="hauts", bouche=parle if tau < 5.4 else "sourire", geste="parle")
                 bulles["mia"] = "Je prépare mon cartable le soir !"
                 cartable = "pret" if tau > 5.0 else "sol"
                 affaires = tau <= 5.0
@@ -135,7 +137,7 @@ def etat(i, fmt_nom):
         moment, heure, cartable, affaires = "matin", (7, 50), "pret", False
         mia.update(bouche="sourire")
         if nom == "e4" and tau >= 3.2:
-            alix.update(bouche=parle if tau < 5.6 else "sourire")
+            alix.update(bouche=parle if tau < 5.6 else "sourire", geste="propose")
             bulles["alix"] = "Tu étais prête à l'heure. Merci."
     st.update(alix=alix, mia=mia, bulles=bulles, moment=moment, heure=heure, cartable=cartable, affaires=affaires)
     return st
@@ -176,55 +178,50 @@ def fenetre(t, x0, y0, x1, y1, moment, w):
 
 
 def scene_maison(t, fmt, st):
+    """La cuisine : Alix et Mia assises face à face à la table ronde ; Mia, 8 ans, sur une chaise d'adulte,
+    les pieds qui ne touchent pas le sol, les coudes plus haut sur la table."""
     y0, y1 = fmt.scene
     W = fmt.W
     w = 3.0
     if fmt.nom == "large":
-        Ra, Rm, yN = 58, 44, 380
-        xa, xm = 380, 700
-        fenetre(t, 960, y0 + 92, 1180, y0 + 270, st["moment"], w)
-        horloge(t, 800, y0 + 104, 34, st["heure"], w)
-        tb, haut0, pas_l, zone = 22, y0 + 150, 64, (30, 900)
-        table = (200, 880)
-        xc, ycb, Lc = 1060, y1 - 6, 120
+        R, sol, cx = 62, 597, 560
+        fenetre(t, 980, y0 + 92, 1200, y0 + 270, st["moment"], w)
+        horloge(t, 870, y0 + 158, 34, st["heure"], w)
+        tb, haut0, pas_l, zone = 22, y0 + 58, 64, (30, 940)
+        xc, Lc = 1080, 120
     else:
-        Ra, Rm, yN = 58, 44, 700
-        xa, xm = W * 0.3, W * 0.72
+        R, sol, cx = 70, 922, 330
         if not st["affiche"]:
             fenetre(t, W * 0.58, y0 + 30, W * 0.92, y0 + 230, st["moment"], w)
             horloge(t, W * 0.22, y0 + 100, 40, st["heure"], w)
-        tb, haut0, pas_l, zone = 23, y0 + 300, 70, (24, W - 24)
-        table = (30, W - 30)
-        xc, ycb, Lc = W * 0.2, y1 - 6, 110
-    yt = yN + 1.75 * Ra
+        tb, haut0, pas_l, zone = 23, y0 + 280, 70, (24, W - 24)
+        xc, Lc = W - 50, 66
+    t.trait([(0, sol), (W, sol)], w=2.4, tremble=0.5)
     a, m = st["alix"], st["mia"]
-    Personnage(t, xa, yN, Ra, "ciel", Pose(regard=a["regard"], sourcils=a["sourcils"], bouche=a["bouche"], tension=a.get("tension", False)),
-               tour=0.35).dessiner()
-    ym = yt - 1.75 * Rm - 0.35 * Rm   # Mia, plus petite, assise à la même table
-    Personnage(t, xm, ym, Rm, "jaune", Pose(regard=m["regard"], regard_y=m.get("regard_y", 0.0), sourcils=m["sourcils"], bouche=m["bouche"],
-                                             sueur=m.get("larmes", False)),
-               tour=-0.35, carrure=0.9).dessiner()
-    bureau(t, table[0], table[1], yt, y1, w, tasse=st["moment"] == "matin")
+    tetes = scene_table(
+        t, cx, sol, R,
+        dict(couleur="ciel", pose=pose_table(a.get("geste", "posees"), regard=a["regard"], sourcils=a["sourcils"], bouche=a["bouche"],
+                                              tension=a.get("tension", False))),
+        dict(couleur="jaune", echelle=0.76, carrure=0.9,
+             pose=pose_table(m.get("geste", "posees"), regard=-m["regard"], regard_y=m.get("regard_y", 0.0), sourcils=m["sourcils"],
+                             bouche=m["bouche"], sueur=m.get("larmes", False), bras_dy=-0.36, jambes_courtes=True)),
+        sur_table=(lambda t_, x0, x1, yc, b: tasse(t_, x0 + 0.42 * (x1 - x0), yc + 0.1 * b, R)) if st["moment"] == "matin" else None)
     # le cartable : par terre, ouvert, le matin d'avant ; prêt près de la porte une fois préparé la veille
-    if fmt.nom == "large":
-        if st["cartable"] == "pret":
-            cartable_(t, xc, ycb, Lc, w)
-        elif st["affaires"]:
-            affaires_(t, 900, ycb, 90, w)
-            cartable_(t, 1160, ycb, 90, w)
-    else:
-        if st["cartable"] == "pret":
-            cartable_(t, W - 70, yt, 72, w)
-        elif st["affaires"]:
-            affaires_(t, 36, yt, 48, w)
-    rang = 0
-    for q, x, yv, R, coul in (("alix", xa, yN, Ra, "ciel"), ("mia", xm, ym, Rm, "jaune")):
-        if q in st["bulles"]:
-            txt = st["bulles"][q]
-            lb = min(zone[1] - zone[0], largeur(txt, tb, 600) + 56)
-            x0b = min(max(zone[0], x - lb / 2), zone[1] - lb)
-            base.bulle_auto(t, x0b, x0b + lb, haut0 + rang * pas_l, (x, yv - 2.0 * R), coul, txt, tb, w)
-            rang += 1
+    if st["cartable"] == "pret":
+        cartable_(t, xc, sol - 2, Lc, w)
+    elif st["affaires"]:
+        if fmt.nom == "large":
+            affaires_(t, 900, sol - 2, 90, w)
+            cartable_(t, 1160, sol - 2, 90, w)
+        else:
+            cartable_(t, xc, sol - 2, Lc, w)
+    for rang, (q, cote, coul) in enumerate((q_, c_, k_) for q_, c_, k_ in (("alix", "gauche", "ciel"), ("mia", "droite", "jaune"))
+                                           if q_ in st["bulles"]):
+        txt = st["bulles"][q]
+        x, yt = tetes[cote]
+        lb = min(zone[1] - zone[0], largeur(txt, tb, 600) + 56)
+        x0b = min(max(zone[0], x - lb / 2), zone[1] - lb)
+        base.bulle_auto(t, x0b, x0b + lb, haut0 + rang * pas_l, (x, yt), coul, txt, tb, w)
 
 
 def affiche(t, fmt):
@@ -318,7 +315,7 @@ def dessiner(fmt_nom, st, graine):
 def _version():
     h = hashlib.md5()
     for f in (os.path.abspath(__file__), os.path.join(ICI, "appel_saed.py"), os.path.join(ICI, "ecouter_verifier.py"),
-              os.path.join(ICI, "respirer.py"), *(os.path.join(ART, n) for n in ("feutre.py", "personnage.py"))):
+              os.path.join(ICI, "respirer.py"), os.path.join(ICI, "a_table.py"), *(os.path.join(ART, n) for n in ("feutre.py", "personnage.py"))):
         with open(f, "rb") as fh:
             h.update(fh.read())
     return h.hexdigest()[:10]

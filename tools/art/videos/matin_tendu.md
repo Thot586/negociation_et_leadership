@@ -14,6 +14,7 @@ La dernière image le redit.
 
 ## Choix
 
+- Corps entiers, à la table ronde de la cuisine. Mia, 8 ans, est assise sur une chaise d'adulte : ses pieds ne touchent pas le sol, ses coudes arrivent plus haut sur la table.
 - Alix en ciel (le lecteur, le parent), Mia en jaune (un enfant), plus petite, assise à la même table.
 - La fenêtre et l'horloge situent le moment : le jour et 8 h 15 le matin ; le ciel du soir, la lune et 19 h 30 le soir.
 - Le matin d'avant : les affaires de Mia par terre. Après : le cartable prêt, fermé, posé là.
