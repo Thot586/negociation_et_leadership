@@ -123,6 +123,14 @@ const diapos: Diapo[] = [
       'Cas fictif. Kim propose une étude commune à un service d’Antananarivo. Première version : un courriel détaillé avec une date limite, puis le silence, pris pour un accord. Seconde version : un premier appel pour se connaître, et la question « comment préférez-vous procéder ? ». Quand le docteur Rabe dit « ce sera difficile en juin », Kim pose une question ouverte. Elle apprend un vrai problème de date. Ce n’était pas un refus.',
   },
   {
+    id: 'video-partenariat',
+    gabarit: 'video',
+    titre: 'Un silence n’est pas un accord, pas à pas',
+    media: { type: 'video', ref: 'partenariat' },
+    notes:
+      'La vidéo dure une minute, sans son. D’abord, Kim prend un silence pour un accord, et annonce le projet. Puis quatre étapes. Un appel pour se connaître. Demander comment l’autre préfère avancer. Une question ouverte sur « difficile ». Ajuster la date. Cas fictif.',
+  },
+  {
     id: 'faire-eviter',
     gabarit: 'compare',
     titre: 'À faire, à éviter',
@@ -156,6 +164,68 @@ export const ficheInterculturel: Fiche = {
     alt: 'Schéma sans mesure : deux courbes en cloche sur une valeur comme dire les choses directement. Une courbe bleu clair pour le groupe A, dont les personnes sont des ronds. Une courbe orangé clair pour le groupe B, dont les personnes sont des carrés. Les moyennes sont différentes, mais les courbes se chevauchent largement, et les ronds et les carrés se mélangent. En bas : dans 598 études, la culture d’un pays prédit faiblement ce que fait une personne. Les modèles de stratégie prédisent les gains communs en Occident, pas en Asie de l’Est, du Sud, ni au Moyen-Orient. Cette méta-analyse n’a aucun échantillon africain.',
     legende: 'Schéma, sans mesure. Taras et coll., 2010. Brett et coll., 2021.',
     conclusion: 'Deux groupes peuvent différer en moyenne, et deux personnes se ressembler d’un groupe à l’autre.',
+  },
+  video: {
+    id: 'partenariat',
+    src: 'videos/partenariat.mp4',
+    poster: 'videos/partenariat.jpg',
+    portrait: { src: 'videos/partenariat-portrait.mp4', poster: 'videos/partenariat-portrait.jpg' },
+    title: 'Un partenariat Lyon, Antananarivo : un silence n’est pas un accord',
+    // Repères recalés sur tools/art/videos/partenariat.py (début de chaque scène, en secondes).
+    steps: [
+      {
+        t: 3.5,
+        label: 'Avant',
+        title: 'Avant : un courriel, puis le silence',
+        lines: [
+          'Kim, chercheuse à Lyon, envoie au Dr Rabe un projet de trois pages, avec une date limite : le 15 juin.',
+          'Pas de réponse. Le Dr Rabe attend la réunion de son équipe. Kim prend le silence pour un accord.',
+          'Elle annonce le projet, sans l’accord du Dr Rabe. Il se demande : « Décidé sans mon équipe ? »',
+        ],
+      },
+      {
+        t: 13.5,
+        label: 'L’appel',
+        title: 'Étape 1 : un appel, d’abord, pour se connaître',
+        lines: [
+          'Kim : « Bonjour. Je voulais d’abord vous présenter mon service. »',
+          'Le Dr Rabe : « Avec plaisir. Et parlez-moi de vos patients. »',
+        ],
+      },
+      {
+        t: 22,
+        label: 'Procéder',
+        title: 'Étape 2 : demander comment l’autre préfère avancer',
+        lines: [
+          'Kim : « Comment préférez-vous procéder ? »',
+          'Le Dr Rabe : « J’en parle d’abord à mon équipe, à la réunion du mois. »',
+        ],
+      },
+      {
+        t: 30.5,
+        label: 'Question',
+        title: 'Étape 3 : une question ouverte sur « difficile »',
+        lines: [
+          'Après la réunion, le Dr Rabe : « Ce sera difficile en juin. » Un refus poli, ou un vrai problème ?',
+          'Kim : « Qu’est-ce qui rendrait juin difficile ? »',
+        ],
+      },
+      {
+        t: 39,
+        label: 'Ajuster',
+        title: 'Étape 4 : ajuster la date',
+        lines: [
+          'Le Dr Rabe : « En juin, la moitié de l’équipe part en formation. Septembre irait mieux. »',
+          'Kim : « Alors septembre. Merci de me l’avoir dit. » C’était un vrai problème de date.',
+        ],
+      },
+      {
+        t: 47.5,
+        label: 'Après',
+        title: 'Après : l’étude commence en septembre',
+        lines: ['Le Dr Rabe : « Mon équipe est prête pour septembre. »', 'Les deux équipes signent ensemble.'],
+      },
+    ],
   },
   lecture: [
     {
