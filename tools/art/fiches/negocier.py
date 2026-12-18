@@ -13,6 +13,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 import socle  # noqa: E402
 from feutre import Toile, ellipse  # noqa: E402
 from socle import bande, boite, bulle, lignes, texte  # noqa: E402
+from personnage import Personnage, Pose  # noqa: E402
 
 socle.APERCU = "/tmp/art/negocier"
 os.makedirs(socle.APERCU, exist_ok=True)
@@ -644,10 +645,30 @@ DESC_DEBRIEF = ("Une fiche de débriefing en trois questions, à remplir juste a
 
 # ------------------------------------------------------------------ fiche 15 : deux réunions, la même erreur
 
-def reunion(t, x0, y0, x1, y1, titre, couleur, repliques, issue, taille):
+DUO = 140  # hauteur ajoutée par la fenêtre des deux personnages
+
+
+def reunion(t, x0, y0, x1, y1, titre, couleur, repliques, issue, taille, duo=None):
+    """Une scène en deux temps : les deux personnes en buste, puis leurs répliques.
+    duo : ((couleur, visage), (couleur, visage)) pour la personne de gauche et celle de droite."""
     boite(t, x0, y0, x1, y1, couleur, w=2.4)
     texte(t, x0 + 20, y0 + 38, titre, taille * 1.05, 800)
     y = y0 + 64
+    if duo:
+        R = 34
+        wy0, wy1 = y0 + 56, y0 + 56 + 124
+        boite(t, x0 + 20, wy0, x1 - 20, wy1, None, w=2.0)
+        larg = x1 - x0 - 40
+        yN = wy1 - 1.45 * R
+        (cg, vg), (cd, vd) = duo
+        Personnage(t, x0 + 20 + larg * 0.32, yN, R, cg, Pose(**vg), tour=0.45).dessiner()
+        Personnage(t, x1 - 20 - larg * 0.32, yN, R, cd, Pose(**dict(vd, regard=-vd.get("regard", 0.8))),
+                   tour=-0.45, carrure=1.08).dessiner()
+        bas = [(x0 + 21, wy1), (x1 - 21, wy1), (x1 - 21, wy1 + 4 * R), (x0 + 21, wy1 + 4 * R)]
+        t.masque(bas, lisse=False)
+        t.aplat(bas, couleur, lisse=False, decalage=(0, 0))
+        t.trait([(x0 + 20, wy1), (x1 - 20, wy1)], w=2.0, lisse=False)
+        y = wy1 + 24
     for k, (qui, mots, coul) in enumerate(repliques):
         h = 42 + 27 * len(mots)
         cote = "gauche" if k % 2 == 0 else "droite"
@@ -659,6 +680,14 @@ def reunion(t, x0, y0, x1, y1, titre, couleur, repliques, issue, taille):
     lignes(t, x0 + 20, y1 - 26 - (len(issue) - 1) * taille * 1.22, issue, taille, 700)
 
 
+# Visages : celui qui parle, celui qui écoute, dans une scène tendue ou apaisée.
+TENDU_PARLE = dict(regard=0.8, bouche="ouverte", sourcils="fronces", inclinaison=-4)
+TENDU_ECOUTE = dict(regard=0.8, bouche="serree", sourcils="fronces", tension=True)
+FERME = dict(regard=0.6, bouche="serree", sourcils="inquiets", inclinaison=-6)
+CALME_PARLE = dict(regard=0.8, bouche="parle", sourcils="hauts", inclinaison=5)
+CALME_ECOUTE = dict(regard=0.8, bouche="sourire", sourcils="calmes", inclinaison=-4)
+
+
 GAUCHE = [("Le médecin", ["« Des questions ? Non ? »"], "sable"), ("Inès", ["…"], "gris")]
 DROITE = [("Le médecin", ["« Inès, qu'est-ce que", "je ne vois pas ? »"], "sable"),
           ("Inès", ["« La dose du lit 4", "m'inquiète. »"], "ciel"),
@@ -666,28 +695,32 @@ DROITE = [("Le médecin", ["« Inès, qu'est-ce que", "je ne vois pas ? »"], "s
 
 
 def reunions_large():
-    W, H = 1100, 770
+    W, H = 1100, 910
     t = Toile(W, H, seed=131)
     texte(t, 30, 50, "Deux réunions, la même erreur possible", 30, 800)
     texte(t, 30, 84, "Cas fictif : à la visite du matin, Inès a un doute sur une dose.", 19, 500)
-    reunion(t, 30, 120, 520, 650, "« Des questions ? » en partant", "gris", GAUCHE, ["Le doute reste tu.", "La dose est donnée."], 20)
-    reunion(t, 580, 120, 1070, 650, "Une question nominative, un merci", "sauge", DROITE, ["La dose est corrigée."], 20)
-    bande(t, 30, 670, 1070, 750, "gris")
-    texte(t, 50, 704, "Inviter et remercier : ce que fait un responsable inclusif.", 21, 700)
-    texte(t, 50, 734, "Nembhard et Edmondson, 2006 : 23 services de réanimation néonatale. Corrélations, preuve C.", 17, 500)
+    reunion(t, 30, 120, 520, 790, "« Des questions ? » en partant", "gris", GAUCHE, ["Le doute reste tu.", "La dose est donnée."], 20,
+            duo=(("sable", dict(regard=0.3, bouche="parle", sourcils="calmes")), ("ciel", FERME)))
+    reunion(t, 580, 120, 1070, 790, "Une question nominative, un merci", "sauge", DROITE, ["La dose est corrigée."], 20,
+            duo=(("sable", CALME_PARLE), ("ciel", dict(CALME_PARLE, sourcils="inquiets"))))
+    bande(t, 30, 810, 1070, 890, "gris")
+    texte(t, 50, 844, "Inviter et remercier : ce que fait un responsable inclusif.", 21, 700)
+    texte(t, 50, 874, "Nembhard et Edmondson, 2006 : 23 services de réanimation néonatale. Corrélations, preuve C.", 17, 500)
     return t
 
 
 def reunions_haute():
-    W, H = 600, 1440
+    W, H = 600, 1720
     t = Toile(W, H, seed=132)
     lignes(t, 24, 50, ["Deux réunions,", "la même erreur possible"], 32, 800)
     lignes(t, 24, 140, ["Cas fictif : à la visite du matin,", "Inès a un doute sur une dose."], 21, 500)
-    reunion(t, 24, 190, 576, 560, "« Des questions ? » en partant", "gris", GAUCHE, ["Le doute reste tu.", "La dose est donnée."], 22)
-    reunion(t, 24, 590, 576, 1180, "Une question, un merci", "sauge", DROITE, ["La dose est corrigée."], 22)
-    bande(t, 24, 1210, 576, 1416, "gris")
-    lignes(t, 44, 1248, ["Inviter et remercier : ce que fait", "un responsable inclusif."], 22, 700)
-    lignes(t, 44, 1336, ["Nembhard et Edmondson, 2006.", "Corrélations, preuve C."], 20, 500)
+    reunion(t, 24, 190, 576, 700, "« Des questions ? » en partant", "gris", GAUCHE, ["Le doute reste tu.", "La dose est donnée."], 22,
+            duo=(("sable", dict(regard=0.3, bouche="parle", sourcils="calmes")), ("ciel", FERME)))
+    reunion(t, 24, 730, 576, 1460, "Une question, un merci", "sauge", DROITE, ["La dose est corrigée."], 22,
+            duo=(("sable", CALME_PARLE), ("ciel", dict(CALME_PARLE, sourcils="inquiets"))))
+    bande(t, 24, 1490, 576, 1696, "gris")
+    lignes(t, 44, 1528, ["Inviter et remercier : ce que fait", "un responsable inclusif."], 22, 700)
+    lignes(t, 44, 1616, ["Nembhard et Edmondson, 2006.", "Corrélations, preuve C."], 20, 500)
     return t
 
 
@@ -713,33 +746,37 @@ def tiers(t, x0, y, larg, taille):
 
 
 def retours_large():
-    W, H = 1100, 990
+    W, H = 1100, 1130
     t = Toile(W, H, seed=141)
     texte(t, 30, 50, "Deux retours sur le même oubli", 30, 800)
     texte(t, 30, 84, "Cas fictif : la date du suivi manque dans trois dossiers de Rose, interne.", 19, 500)
-    reunion(t, 30, 120, 520, 740, "Sur la personne", "gris", GAUCHE_R, ["Rose se défend.", "L'oubli continue."], 20)
-    reunion(t, 580, 120, 1070, 740, "Sur le travail, avec confiance", "sauge", DROITE_R, ["Les dossiers suivants", "sont complets."], 20)
-    bande(t, 30, 760, 1070, 970, "gris")
-    texte(t, 50, 796, "Un retour peut nuire. Sur 607 résultats étudiés :", 21, 700)
-    tiers(t, 50, 818, 1000, 18)
-    texte(t, 50, 918, "Selon les auteurs, un retour qui vise la personne aide le moins.", 19, 600)
-    texte(t, 50, 950, "Kluger et DeNisi, 1996 : méta-analyse, surtout en laboratoire. Yeager et coll., 2014 : collégiens.", 17, 500)
+    reunion(t, 30, 120, 520, 880, "Sur la personne", "gris", GAUCHE_R, ["Rose se défend.", "L'oubli continue."], 20,
+            duo=(("sable", TENDU_PARLE), ("ciel", TENDU_ECOUTE)))
+    reunion(t, 580, 120, 1070, 880, "Sur le travail, avec confiance", "sauge", DROITE_R, ["Les dossiers suivants", "sont complets."], 20,
+            duo=(("sable", CALME_PARLE), ("ciel", CALME_ECOUTE)))
+    bande(t, 30, 900, 1070, 1110, "gris")
+    texte(t, 50, 936, "Un retour peut nuire. Sur 607 résultats étudiés :", 21, 700)
+    tiers(t, 50, 958, 1000, 18)
+    texte(t, 50, 1058, "Selon les auteurs, un retour qui vise la personne aide le moins.", 19, 600)
+    texte(t, 50, 1090, "Kluger et DeNisi, 1996 : méta-analyse, surtout en laboratoire. Yeager et coll., 2014 : collégiens.", 17, 500)
     return t
 
 
 def retours_haute():
-    W, H = 600, 1660
+    W, H = 600, 1940
     t = Toile(W, H, seed=142)
     lignes(t, 24, 50, ["Deux retours", "sur le même oubli"], 32, 800)
     lignes(t, 24, 140, ["Cas fictif : la date du suivi manque", "dans trois dossiers de Rose, interne."], 21, 500)
-    reunion(t, 24, 190, 576, 580, "Sur la personne", "gris", GAUCHE_R, ["Rose se défend.", "L'oubli continue."], 22)
-    reunion(t, 24, 610, 576, 1310, "Sur le travail, avec confiance", "sauge", DROITE_R, ["Les dossiers suivants", "sont complets."], 22)
-    bande(t, 24, 1340, 576, 1636, "gris")
-    lignes(t, 44, 1378, ["Un retour peut nuire.", "Sur 607 résultats étudiés :"], 22, 700)
-    boite(t, 44, 1432, 556, 1460, "sauge", w=2.2)
-    boite(t, 44, 1432, 44 + 512 * 0.34, 1460, "peche", w=2.2)
-    lignes(t, 44, 1496, ["Plus d'un tiers : baisse.", "Les autres : pas de baisse."], 20, 700)
-    lignes(t, 44, 1572, ["Kluger et DeNisi, 1996.", "Yeager et coll., 2014 : collégiens."], 20, 500)
+    reunion(t, 24, 190, 576, 720, "Sur la personne", "gris", GAUCHE_R, ["Rose se défend.", "L'oubli continue."], 22,
+            duo=(("sable", TENDU_PARLE), ("ciel", TENDU_ECOUTE)))
+    reunion(t, 24, 750, 576, 1590, "Sur le travail, avec confiance", "sauge", DROITE_R, ["Les dossiers suivants", "sont complets."], 22,
+            duo=(("sable", CALME_PARLE), ("ciel", CALME_ECOUTE)))
+    bande(t, 24, 1620, 576, 1916, "gris")
+    lignes(t, 44, 1658, ["Un retour peut nuire.", "Sur 607 résultats étudiés :"], 22, 700)
+    boite(t, 44, 1712, 556, 1740, "sauge", w=2.2)
+    boite(t, 44, 1712, 44 + 512 * 0.34, 1740, "peche", w=2.2)
+    lignes(t, 44, 1776, ["Plus d'un tiers : baisse.", "Les autres : pas de baisse."], 20, 700)
+    lignes(t, 44, 1852, ["Kluger et DeNisi, 1996.", "Yeager et coll., 2014 : collégiens."], 20, 500)
     return t
 
 
@@ -925,32 +962,36 @@ DROITE_P = [("La psychiatre", ["« Qu'est-ce qui vous gêne", "dans ce traitemen
 
 
 def refus_large():
-    W, H = 1100, 930
+    W, H = 1100, 1070
     t = Toile(W, H, seed=171)
     texte(t, 30, 50, "Un refus de traitement, deux réponses", 30, 800)
     texte(t, 30, 84, "Cas fictif : un patient veut arrêter un traitement qui le fait grossir.", 19, 500)
-    reunion(t, 30, 120, 520, 740, "Convaincre", "gris", GAUCHE_P, ["Le patient défend son refus.", "Il ne revient pas."], 20)
-    reunion(t, 580, 120, 1070, 740, "Chercher ses raisons à lui", "sauge", DROITE_P,
-            ["Ils comparent trois options.", "Le patient choisit."], 20)
-    bande(t, 30, 760, 1070, 910, "gris")
-    texte(t, 50, 798, "En médecine, 48 essais : un avantage modeste de l'entretien motivationnel.", 21, 700)
-    texte(t, 50, 834, "Les gestes contraires à cette approche vont avec plus de paroles qui défendent l'habitude.", 19, 600)
-    texte(t, 50, 888, "Lundahl et coll., 2013 : 48 essais randomisés. Magill et coll., 2018 : 36 études.", 17, 500)
+    reunion(t, 30, 120, 520, 880, "Convaincre", "gris", GAUCHE_P, ["Le patient défend son refus.", "Il ne revient pas."], 20,
+            duo=(("sable", TENDU_PARLE), ("ciel", FERME)))
+    reunion(t, 580, 120, 1070, 880, "Chercher ses raisons à lui", "sauge", DROITE_P,
+            ["Ils comparent trois options.", "Le patient choisit."], 20,
+            duo=(("sable", CALME_PARLE), ("ciel", dict(CALME_ECOUTE, bouche="parle"))))
+    bande(t, 30, 900, 1070, 1050, "gris")
+    texte(t, 50, 938, "En médecine, 48 essais : un avantage modeste de l'entretien motivationnel.", 21, 700)
+    texte(t, 50, 974, "Les gestes contraires à cette approche vont avec plus de paroles qui défendent l'habitude.", 19, 600)
+    texte(t, 50, 1028, "Lundahl et coll., 2013 : 48 essais randomisés. Magill et coll., 2018 : 36 études.", 17, 500)
     return t
 
 
 def refus_haute():
-    W, H = 600, 1720
+    W, H = 600, 2000
     t = Toile(W, H, seed=172)
     lignes(t, 24, 50, ["Un refus de traitement,", "deux réponses"], 32, 800)
     lignes(t, 24, 140, ["Cas fictif : un patient veut arrêter", "un traitement qui le fait grossir."], 21, 500)
-    reunion(t, 24, 190, 576, 600, "Convaincre", "gris", GAUCHE_P, ["Le patient défend son refus.", "Il ne revient pas."], 22)
-    reunion(t, 24, 630, 576, 1340, "Chercher ses raisons à lui", "sauge", DROITE_P,
-            ["Ils comparent trois options.", "Le patient choisit."], 22)
-    bande(t, 24, 1370, 576, 1696, "gris")
-    lignes(t, 44, 1410, ["En médecine, 48 essais :", "un avantage modeste."], 22, 700)
-    lignes(t, 44, 1508, ["Les gestes contraires vont avec", "plus de paroles qui défendent", "l'habitude."], 21, 600)
-    lignes(t, 44, 1640, ["Lundahl et coll., 2013.", "Magill et coll., 2018."], 20, 500)
+    reunion(t, 24, 190, 576, 740, "Convaincre", "gris", GAUCHE_P, ["Le patient défend son refus.", "Il ne revient pas."], 22,
+            duo=(("sable", TENDU_PARLE), ("ciel", FERME)))
+    reunion(t, 24, 770, 576, 1620, "Chercher ses raisons à lui", "sauge", DROITE_P,
+            ["Ils comparent trois options.", "Le patient choisit."], 22,
+            duo=(("sable", CALME_PARLE), ("ciel", dict(CALME_ECOUTE, bouche="parle"))))
+    bande(t, 24, 1650, 576, 1976, "gris")
+    lignes(t, 44, 1690, ["En médecine, 48 essais :", "un avantage modeste."], 22, 700)
+    lignes(t, 44, 1788, ["Les gestes contraires vont avec", "plus de paroles qui défendent", "l'habitude."], 21, 600)
+    lignes(t, 44, 1920, ["Lundahl et coll., 2013.", "Magill et coll., 2018."], 20, 500)
     return t
 
 
@@ -971,34 +1012,38 @@ DROITE_F = [("Jo", ["« Je suis épuisé ce soir.", "J'aimerais partager", "le r
 
 
 def entree_large():
-    W, H = 1100, 880
+    W, H = 1100, 1020
     t = Toile(W, H, seed=181)
     texte(t, 30, 50, "Le même désaccord, deux façons de commencer", 30, 800)
     texte(t, 30, 84, "Cas fictif : Jo et Alix, un soir, devant la maison en désordre.", 19, 500)
-    reunion(t, 30, 120, 520, 600, "Une attaque", "gris", GAUCHE_F, ["La dispute monte.", "Rien n'est rangé."], 20)
-    reunion(t, 580, 120, 1070, 600, "Un fait, un ressenti, une demande", "sauge", DROITE_F, ["Le partage est fait", "en cinq minutes."], 20)
-    bande(t, 30, 620, 1070, 860, "gris")
-    lignes(t, 50, 658, ["Chez 124 jeunes couples, le climat des trois premières minutes",
+    reunion(t, 30, 120, 520, 740, "Une attaque", "gris", GAUCHE_F, ["La dispute monte.", "Rien n'est rangé."], 20,
+            duo=(("sable", TENDU_PARLE), ("ciel", TENDU_ECOUTE)))
+    reunion(t, 580, 120, 1070, 740, "Un fait, un ressenti, une demande", "sauge", DROITE_F, ["Le partage est fait", "en cinq minutes."], 20,
+            duo=(("sable", dict(CALME_PARLE, sourcils="inquiets")), ("ciel", CALME_ECOUTE)))
+    bande(t, 30, 760, 1070, 1000, "gris")
+    lignes(t, 50, 798, ["Chez 124 jeunes couples, le climat des trois premières minutes",
                         "d'une dispute allait avec le devenir du couple, six ans plus tard."], 21, 700)
-    lignes(t, 50, 744, ["Une corrélation, sans preuve de cause. Ces prédictions n'avaient pas été vérifiées",
+    lignes(t, 50, 884, ["Une corrélation, sans preuve de cause. Ces prédictions n'avaient pas été vérifiées",
                         "sur d'autres couples. Un repère, jamais un verdict."], 19, 600)
-    texte(t, 50, 838, "Carrère et Gottman, 1999 : 124 couples. Heyman et Slep, 2001 : la vérification sur d'autres couples.", 17, 500)
+    texte(t, 50, 978, "Carrère et Gottman, 1999 : 124 couples. Heyman et Slep, 2001 : la vérification sur d'autres couples.", 17, 500)
     return t
 
 
 def entree_haute():
-    W, H = 600, 1620
+    W, H = 600, 1900
     t = Toile(W, H, seed=182)
     lignes(t, 24, 50, ["Le même désaccord,", "deux façons de commencer"], 32, 800)
     lignes(t, 24, 140, ["Cas fictif : Jo et Alix, un soir,", "devant la maison en désordre."], 21, 500)
-    reunion(t, 24, 190, 576, 600, "Une attaque", "gris", GAUCHE_F, ["La dispute monte.", "Rien n'est rangé."], 22)
-    reunion(t, 24, 630, 576, 1080, "Un fait, un ressenti, une demande", "sauge", DROITE_F, ["Le partage est fait", "en cinq minutes."], 22)
-    bande(t, 24, 1110, 576, 1596, "gris")
-    lignes(t, 44, 1150, ["Chez 124 jeunes couples, le climat", "des trois premières minutes", "d'une dispute allait avec le devenir",
+    reunion(t, 24, 190, 576, 740, "Une attaque", "gris", GAUCHE_F, ["La dispute monte.", "Rien n'est rangé."], 22,
+            duo=(("sable", TENDU_PARLE), ("ciel", TENDU_ECOUTE)))
+    reunion(t, 24, 770, 576, 1360, "Un fait, un ressenti, une demande", "sauge", DROITE_F, ["Le partage est fait", "en cinq minutes."], 22,
+            duo=(("sable", dict(CALME_PARLE, sourcils="inquiets")), ("ciel", CALME_ECOUTE)))
+    bande(t, 24, 1390, 576, 1876, "gris")
+    lignes(t, 44, 1430, ["Chez 124 jeunes couples, le climat", "des trois premières minutes", "d'une dispute allait avec le devenir",
                          "du couple, six ans plus tard."], 22, 700)
-    lignes(t, 44, 1302, ["Une corrélation, sans preuve", "de cause. Ces prédictions n'avaient", "pas été vérifiées sur d'autres",
+    lignes(t, 44, 1582, ["Une corrélation, sans preuve", "de cause. Ces prédictions n'avaient", "pas été vérifiées sur d'autres",
                          "couples. Un repère,", "jamais un verdict."], 21, 600)
-    lignes(t, 44, 1510, ["Carrère et Gottman, 1999.", "Heyman et Slep, 2001."], 20, 500)
+    lignes(t, 44, 1790, ["Carrère et Gottman, 1999.", "Heyman et Slep, 2001."], 20, 500)
     return t
 
 
