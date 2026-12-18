@@ -110,7 +110,76 @@ DESC_REPERES = ("Cas fictif. Sur une feuille, trois lignes écrites avant de né
                 "Le seuil se place au-dessus de ce que donne la solution de rechange.")
 
 
+# ------------------------------------------------------------------ fiche 7 : le plan sans accord
+
+def jauge(t, x0, y, larg, part, taille, gauche="non", droite="oui"):
+    """Jauge « je peux dire non » : une barre remplie à la part donnée."""
+    boite(t, x0, y, x0 + larg, y + 30, "gris", w=2.2)
+    if part > 0.02:
+        boite(t, x0, y, x0 + larg * part, y + 30, "sauge", w=2.2)
+    texte(t, x0, y + 30 + taille * 1.25, gauche, taille * 0.85, 500)
+    texte(t, x0 + larg, y + 30 + taille * 1.25, droite, taille * 0.85, 500, "end")
+
+
+def colonne(t, x0, y0, larg, titre, couleur, pistes, survie, part, taille):
+    boite(t, x0, y0, x0 + larg, y0 + 64, couleur, w=2.4)
+    texte(t, x0 + 20, y0 + 42, titre, taille * 1.1, 800)
+    y = y0 + 110
+    texte(t, x0, y, "Pistes de financement", taille * 0.9, 700)
+    for k, (coul, nom) in enumerate(pistes):
+        yy = y + 22 + k * 48
+        t.piece(ellipse(x0 + 14, yy + 12, 11, 11), coul, w=2.2, lisse=False)
+        texte(t, x0 + 36, yy + 19, nom, taille, 600)
+    y = y0 + 300
+    texte(t, x0, y, "Sans accord", taille * 0.9, 700)
+    texte(t, x0, y + taille * 1.35, survie, taille, 600)
+    y = y0 + 380
+    texte(t, x0, y, "Refuser une clause injuste ?", taille * 0.9, 700)
+    jauge(t, x0, y + 16, larg, part, taille, "impossible", "possible")
+
+
+AVANT = [("ciel", "Le fonds A")]
+APRES = [("ciel", "Le fonds A"), ("sauge", "Prêt d'honneur : 30 000 €"), ("jaune", "Fonds B et C contactés")]
+
+
+def plan_large():
+    W, H = 1100, 720
+    t = Toile(W, H, seed=51)
+    texte(t, 30, 50, "Avant de négocier, améliorer son plan sans accord", 30, 800)
+    texte(t, 30, 84, "Cas fictif : Alix, une jeune entreprise de quatre personnes, un seul fonds intéressé.", 19, 500)
+    colonne(t, 30, 120, 470, "Au départ", "gris", AVANT, "l'entreprise ferme dans 4 mois", 0.06, 20)
+    colonne(t, 600, 120, 470, "Un mois plus tard", "sauge", APRES, "l'entreprise tient 10 mois", 0.75, 20)
+    # flèche entre les colonnes
+    t.trait([(514, 152), (584, 152)], w=3, lisse=False)
+    t.trait([(570, 142), (586, 152), (570, 162)], w=3, lisse=False)
+    bande(t, 30, 610, 1070, 700, "gris")
+    texte(t, 50, 646, "Un meilleur plan sans accord permet de dire non, sans menacer.", 21, 700)
+    texte(t, 50, 680, "Brett, Pinkley et Jackofsky, 1996. Magee, Galinsky et Gruenfeld, 2007.", 17, 500)
+    return t
+
+
+def plan_haute():
+    W, H = 600, 1300
+    t = Toile(W, H, seed=52)
+    lignes(t, 24, 50, ["Avant de négocier,", "améliorer son plan sans accord"], 32, 800)
+    lignes(t, 24, 140, ["Cas fictif : Alix, une jeune entreprise,", "un seul fonds intéressé."], 21, 500)
+    colonne(t, 24, 190, 552, "Au départ", "gris", AVANT, "l'entreprise ferme dans 4 mois", 0.06, 24)
+    colonne(t, 24, 690, 552, "Un mois plus tard", "sauge", APRES, "l'entreprise tient 10 mois", 0.75, 24)
+    bande(t, 24, 1170, 576, 1280, "gris")
+    lignes(t, 44, 1206, ["Un meilleur plan sans accord", "permet de dire non, sans menacer."], 22, 700)
+    texte(t, 44, 1266, "Brett et coll., 1996. Magee et coll., 2007.", 20, 500)
+    return t
+
+
+DESC_PLAN = ("Cas fictif, avant et après. Au départ, Alix n'a qu'une piste de financement, le fonds A. Sans accord, "
+             "l'entreprise ferme dans 4 mois : refuser une clause injuste est presque impossible. Un mois plus tard, "
+             "Alix a le fonds A, un prêt d'honneur de 30 000 euros, et les fonds B et C contactés. Sans accord, "
+             "l'entreprise tient 10 mois : refuser devient possible. Un meilleur plan sans accord permet de dire non, sans menacer.")
+
+
 if __name__ == "__main__":
     exporter(reperes_large(), "trois-reperes", "Trois repères écrits avant de négocier un salaire", DESC_REPERES)
     exporter(reperes_haute(), "trois-reperes.haut", "Trois repères écrits avant de négocier un salaire", DESC_REPERES)
+    exporter(plan_large(), "plan-sans-accord", "Avant de négocier, améliorer son plan sans accord", DESC_PLAN)
+    exporter(plan_haute(), "plan-sans-accord.haut", "Avant de négocier, améliorer son plan sans accord", DESC_PLAN)
     print("ok")

@@ -389,6 +389,10 @@
   .slide[data-media='grand'] .slide__in {
     --art-h: 60cqh;
   }
+  /* Dessin autonome, sans puces : il occupe la hauteur laissée par le titre */
+  .slide[data-media='grand']:not([data-texte]) .slide__fig--autonome {
+    --art-h: 74cqh;
+  }
   /* Schéma ou vidéo avec quelques puces : le média à gauche, les puces à droite */
   .slide[data-media='grand'][data-texte] .slide__body {
     grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);

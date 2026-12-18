@@ -342,7 +342,7 @@ export const ficheEmpathieAffirmation: Fiche = {
       id: 'sortie',
       contexte: 'famille',
       titre: 'Une soirée chez un ami',
-      situation: ['Lou a 15 ans.', 'Lou veut dormir chez un ami samedi.', 'Alix, son parent, ne connaît pas les parents de cet ami.'],
+      situation: ['Lou a 16 ans.', 'Lou veut dormir chez un ami samedi.', 'Alix, son parent, ne connaît pas les parents de cet ami.'],
       maladroit: {
         lines: [
           'Alix : « Je comprends que tu en aies envie. »',

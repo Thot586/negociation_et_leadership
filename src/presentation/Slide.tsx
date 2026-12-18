@@ -76,10 +76,11 @@ function Figure({ media, imprimer }: { media: Media; imprimer: boolean }) {
   if (media.type === 'illustration') {
     const { ill } = media;
     const nom = nomDessin(ill.src);
+    // Un dessin du guide porte déjà son titre, sa légende et sa conclusion : il prend la place, la légende reste pour les lecteurs d'écran.
     return (
-      <figure className="slide__fig">
+      <figure className={`slide__fig${nom ? ' slide__fig--autonome' : ''}`}>
         <div className="slide__art">{nom ? <Art nom={nom} /> : <img className="slide__img" src={chemin(ill.src)} alt={ill.alt} />}</div>
-        <figcaption className="slide__cap">
+        <figcaption className={nom ? 'visually-hidden' : 'slide__cap'}>
           <span>{fr(ill.legende)}</span>
           {ill.conclusion && <strong>{fr(ill.conclusion)}</strong>}
         </figcaption>

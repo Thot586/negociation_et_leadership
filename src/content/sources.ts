@@ -96,6 +96,42 @@ export const sources: Source[] = [
 
   // B
   {
+    id: 'magee-2007',
+    texte:
+      'Magee, J. C., Galinsky, A. D., & Gruenfeld, D. H. (2007). Power, propensity to negotiate, and moving first in competitive interactions. Personality and Social Psychology Bulletin, 33(2), 200–212. https://doi.org/10.1177/0146167206294413',
+    // Résumé lu par PubMed (PMID 17259581) : 5 expériences.
+    type: 'etude',
+    niveau: 'B',
+    doi: '10.1177/0146167206294413',
+  },
+  {
+    id: 'schaerer-2015',
+    texte:
+      'Schaerer, M., Swaab, R. I., & Galinsky, A. D. (2015). Anchors weigh more than power: Why absolute powerlessness liberates negotiators to achieve better outcomes. Psychological Science, 26(2), 170–181. https://doi.org/10.1177/0956797614558718',
+    // Résumé lu par PubMed (PMID 25502144) : plusieurs expériences, nombre non précisé dans le résumé.
+    type: 'etude',
+    niveau: 'B',
+    doi: '10.1177/0956797614558718',
+  },
+  {
+    id: 'galinsky-mussweiler-2001',
+    texte:
+      'Galinsky, A. D., & Mussweiler, T. (2001). First offers as anchors: The role of perspective-taking and negotiator focus. Journal of Personality and Social Psychology, 81(4), 657–669. https://doi.org/10.1037/0022-3514.81.4.657',
+    // Résumé lu par PubMed (PMID 11642352) : 3 expériences.
+    type: 'etude',
+    niveau: 'B',
+    doi: '10.1037/0022-3514.81.4.657',
+  },
+  {
+    id: 'brett-pinkley-jackofsky-1996',
+    texte:
+      'Brett, J. F., Pinkley, R. L., & Jackofsky, E. F. (1996). Alternatives to having a BATNA in dyadic negotiation: The influence of goals, self-efficacy, and alternatives on negotiated outcomes. International Journal of Conflict Management, 7(2), 121–138. https://doi.org/10.1108/eb022778',
+    // Résumé seul, lu chez l'éditeur. Résultats sans effectifs ni tailles d'effet.
+    type: 'etude',
+    niveau: 'C',
+    doi: '10.1108/eb022778',
+  },
+  {
     id: 'galinsky-mussweiler-medvec-2002',
     texte:
       'Galinsky, A. D., Mussweiler, T., & Medvec, V. H. (2002). Disconnecting outcomes and evaluations: The role of negotiator focus. Journal of Personality and Social Psychology, 83(5), 1131–1140. https://doi.org/10.1037/0022-3514.83.5.1131',
