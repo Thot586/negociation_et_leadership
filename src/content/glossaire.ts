@@ -185,6 +185,14 @@ export const glossaire: Terme[] = [
     ],
   },
   {
+    id: 'fihavanana',
+    mot: 'Fihavanana',
+    definition: [
+      'Un mot malgache pour le lien, la parenté et la solidarité entre les personnes.',
+      'Il sert aussi à régler les conflits et à garder la paix.',
+    ],
+  },
+  {
     id: 'saed',
     mot: 'SAED',
     definition: [

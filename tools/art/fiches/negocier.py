@@ -1070,6 +1070,86 @@ DESC_ASSOCIES = ("Cinq questions à régler par écrit entre associés, le premi
                  "les parts dès le premier mois, 33 sur 100 à parts égales. Les parts égales vont avec moins de levées de fonds, sans cause démontrée.")
 
 
+# ------------------------------------------------------------------ fiche 22 : les moyennes diffèrent, les personnes se recoupent
+
+import math  # noqa: E402
+
+PERSONNES_A = [0.12, 0.2, 0.27, 0.33, 0.38, 0.44, 0.5, 0.57, 0.66]
+PERSONNES_B = [0.3, 0.38, 0.45, 0.5, 0.55, 0.6, 0.66, 0.73, 0.82]
+
+
+def cloches(t, x0, x1, y_base, haut, taille):
+    larg = x1 - x0
+    def courbe(m, sd):
+        pts = []
+        for k in range(61):
+            u = k / 60
+            pts.append((x0 + u * larg, y_base - haut * math.exp(-((u - m) ** 2) / (2 * sd * sd))))
+        return pts
+    for m, coul in ((0.4, "ciel"), (0.58, "peche")):
+        c = courbe(m, 0.13)
+        t.piece(c + [(x1, y_base), (x0, y_base)], coul, w=2.2, lisse=False, masque=False, encre=False)
+    for m in (0.4, 0.58):
+        t.trait(courbe(m, 0.13), w=2.4, lisse=False)
+    t.trait([(x0, y_base), (x1, y_base)], w=2.4, lisse=False)
+    for m in (0.4, 0.58):
+        x = x0 + m * larg
+        t.trait([(x, y_base - haut - 6), (x, y_base + 6)], w=1.8, lisse=False)
+    for liste, coul, dy in ((PERSONNES_A, "ciel", 30), (PERSONNES_B, "peche", 60)):
+        for u in liste:
+            t.piece(ellipse(x0 + u * larg, y_base + dy, 11, 11), coul, w=1.8, lisse=False)
+    texte(t, x0 + 0.4 * larg, y_base - haut - 16, "Moyenne A", taille, 700, "end")
+    texte(t, x0 + 0.58 * larg, y_base - haut - 16, "Moyenne B", taille, 700, "start")
+    yl = y_base + 112
+    for k, (coul, nom) in enumerate((("ciel", "Une personne du groupe A"), ("peche", "Une personne du groupe B"))):
+        y = yl + k * taille * 1.6
+        t.piece(ellipse(x0 + 11, y - taille * 0.35, 11, 11), coul, w=1.8, lisse=False)
+        texte(t, x0 + 32, y, nom, taille, 600)
+    texte(t, x1, yl, "plus direct →", taille, 600, "end")
+
+
+def cultures_large():
+    W, H = 1100, 800
+    t = Toile(W, H, seed=201)
+    texte(t, 30, 50, "Les moyennes diffèrent, les personnes se recoupent", 30, 800)
+    texte(t, 30, 84, "Schéma : une valeur, par exemple dire les choses directement, dans deux groupes.", 19, 500)
+    cloches(t, 60, 760, 380, 210, 19)
+    boite(t, 800, 150, 1070, 420, "sable", w=2.2)
+    lignes(t, 820, 200, ["Les deux groupes", "ont des moyennes", "différentes."], 20, 700)
+    lignes(t, 820, 310, ["Mais beaucoup", "de personnes", "se ressemblent."], 20, 700)
+    bande(t, 30, 580, 1070, 780, "gris")
+    lignes(t, 50, 618, ["Dans 598 études, la culture d'un pays prédit faiblement",
+                        "ce que fait une personne. Un cadre culturel est une hypothèse à vérifier."], 21, 700)
+    lignes(t, 50, 704, ["Les modèles de négociation occidentaux prédisent les gains communs en Occident,",
+                        "pas en Asie, ni au Moyen-Orient. Aucune de ces études ne porte sur l'Afrique."], 19, 600)
+    texte(t, 50, 762, "Schéma, sans mesure. Taras et coll., 2010. Brett et coll., 2021.", 17, 500)
+    return t
+
+
+def cultures_haute():
+    W, H = 600, 1380
+    t = Toile(W, H, seed=202)
+    lignes(t, 24, 50, ["Les moyennes diffèrent,", "les personnes se recoupent"], 32, 800)
+    lignes(t, 24, 140, ["Schéma : une valeur, par exemple dire", "les choses directement, dans deux groupes."], 21, 500)
+    cloches(t, 30, 570, 450, 210, 20)
+    boite(t, 24, 650, 576, 790, "sable", w=2.2)
+    lignes(t, 44, 698, ["Les moyennes sont différentes.", "Mais beaucoup de personnes se ressemblent."], 21, 700)
+    bande(t, 24, 820, 576, 1356, "gris")
+    lignes(t, 44, 860, ["Dans 598 études, la culture", "d'un pays prédit faiblement ce que", "fait une personne : une hypothèse",
+                        "à vérifier."], 22, 700)
+    lignes(t, 44, 1030, ["Les modèles de négociation", "occidentaux ne sont pas prouvés", "en Asie, ni au Moyen-Orient.",
+                         "Aucune étude sur l'Afrique."], 21, 600)
+    lignes(t, 44, 1256, ["Schéma, sans mesure.", "Taras, 2010. Brett, 2021."], 20, 500)
+    return t
+
+
+DESC_CULTURES = ("Schéma sans mesure : deux courbes en cloche, une bleue pour le groupe A, une rose pour le groupe B, sur une valeur "
+                 "comme dire les choses directement. Les moyennes des deux groupes sont différentes, mais les courbes se chevauchent "
+                 "largement, et les ronds qui représentent des personnes des deux groupes se mélangent. En bas : dans 598 études, la "
+                 "culture d'un pays prédit faiblement ce que fait une personne. Les modèles de négociation occidentaux ne sont pas "
+                 "prouvés en Asie ni au Moyen-Orient, et aucune de ces études ne porte sur l'Afrique.")
+
+
 if __name__ == "__main__":
     exporter(reperes_large(), "trois-reperes", "Trois repères écrits avant de négocier un salaire", DESC_REPERES)
     exporter(reperes_haute(), "trois-reperes.haut", "Trois repères écrits avant de négocier un salaire", DESC_REPERES)
@@ -1103,4 +1183,6 @@ if __name__ == "__main__":
     exporter(entree_haute(), "deux-entrees.haut", "Le même désaccord, deux façons de commencer", DESC_ENTREE)
     exporter(associes_large(), "questions-associes", "Cinq questions à régler par écrit, le premier mois", DESC_ASSOCIES)
     exporter(associes_haute(), "questions-associes.haut", "Cinq questions à régler par écrit, le premier mois", DESC_ASSOCIES)
+    exporter(cultures_large(), "moyennes-personnes", "Les moyennes diffèrent, les personnes se recoupent", DESC_CULTURES)
+    exporter(cultures_haute(), "moyennes-personnes.haut", "Les moyennes diffèrent, les personnes se recoupent", DESC_CULTURES)
     print("ok")

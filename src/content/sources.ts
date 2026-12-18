@@ -146,6 +146,50 @@ export const sources: Source[] = [
     doi: '10.1016/j.cpr.2020.101861',
   },
   {
+    id: 'taras-2010',
+    texte:
+      'Taras, V., Kirkman, B. L., & Steel, P. (2010). Examining the impact of Culture’s Consequences: A three-decade, multilevel, meta-analytic review of Hofstede’s cultural value dimensions. Journal of Applied Psychology, 95(3), 405–439. https://doi.org/10.1037/a0018938',
+    // Résumé lu (recherche/04) : 598 études, plus de 200 000 personnes ; les dimensions culturelles prédisent faiblement les comportements individuels (rho = 0,18) ; plus nettement les attitudes et les émotions. Un erratum existe.
+    type: 'meta-analyse',
+    niveau: 'A',
+    doi: '10.1037/a0018938',
+  },
+  {
+    id: 'oyserman-2002',
+    texte:
+      'Oyserman, D., Coon, H. M., & Kemmelmeier, M. (2002). Rethinking individualism and collectivism: Evaluation of theoretical assumptions and meta-analyses. Psychological Bulletin, 128(1), 3–72.',
+    // Résumé lu par PubMed (PMID 11843547) : les Américains d'origine européenne ne sont pas plus individualistes que les Afro-Américains ou les Latinos, ni moins collectivistes que les Japonais ou les Coréens ; parmi les Asiatiques, seuls les Chinois montrent de grands écarts.
+    type: 'meta-analyse',
+    niveau: 'A',
+  },
+  {
+    id: 'brett-2021',
+    texte:
+      'Brett, J. M., Ramirez-Marin, J., & Galoni, C. (2021). Negotiation strategy: A cross-cultural meta-analytic evaluation of theory and measurement. Negotiation and Conflict Management Research, 14(4), 231–265. https://doi.org/10.34891/20210918-525',
+    // Résumé lu (recherche/04) : 76 échantillons, 3 899 négociations ; les modèles de stratégie prédisent les gains communs dans les échantillons occidentaux, pas en Asie de l'Est, du Sud, ni au Moyen-Orient. Aucun échantillon africain.
+    type: 'meta-analyse',
+    niveau: 'A',
+    doi: '10.34891/20210918-525',
+  },
+  {
+    id: 'karliner-2007',
+    texte:
+      'Karliner, L. S., Jacobs, E. A., Chen, A. H., & Mutha, S. (2007). Do professional interpreters improve clinical care for patients with limited English proficiency? A systematic review of the literature. Health Services Research, 42(2), 727–754. https://doi.org/10.1111/j.1475-6773.2006.00629.x',
+    // Résumé lu par PubMed (PMID 17362215) : 28 études ; les interprètes professionnels vont avec de meilleurs soins que les interprètes improvisés, et rapprochent la qualité de celle des patients sans barrière de langue. Études surtout américaines.
+    type: 'article',
+    niveau: 'A',
+    doi: '10.1111/j.1475-6773.2006.00629.x',
+  },
+  {
+    id: 'flores-2005',
+    texte:
+      'Flores, G. (2005). The impact of medical interpreter services on the quality of health care: A systematic review. Medical Care Research and Review, 62(3), 255–299. https://doi.org/10.1177/1077558705275416',
+    // Résumé lu par PubMed (PMID 15894705) : 36 articles ; plus d'erreurs avec des interprètes improvisés non formés ; conséquences sérieuses possibles pour les patients avec un trouble mental ; meilleurs soins avec des interprètes formés.
+    type: 'article',
+    niveau: 'A',
+    doi: '10.1177/1077558705275416',
+  },
+  {
     id: 'tannenbaum-2013',
     texte:
       'Tannenbaum, S. I., & Cerasoli, C. P. (2013). Do team and individual debriefs enhance performance? A meta-analysis. Human Factors, 55(1), 231–245. https://doi.org/10.1177/0018720812448394',
@@ -716,6 +760,69 @@ export const sources: Source[] = [
     // Données lues via la page de la Harvard Business School (recherche/03) : environ 10 000 fondateurs de près de 4 000 jeunes entreprises ; 73 % des équipes décident du partage des parts dans le premier mois, 33 % à parts égales. Recommandations : avis de l'auteur.
     type: 'ouvrage',
     niveau: 'D',
+  },
+  {
+    id: 'adair-brett-2005',
+    texte:
+      'Adair, W. L., & Brett, J. M. (2005). The negotiation dance: Time, culture, and behavioral sequences in negotiation. Organization Science, 16(1), 33–51. https://doi.org/10.1287/orsc.1040.0102',
+    // Résumé lu (recherche/04) : 236 duos filmés ; le rythme des échanges diffère selon la façon de communiquer ; les duos mixtes ont plus de mal à créer des gains communs.
+    type: 'etude',
+    niveau: 'C',
+    doi: '10.1287/orsc.1040.0102',
+  },
+  {
+    id: 'aslani-2016',
+    texte:
+      'Aslani, S., Ramirez-Marin, J., Brett, J., Yao, J., et al. (2016). Dignity, face, and honor cultures: A study of negotiation strategy and outcomes in three cultures. Journal of Organizational Behavior, 37(8), 1178–1201. https://doi.org/10.1002/job.2095',
+    // Lu (recherche/04, dépôt Vlerick) : simulations aux États-Unis, en Chine et au Qatar ; avec une relation nouvelle, les cultures de la face et de l'honneur utilisent plus de stratégies compétitives. Pas de violence : une stratégie de début de relation.
+    type: 'etude',
+    niveau: 'C',
+    doi: '10.1002/job.2095',
+  },
+  {
+    id: 'gunia-2011',
+    texte:
+      'Gunia, B. C., Brett, J. M., Nandkeolyar, A. K., & Kamdar, D. (2011). Paying a price: Culture, trust, and negotiation consequences. Journal of Applied Psychology, 96(4), 774–789. https://doi.org/10.1037/a0021986',
+    // Résumé lu (recherche/04) : des négociateurs indiens font moins confiance à leur vis-à-vis que des Américains ; cette méfiance envers la personne mène à des stratégies et des résultats plus faibles.
+    type: 'etude',
+    niveau: 'C',
+    doi: '10.1037/a0021986',
+  },
+  {
+    id: 'oetzel-2003',
+    texte:
+      'Oetzel, J. G., & Ting-Toomey, S. (2003). Face concerns in interpersonal conflict: A cross-cultural empirical test of the face negotiation theory. Communication Research, 30(6), 599–624. https://doi.org/10.1177/0093650203257841',
+    // Lu (recherche/04) : 768 étudiants de Chine, d'Allemagne, du Japon et des États-Unis ; le souci de sa face et de celle de l'autre explique en grande partie le style de conflit.
+    type: 'etude',
+    niveau: 'C',
+    doi: '10.1177/0093650203257841',
+  },
+  {
+    id: 'kneitz-2022',
+    texte:
+      'Kneitz, P. (2022). Negotiating modernity by concepts of relatedness: Towards the construction of Malagasy solidarity (fihavanana gasy). Journal of Southern African Studies, 48(4), 727–745. https://doi.org/10.1080/03057070.2022.2082101',
+    // Lu (recherche/04) : le fihavanana est une valeur de solidarité qui sert au contrôle social, au règlement des conflits et à la paix ; sa forme actuelle a été construite aux XIXe et XXe siècles.
+    type: 'interculturel',
+    niveau: 'C',
+    doi: '10.1080/03057070.2022.2082101',
+  },
+  {
+    id: 'graeber-2023',
+    texte:
+      'Graeber, D. (2023). Autoridade negativa (R. M. Soares & L. V. Braga, trad.). Cadernos de Campo, 32(2). https://doi.org/10.11606/issn.2316-9133.v32i2pe215736',
+    // Résumé lu (recherche/04) : chez les Merina, l'autorité des aînés et des ancêtres dit surtout ce qu'il ne faut pas faire ; elle reste ambivalente.
+    type: 'interculturel',
+    niveau: 'C',
+    doi: '10.11606/issn.2316-9133.v32i2pe215736',
+  },
+  {
+    id: 'bakohariliva-2018',
+    texte:
+      'Bakohariliva, H. A., Rafehivola, I. H., Raobelle, E. N., Raharivelo, A., & Rajaonarison, B. H. (2018). État des lieux des soins de premier recours des malades mentaux à Antananarivo : étude rétrospective. Pan African Medical Journal, 29, 1. https://doi.org/10.11604/pamj.2018.29.1.11168',
+    // Lu (recherche/04) : 217 patients hospitalisés pour une psychose à Antananarivo ; premier recours religieux dans 40 % des cas, psychiatrique dans 32,5 % ; amélioration plus lente quand le recours religieux ou traditionnel venait en premier. Étude rétrospective, un seul centre.
+    type: 'etude',
+    niveau: 'C',
+    doi: '10.11604/pamj.2018.29.1.11168',
   },
   {
     id: 'curhan-2009',
