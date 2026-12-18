@@ -4,23 +4,23 @@ export type Theme = 'auto' | 'clair' | 'sombre';
 
 const KEY = 'theme';
 
+/** Clair par défaut ; sombre ou automatique seulement si le lecteur l'a choisi. */
 function read(): Theme {
   try {
     const t = localStorage.getItem(KEY);
-    return t === 'clair' || t === 'sombre' ? t : 'auto';
+    return t === 'sombre' || t === 'auto' ? t : 'clair';
   } catch {
-    return 'auto';
+    return 'clair';
   }
 }
 
-/** Thème Automatique / Clair / Sombre, avec un fondu court au changement. */
+/** Thème Clair (par défaut) / Sombre / Automatique, avec un fondu court au changement. */
 export function useTheme() {
   const [theme, setThemeState] = useState<Theme>(read);
 
   useEffect(() => {
     const root = document.documentElement;
-    if (theme === 'auto') delete root.dataset.theme;
-    else root.dataset.theme = theme;
+    root.dataset.theme = theme;
   }, [theme]);
 
   const setTheme = useCallback((t: Theme) => {
@@ -31,7 +31,7 @@ export function useTheme() {
     }
     setThemeState(t);
     try {
-      if (t === 'auto') localStorage.removeItem(KEY);
+      if (t === 'clair') localStorage.removeItem(KEY);
       else localStorage.setItem(KEY, t);
     } catch {
       /* stockage indisponible : le choix vaut pour la visite */

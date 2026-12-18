@@ -182,7 +182,7 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme='clair']) {
+  :root[data-theme='auto'] {
     color-scheme: dark;
     --paper: #0e141a;
     --paper-2: #0a0f14;

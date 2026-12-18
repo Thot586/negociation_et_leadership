@@ -44,7 +44,7 @@ body {
 }
 
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme='clair']) body {
+  :root[data-theme='auto'] body {
     background-image: none;
   }
 }

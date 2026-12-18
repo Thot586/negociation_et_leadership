@@ -7,9 +7,9 @@ import { Icon, type IconName } from './Icon';
 import { PageStepper } from './PageStepper';
 
 const THEMES: { id: Theme; label: string; icon: IconName }[] = [
-  { id: 'auto', label: 'Automatique', icon: 'auto' },
   { id: 'clair', label: 'Clair', icon: 'sun' },
   { id: 'sombre', label: 'Sombre', icon: 'moon' },
+  { id: 'auto', label: 'Comme l\'appareil', icon: 'auto' },
 ];
 
 function useOutside(ref: React.RefObject<HTMLElement | null>, open: boolean, close: () => void) {
