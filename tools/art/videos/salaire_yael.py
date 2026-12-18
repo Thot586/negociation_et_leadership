@@ -31,6 +31,7 @@ from ecouter_verifier import (FORMATS, PAPIER, ToileV, carton, coupe, graine_fix
                               sous_titre, texte)
 from feutre import ellipse  # noqa: E402
 from personnage import Personnage, Pose  # noqa: E402
+from a_table import feuille, plan_table  # noqa: E402
 from respirer import bureau, horloge  # noqa: E402
 
 FPS = 12
@@ -48,7 +49,7 @@ BLEU = "#1f3f8f"
 SCENES = [
     ("affiche", 3.5, "entretien", 0, None, [(0, 3.5, "Trois lignes écrites la veille, | pour un entretien sur le salaire.")]),
     ("avant", 10.0, "entretien", 0, None, [(0, 3.3, "Yaël n'a rien écrit. | Elle accepte la première offre."),
-                                           (3.3, 6.6, "Un mois plus tard, un collègue | au même poste gagne 47 000 euros."),
+                                           (3.3, 6.6, "Un mois plus tard, | un collègue au même poste | gagne 47 000 euros."),
                                            (6.6, 10.0, "Elle se sent piégée.")]),
     ("c1", 2.0, "feuille", 1, ("Étape 1", "Écrire un but ambitieux"), []),
     ("e1", 6.0, "feuille", 1, None, [(0, 3.0, "La veille, Yaël écrit son but."), (3.0, 6.0, "Un but ambitieux, | par écrit.")]),
@@ -102,17 +103,18 @@ def etat(i, fmt_nom):
             autre.update(bouche=parle if tau < 2.0 else "sourire")
             if tau < 2.2:
                 bulles["autre"] = "Je vous propose 43 000 euros."
+                autre.update(geste="propose")
             else:
                 yael.update(bouche=parle if tau < 3.0 else "sourire")
                 bulles["yael"] = "D'accord."
         else:
             autre_qui = "collegue"
             if tau < 6.6:
-                autre.update(bouche=parle if tau < 5.4 else "neutre", sourcils="hauts")
+                autre.update(bouche=parle if tau < 5.4 else "neutre", sourcils="hauts", geste="parle")
                 bulles["autre"] = "Moi, au même poste : 47 000."
                 yael.update(sourcils="hauts", bouche="o")
             else:
-                yael.update(sourcils="inquiets", bouche="triste", tension=True)
+                yael.update(sourcils="inquiets", bouche="triste", tension=True, geste="serrees")
                 autre.update(sourcils="inquiets")
     elif nom in ("c1", "e1"):
         lignes = 1 if (nom == "e1" and tau > 1.0) else 0
@@ -122,13 +124,13 @@ def etat(i, fmt_nom):
         lignes = 3
         if nom == "e3":
             if tau < 2.0:
-                autre.update(bouche=parle)
+                autre.update(bouche=parle, geste="propose")
                 bulles["autre"] = "Je vous propose 43 000 euros."
             elif tau < 6.3:
-                yael.update(sourcils="calmes", bouche=parle if tau < 5.8 else "neutre")
+                yael.update(sourcils="calmes", bouche=parle if tau < 5.8 else "neutre", geste="parle")
                 bulles["yael"] = "C'est sous ce que je peux accepter. Je vise 48 000 euros, voici pourquoi."
             else:
-                autre.update(bouche=parle, sourcils="hauts")
+                autre.update(bouche=parle, sourcils="hauts", geste="propose")
                 bulles["autre"] = "Allons à 46 000."
     elif nom in ("c4", "e4"):
         lignes = 4 if (nom == "e4" and tau > 3.2) else 3
@@ -185,39 +187,14 @@ def plan_feuille(t, fmt, st):
 
 
 def plan_entretien(t, fmt, st):
-    y0, y1 = fmt.scene
-    W = fmt.W
-    w = 3.0
     coul_autre = "peche" if st["autre_qui"] == "fondatrice" else "sauge"
-    if fmt.nom == "large":
-        R, yN, xy, xa = 60, 380, 330, 900
-        horloge(t, 1205, y0 + 112, 34, (10, 0) if st["autre_qui"] == "fondatrice" else (12, 30), w)
-        tb, haut0, pas_l, zone = 22, y0 + 92, 64, (30, W - 30)
-        table = (130, 1150)
-    else:
-        R, yN, xy, xa = 58, 700, W * 0.27, W * 0.73
-        if not st["affiche"]:
-            horloge(t, W * 0.5, y0 + 120, 40, (10, 0) if st["autre_qui"] == "fondatrice" else (12, 30), w)
-        tb, haut0, pas_l, zone = 23, y0 + 300, 84, (24, W - 24)
-        table = (20, W - 20)
+    heure = (10, 0) if st["autre_qui"] == "fondatrice" else (12, 30)
     y, a = st["yael"], st["autre"]
-    Personnage(t, xy, yN, R, "ciel", Pose(regard=0.6, sourcils=y["sourcils"], bouche=y["bouche"], tension=y.get("tension", False)),
-               tour=0.35).dessiner()
-    Personnage(t, xa, yN, R, coul_autre, Pose(regard=-0.6, sourcils=a["sourcils"], bouche=a["bouche"]),
-               tour=-0.35, carrure=1.05).dessiner()
-    yt = yN + 1.75 * R
-    bureau(t, table[0], table[1], yt, y1, w, tasse=False)
-    if st["feuille"]:   # la feuille de Yaël, posée sur la table devant elle
-        fx = xy + (0.9 * R if fmt.nom == "large" else 0.6 * R)
-        t.piece([(fx, yt - 4), (fx + 1.6 * R, yt - 4), (fx + 1.5 * R, yt + 0.25 * R), (fx - 0.1 * R, yt + 0.25 * R)], "#FFFFFF", w=w * 0.6, lisse=False)
-    rang = 0
-    for q, x, coul in (("yael", xy, "ciel"), ("autre", xa, coul_autre)):
-        if q in st["bulles"]:
-            txt = st["bulles"][q]
-            lb = min(zone[1] - zone[0], largeur(txt, tb, 600) + 56)
-            x0b = min(max(zone[0], x - lb / 2), zone[1] - lb)
-            base.bulle_auto(t, x0b, x0b + lb, haut0 + rang * pas_l, (x, yN - 2.0 * R), coul, txt, tb, w)
-            rang += 1
+    bulles = [({"yael": "gauche", "autre": "droite"}[k], txt) for k, txt in st["bulles"].items()]
+    plan_table(t, fmt, dict(couleur="ciel", **y), dict(couleur=coul_autre, carrure=1.05, **a), bulles,
+               horloge_=lambda t_, x, yy, r: horloge(t_, x, yy, r, heure, 3.0),
+               sur_table=(lambda t_, cx, yc, b, R, w: feuille(t_, cx - 0.75 * R, yc, b, R, w)) if st["feuille"] else None,
+               affiche=st["affiche"])
 
 
 def affiche(t, fmt):

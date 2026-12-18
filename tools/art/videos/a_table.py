@@ -107,3 +107,52 @@ def scene_table(t, cx, sol, R, gauche, droite, diametre=110, sur_table=None, w=N
         Personnage(t, xd, yN, R, droite["couleur"], miroir(droite["pose"]), tour=-0.55,
                    carrure=droite.get("carrure", 1.0), taille=droite.get("taille", 1.0)).dessiner()
     return {"gauche": (xg, yN - 2.0 * R), "droite": (xd, yN - 2.0 * R), "x0": x0, "x1": x1, "y_top": y_top}
+
+
+def feuille(t, x, yc, b, R, w, lignes=3):
+    """Une feuille A4 (21 x 29,7 cm) posée à plat sur le plateau, centrée en x, avec quelques lignes écrites."""
+    u = R * CM
+    fl, fp = 21 * u, 29.7 * u * 0.15
+    pts = [(x - fl / 2 + 1.5 * u, yc - fp * 0.55), (x + fl / 2 + 1.5 * u, yc - fp * 0.6), (x + fl / 2, yc + fp * 0.5), (x - fl / 2, yc + fp * 0.55)]
+    t.piece(pts, "#FFFFFF", w=w * 0.6, lisse=False)
+    for k in (-0.25, 0.05, 0.35)[:lignes]:
+        t.trait([(x - fl * 0.32, yc + fp * k), (x + fl * 0.3, yc + fp * (k - 0.03))], w=w * 0.35, lisse=False, tremble=0.03)
+
+
+def plan_table(t, fmt, gauche, droite, bulles, horloge_=None, sur_table=None, affiche=False):
+    """Plan commun des vidéos : deux personnes à la table, bulles au-dessus de la tête de qui parle.
+    gauche, droite : dict(couleur, sourcils, bouche, tension, geste, carrure, present).
+    bulles : liste de (cote, texte), dans l'ordre d'affichage.
+    horloge_ : fonction (t, x, y, r) qui dessine l'horloge, ou None.
+    sur_table(t, cx, yc, b, R, w) : objets posés sur le plateau."""
+    import appel_saed as base
+    from ecouter_verifier import largeur
+    y0, _ = fmt.scene
+    W = fmt.W
+    w = 3.0
+    if fmt.nom == "large":
+        R, sol, cx = 66, 597, W / 2
+        if horloge_:
+            horloge_(t, 1150, y0 + 100, 34)
+        tb, haut0, pas_l, zone = 22, y0 + 58, 64, (30, W - 30)
+    else:
+        R, sol, cx = 74, 922, W / 2
+        if horloge_ and not affiche:
+            horloge_(t, W - 70, y0 + 64, 36)
+        tb, haut0, pas_l, zone = 23, y0 + 150, 84, (24, W - 24)
+    t.trait([(0, sol), (W, sol)], w=2.4, tremble=0.5)
+
+    def perso(d):
+        return dict(couleur=d["couleur"], carrure=d.get("carrure", 1.0), present=d.get("present", True),
+                    pose=pose_table(d.get("geste", "posees"), sourcils=d.get("sourcils", "calmes"),
+                                    bouche=d.get("bouche", "neutre"), tension=d.get("tension", False)))
+
+    tetes = scene_table(t, cx, sol, R, perso(gauche), perso(droite),
+                        sur_table=(lambda t_, x0, x1, yc, b: sur_table(t_, cx, yc, b, R, w)) if sur_table else None)
+    for rang, (cote, txt) in enumerate(bulles):
+        x, yt = tetes[cote]
+        coul = (gauche if cote == "gauche" else droite)["couleur"]
+        lb = min(zone[1] - zone[0], largeur(txt, tb, 600) + 56)
+        x0b = min(max(zone[0], x - lb / 2), zone[1] - lb)
+        base.bulle_auto(t, x0b, x0b + lb, haut0 + rang * pas_l, (x, yt), coul, txt, tb, w)
+    return tetes

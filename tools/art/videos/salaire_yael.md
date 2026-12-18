@@ -15,7 +15,7 @@ Le seuil et le plan sans accord : avis de praticiens (Fisher, Ury et Patton), ni
 ## Choix
 
 - Yaël en ciel, la fondatrice en pêche (l'autre partie), le collègue en sauge.
-- Deux plans : l'entretien autour d'une table, et le gros plan sur la feuille de Yaël, où les lignes s'écrivent au stylo bleu.
+- Deux plans : l'entretien, les deux assis en corps entiers à une table ronde (`a_table.py`), et le gros plan sur la feuille de Yaël, où les lignes s'écrivent au stylo bleu.
 - La feuille reste sur la table, devant Yaël, pendant l'entretien.
 - Après : la case de l'accord, en vert, sous les trois lignes de la veille.
 
