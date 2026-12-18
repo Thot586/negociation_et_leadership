@@ -74,6 +74,15 @@ export const sources: Source[] = [
     doi: '10.1002/job.2220',
   },
   {
+    id: 'hughes-2016',
+    texte:
+      'Hughes, A. M., Gregory, M. E., Joseph, D. L., Sonesh, S. C., Marlow, S. L., Lacerenza, C. N., Benishek, L. E., King, H. B., & Salas, E. (2016). Saving lives: A meta-analysis of team training in healthcare. Journal of Applied Psychology, 101(9), 1266–1304. https://doi.org/10.1037/apl0000120',
+    // Résumé lu par PubMed (PMID 27599089) : la formation au travail d'équipe en santé améliore les réactions, l'apprentissage, le transfert dans la pratique et les résultats (d de 0,37 à 0,89) ; moins efficace quand le programme inclut du retour d'information.
+    type: 'meta-analyse',
+    niveau: 'A',
+    doi: '10.1037/apl0000120',
+  },
+  {
     id: 'tannenbaum-2013',
     texte:
       'Tannenbaum, S. I., & Cerasoli, C. P. (2013). Do team and individual debriefs enhance performance? A meta-analysis. Human Factors, 55(1), 231–245. https://doi.org/10.1177/0018720812448394',
@@ -511,6 +520,50 @@ export const sources: Source[] = [
     type: 'etude',
     niveau: 'B',
     doi: '10.1037/0022-3514.91.6.1080',
+  },
+  {
+    id: 'neily-2010',
+    texte:
+      'Neily, J., Mills, P. D., Young-Xu, Y., Carney, B. T., West, P., Berger, D. H., Mazzia, L. M., Paull, D. E., & Bagian, J. P. (2010). Association between implementation of a medical team training program and surgical mortality. JAMA, 304(15), 1693–1700. https://doi.org/10.1001/jama.2010.1506',
+    // Résumé lu par PubMed (PMID 20959579) : étude rétrospective, 108 hôpitaux, 182 409 interventions ; programme avec briefings, débriefings et listes de contrôle au bloc ; mortalité annuelle en baisse de 18 % dans les 74 hôpitaux formés, de 7 % dans les 34 autres. Sans tirage au sort.
+    type: 'etude',
+    niveau: 'C',
+    doi: '10.1001/jama.2010.1506',
+  },
+  {
+    id: 'muller-2018',
+    texte:
+      'Müller, M., Jürgens, J., Redaèlli, M., Klingberg, K., Hautz, W. E., & Stock, S. (2018). Impact of the communication and patient hand-off tool SBAR on patient safety: A systematic review. BMJ Open, 8(8), e022202. https://doi.org/10.1136/bmjopen-2018-022202',
+    // Résumé lu par PubMed (PMID 30139905) : 11 études (8 avant-après, 3 essais contrôlés), très différentes ; 26 critères pour les patients, 8 nettement améliorés ; preuve modérée, surtout pour les appels téléphoniques d'infirmier à médecin.
+    type: 'article',
+    niveau: 'B',
+    doi: '10.1136/bmjopen-2018-022202',
+  },
+  {
+    id: 'has-saed-2014',
+    texte:
+      'Haute Autorité de santé. (2014). SAED : un guide pour faciliter la communication entre professionnels de santé. https://www.has-sante.fr/jcms/c_1776178',
+    // Lu (recherche/03) : adaptation française de SBAR ; Situation, Antécédents, Évaluation, Demande ; pour la communication orale entre professionnels.
+    type: 'article',
+    niveau: 'D',
+  },
+  {
+    id: 'okuyama-2014',
+    texte:
+      'Okuyama, A., Wagner, C., & Bijnen, B. (2014). Speaking up for patient safety by hospital-based health care professionals: A literature review. BMC Health Services Research, 14, 61. https://doi.org/10.1186/1472-6963-14-61',
+    // Résumé lu par PubMed (PMID 24507747) : 26 études ; hésiter à parler peut contribuer aux erreurs de communication ; une formation peut améliorer la prise de parole ; comptent le soutien de l'établissement, l'attitude des responsables, la peur des réactions.
+    type: 'article',
+    niveau: 'B',
+    doi: '10.1186/1472-6963-14-61',
+  },
+  {
+    id: 'hunziker-2011',
+    texte:
+      'Hunziker, S., Johansson, A. C., Tschan, F., Semmer, N. K., Rock, L., Howell, M. D., & Marsch, S. (2011). Teamwork and leadership in cardiopulmonary resuscitation. Journal of the American College of Cardiology, 57(24), 2381–2388. https://doi.org/10.1016/j.jacc.2011.03.017',
+    // Résumé lu par PubMed (PMID 21658557) : revue surtout fondée sur des simulations ; une équipe longue à se constituer et un mauvais leadership vont avec des défauts de réanimation ; la formation au travail d'équipe et au leadership améliore la performance ensuite.
+    type: 'article',
+    niveau: 'B',
+    doi: '10.1016/j.jacc.2011.03.017',
   },
   {
     id: 'curhan-2009',

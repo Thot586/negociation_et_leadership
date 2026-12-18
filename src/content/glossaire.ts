@@ -154,6 +154,23 @@ export const glossaire: Terme[] = [
     ],
   },
   {
+    id: 'saed',
+    mot: 'SAED',
+    definition: [
+      'Une façon de transmettre une information urgente en quatre phrases.',
+      'Situation, Antécédents, Évaluation, Demande.',
+      'La Haute Autorité de santé la propose depuis 2014.',
+    ],
+  },
+  {
+    id: 'briefing',
+    mot: 'Briefing',
+    definition: [
+      'Une courte réunion avant de commencer.',
+      'Elle dit qui fait quoi, et ce qui peut mal tourner.',
+    ],
+  },
+  {
     id: 'reevaluer',
     mot: 'Réévaluer',
     definition: [

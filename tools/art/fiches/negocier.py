@@ -824,6 +824,95 @@ DESC_PROFIL = ("Cas fictif : au staff, le patient du lit 7 peut-il sortir samedi
                "les groupes trouvent huit fois moins souvent la bonne solution, d'après une méta-analyse de 65 études.")
 
 
+# ------------------------------------------------------------------ fiche 18 : un appel de nuit en quatre phrases
+
+SAED = [("S", "Situation :", ["Le patient du lit 12 crie depuis 22 h,", "et refuse son traitement."]),
+        ("A", "Antécédents :", ["Il a arrêté son traitement", "il y a trois jours."]),
+        ("E", "Évaluation :", ["Il n'est pas violent,", "mais il veut partir."]),
+        ("D", "Demande :", ["Peux-tu venir dans", "les vingt minutes ?"])]
+
+CRITERES = [(8, "sauge", "nettement améliorés"), (11, "ciel", "améliorés, sans test"),
+            (6, None, "sans changement"), (1, "peche", "moins bon")]
+
+
+def criteres(t, x0, y0, cote, gap, par_ligne, taille, legende_x, legende_y, inter):
+    k = 0
+    for n, coul, _ in CRITERES:
+        for _ in range(n):
+            col, lig = k % par_ligne, k // par_ligne
+            x, y = x0 + col * (cote + gap), y0 + lig * (cote + gap)
+            boite(t, x, y, x + cote, y + cote, coul, w=1.8)
+            k += 1
+    for j, (n, coul, nom) in enumerate(CRITERES):
+        y = legende_y + j * inter
+        boite(t, legende_x, y - taille * 0.8, legende_x + taille, y + taille * 0.2, coul, w=1.6)
+        texte(t, legende_x + taille * 1.5, y, f"{n} {nom}", taille, 600)
+
+
+def appel_large():
+    W, H = 1100, 960
+    t = Toile(W, H, seed=161)
+    texte(t, 30, 50, "Un appel de nuit, en quatre phrases", 30, 800)
+    texte(t, 30, 84, "Cas fictif : Malo, infirmier de nuit, appelle Rose, interne de garde.", 19, 500)
+    boite(t, 30, 120, 450, 600, "gris", w=2.4)
+    texte(t, 50, 160, "Sans ordre", 21, 800)
+    bulle(t, 50, 190, 430, 360, "sable", "gauche", r=16, w=2.2)
+    texte(t, 66, 218, "Malo", 17, 800)
+    lignes(t, 66, 248, ["« Allô, c'est Malo…", "Le patient de la 12 ne va pas", "bien. Il est bizarre. Je ne", "sais pas trop… »"], 20, 600)
+    lignes(t, 50, 520, ["Rose pose dix questions.", "Elle arrive une heure plus tard."], 20, 700)
+    boite(t, 490, 120, 1070, 600, "sauge", w=2.4)
+    texte(t, 510, 160, "En quatre phrases", 21, 800)
+    for k, (lettre, titre, mots) in enumerate(SAED):
+        y = 210 + k * 88
+        t.piece(ellipse(530, y + 8, 22, 22), "sable", w=2.2, lisse=False)
+        texte(t, 530, y + 16, lettre, 21, 800, "middle")
+        texte(t, 570, y + 2, titre, 19, 800)
+        lignes(t, 730, y + 2, mots, 19, 600)
+    texte(t, 510, 572, "Rose arrive en quinze minutes, avec ce qu'il faut.", 20, 700)
+    bande(t, 30, 630, 1070, 940, "gris")
+    texte(t, 50, 668, "Ce que montrent 11 études sur cette méthode : 26 critères mesurés pour les patients", 20, 700)
+    criteres(t, 50, 700, 30, 8, 13, 18, 620, 716, 32)
+    texte(t, 50, 862, "Preuve modérée, surtout pour les appels d'infirmier à médecin.", 19, 600)
+    texte(t, 50, 912, "Müller et coll., 2018 : revue de 11 études. Haute Autorité de santé, 2014 : guide SAED.", 17, 500)
+    return t
+
+
+def appel_haute():
+    W, H = 600, 1850
+    t = Toile(W, H, seed=162)
+    lignes(t, 24, 50, ["Un appel de nuit,", "en quatre phrases"], 32, 800)
+    lignes(t, 24, 140, ["Cas fictif : Malo, infirmier de nuit,", "appelle Rose, interne de garde."], 21, 500)
+    boite(t, 24, 190, 576, 560, "gris", w=2.4)
+    texte(t, 44, 230, "Sans ordre", 22, 800)
+    bulle(t, 44, 258, 556, 420, "sable", "gauche", r=16, w=2.2)
+    texte(t, 60, 288, "Malo", 18, 800)
+    lignes(t, 60, 320, ["« Allô, c'est Malo… Le patient", "de la 12 ne va pas bien. Il est", "bizarre. Je ne sais pas trop… »"], 21, 600)
+    lignes(t, 44, 500, ["Rose pose dix questions.", "Elle arrive une heure plus tard."], 21, 700)
+    boite(t, 24, 590, 576, 1170, "sauge", w=2.4)
+    texte(t, 44, 630, "En quatre phrases", 22, 800)
+    for k, (lettre, titre, mots) in enumerate(SAED):
+        y = 676 + k * 112
+        t.piece(ellipse(62, y + 8, 22, 22), "sable", w=2.2, lisse=False)
+        texte(t, 62, y + 16, lettre, 21, 800, "middle")
+        texte(t, 100, y + 2, titre, 21, 800)
+        lignes(t, 100, y + 30, mots, 21, 600)
+    lignes(t, 44, 1118, ["Rose arrive en quinze minutes,", "avec ce qu'il faut."], 21, 700)
+    bande(t, 24, 1200, 576, 1826, "gris")
+    lignes(t, 44, 1240, ["11 études sur cette méthode :", "26 critères mesurés pour les patients."], 21, 700)
+    criteres(t, 44, 1300, 30, 8, 13, 20, 44, 1442, 36)
+    lignes(t, 44, 1622, ["Preuve modérée, surtout pour", "les appels d'infirmier à médecin."], 21, 600)
+    lignes(t, 44, 1726, ["Müller et coll., 2018.", "Haute Autorité de santé, 2014."], 20, 500)
+    return t
+
+
+DESC_APPEL = ("Cas fictif : Malo, infirmier de nuit, appelle Rose, interne de garde. Sans ordre : « Allô, c'est Malo… Le patient de la 12 "
+              "ne va pas bien. Il est bizarre. Je ne sais pas trop… » Rose pose dix questions et arrive une heure plus tard. "
+              "En quatre phrases : Situation, le patient du lit 12 crie depuis 22 h et refuse son traitement. Antécédents, il l'a arrêté "
+              "il y a trois jours. Évaluation, il n'est pas violent mais veut partir. Demande, peux-tu venir dans les vingt minutes ? "
+              "Rose arrive en quinze minutes. En bas : 11 études sur cette méthode ont mesuré 26 critères pour les patients : "
+              "8 nettement améliorés, 11 améliorés sans test, 6 sans changement, 1 moins bon. Preuve modérée.")
+
+
 if __name__ == "__main__":
     exporter(reperes_large(), "trois-reperes", "Trois repères écrits avant de négocier un salaire", DESC_REPERES)
     exporter(reperes_haute(), "trois-reperes.haut", "Trois repères écrits avant de négocier un salaire", DESC_REPERES)
@@ -849,4 +938,6 @@ if __name__ == "__main__":
     exporter(retours_haute(), "deux-retours.haut", "Deux retours sur le même oubli", DESC_RETOURS)
     exporter(profil_large(), "seul-a-savoir", "Ce que chacun est seul à savoir", DESC_PROFIL)
     exporter(profil_haute(), "seul-a-savoir.haut", "Ce que chacun est seul à savoir", DESC_PROFIL)
+    exporter(appel_large(), "appel-saed", "Un appel de nuit, en quatre phrases", DESC_APPEL)
+    exporter(appel_haute(), "appel-saed.haut", "Un appel de nuit, en quatre phrases", DESC_APPEL)
     print("ok")

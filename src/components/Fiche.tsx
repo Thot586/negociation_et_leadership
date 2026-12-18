@@ -108,7 +108,7 @@ export function FicheView({ fiche, open, setOpen }: { fiche: Fiche; open: OpenMa
             {(['court', 'complet'] as const).map((v) => (
               <button key={v} type="button" className="vitesse__btn" aria-pressed={vitesse === v} onClick={() => setVitesse(v)}>
                 {v === 'court' ? 'Court' : 'Complet'}
-                <span className="vitesse__aide">{v === 'court' ? 'pour le quotidien' : 'pour un accord important'}</span>
+                <span className="vitesse__aide">{v === 'court' ? 'pour le quotidien' : 'pour un enjeu important'}</span>
               </button>
             ))}
           </div>
