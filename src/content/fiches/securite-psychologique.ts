@@ -30,7 +30,7 @@ const gestes: Geste[] = [
   {
     id: 'roles',
     texte:
-      'Clarifier les rôles : qui décide quoi, qui fait quoi. Dans une méta-analyse, des rôles clairs vont fortement de pair avec une équipe où chacun ose parler.',
+      'Clarifier les rôles : qui décide quoi, qui fait quoi. Dans une méta-analyse, des rôles clairs vont fortement de pair avec une équipe où chacun ose parler. C’est une [[correlation|corrélation]].',
     court: 'Des rôles clairs : qui décide, qui fait.',
     preuve: 'A',
     sources: ['frazier-2017'],
@@ -38,7 +38,7 @@ const gestes: Geste[] = [
   {
     id: 'je-peux-me-tromper',
     texte:
-      'Dire ce que vous ignorez, et demander : « Je peux me tromper. Qu’est-ce que je ne vois pas ? »',
+      'Dire ce que vous ignorez, et demander : « Je peux me tromper. Qu’est-ce que je ne vois pas ? » À dire seulement si vous le pensez.',
     court: '« Je peux me tromper. Que voyez-vous ? »',
     preuve: 'C',
     sources: ['owens-2013'],
@@ -89,10 +89,10 @@ const diapos: Diapo[] = [
   {
     id: 'deux-reunions',
     gabarit: 'schema',
-    titre: 'Deux réunions, la même erreur',
+    titre: 'Deux réunions, la même erreur possible',
     media: { type: 'illustration', ref: 'deux-reunions' },
     notes:
-      'Cas fictif. Dans les deux réunions, une infirmière a un doute sur une dose. À gauche, le médecin demande « Des questions ? » en rangeant ses papiers. Personne ne parle. À droite, il demande à Inès ce qu’elle en pense, et ce qu’il ne voit pas. Elle signale la dose. Il la remercie, puis vérifie.',
+      'Cas fictif. Dans les deux réunions, une infirmière a un doute sur une dose. À gauche, le médecin demande « Des questions ? Non ? » en rangeant ses papiers. Personne ne parle. À droite, il demande à Inès ce qu’elle en pense, et ce qu’il ne voit pas. Elle signale la dose. Il la remercie, puis vérifie.',
   },
   {
     id: 'complet',
@@ -109,7 +109,7 @@ const diapos: Diapo[] = [
     titre: 'La réunion du lundi',
     puces: [
       'Sam parle trente minutes. Personne ne pose de question.',
-      'Un bug connu de tous passe en production.',
+      'Un bug connu de Léo seul passe en production.',
       '« Léo, qu’est-ce que je ne vois pas ? »',
       'Le bug est signalé, et corrigé avant la mise en ligne.',
     ],
@@ -148,9 +148,9 @@ export const ficheSecuritePsychologique: Fiche = {
   illustration: {
     id: 'deux-reunions',
     src: 'art/deux-reunions.svg',
-    alt: 'Cas fictif, deux réunions côte à côte. À gauche, le médecin demande « Des questions ? » en rangeant ses papiers. Personne ne répond, et le doute d’une infirmière sur une dose reste tu. À droite, il demande : « Inès, qu’est-ce que je ne vois pas ? » Inès répond : « La dose du lit 4 m’inquiète. » Il répond : « Merci de le dire. Vérifions. »',
+    alt: 'Cas fictif, deux réunions côte à côte. À gauche, le médecin demande « Des questions ? Non ? » en rangeant ses papiers. Personne ne répond, et le doute d’une infirmière sur une dose reste tu. À droite, il demande : « Inès, qu’est-ce que je ne vois pas ? » Inès répond : « La dose du lit 4 m’inquiète. » Il répond : « Merci de le dire. Vérifions. »',
     legende: 'Cas fictif. Nembhard et Edmondson, 2006. Frazier et coll., 2017.',
-    conclusion: 'Une question nominative, puis un merci, rendent le doute dicible.',
+    conclusion: 'Demander à quelqu’un par son prénom, puis le remercier, l’aide à dire son doute.',
   },
   lecture: [
     {
@@ -161,9 +161,8 @@ export const ficheSecuritePsychologique: Fiche = {
         'La [[securite-psychologique|sécurité psychologique]] est une croyance partagée dans une équipe.',
         'Chacun pense pouvoir dire un doute, une erreur, une idée, sans être humilié.',
         'Une étude de 51 équipes, dans une entreprise, l’a mesurée.',
-        'Les équipes où chacun ose parler apprennent plus de leurs erreurs.',
+        'Les équipes où chacun ose parler font plus d’efforts pour apprendre ensemble.',
         'Cet apprentissage va avec une meilleure performance d’équipe.',
-        'Ce n’est pas de la gentillesse : une équipe peut être exigeante et sûre.',
       ],
       sources: ['edmondson-1999'],
     },
@@ -175,12 +174,11 @@ export const ficheSecuritePsychologique: Fiche = {
         'Une [[meta-analyse]] réunit 136 échantillons et plus de 22 000 personnes.',
         'La sécurité psychologique va de pair avec l’apprentissage et le partage d’information.',
         'Ce qui l’accompagne le plus : des rôles clairs, l’entraide entre collègues.',
-        'Une bonne relation avec le responsable compte aussi, un peu moins.',
         '**Les limites**',
         'Ce sont des corrélations : la cause n’est pas démontrée.',
-        'Le lien avec la performance est fort quand les personnes la jugent elles-mêmes.',
+        'Le lien avec la performance est moyen quand les personnes la jugent elles-mêmes.',
         'Il est faible quand la performance est mesurée objectivement.',
-        'Une étude de Google, très citée, n’a pas été publiée dans une revue scientifique. Elle n’est donc pas citée ici.',
+        'Une étude de Google, très citée, n’a pas été publiée dans une revue scientifique : elle ne sert pas de preuve.',
       ],
       sources: ['frazier-2017'],
     },
@@ -191,8 +189,7 @@ export const ficheSecuritePsychologique: Fiche = {
       lines: [
         'Une étude a suivi 23 services de réanimation néonatale.',
         'Quand le responsable invite à parler et remercie les contributions, l’équipe ose plus.',
-        'L’écart entre médecins et infirmiers se réduit.',
-        'Les équipes où chacun ose parler s’engagent plus dans l’amélioration des soins.',
+        'L’écart entre les métiers, selon leur statut, se réduit.',
         'En pratique : inviter nommément, surtout les personnes de statut moins élevé.',
         'Puis remercier, avant de corriger.',
       ],
@@ -205,7 +202,7 @@ export const ficheSecuritePsychologique: Fiche = {
       lines: [
         'Un responsable humble montre qu’il apprend encore.',
         'Il dit ce qu’il ignore, et reconnaît les forces des autres.',
-        'Dans huit échantillons, cette humilité va avec une équipe plus engagée et plus stable.',
+        'Dans huit échantillons, cette humilité va avec plus de performance, de satisfaction, d’engagement, et des salariés qui restent.',
         'Ce sont des corrélations, dans quelques études : une piste à suivre, sans certitude.',
         '« Je peux me tromper. Qu’est-ce que je ne vois pas ? »',
       ],
@@ -217,11 +214,8 @@ export const ficheSecuritePsychologique: Fiche = {
       resume: 'Les personnes dominantes semblent plus compétentes, à tort.',
       vitesse: 'complet',
       lines: [
-        'Dans des groupes de travail, les personnes dominantes prennent plus d’influence.',
-        'Le groupe les juge plus compétentes, même quand elles ne le sont pas plus.',
-        'Le ton assuré passe pour un signe de compétence.',
-        'En réunion, la meilleure idée vient parfois de la personne la plus discrète.',
-        'Inviter chacun à parler corrige en partie ce biais.',
+        'Dans des groupes de travail, les personnes dominantes sont jugées plus compétentes par leur groupe.',
+        'Même quand leur compétence réelle est la même que celle des autres.',
       ],
       sources: ['anderson-kilduff-2009'],
     },
@@ -307,7 +301,7 @@ export const ficheSecuritePsychologique: Fiche = {
       debrief: [
         'Le statut de la directrice rendait le doute difficile à dire.',
         '« Je peux me tromper » a donné la permission de parler.',
-        'Reconnaître l’erreur a renforcé l’autorité de la directrice, au lieu de l’affaiblir.',
+        'Ici, reconnaître l’erreur n’a pas affaibli la directrice.',
       ],
     },
   ],
@@ -326,7 +320,7 @@ export const ficheSecuritePsychologique: Fiche = {
       {
         situation: 'Pour l’équipe',
         faire: ['Clarifier qui décide quoi, et qui fait quoi.', 'Dire ce que vous ignorez.'],
-        eviter: ['Prendre l’assurance pour de la compétence.', 'Promettre des miracles sur la performance.'],
+        eviter: ['Prendre l’assurance pour de la compétence.', 'Promettre une hausse de la performance mesurée.'],
       },
     ],
   },

@@ -12,15 +12,15 @@ const gestes: Geste[] = [
   {
     id: 'fait',
     texte:
-      'Décrire un fait et son effet sur le travail : « La date du suivi manque dans trois dossiers. » Selon une méta-analyse, un retour qui vise la personne aide le moins.',
+      'Décrire un fait et son effet sur le travail : « La date du suivi manque dans trois dossiers. » Selon les auteurs d’une méta-analyse, un retour centré sur la personne aide moins.',
     court: 'Un fait et son effet, sur le travail.',
-    preuve: 'A',
+    preuve: 'C',
     sources: ['kluger-denisi-1996'],
   },
   {
     id: 'exigence',
     texte:
-      'Dire l’exigence et la confiance : « Je te le dis parce que j’attends beaucoup de ce travail, et je sais que tu peux y arriver. » Chez des collégiens, ce retour a fait réviser plus de textes, et de meilleure qualité.',
+      'Dire l’exigence et la confiance : « J’attends beaucoup de ce travail, et je sais que tu peux y arriver. » Chez des collégiens, ce message a fait réviser plus de textes. Les textes étaient meilleurs. À dire seulement si c’est vrai.',
     court: '« J’attends beaucoup, et tu peux y arriver. »',
     preuve: 'C',
     sources: ['yeager-2014'],
@@ -28,18 +28,18 @@ const gestes: Geste[] = [
   {
     id: 'recevoir',
     texte:
-      'Recevoir un retour : comprendre avant de juger. Demander un exemple, puis : « Qu’est-ce que je pourrais changer en premier ? »',
-    court: '« Que changer en premier ? »',
+      'Recevoir un retour : repérer ce qui bloque l’écoute. Le fond : « C’est faux. » La relation : « Qui es-tu pour me dire ça ? » L’identité : « Je suis nul. »',
+    court: 'Ce qui bloque : le fond, la relation, l’identité.',
     preuve: 'D',
     sources: ['stone-heen-2014'],
   },
   {
-    id: 'declencheurs',
+    id: 'raison',
     texte:
-      'Repérer ce qui bloque l’écoute. Le fond : « C’est faux. » La relation : « Qui es-tu pour me dire ça ? » L’identité : « Je suis nul. » Le nommer aide à entendre le reste.',
-    court: 'Ce qui bloque : le fond, la relation, l’identité.',
-    preuve: 'D',
-    sources: ['stone-heen-2014'],
+      'Pour une décision défavorable, l’expliquer. Une explication améliore la réaction de l’autre. Surtout quand la cause vient de l’extérieur.',
+    court: 'Une décision défavorable : l’expliquer.',
+    preuve: 'A',
+    sources: ['shaw-2003'],
     vitesse: 'complet',
   },
 ];
@@ -74,7 +74,7 @@ const diapos: Diapo[] = [
     puces: [puce('fait'), puce('exigence'), puce('recevoir')],
     etapes: 3,
     notes:
-      'Premier geste : décrire un fait et son effet sur le travail. Deuxième : dire l’exigence et la confiance. Chez des collégiens, cette phrase a fait réviser plus de textes. Pour des adultes, c’est une extension. Troisième, pour recevoir : comprendre avant de juger, puis demander ce qui peut changer en premier. C’est un avis de praticiens.',
+      'Premier geste : décrire un fait et son effet sur le travail. Deuxième : dire l’exigence et la confiance, si c’est vrai. Chez des collégiens, ce message a fait réviser plus de textes. Pour des adultes, c’est une extension. Troisième, pour recevoir : repérer ce qui bloque l’écoute, le fond, la relation ou l’identité. C’est un avis de praticiens.',
   },
   {
     id: 'deux-retours',
@@ -82,16 +82,16 @@ const diapos: Diapo[] = [
     titre: 'Deux retours sur le même oubli',
     media: { type: 'illustration', ref: 'deux-retours' },
     notes:
-      'Cas fictif. Dans trois dossiers de Rose, interne, la date du suivi manque. À gauche, la cheffe juge la personne : « Tu es vraiment désorganisée. » Rose se défend, et l’oubli continue. À droite, la cheffe décrit le fait, puis dit sa confiance. Rose explique ce qui bloque : elle ne trouve pas les créneaux. Les dossiers suivants sont complets.',
+      'Cas fictif. Dans trois dossiers de Rose, interne, la date du suivi manque. À gauche, la cheffe juge la personne : « Tu es vraiment désorganisée. » Rose se défend, et l’oubli continue. À droite, la cheffe décrit le fait, dit sa confiance, et demande ce qui bloque. Rose explique : elle ne trouve pas les créneaux. Les dossiers suivants sont complets.',
   },
   {
     id: 'complet',
     gabarit: 'liste',
     titre: 'Pour aller plus loin',
-    puces: [puce('declencheurs'), 'Une décision défavorable : donner la vraie raison.'],
+    puces: [puce('raison'), 'Un retour centré sur la personne aide moins.'],
     etapes: 2,
     notes:
-      'Quand vous recevez un retour, repérez ce qui bloque l’écoute : le fond, la relation, l’identité. Et pour annoncer une décision défavorable, donnez la vraie raison : une méta-analyse de 54 échantillons montre que l’explication améliore la réaction. Le détail est dans la fiche « Tenir sous pression ».',
+      'Pour annoncer une décision défavorable, expliquez-la. Une méta-analyse de 54 échantillons montre que l’explication améliore la réaction, surtout quand la cause vient de l’extérieur. Et gardez en tête l’explication proposée par Kluger et DeNisi : un retour qui attire l’attention sur la personne aide moins.',
   },
   {
     id: 'cas',
@@ -100,7 +100,7 @@ const diapos: Diapo[] = [
     puces: [
       '« Tu ne fais jamais d’effort. »',
       'Lou ferme l’ordinateur.',
-      '« Il manque les sources. Je sais que tu peux le finir bien. »',
+      '« Il manque les sources. J’attends beaucoup de cet exposé. »',
       'Lou ajoute les sources dimanche.',
     ],
     etapes: 4,
@@ -115,13 +115,13 @@ const diapos: Diapo[] = [
     puces: [
       'Un fait, et son effet sur le travail.',
       'Dire l’exigence, et la confiance.',
-      'Demander un exemple.',
+      'Repérer ce qui bloque l’écoute.',
       '« Tu es… »',
       '« Toujours », « jamais ».',
       'Se justifier tout de suite.',
     ],
     notes:
-      'À faire : décrire un fait et son effet sur le travail. Dire l’exigence et la confiance. En recevant, demander un exemple. À éviter : les jugements sur la personne, qui commencent par « Tu es ». Les mots « toujours » et « jamais ». Se justifier dès la première phrase.',
+      'À faire : décrire un fait et son effet sur le travail. Dire l’exigence et la confiance. En recevant, repérer ce qui bloque l’écoute. À éviter : les jugements sur la personne, qui commencent par « Tu es ». Les mots « toujours » et « jamais ». Se justifier dès la première phrase.',
   },
 ];
 
@@ -138,9 +138,9 @@ export const ficheRetour: Fiche = {
   illustration: {
     id: 'deux-retours',
     src: 'art/deux-retours.svg',
-    alt: 'Cas fictif, deux retours sur le même oubli : la date du suivi manque dans trois dossiers de Rose, interne. À gauche, sur la personne : « Tu es vraiment désorganisée. » Rose se défend : « J’ai trop de patients ! » L’oubli continue. À droite, sur le travail, avec confiance : « La date du suivi manque dans trois dossiers. Je sais que tu peux y arriver. » Rose : « Je ne trouve pas les créneaux. » La cheffe lui montre l’agenda partagé. Les dossiers suivants sont complets. En bas, une barre : sur 607 résultats étudiés, plus d’un tiers des retours font baisser la performance.',
+    alt: 'Cas fictif, deux retours sur le même oubli : la date du suivi manque dans trois dossiers de Rose, interne. À gauche, sur la personne : « Tu es vraiment désorganisée. » Rose se défend : « J’ai trop de patients ! » L’oubli continue. À droite, sur le travail, avec confiance : « La date du suivi manque dans trois dossiers. Je sais que tu peux y arriver. Qu’est-ce qui t’en empêche ? » Rose : « Je ne trouve pas les créneaux. » La cheffe lui montre l’agenda partagé. Les dossiers suivants sont complets. En bas, une barre : sur 607 résultats étudiés, plus d’un tiers des retours font baisser la performance.',
     legende: 'Cas fictif. Kluger et DeNisi, 1996. Yeager et coll., 2014.',
-    conclusion: 'Un retour sur le travail se corrige. Un jugement sur la personne se défend.',
+    conclusion: 'Rose a pu corriger l’oubli : la remarque visait les dossiers.',
   },
   lecture: [
     {
@@ -161,9 +161,9 @@ export const ficheRetour: Fiche = {
     {
       id: 'exigence',
       titre: 'Exigence et confiance',
-      resume: 'Un retour critique mieux accepté.',
+      resume: 'Plus de révisions, de meilleurs textes.',
       lines: [
-        'Trois expériences ont été menées dans des collèges et un lycée.',
+        'Trois expériences ont été menées auprès de collégiens et de lycéens.',
         'Les élèves étaient répartis par tirage au sort.',
         'Un professeur rendait un texte avec des critiques.',
         'Pour certains élèves, il ajoutait deux choses.',
@@ -184,10 +184,24 @@ export const ficheRetour: Fiche = {
         '**La relation** : « Qui es-tu pour me dire ça ? » La personne compte plus que le message.',
         '**L’identité** : « Je suis nul. » Le retour touche l’image de soi.',
         'Les repérer aide à entendre ce qui reste utile.',
-        'Ensuite : demander un exemple, et ce qui pourrait changer en premier.',
         'C’est un avis de praticiens, sans mesure à l’appui.',
       ],
       sources: ['stone-heen-2014'],
+    },
+    {
+      id: 'raison',
+      titre: 'Annoncer une décision défavorable',
+      resume: 'L’expliquer améliore la réaction.',
+      vitesse: 'complet',
+      lines: [
+        'Une [[meta-analyse]] réunit 54 échantillons.',
+        'Une explication rend la décision plus juste aux yeux de l’autre.',
+        'Elle améliore aussi sa réaction : plus de coopération, moins de représailles.',
+        'L’effet est plus fort quand la décision est défavorable.',
+        'Il est plus fort aussi quand la cause vient de l’extérieur : un budget, une règle.',
+        'La raison doit être vraie.',
+      ],
+      sources: ['shaw-2003'],
     },
   ],
   exemples: [
@@ -259,7 +273,7 @@ export const ficheRetour: Fiche = {
       reussi: {
         lines: [
           'Alix : « Ton plan est clair. Il manque les sources : le professeur ne pourra pas vérifier. »',
-          '« Je te le dis parce que je sais que tu peux le finir bien. »',
+          '« J’attends beaucoup de cet exposé, et je sais que tu peux le finir bien. »',
           'Lou : « Je ne sais pas comment les écrire. »',
           'Alix lui montre un exemple.',
         ],
@@ -281,12 +295,12 @@ export const ficheRetour: Fiche = {
       },
       {
         situation: 'Pour recevoir un retour',
-        faire: ['Demander un exemple.', '« Qu’est-ce que je change en premier ? »'],
+        faire: ['Repérer ce qui bloque : le fond, la relation, l’identité.', 'Chercher ce qui reste utile.'],
         eviter: ['Se justifier dès la première phrase.', 'Rejeter tout le message à cause du ton.'],
       },
       {
         situation: 'Pour une décision défavorable',
-        faire: ['Donner la vraie raison.'],
+        faire: ['L’expliquer, avec une raison vraie.'],
         eviter: ['Annoncer sans expliquer.'],
       },
     ],

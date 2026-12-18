@@ -150,7 +150,6 @@ export const glossaire: Terme[] = [
     definition: [
       'Dans une équipe, la confiance partagée de pouvoir parler sans être humilié.',
       'Dire un doute, une erreur, une idée.',
-      'Ce n’est pas de la gentillesse : une équipe peut être exigeante et sûre.',
     ],
   },
   {
@@ -167,6 +166,22 @@ export const glossaire: Terme[] = [
     definition: [
       'Des gestes et des paroles pour aider une personne agitée à se calmer.',
       'Sans contrainte physique, et sans médicament forcé.',
+    ],
+  },
+  {
+    id: 'correlation',
+    mot: 'Corrélation',
+    definition: [
+      'Deux choses qui vont ensemble : quand l’une monte, l’autre monte aussi, ou baisse.',
+      'Cela ne prouve pas que l’une cause l’autre.',
+    ],
+  },
+  {
+    id: 'tirage-au-sort',
+    mot: 'Tirage au sort',
+    definition: [
+      'Dans une étude, le hasard décide qui reçoit la méthode testée et qui ne la reçoit pas.',
+      'Les deux groupes se ressemblent au départ : la différence à la fin vient de la méthode.',
     ],
   },
   {

@@ -699,7 +699,7 @@ DESC_REUNIONS = ("Cas fictif, deux réunions côte à côte. À gauche, le méde
 # ------------------------------------------------------------------ fiche 16 : deux retours sur le même oubli
 
 GAUCHE_R = [("La cheffe", ["« Tu es vraiment", "désorganisée. »"], "sable"), ("Rose", ["« J'ai trop de patients ! »"], "gris")]
-DROITE_R = [("La cheffe", ["« La date du suivi manque", "dans trois dossiers. Je sais", "que tu peux y arriver. »"], "sable"),
+DROITE_R = [("La cheffe", ["« La date du suivi manque", "dans trois dossiers. Je sais que", "tu peux y arriver. Qu'est-ce", "qui t'en empêche ? »"], "sable"),
             ("Rose", ["« Je ne trouve pas", "les créneaux. »"], "ciel"),
             ("La cheffe", ["« Je te montre", "l'agenda partagé. »"], "sable")]
 
@@ -707,53 +707,53 @@ DROITE_R = [("La cheffe", ["« La date du suivi manque", "dans trois dossiers. J
 def tiers(t, x0, y, larg, taille):
     """Barre des résultats : plus d'un tiers montrent une baisse."""
     boite(t, x0, y, x0 + larg, y + 28, "sauge", w=2.2)
-    boite(t, x0, y, x0 + larg * 0.36, y + 28, "peche", w=2.2)
+    boite(t, x0, y, x0 + larg * 0.34, y + 28, "peche", w=2.2)
     texte(t, x0, y + 28 + taille * 1.3, "Plus d'un tiers : baisse", taille, 700)
-    texte(t, x0 + larg, y + 28 + taille * 1.3, "Les autres : hausse, ou aucun effet", taille, 500, "end")
+    texte(t, x0 + larg, y + 28 + taille * 1.3, "Les autres : pas de baisse", taille, 500, "end")
 
 
 def retours_large():
-    W, H = 1100, 950
+    W, H = 1100, 990
     t = Toile(W, H, seed=141)
     texte(t, 30, 50, "Deux retours sur le même oubli", 30, 800)
     texte(t, 30, 84, "Cas fictif : la date du suivi manque dans trois dossiers de Rose, interne.", 19, 500)
-    reunion(t, 30, 120, 520, 700, "Sur la personne", "gris", GAUCHE_R, ["Rose se défend.", "L'oubli continue."], 20)
-    reunion(t, 580, 120, 1070, 700, "Sur le travail, avec confiance", "sauge", DROITE_R, ["Les dossiers suivants", "sont complets."], 20)
-    bande(t, 30, 720, 1070, 930, "gris")
-    texte(t, 50, 756, "Un retour peut nuire. Sur 607 résultats étudiés :", 21, 700)
-    tiers(t, 50, 778, 1000, 18)
-    texte(t, 50, 878, "Selon les auteurs, un retour qui vise la personne aide le moins.", 19, 600)
-    texte(t, 50, 910, "Kluger et DeNisi, 1996 : méta-analyse, surtout en laboratoire. Yeager et coll., 2014 : collégiens.", 17, 500)
+    reunion(t, 30, 120, 520, 740, "Sur la personne", "gris", GAUCHE_R, ["Rose se défend.", "L'oubli continue."], 20)
+    reunion(t, 580, 120, 1070, 740, "Sur le travail, avec confiance", "sauge", DROITE_R, ["Les dossiers suivants", "sont complets."], 20)
+    bande(t, 30, 760, 1070, 970, "gris")
+    texte(t, 50, 796, "Un retour peut nuire. Sur 607 résultats étudiés :", 21, 700)
+    tiers(t, 50, 818, 1000, 18)
+    texte(t, 50, 918, "Selon les auteurs, un retour qui vise la personne aide le moins.", 19, 600)
+    texte(t, 50, 950, "Kluger et DeNisi, 1996 : méta-analyse, surtout en laboratoire. Yeager et coll., 2014 : collégiens.", 17, 500)
     return t
 
 
 def retours_haute():
-    W, H = 600, 1600
+    W, H = 600, 1660
     t = Toile(W, H, seed=142)
     lignes(t, 24, 50, ["Deux retours", "sur le même oubli"], 32, 800)
     lignes(t, 24, 140, ["Cas fictif : la date du suivi manque", "dans trois dossiers de Rose, interne."], 21, 500)
     reunion(t, 24, 190, 576, 580, "Sur la personne", "gris", GAUCHE_R, ["Rose se défend.", "L'oubli continue."], 22)
-    reunion(t, 24, 610, 576, 1250, "Sur le travail, avec confiance", "sauge", DROITE_R, ["Les dossiers suivants", "sont complets."], 22)
-    bande(t, 24, 1280, 576, 1576, "gris")
-    lignes(t, 44, 1318, ["Un retour peut nuire.", "Sur 607 résultats étudiés :"], 22, 700)
-    boite(t, 44, 1372, 556, 1400, "sauge", w=2.2)
-    boite(t, 44, 1372, 44 + 512 * 0.36, 1400, "peche", w=2.2)
-    lignes(t, 44, 1436, ["Plus d'un tiers : baisse.", "Les autres : hausse, ou aucun effet."], 20, 700)
-    lignes(t, 44, 1512, ["Kluger et DeNisi, 1996.", "Yeager et coll., 2014 : collégiens."], 20, 500)
+    reunion(t, 24, 610, 576, 1310, "Sur le travail, avec confiance", "sauge", DROITE_R, ["Les dossiers suivants", "sont complets."], 22)
+    bande(t, 24, 1340, 576, 1636, "gris")
+    lignes(t, 44, 1378, ["Un retour peut nuire.", "Sur 607 résultats étudiés :"], 22, 700)
+    boite(t, 44, 1432, 556, 1460, "sauge", w=2.2)
+    boite(t, 44, 1432, 44 + 512 * 0.34, 1460, "peche", w=2.2)
+    lignes(t, 44, 1496, ["Plus d'un tiers : baisse.", "Les autres : pas de baisse."], 20, 700)
+    lignes(t, 44, 1572, ["Kluger et DeNisi, 1996.", "Yeager et coll., 2014 : collégiens."], 20, 500)
     return t
 
 
 DESC_RETOURS = ("Cas fictif, deux retours sur le même oubli : la date du suivi manque dans trois dossiers de Rose, interne. "
                 "À gauche, sur la personne : « Tu es vraiment désorganisée. » Rose se défend, l'oubli continue. "
-                "À droite, sur le travail, avec confiance : « La date du suivi manque dans trois dossiers. Je sais que tu peux y arriver. » "
+                "À droite, sur le travail, avec confiance : « La date du suivi manque dans trois dossiers. Je sais que tu peux y arriver. Qu'est-ce qui t'en empêche ? » "
                 "Rose explique qu'elle ne trouve pas les créneaux, la cheffe lui montre l'agenda, les dossiers suivants sont complets. "
                 "En bas : sur 607 résultats étudiés, plus d'un tiers des retours font baisser la performance.")
 
 
 # ------------------------------------------------------------------ fiche 17 : ce que chacun est seul à savoir
 
-SEULS = [("Inès seule sait :", ["Il dort mal depuis", "deux nuits."], "ciel"),
-         ("Malo seul sait :", ["Il sera seul tout", "le week-end."], "peche"),
+SEULS = [("Malo seul sait :", ["Il dort mal depuis", "deux nuits."], "ciel"),
+         ("Inès seule sait :", ["Il sera seul tout", "le week-end."], "peche"),
          ("Rose seule sait :", ["Une prise de sang", "est prévue lundi."], "sable")]
 
 
@@ -783,12 +783,12 @@ def profil_large():
     boite(t, 570, 350, 1070, 620, "sauge", w=2.4)
     texte(t, 590, 390, "Avis écrits, puis une question", 21, 800)
     lignes(t, 590, 436, ["« Qu'est-ce que toi seul sais ? »", "Les trois faits sortent."], 20, 600)
-    lignes(t, 590, 544, ["Décision : sortie mardi,", "après la prise de sang."], 20, 800)
+    lignes(t, 590, 544, ["Proposition au patient : sortie", "mardi, après la prise de sang."], 20, 800)
     bande(t, 30, 650, 1070, 840, "gris")
-    lignes(t, 50, 690, ["Quand l'information est répartie entre les membres,",
-                        "les groupes trouvent huit fois moins souvent la bonne solution."], 21, 700)
+    lignes(t, 50, 690, ["Quand l'information est répartie entre les membres, les groupes trouvent",
+                        "huit fois moins souvent la bonne solution que s'ils avaient tout."], 21, 700)
     texte(t, 50, 784, "Partager ce que chacun est seul à savoir va avec de meilleures décisions.", 19, 600)
-    texte(t, 50, 818, "Lu et coll., 2012 : méta-analyse de 65 études, surtout en laboratoire.", 17, 500)
+    texte(t, 50, 818, "Lu et coll., 2012 : méta-analyse de 65 études expérimentales.", 17, 500)
     return t
 
 
@@ -807,31 +807,32 @@ def profil_haute():
     boite(t, 24, 924, 576, 1170, "sauge", w=2.4)
     texte(t, 44, 964, "Avis écrits, puis une question", 22, 800)
     lignes(t, 44, 1008, ["« Qu'est-ce que toi seul sais ? »", "Les trois faits sortent."], 21, 600)
-    lignes(t, 44, 1110, ["Décision : sortie mardi,", "après la prise de sang."], 21, 800)
+    lignes(t, 44, 1110, ["Proposition au patient : sortie", "mardi, après la prise de sang."], 21, 800)
     bande(t, 24, 1196, 576, 1536, "gris")
     lignes(t, 44, 1236, ["Quand l'information est répartie,", "les groupes trouvent huit fois",
-                         "moins souvent la bonne solution."], 22, 700)
-    lignes(t, 44, 1366, ["Partager ce que chacun est seul", "à savoir va avec de meilleures", "décisions."], 21, 600)
-    lignes(t, 44, 1478, ["Lu et coll., 2012 : 65 études,", "surtout en laboratoire."], 20, 500)
+                         "moins souvent la bonne solution", "que s'ils avaient tout."], 22, 700)
+    lignes(t, 44, 1386, ["Partager ce que chacun est seul", "à savoir va avec de meilleures", "décisions."], 21, 600)
+    lignes(t, 44, 1488, ["Lu et coll., 2012 : 65 études", "expérimentales."], 20, 500)
     return t
 
 
 DESC_PROFIL = ("Cas fictif : au staff, le patient du lit 7 peut-il sortir samedi ? Tous savent qu'il va mieux et qu'il veut sortir. "
-               "Inès seule sait qu'il dort mal depuis deux nuits. Malo seul sait qu'il sera seul tout le week-end. "
+               "Malo seul sait qu'il dort mal depuis deux nuits. Inès seule sait qu'il sera seul tout le week-end. "
                "Rose seule sait qu'une prise de sang est prévue lundi. En discussion libre, la discussion tourne autour de ce que tous "
                "savent, et la sortie est décidée pour samedi. Avec des avis écrits, puis la question « Qu'est-ce que toi seul sais ? », "
-               "les trois faits sortent : la sortie est reportée à mardi, après la prise de sang. Quand l'information est répartie, "
-               "les groupes trouvent huit fois moins souvent la bonne solution, d'après une méta-analyse de 65 études.")
+               "les trois faits sortent : l'équipe propose au patient une sortie mardi, après la prise de sang. Quand l'information "
+               "est répartie, les groupes trouvent huit fois moins souvent la bonne solution que s'ils avaient tout, d'après "
+               "une méta-analyse de 65 études.")
 
 
 # ------------------------------------------------------------------ fiche 18 : un appel de nuit en quatre phrases
 
-SAED = [("S", "Situation :", ["Le patient du lit 12 crie depuis 22 h,", "et refuse son traitement."]),
+SAED = [("S", "Situation :", ["Le patient du lit 12 crie. Il dit", "qu'il ne supporte plus son traitement."]),
         ("A", "Antécédents :", ["Il a arrêté son traitement", "il y a trois jours."]),
         ("E", "Évaluation :", ["Il n'est pas violent,", "mais il veut partir."]),
         ("D", "Demande :", ["Peux-tu venir dans", "les vingt minutes ?"])]
 
-CRITERES = [(8, "sauge", "nettement améliorés"), (11, "ciel", "améliorés, sans test"),
+CRITERES = [(8, "sauge", "nettement améliorés"), (11, "ciel", "améliorés, sans calcul"),
             (6, None, "sans changement"), (1, "peche", "moins bon")]
 
 
@@ -907,10 +908,10 @@ def appel_haute():
 
 DESC_APPEL = ("Cas fictif : Malo, infirmier de nuit, appelle Rose, interne de garde. Sans ordre : « Allô, c'est Malo… Le patient de la 12 "
               "ne va pas bien. Il est bizarre. Je ne sais pas trop… » Rose pose dix questions et arrive une heure plus tard. "
-              "En quatre phrases : Situation, le patient du lit 12 crie depuis 22 h et refuse son traitement. Antécédents, il l'a arrêté "
+              "En quatre phrases : Situation, le patient du lit 12 crie, et dit qu'il ne supporte plus son traitement. Antécédents, il l'a arrêté "
               "il y a trois jours. Évaluation, il n'est pas violent mais veut partir. Demande, peux-tu venir dans les vingt minutes ? "
               "Rose arrive en quinze minutes. En bas : 11 études sur cette méthode ont mesuré 26 critères pour les patients : "
-              "8 nettement améliorés, 11 améliorés sans test, 6 sans changement, 1 moins bon. Preuve modérée.")
+              "8 nettement améliorés, 11 améliorés sans calcul pour le vérifier, 6 sans changement, 1 moins bon. Preuve modérée.")
 
 
 # ------------------------------------------------------------------ fiche 19 : un refus de traitement, deux réponses

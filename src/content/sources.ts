@@ -32,7 +32,7 @@ export const sources: Source[] = [
     id: 'lu-2012',
     texte:
       'Lu, L., Yuan, Y. C., & McLeod, P. L. (2012). Twenty-five years of hidden profiles in group decision making: A meta-analysis. Personality and Social Psychology Review, 16(1), 54–75. https://doi.org/10.1177/1088868311417243',
-    // Résumé lu par PubMed (PMID 21896790) : 65 études, 3 189 groupes ; les groupes citent deux écarts types de plus d'informations communes que d'informations propres à un membre ; avec un profil caché, ils trouvent huit fois moins souvent la solution ; partager l'information propre va avec de meilleures décisions.
+    // Résumé lu par PubMed (PMID 21896790) : 65 études, 3 189 groupes ; les groupes citent deux écarts types de plus d'informations communes que d'informations propres à un membre ; avec un profil caché, ils trouvent huit fois moins souvent la solution que les groupes qui ont toute l'information ; études du paradigme du profil caché, donc des tâches expérimentales ; partager l'information propre va avec de meilleures décisions.
     type: 'meta-analyse',
     niveau: 'A',
     doi: '10.1177/1088868311417243',
@@ -61,14 +61,14 @@ export const sources: Source[] = [
       'Mullen, B., Anthony, T., Salas, E., & Driskell, J. E. (1994). Group cohesiveness and quality of decision making: An integration of tests of the groupthink hypothesis. Small Group Research, 25(2), 189–204. https://doi.org/10.1177/1046496494252003',
     // Résumé lu (recherche/03, via un agrégateur) : la cohésion n'a pas d'effet global sur la qualité de la décision ; elle nuit avec un responsable directif, et quand elle repose sur l'attirance entre membres.
     type: 'meta-analyse',
-    niveau: 'A',
+    niveau: 'B',
     doi: '10.1177/1046496494252003',
   },
   {
     id: 'lee-willis-tian-2018',
     texte:
       'Lee, A., Willis, S., & Tian, A. W. (2018). Empowering leadership: A meta-analytic examination of incremental contribution, mediation, and moderation. Journal of Organizational Behavior, 39(3), 306–325. https://doi.org/10.1002/job.2220',
-    // Lu (recherche/03) : 105 échantillons ; un responsable qui donne de l'autonomie va avec plus de performance, d'entraide et de créativité, au-delà des autres styles ; la confiance et le sentiment de maîtrise font le lien.
+    // Lu (recherche/03) : 105 échantillons ; un responsable qui donne de l'autonomie va avec plus de performance, d'entraide et de créativité, aux niveaux individuel et de l'équipe, au-delà des autres styles ; la confiance et le sentiment de maîtrise font le lien.
     type: 'meta-analyse',
     niveau: 'A',
     doi: '10.1002/job.2220',
@@ -517,7 +517,7 @@ export const sources: Source[] = [
     id: 'yeager-2014',
     texte:
       'Yeager, D. S., Purdie-Vaughns, V., Garcia, J., Apfel, N., Brzustoski, P., Master, A., Hessert, W. T., Williams, M. E., & Cohen, G. L. (2014). Breaking the cycle of mistrust: Wise interventions to provide critical feedback across the racial divide. Journal of Experimental Psychology: General, 143(2), 804–824. https://doi.org/10.1037/a0033906',
-    // Résumé lu par PubMed (PMID 23937186) : 3 expériences randomisées en double aveugle chez des collégiens et lycéens ; un retour critique qui dit l'exigence haute et la conviction que l'élève peut l'atteindre augmente les révisions (étude 1) et la qualité du texte final (étude 2) ; effet plus fort chez les élèves qui se méfiaient de l'école.
+    // Résumé lu par PubMed (PMID 23937186) : 3 expériences randomisées en double aveugle chez des collégiens et lycéens ; le professeur rend un texte avec des critiques ; un retour critique qui dit l'exigence haute et la conviction que l'élève peut l'atteindre augmente les révisions (étude 1) et la qualité du texte final (étude 2) ; effet plus fort chez les élèves qui se méfiaient de l'école. Rien sur l'acceptation de la critique en tant que telle.
     type: 'etude',
     niveau: 'B',
     doi: '10.1037/a0033906',
@@ -534,16 +534,16 @@ export const sources: Source[] = [
     id: 'schulz-hardt-2006',
     texte:
       'Schulz-Hardt, S., Brodbeck, F. C., Mojzisch, A., Kerschreiter, R., & Frey, D. (2006). Group decision making in hidden profile situations: Dissent as a facilitator for decision quality. Journal of Personality and Social Psychology, 91(6), 1080–1093. https://doi.org/10.1037/0022-3514.91.6.1080',
-    // Résumé lu par PubMed (PMID 17144766) : 135 groupes de trois, un choix de recrutement ; sans désaccord de départ, presque aucun groupe ne trouve la solution ; avec un désaccord, nettement plus, même si aucun avis de départ n'était juste ; l'effet passe par une discussion plus intense.
+    // Résumé lu par PubMed (PMID 17144766) : 135 groupes de trois, un choix de recrutement ; quand tous préfèrent au départ la même option moins bonne, presque aucun groupe ne trouve la solution ; avec un désaccord, nettement plus, même si aucun avis de départ n'était juste ; l'effet passe par une discussion plus intense et moins orientée.
     type: 'etude',
-    niveau: 'B',
+    niveau: 'C',
     doi: '10.1037/0022-3514.91.6.1080',
   },
   {
     id: 'neily-2010',
     texte:
       'Neily, J., Mills, P. D., Young-Xu, Y., Carney, B. T., West, P., Berger, D. H., Mazzia, L. M., Paull, D. E., & Bagian, J. P. (2010). Association between implementation of a medical team training program and surgical mortality. JAMA, 304(15), 1693–1700. https://doi.org/10.1001/jama.2010.1506',
-    // Résumé lu par PubMed (PMID 20959579) : étude rétrospective, 108 hôpitaux, 182 409 interventions ; programme avec briefings, débriefings et listes de contrôle au bloc ; mortalité annuelle en baisse de 18 % dans les 74 hôpitaux formés, de 7 % dans les 34 autres. Sans tirage au sort.
+    // Résumé lu par PubMed (PMID 20959579) : étude rétrospective, 108 hôpitaux du système de santé des anciens combattants (États-Unis), 182 409 interventions chirurgicales ; programme avec briefings, débriefings et listes de contrôle au bloc ; mortalité annuelle en baisse de 18 % dans les 74 hôpitaux formés, de 7 % dans les 34 autres. Sans tirage au sort.
     type: 'etude',
     niveau: 'C',
     doi: '10.1001/jama.2010.1506',
@@ -552,7 +552,7 @@ export const sources: Source[] = [
     id: 'muller-2018',
     texte:
       'Müller, M., Jürgens, J., Redaèlli, M., Klingberg, K., Hautz, W. E., & Stock, S. (2018). Impact of the communication and patient hand-off tool SBAR on patient safety: A systematic review. BMJ Open, 8(8), e022202. https://doi.org/10.1136/bmjopen-2018-022202',
-    // Résumé lu par PubMed (PMID 30139905) : 11 études (8 avant-après, 3 essais contrôlés), très différentes ; 26 critères pour les patients, 8 nettement améliorés ; preuve modérée, surtout pour les appels téléphoniques d'infirmier à médecin.
+    // Résumé lu par PubMed (PMID 30139905) : 11 études (8 avant-après, 3 essais contrôlés), très différentes ; 26 critères pour les patients : 8 nettement améliorés, 11 décrits comme améliorés sans test statistique, 6 sans changement net, 1 baisse décrite ; preuve modérée, surtout pour les appels téléphoniques d'infirmier à médecin.
     type: 'article',
     niveau: 'B',
     doi: '10.1136/bmjopen-2018-022202',
@@ -569,7 +569,7 @@ export const sources: Source[] = [
     id: 'okuyama-2014',
     texte:
       'Okuyama, A., Wagner, C., & Bijnen, B. (2014). Speaking up for patient safety by hospital-based health care professionals: A literature review. BMC Health Services Research, 14, 61. https://doi.org/10.1186/1472-6963-14-61',
-    // Résumé lu par PubMed (PMID 24507747) : 26 études ; hésiter à parler peut contribuer aux erreurs de communication ; une formation peut améliorer la prise de parole ; comptent le soutien de l'établissement, l'attitude des responsables, la peur des réactions.
+    // Résumé lu par PubMed (PMID 24507747) : 26 études ; hésiter à parler peut contribuer aux erreurs de communication ; une formation peut améliorer la prise de parole ; comptent le risque perçu pour le patient, la clarté de la situation, le soutien de l'établissement, l'attitude des responsables, la peur des réactions.
     type: 'article',
     niveau: 'B',
     doi: '10.1186/1472-6963-14-61',
