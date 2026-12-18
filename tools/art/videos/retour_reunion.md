@@ -15,6 +15,7 @@ En équipe, un retour guidé : niveau B. La dernière image le redit.
 
 ## Choix
 
+- Corps entiers : les deux infirmières assises face au tableau blanc, la cadre debout à côté ; elle montre le tableau du bras quand elle passe à autre chose, puis quand elle écrit ce qui change ; elle ouvre la main vers l'équipe quand elle demande et quand elle reconnaît son tort.
 - La cadre en sable, les deux infirmières en ciel et en sauge, assises au même bureau que dans la vidéo de la fiche 13.
 - Le tableau blanc garde la trace : l'ordre du jour avant, les deux questions du retour, puis les réponses au feutre bleu.
 - Avant : traits de tension et sourcils froncés. Après : les trois sourient, l'ordre du jour commence par les chiffres.

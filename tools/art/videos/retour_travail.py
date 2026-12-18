@@ -31,6 +31,8 @@ from ecouter_verifier import (FORMATS, PAPIER, ToileV, carton, coupe, graine_fix
                               sous_titre, texte)
 from feutre import ellipse  # noqa: E402
 from personnage import Personnage, Pose  # noqa: E402
+from a_table import plan_table  # noqa: E402
+from objets import CM  # noqa: E402
 from respirer import bureau  # noqa: E402
 
 FPS = 12
@@ -64,7 +66,7 @@ SCENES = [
     ("e3", 6.5, "bureau", 3, None, [(0, 3.2, "Demander ce qui empêche."),
                                     (3.2, 6.5, "Rose dit ce qui bloque : | les créneaux introuvables.")]),
     ("c4", 2.0, "bureau", 4, ("Étape 4", "Chercher la solution ensemble"), []),
-    ("e4", 6.0, "bureau", 4, None, [(0, 6.0, "La cheffe montre l'agenda partagé.")]),
+    ("e4", 6.0, "bureau", 4, None, [(0, 6.0, "La cheffe montre | l'agenda partagé.")]),
     ("apres", 6.0, "bureau", 5, None, [(0, 6.0, "Les dossiers suivants | sont complets.")]),
     ("fin", 6.5, "fin", 5, None, []),
 ]
@@ -97,20 +99,20 @@ def etat(i, fmt_nom):
     bulle_c, bulle_r, agenda, complet = None, None, False, False
     parle = (lambda: "parle" if int(tau * 6) % 2 == 0 else "neutre")
     if nom == "avant":
-        cheffe = dict(sourcils="fronces", bouche=parle())
+        cheffe = dict(sourcils="fronces", bouche=parle(), geste="insiste")
         bulle_c = "Tu es vraiment désorganisée."
-        rose = dict(sourcils="inquiets", bouche="serree", tension=True)
+        rose = dict(sourcils="inquiets", bouche="serree", tension=True, geste="serrees")
         if tau > 3.6:
-            cheffe = dict(sourcils="fronces", bouche="serree")
-            rose = dict(sourcils="fronces", bouche=parle(), tension=True)
+            cheffe = dict(sourcils="fronces", bouche="serree", geste="serrees")
+            rose = dict(sourcils="fronces", bouche=parle(), tension=True, geste="parle")
             bulle_r = "J'ai trop de patients !"
     elif nom in REPLIQUES:
-        cheffe = dict(sourcils="hauts", bouche=parle())
+        cheffe = dict(sourcils="hauts", bouche=parle(), geste={"e1": "montre", "e4": "montre"}.get(nom, "propose"))
         bulle_c = REPLIQUES[nom][1]
         rose = dict(sourcils="hauts", bouche="neutre", tension=False)
         if nom == "e3" and tau > 3.0:
             cheffe = dict(sourcils="hauts", bouche="neutre")
-            rose = dict(sourcils="calmes", bouche=parle(), tension=False)
+            rose = dict(sourcils="calmes", bouche=parle(), tension=False, geste="parle")
             bulle_r = "Je ne trouve pas les créneaux de consultation."
         if nom == "e4":
             agenda = True
@@ -163,50 +165,57 @@ def ecran_agenda(t, x0, y0, x1, y1, w):
             "gris", w=w * 0.6, lisse=False)
 
 
+def dossiers_sur_table(t, cx, yc, R, w):
+    """Trois dossiers cartonnés posés à plat (24 x 32 cm), empilés, sur le plateau."""
+    u = R * CM
+    fl, fp = 24 * u, 32 * u * 0.15
+    for k_ in range(3):
+        dy = -k_ * 1.2 * u
+        t.piece([(cx - fl / 2 + 1.5 * u, yc - fp * 0.55 + dy), (cx + fl / 2 + 1.5 * u, yc - fp * 0.6 + dy),
+                 (cx + fl / 2, yc + fp * 0.5 + dy), (cx - fl / 2, yc + fp * 0.55 + dy)], "sable" if k_ < 2 else "#FFFFFF",
+                w=w * 0.55, lisse=False)
+
+
+def portable_sur_table(t, cx, yc, R, w):
+    """Ordinateur portable ouvert, vu de côté, l'écran tourné vers Rose : socle à plat, écran incliné."""
+    u = R * CM
+    L, H = 32 * u, 22 * u
+    t.piece([(cx - L / 2, yc - 1.5 * u), (cx + L / 2, yc - 1.5 * u), (cx + L / 2, yc), (cx - L / 2, yc)], "gris", w=w * 0.55, lisse=False)
+    a = (cx - L / 2, yc - 1.5 * u)
+    t.piece([a, (a[0] - 6 * u, a[1] - H), (a[0] - 4 * u, a[1] - H - 0.5 * u), (a[0] + 2 * u, a[1])], "gris", w=w * 0.55, lisse=False)
+
+
 def scene_bureau(t, fmt, st):
-    y0, y1 = fmt.scene
-    W = fmt.W
-    w = 3.0
-    if fmt.nom == "large":
-        R, yN = 62, 380
-        xc, xr = 260, W - 260
-        zone_b = (40, W - 40)
-        tb = 22
-    else:
-        R, yN = 66, 610
-        xc, xr = W * 0.24, W * 0.76
-        zone_b = (24, W - 24)
-        tb = 25
+    """La cheffe et Rose, en corps entiers, assises face à face à la table ronde du bureau ;
+    sur la table, les dossiers, puis l'ordinateur ; un encadré de gros plan les rend lisibles."""
     c, r = st["cheffe"], st["rose"]
-    Personnage(t, xc, yN, R, "sable", Pose(regard=0.8, sourcils=c["sourcils"], bouche=c["bouche"], inclinaison=4), tour=0.4).dessiner()
-    Personnage(t, xr, yN, R, "ciel", Pose(regard=-0.8, sourcils=r["sourcils"], bouche=r["bouche"], inclinaison=-4,
-                                           tension=r.get("tension", False)), tour=-0.4, carrure=0.95).dessiner()
-    yt = yN + 1.75 * R
-    bureau(t, zone_b[0], zone_b[1], yt, y1, w, tasse=False)
-    milieu = (xc + xr) / 2
-    if st["agenda"]:
-        if fmt.nom == "large":
-            ecran_agenda(t, milieu - 1.5 * R, yt - 2.2 * R, milieu + 1.5 * R, yt - 0.3 * R, w)
-        else:
-            ecran_agenda(t, milieu - 1.6 * R, yt + 0.4 * R, milieu + 1.6 * R, yt + 2.3 * R, w)
+    bulles = [(cote, txt) for cote, txt in (("gauche", st["bulle_c"]), ("droite", st["bulle_r"])) if txt]
+    grand = fmt.nom == "large"
+    w = 3.0
+    if grand:
+        x0, y0b, x1, y1b = 965, 236, 1252, 452
     else:
-        if fmt.nom == "large":
-            dossiers(t, milieu - 1.7 * R, yt - 2.1 * R, 3.4 * R, st["complet"], 17, w)
+        x0, y0b, x1, y1b = fmt.W / 2 - 150, fmt.scene[0] + 12, fmt.W / 2 + 150, fmt.scene[0] + 162
+
+    def gros_plan(t_, cx, yc, R):
+        cible = (cx, yc - 4)
+        depart = (x0, (y0b + y1b) / 2) if grand else ((x0 + x1) / 2, y1b)
+        t_.trait([depart, cible], w=1.4, lisse=False, tremble=0.2)
+        t_.piece(rond((x0, y0b, x1, y1b), 16), "#FFFFFF", w=w * 0.7)
+        if st["agenda"]:
+            ecran_agenda(t_, x0 + 22, y0b + 18, x1 - 22, y1b - 34, w)
         else:
-            dossiers(t, milieu - 1.2 * R, yt + 0.5 * R, 2.4 * R, st["complet"], 16, w)
-    haut = y0 + 18
-    if fmt.nom == "large":
-        if st["bulle_c"]:
-            base.bulle_auto(t, 40, W / 2 + 120, haut, (xc + 0.4 * R, yN - 2.0 * R), "sable", st["bulle_c"], tb, w)
-        if st["bulle_r"]:
-            base.bulle_auto(t, W / 2 - 60, W - 40, haut + (90 if st["bulle_c"] else 0), (xr - 0.4 * R, yN - 2.0 * R),
-                            "ciel", st["bulle_r"], tb, w)
-    else:
-        if st["bulle_c"]:
-            base.bulle_auto(t, 24, W - 24, haut, (xc + 0.4 * R, yN - 2.0 * R), "sable", st["bulle_c"], tb, w)
-        if st["bulle_r"]:
-            base.bulle_auto(t, 24, W - 24, haut + (170 if st["bulle_c"] else 0), (xr - 0.4 * R, yN - 2.0 * R),
-                            "ciel", st["bulle_r"], tb, w)
+            larg = min((x1 - x0) - 60, (y1b - y0b - 46) / 0.62)
+            dossiers(t_, x0 + (x1 - x0 - larg) / 2 + 8, y0b + 34, larg, st["complet"], 17 if grand else 15, w)
+
+    def sur_table(t_, cx, yc, b, R, w_):
+        if st["agenda"]:
+            portable_sur_table(t_, cx + 0.2 * R, yc + 0.1 * R, R, w_)
+        else:
+            dossiers_sur_table(t_, cx, yc, R, w_)
+
+    plan_table(t, fmt, dict(couleur="sable", **c), dict(couleur="ciel", carrure=0.95, **r), bulles,
+               sur_table=sur_table, affiche=st["affiche"], haut_bulles=None if grand else fmt.scene[0] + 178, fond=gros_plan)
 
 
 def affiche(t, fmt):
@@ -304,7 +313,7 @@ def dessiner(fmt_nom, st, graine):
 def _version():
     h = hashlib.md5()
     for f in (os.path.abspath(__file__), os.path.join(ICI, "appel_saed.py"), os.path.join(ICI, "ecouter_verifier.py"),
-              os.path.join(ICI, "respirer.py"), *(os.path.join(ART, n) for n in ("feutre.py", "personnage.py"))):
+              os.path.join(ICI, "respirer.py"), os.path.join(ICI, "a_table.py"), *(os.path.join(ART, n) for n in ("feutre.py", "personnage.py"))):
         with open(f, "rb") as fh:
             h.update(fh.read())
     return h.hexdigest()[:10]

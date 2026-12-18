@@ -41,16 +41,20 @@ GESTES = {
 }
 
 
-def pose_table(geste="posees", regard=0.8, **visage) -> Pose:
-    """Assis à une table, tourné vers la droite, avant-bras sur le plateau."""
+def pose_table(geste="posees", regard=0.8, bras_dy=0.0, jambes_courtes=False, **visage) -> Pose:
+    """Assis à une table, tourné vers la droite, avant-bras sur le plateau.
+    bras_dy : décalage vertical des bras (un enfant à une table d'adulte a les coudes plus hauts) ;
+    jambes_courtes : les pieds d'un enfant ne touchent pas le sol."""
     (ca, pa, fa, aa, sa), (cb, pb, fb, ab, sb) = GESTES[geste]
+    ca, pa = (ca[0], ca[1] + bras_dy), (pa[0], pa[1] + bras_dy)
+    cb, pb = (cb[0], cb[1] + bras_dy), (pb[0], pb[1] + bras_dy)
     return Pose(regard=regard, inclinaison=4,
                 epaule_g=(-0.96, 0.44), epaule_d=(1.04, 0.42),
                 hanche_g=(-0.45, 2.15), hanche_d=(0.45, 2.15),
                 bras_g=Bras(ca, pa, fa, angle_main=aa, pouce=sa),
                 bras_d=Bras(cb, pb, fb, angle_main=ab, pouce=sb),
-                jambe_g=Jambe((1.5, 2.3), (1.42, 3.9), 1),
-                jambe_d=Jambe((1.82, 2.2), (1.78, 3.86), 1),
+                jambe_g=Jambe((1.5, 2.3), (1.42, 3.4 if jambes_courtes else 3.9), 1),
+                jambe_d=Jambe((1.82, 2.2), (1.86, 3.34 if jambes_courtes else 3.86), 1),
                 devant=("g",), jambe_devant="g", taille_main=0.95, **visage)
 
 
@@ -92,20 +96,28 @@ def scene_table(t, cx, sol, R, gauche, droite, diametre=110, sur_table=None, w=N
     u = R * CM
     hw = diametre / 2 * u
     x0, x1 = cx - hw, cx + hw
-    yN = sol - 4.2 * R
-    xg, xd = x0 - BORD * R, x1 + BORD * R
-    chaise(t, xg - 0.1 * R, sol, R, 1)       # la chaise reste, même vide
-    chaise(t, xd + 0.1 * R, sol, R, -1)
+
+    def place(d):
+        """Rayon de tête et hauteur du cou d'une personne ; echelle < 1 : un enfant, sur la même chaise d'adulte."""
+        e = d.get("echelle", 1.0)
+        Rp = R * e
+        return Rp, (sol - 4.2 * R if e == 1.0 else sol - 45 * u - 2.4 * Rp)
+
+    Rg, yNg = place(gauche)
+    Rd, yNd = place(droite)
+    xg, xd = x0 - BORD * Rg, x1 + BORD * Rd
+    chaise(t, x0 - BORD * R - 0.1 * R, sol, R, 1)       # la chaise reste, même vide
+    chaise(t, x1 + BORD * R + 0.1 * R, sol, R, -1)
     y_top, b = _table(t, cx, sol, R, diametre, w=w)
     if sur_table:
         sur_table(t, x0, x1, y_top - b, b)
     if gauche.get("present", True):
-        Personnage(t, xg, yN, R, gauche["couleur"], gauche["pose"], tour=0.55,
+        Personnage(t, xg, yNg, Rg, gauche["couleur"], gauche["pose"], tour=0.55,
                    carrure=gauche.get("carrure", 1.0), taille=gauche.get("taille", 1.0)).dessiner()
     if droite.get("present", True):
-        Personnage(t, xd, yN, R, droite["couleur"], miroir(droite["pose"]), tour=-0.55,
+        Personnage(t, xd, yNd, Rd, droite["couleur"], miroir(droite["pose"]), tour=-0.55,
                    carrure=droite.get("carrure", 1.0), taille=droite.get("taille", 1.0)).dessiner()
-    return {"gauche": (xg, yN - 2.0 * R), "droite": (xd, yN - 2.0 * R), "x0": x0, "x1": x1, "y_top": y_top}
+    return {"gauche": (xg, yNg - 2.0 * Rg), "droite": (xd, yNd - 2.0 * Rd), "x0": x0, "x1": x1, "y_top": y_top}
 
 
 def feuille(t, x, yc, b, R, w, lignes=3):

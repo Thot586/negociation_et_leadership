@@ -31,6 +31,7 @@ from ecouter_verifier import (FORMATS, PAPIER, ToileV, carton, coupe, graine_fix
                               sous_titre, texte)
 from feutre import ellipse  # noqa: E402
 from personnage import Personnage, Pose  # noqa: E402
+from a_table import scene_equipe  # noqa: E402
 from respirer import bureau  # noqa: E402
 
 FPS = 12
@@ -107,31 +108,31 @@ def etat(i, fmt_nom):
         tableau = ORDRE if tau < 6.0 else ("Réunion suivante", ORDRE[1])
         v = {q: dict(sourcils="fronces", bouche="serree", tension=True) for q in COULEURS}
         if 3.0 <= tau < 6.0:
-            v["cadre"] = dict(sourcils="hauts", bouche=parle if tau < 5.0 else "serree", tension=False)
+            v["cadre"] = dict(sourcils="hauts", bouche=parle if tau < 5.0 else "serree", tension=False, geste="montre")
             bulles["cadre"] = "C'est réglé, passons à autre chose."
     elif nom in ("c1", "e1"):
         if nom == "e1":
             if tau < 3.5:
-                v["cadre"] = dict(sourcils="hauts", bouche=parle, tension=False)
+                v["cadre"] = dict(sourcils="hauts", bouche=parle, tension=False, geste="propose")
                 bulles["cadre"] = "Dix minutes de retour : qu'est-ce qui a marché ?"
             else:
-                v["inf2"] = dict(sourcils="calmes", bouche=parle if tau < 5.5 else "sourire", tension=False)
+                v["inf2"] = dict(sourcils="calmes", bouche=parle if tau < 5.5 else "sourire", tension=False, geste="parle")
                 bulles["inf2"] = "L'accord sur les remplacements."
             if tau > 4.5:
                 tableau = (RETOUR, [("Ce qui a marché ?", None), ("Les remplacements.", BLEU), ("Ce qui change ?", None)])
     elif nom in ("c2", "e2", "c3", "e3", "c4", "e4"):
         lignes = [("Ce qui a marché ?", None), ("Les remplacements.", BLEU), ("Ce qui change ?", None)]
         if nom == "e2":
-            v["inf1"] = dict(sourcils="inquiets", bouche=parle if tau < 4.5 else "serree", tension=False)
+            v["inf1"] = dict(sourcils="inquiets", bouche=parle if tau < 4.5 else "serree", tension=False, geste="parle")
             bulles["inf1"] = "Je me suis sentie accusée quand j'ai parlé des absences."
             v["cadre"] = dict(sourcils="calmes", bouche="neutre", tension=False)
         elif nom == "e3":
-            v["cadre"] = dict(sourcils="inquiets", bouche=parle if tau < 4.5 else "neutre", tension=False)
+            v["cadre"] = dict(sourcils="inquiets", bouche=parle if tau < 4.5 else "neutre", tension=False, geste="propose")
             bulles["cadre"] = "Vous vous êtes sentie accusée par ma faute. Je le regrette."
             if tau > 4.5:
                 v["inf1"] = dict(sourcils="calmes", bouche="sourire", tension=False)
         elif nom == "e4":
-            v["cadre"] = dict(sourcils="calmes", bouche=parle if tau < 4.0 else "sourire", tension=False)
+            v["cadre"] = dict(sourcils="calmes", bouche=parle if tau < 4.0 else "sourire", tension=False, geste="montre")
             bulles["cadre"] = "La prochaine fois : les chiffres d'abord, envoyés la veille."
             if tau > 3.0:
                 lignes = lignes + [("Les chiffres d'abord, envoyés la veille.", BLEU)]
@@ -160,43 +161,13 @@ def tableau_blanc(t, x0, y0, x1, y1, contenu, taille, w):
 
 
 def scene_reunion(t, fmt, st):
-    y0, y1 = fmt.scene
-    W = fmt.W
-    w = 3.0
+    """La salle de réunion : les deux infirmières assises face au tableau blanc, la cadre debout à côté du tableau."""
     if fmt.nom == "large":
-        R, yN = 52, 400
-        xs = {"cadre": 200, "inf1": 470, "inf2": 740}
-        tableau_blanc(t, 900, y0 + 130, 1230, y0 + 400, st["tableau"], 22, w)
-        tb = 21
+        tab = lambda t_: tableau_blanc(t_, 980, fmt.scene[0] + 140, 1250, fmt.scene[0] + 390, st["tableau"], 21, 3.0)
     else:
-        R, yN = 50, 700
-        xs = {"cadre": W * 0.18, "inf1": W * 0.5, "inf2": W * 0.82}
         dy = 140 if st["affiche"] else 0
-        tableau_blanc(t, W * 0.13, y0 + 36 + dy, W * 0.87, y0 + 296 + dy, st["tableau"], 25, w)
-        tb = 23
-    tours = {"cadre": 0.4, "inf1": -0.1, "inf2": -0.35}
-    for q, x in xs.items():
-        vq = st["v"][q]
-        Personnage(t, x, yN, R, COULEURS[q], Pose(regard=0.6 if q == "cadre" else -0.5, sourcils=vq["sourcils"], bouche=vq["bouche"],
-                                                  tension=vq.get("tension", False)),
-                   tour=tours[q], carrure=1.05 if q == "inf2" else 1.0).dessiner()
-    bureau(t, 30 if fmt.nom == "large" else 20, (860 if fmt.nom == "large" else W - 20), yN + 1.75 * R, y1, w, tasse=False)
-    if fmt.nom == "large":
-        haut0, pas_l, bord = y0 + 100, 64, 860
-    else:
-        haut0, pas_l, bord = y0 + 330, 70, W - 24
-    lignes_b = 0
-    if "cadre" in st["bulles"]:
-        txt = st["bulles"]["cadre"]
-        lb = min(bord - 30, largeur(txt, tb, 600) + 56)
-        base.bulle_auto(t, 30, 30 + lb, haut0, (xs["cadre"], yN - 2.0 * R), COULEURS["cadre"], txt, tb, w)
-        lignes_b = 1
-    for q in ("inf1", "inf2"):
-        if q in st["bulles"]:
-            txt = st["bulles"][q]
-            lb = min(bord - 30, largeur(txt, tb, 600) + 56)
-            x0b = min(max(30, xs[q] - lb / 2), bord - lb)
-            base.bulle_auto(t, x0b, x0b + lb, haut0 + lignes_b * pas_l, (xs[q], yN - 2.0 * R), COULEURS[q], txt, tb, w)
+        tab = lambda t_: tableau_blanc(t_, fmt.W * 0.13, fmt.scene[0] + 36 + dy, fmt.W * 0.87, fmt.scene[0] + 296 + dy, st["tableau"], 25, 3.0)
+    scene_equipe(t, fmt, st["v"], st["bulles"], COULEURS, ("inf1", "inf2", "cadre"), tab)
 
 
 def affiche(t, fmt):
@@ -293,7 +264,7 @@ def dessiner(fmt_nom, st, graine):
 def _version():
     h = hashlib.md5()
     for f in (os.path.abspath(__file__), os.path.join(ICI, "appel_saed.py"), os.path.join(ICI, "ecouter_verifier.py"),
-              os.path.join(ICI, "respirer.py"), *(os.path.join(ART, n) for n in ("feutre.py", "personnage.py"))):
+              os.path.join(ICI, "respirer.py"), os.path.join(ICI, "a_table.py"), *(os.path.join(ART, n) for n in ("feutre.py", "personnage.py"))):
         with open(f, "rb") as fh:
             h.update(fh.read())
     return h.hexdigest()[:10]

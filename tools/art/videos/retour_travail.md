@@ -14,6 +14,7 @@ Demander ce qui empêche, chercher ensemble : avis de praticiens. La dernière i
 
 ## Choix
 
+- Corps entiers : la cheffe et Rose assises face à face à la table ronde du bureau. Les dossiers, puis l'ordinateur portable, sont posés sur la table à leur vraie taille ; un encadré de gros plan, relié à l'objet par un trait, rend le dossier et l'agenda lisibles.
 - La cheffe en sable, Rose en ciel, comme dans le dessin de la fiche.
 - Les dossiers sur le bureau : « Suivi : » vide avant, rempli après.
 - Étape 4 : l'agenda partagé sur un écran, un créneau libre surligné.
