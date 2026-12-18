@@ -506,7 +506,7 @@
   gap: 0.55rem;
   width: 100%;
   min-height: 2.75rem;
-  padding: 0 0.6rem;
+  padding: 0.3rem 0.6rem;
   border: 1px solid var(--line-strong);
   border-radius: 12px;
   background: var(--surface);
@@ -527,9 +527,8 @@
 
 .pick__label {
   min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
 }
 
 .pick__count {
@@ -611,7 +610,8 @@
 }
 
 @media (max-width: 1100px) {
-  .nav__volet {
+  .nav__volet,
+  .nav__brand-text {
     display: none;
   }
 }
@@ -647,7 +647,7 @@
 
 /* Barre compacte : téléphone, ou petit écran à l'horizontale.
    Le volet en cours garde son nom court, les autres se réduisent à leur numéro. */
-@media (max-width: 560px), (max-height: 520px) and (max-width: 900px) {
+@media (max-width: 680px), (max-height: 520px) and (max-width: 900px) {
   .nav__bar {
     grid-template-columns: auto 1fr auto;
     gap: 0.5rem;
@@ -680,7 +680,7 @@
   }
 }
 
-@media (min-width: 561px) and (min-height: 521px), (min-width: 901px) {
+@media (min-width: 681px) and (min-height: 521px), (min-width: 901px) {
   .seg__label--short {
     display: none;
   }
@@ -1786,11 +1786,7 @@ html[data-dir='prev']::view-transition-new(page) {
     justify-content: center;
   }
   .stepper__label {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
+    display: none;
   }
 }
 
@@ -2596,4 +2592,41 @@ html[data-dir='prev']::view-transition-new(page) {
 
 .resume:active {
   transform: scale(0.96);
+}
+
+/* Téléphone très bas : les flèches de la barre laissent la place au bouton d'écran suivant. */
+@media (max-height: 520px) and (max-width: 600px) {
+  .nav__arrows--top .nav__arrows,
+  .nav__tools a[href='#glossaire'],
+  .brand-mark {
+    display: none;
+  }
+}
+
+/* Écran bas : le titre de la sous-partie ouverte reste dans le texte, le fil d'Ariane laisse sa place.
+   La barre dit déjà où l'on est. */
+@media (max-height: 700px) {
+  .acc[data-open='true'] > .acc__h {
+    position: static;
+    box-shadow: none;
+  }
+  .crumbs {
+    display: none;
+  }
+}
+
+@media print {
+  .acc__panel {
+    display: block !important;
+    animation: none !important;
+  }
+  .acc[data-open='true'] > .acc__h {
+    position: static;
+    box-shadow: none;
+  }
+  .nav__progress,
+  .part__present,
+  .resume {
+    display: none !important;
+  }
 }

@@ -181,6 +181,26 @@ export function NavBar({
 
   useEffect(() => setPick(false), [route.view]);
 
+  // Hauteur réelle de la seconde ligne : sur petit écran, le titre de la fiche peut passer sur 2 lignes.
+  // Le contenu, les ancres et les titres collés se calent sur cette hauteur mesurée.
+  useLayoutEffect(() => {
+    const sub = document.querySelector<HTMLElement>('.nav__sub');
+    if (!sub) return;
+    const root = document.documentElement;
+    const measure = () => {
+      // Hauteur naturelle : celle de la feuille de style, ou celle du contenu quand la ligne s'adapte.
+      root.style.removeProperty('--sub-h');
+      root.style.setProperty('--sub-h', `${Math.round(sub.getBoundingClientRect().height)}px`);
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(sub);
+    return () => {
+      ro.disconnect();
+      root.style.removeProperty('--sub-h');
+    };
+  }, []);
+
   // Le curseur du volet et le trait de la partie glissent vers l'élément actif.
   useLayoutEffect(() => {
     const place = () => {
