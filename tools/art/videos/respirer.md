@@ -15,6 +15,7 @@ La dernière image redit ces limites, et la consigne de la page : en cas de cris
 
 ## Choix
 
+- Plan large : Camille en corps entier, assise au bout de son bureau, les mains sur le bureau. Plan rapproché, de face, pour voir la respiration : les épaules et les bras, coupés par le bureau.
 - Camille en ciel, comme dans la vidéo de la fiche 3.
 - Plan large de face, au bureau : l'horloge (13 h 55, puis 14 h), la porte de la salle de réunion.
 - Plan rapproché de face pour la respiration : le ventre se gonfle doucement, puis se vide.

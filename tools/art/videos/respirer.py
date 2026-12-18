@@ -188,23 +188,6 @@ def pose_camille(c):
                 devant=("g", "d"), cuisses_devant=True, taille_main=1.0)
 
 
-def chaise_face(t, x, sol, R, w):
-    """Chaise de réunion vue de face, derrière Camille : dossier jusqu'à 88 cm, assise à 45 cm, 4 pieds."""
-    u = R * CM
-    y_as = sol - 45 * u
-    dl = 21 * u
-    t.piece([(x - dl * 0.9, sol - 88 * u), (x + dl * 0.9, sol - 88 * u), (x + dl * 0.9, y_as - 6 * u), (x - dl * 0.9, y_as - 6 * u)],
-            "sable", w=w * 0.7, lisse=False)
-    for xx in (-0.78, 0.78):
-        t.piece([(x + xx * dl - 1.5 * u, y_as - 3 * u), (x + xx * dl + 1.5 * u, y_as - 3 * u), (x + xx * dl + 1.5 * u, sol - 3 * u),
-                 (x + xx * dl - 1.5 * u, sol - 3 * u)], "sable", w=w * 0.55, lisse=False)
-    t.piece([(x - dl * 0.92, y_as - 4 * u), (x + dl * 0.92, y_as - 4 * u), (x + dl, y_as), (x - dl, y_as)], "sable", w=w * 0.7, lisse=False)
-    t.piece([(x - dl, y_as), (x + dl, y_as), (x + dl, y_as + 3 * u), (x - dl, y_as + 3 * u)], "sable", w=w * 0.55, lisse=False)
-    for xx in (-0.94, 0.94):
-        t.piece([(x + xx * dl - 1.6 * u, y_as + 3 * u), (x + xx * dl + 1.6 * u, y_as + 3 * u), (x + xx * dl + 1.6 * u, sol),
-                 (x + xx * dl - 1.6 * u, sol)], "sable", w=w * 0.6, lisse=False)
-
-
 def camille(t, x, yN, R, c):
     Personnage(t, x, yN, R, "ciel", pose_camille(c), tour=0.0, carrure=1.0).dessiner()
 

@@ -14,6 +14,7 @@ d'infirmier à médecin ; aucune étude lue en psychiatrie, donc une extension. 
 
 ## Choix
 
+- Corps entiers : Malo et Rose assis au bout de leur bureau, le téléphone à l'oreille. La carte en quatre lignes est affichée au mur, au-dessus du bureau de Malo ; le bloc-notes de Rose est posé sur son bureau, lisible dans un encadré de gros plan. À l'arrivée, Malo et Rose sont debout, le bloc-notes posé sur le bureau entre eux.
 - Écran partagé : à gauche, Malo au poste de soins ; à droite, Rose en chambre de garde. Chacun tient son téléphone.
 - Malo en sauge, Rose en lavande. Chaque bulle à la teinte de qui parle.
 - La carte SAED devant Malo : S Situation, A Antécédents, E Évaluation, D Demande. Une coche à chaque phrase dite.
