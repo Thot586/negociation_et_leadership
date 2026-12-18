@@ -1000,6 +1000,21 @@
   font-size: 1.1875rem;
 }
 
+.toc-card {
+  grid-template-columns: 1fr auto;
+  align-items: center;
+}
+
+.toc-card__body {
+  display: grid;
+  gap: 0.25rem;
+  min-inline-size: 0;
+}
+
+.toc-card__kicker {
+  white-space: nowrap;
+}
+
 .toc-card__seen svg {
   width: 0.95rem;
   height: 0.95rem;
@@ -1080,6 +1095,9 @@
   }
   .toc-card__go {
     display: none;
+  }
+  .toc-card {
+    grid-template-columns: 1fr;
   }
 }
 

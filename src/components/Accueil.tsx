@@ -2,6 +2,16 @@ import { fr } from '../lib/text';
 import type { Position } from '../lib/resume';
 import { VIEWS, VOLETS, viewById } from '../routes';
 import { Icon } from './Icon';
+import { fiches, vraiFaux } from '../content';
+
+const sansBalises = (t: string) => t.replace(/\[\[([^\]|]+)\|?([^\]]*)\]\]/g, (_m, a: string, b: string) => b || a).replace(/\*\*/g, '');
+
+const RESUMES: Record<string, string> = {
+  ...Object.fromEntries(fiches.map((f) => [f.id, sansBalises(f.essentiel.idee[0] ?? '')])),
+  ...Object.fromEntries(vraiFaux.map((q) => [q.id, `${q.questions.length} affirmations, vraies ou fausses.`])),
+};
+
+const resume = (id: string) => RESUMES[id] || null;
 
 /** Accueil : le guide en une phrase, puis le sommaire par volet. */
 export function Accueil({
@@ -53,16 +63,19 @@ export function Accueil({
                 <div className="toc__list">
                   {vues.map((x) => (
                     <a className="toc-card" key={x.id} href={`#${x.id}`} style={{ '--tone': x.tone } as React.CSSProperties}>
-                      <span className="toc-card__kicker">
-                        {fr(x.kind === 'vrai-faux' ? 'Pour finir' : `Fiche ${x.num}`)}
-                        {visited.has(x.id) && (
-                          <span className="toc-card__seen">
-                            <Icon name="check" />
-                            <span className="visually-hidden">déjà vue</span>
-                          </span>
-                        )}
+                      <span className="toc-card__body">
+                        <span className="toc-card__kicker">
+                          {fr(x.kind === 'vrai-faux' ? 'Pour finir' : `Fiche ${x.num}`)}
+                          {visited.has(x.id) && (
+                            <span className="toc-card__seen">
+                              <Icon name="check" />
+                              <span className="visually-hidden">déjà vue</span>
+                            </span>
+                          )}
+                        </span>
+                        <span className="toc-card__title">{fr(x.title)}</span>
+                        {resume(x.id) && <span className="toc-card__contents">{fr(resume(x.id) as string)}</span>}
                       </span>
-                      <span className="toc-card__title">{fr(x.title)}</span>
                       <span className="toc-card__go" aria-hidden="true">
                         <Icon name="next" />
                       </span>
