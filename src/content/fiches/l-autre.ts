@@ -45,7 +45,7 @@ const gestes: Geste[] = [
   {
     id: 'mandat',
     texte:
-      'Si quelqu’un négocie pour vous, fixer ensemble limites, seuil et point d’étape. En simulation, les personnes représentées se sentent moins maîtres de l’accord. Elles en sont moins satisfaites.',
+      'Si quelqu’un négocie pour vous, fixer ensemble limites, seuil et point d’étape. En [[simulation]], les personnes représentées se sentent moins maîtres de l’accord. Elles en sont moins satisfaites.',
     court: 'Représenté : limites, seuil, point d’étape.',
     preuve: 'C',
     sources: ['amit-2020'],

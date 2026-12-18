@@ -197,7 +197,7 @@ export const fichePremiereOffre: Fiche = {
         'Ces effets diminuent quand les sujets sont nombreux.',
         'Une méta-analyse plus ancienne montre aussi un lien fort entre premier chiffre et résultat.',
         'Ce lien diminue quand les personnes sont bien informées.',
-        'Les études portent surtout sur des simulations.',
+        'Les études portent surtout sur des [[simulation|simulations]].',
       ],
       sources: ['petrowsky-2025', 'orr-guthrie-2006'],
     },

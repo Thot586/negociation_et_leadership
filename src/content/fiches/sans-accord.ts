@@ -163,7 +163,7 @@ export const ficheSansAccord: Fiche = {
   },
   histoire: {
     munich: 'Sans accord, aucune unité prête : des décisions confuses, des forces mal préparées.',
-    cuba: 'Sans accord, une quarantaine navale. Le mot blocus aurait supposé la guerre.',
+    cuba: 'Sans accord, une [[quarantaine|quarantaine navale]]. Le mot blocus aurait supposé la guerre.',
     sources: ['oberloskamp-2022', 'state-historian-cuba'],
   },
   lecture: [
@@ -179,7 +179,7 @@ export const ficheSansAccord: Fiche = {
         'Elle sert de repère : un accord moins bon qu’elle ne vaut pas la peine.',
         'Améliorez-la avant la rencontre.',
         '**Ce que montrent les études**',
-        'Une étude de 1996 rapporte ce résultat, en simulation.',
+        'Une étude de 1996 rapporte ce résultat, en [[simulation]].',
         'Avec une solution de rechange, les négociateurs obtiennent plus.',
         'Ils prennent aussi une plus grande part de ce qui est partagé.',
         'Avec en plus un but fixé d’avance, les accords échouent plus souvent.',

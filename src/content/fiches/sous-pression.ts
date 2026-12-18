@@ -160,7 +160,7 @@ export const ficheSousPression: Fiche = {
     conclusion: 'Celle qui parle ne décide pas seule.',
   },
   histoire: {
-    munich: 'Les mêmes responsables parlent au chef du commando et décident. Certains s’offrent comme otages.',
+    munich: 'Les mêmes responsables parlent au chef du [[commando]] et décident. Certains s’offrent comme otages.',
     cuba: 'Robert Kennedy demande un engagement pour le lendemain. Il écrit que ce n’est pas un ultimatum.',
     sources: ['wolff-2002', 'frus-1962-d96'],
   },

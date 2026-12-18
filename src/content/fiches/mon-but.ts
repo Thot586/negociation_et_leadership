@@ -46,7 +46,7 @@ const gestes: Geste[] = [
   {
     id: 'but-pendant',
     texte:
-      'Pendant la discussion, garder votre but en tête, plus que votre seuil. En simulation, les personnes centrées sur leur but obtiennent plus.',
+      'Pendant la discussion, garder votre but en tête, plus que votre seuil. En [[simulation]], les personnes centrées sur leur but obtiennent plus.',
     court: 'Pendant : penser au but, plus qu’au seuil.',
     preuve: 'B',
     sources: ['galinsky-mussweiler-medvec-2002'],

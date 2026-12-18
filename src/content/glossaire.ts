@@ -7,6 +7,63 @@ import type { Terme } from './types';
  */
 export const glossaire: Terme[] = [
   {
+    id: 'simulation',
+    mot: 'Simulation',
+    definition: [
+      'En recherche : une situation jouée, avec un enjeu inventé.',
+      'Par exemple, une négociation entre étudiants, ou un soin d’urgence sur un mannequin.',
+      'Ses résultats ne valent pas toujours dans la vraie vie.',
+    ],
+  },
+  {
+    id: 'septembre-noir',
+    mot: 'Septembre noir',
+    definition: [
+      'Groupe armé palestinien.',
+      'Il a mené la prise d’otages des Jeux de Munich, en 1972.',
+    ],
+  },
+  {
+    id: 'risque-de-biais',
+    mot: 'Risque de biais',
+    definition: [
+      'Le risque qu’une étude se trompe à cause de sa façon de faire.',
+      'Par exemple : des groupes mal comparés, ou des résultats mesurés par ceux qui savent qui a reçu quoi.',
+    ],
+  },
+  {
+    id: 'quarantaine',
+    mot: 'Quarantaine navale',
+    definition: [
+      'En 1962 : des navires américains autour de Cuba arrêtent les livraisons d’armes.',
+      'Kennedy choisit ce mot : un « blocus » aurait été un acte de guerre.',
+    ],
+  },
+  {
+    id: 'fatah',
+    mot: 'Fatah',
+    definition: [
+      'Mouvement palestinien créé à la fin des années 1950.',
+      'À cette époque, il menait aussi des actions armées.',
+    ],
+  },
+  {
+    id: 'essai-randomise',
+    mot: 'Essai randomisé',
+    definition: [
+      'Une étude où le tirage au sort décide qui reçoit la méthode testée.',
+      'C’est la façon la plus sûre de savoir si une méthode marche.',
+    ],
+  },
+  {
+    id: 'commando',
+    mot: 'Commando',
+    definition: [
+      'Petit groupe armé qui mène une action rapide.',
+      'Ici : les huit preneurs d’otages de Munich, en 1972.',
+    ],
+  },
+  {
     id: 'affirmation-de-soi',
     mot: 'Affirmation de soi',
     definition: [

@@ -13,7 +13,7 @@ const gestes: Geste[] = [
   {
     id: 'comprendre',
     texte:
-      'Chercher ce que l’autre veut et pourquoi, comme s’il fallait l’expliquer à sa place. Dans des simulations, cela aide à trouver un accord.',
+      'Chercher ce que l’autre veut et pourquoi, comme s’il fallait l’expliquer à sa place. Dans des [[simulation|simulations]], cela aide à trouver un accord.',
     court: 'Chercher ce que l’autre veut, et pourquoi.',
     preuve: 'B',
     sources: ['galinsky-2008', 'gilin-2013'],

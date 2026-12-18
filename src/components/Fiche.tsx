@@ -1,7 +1,7 @@
 import type { Fiche, Phase, Vitesse } from '../content/types';
 import { useVitesse } from '../hooks/useVitesse';
 import { sourceParId } from '../content';
-import { Lines, fr } from '../lib/text';
+import { Lines, fr, rich } from '../lib/text';
 import { SEP, viewById } from '../routes';
 import { Accordion, reveal, type OpenMap } from './Accordion';
 import { Exemples } from './Exemples';
@@ -153,11 +153,11 @@ export function FicheView({ fiche, open, setOpen }: { fiche: Fiche; open: OpenMa
             </p>
             <p className="histoire__l">
               <span className="histoire__lieu">Munich</span>
-              <span>{fr(fiche.histoire.munich)}</span>
+              <span>{rich(fiche.histoire.munich)}</span>
             </p>
             <p className="histoire__l">
               <span className="histoire__lieu">Cuba</span>
-              <span>{fr(fiche.histoire.cuba)}</span>
+              <span>{rich(fiche.histoire.cuba)}</span>
             </p>
             <a className="histoire__lien" href="#munich-et-cuba">
               {fr('Fiche 23 : Munich et Cuba, côte à côte')}

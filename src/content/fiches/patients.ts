@@ -153,7 +153,7 @@ export const fichePatients: Fiche = {
       resume: 'Un avantage modeste, dans 48 essais.',
       lines: [
         'L’[[entretien-motivationnel|entretien motivationnel]] cherche avec le patient ses propres raisons de changer.',
-        'Une [[meta-analyse]] réunit 48 essais randomisés en médecine, avec plus de 9 600 personnes.',
+        'Une [[meta-analyse]] réunit 48 [[essai-randomise|essais randomisés]] en médecine, avec plus de 9 600 personnes.',
         'L’avantage est modeste.',
         'Il tient aussi en consultation brève.',
         'Il est faible pour les troubles alimentaires et certains résultats médicaux.',

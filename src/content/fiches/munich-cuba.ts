@@ -16,7 +16,7 @@ const gestes: Geste[] = [
   {
     id: 'roles',
     texte:
-      'Séparer celui qui parle et celui qui décide. À Munich, les mêmes responsables parlaient au chef du commando et décidaient. Certains se sont offerts comme otages.',
+      'Séparer celui qui parle et celui qui décide. À Munich, les mêmes responsables parlaient au chef du [[commando]] et décidaient. Certains se sont offerts comme otages.',
     court: 'Celui qui parle ne décide pas seul.',
     preuve: 'D',
     sources: ['wolff-2002', 'oberloskamp-2022'],
@@ -145,7 +145,7 @@ export const ficheMunichCuba: Fiche = {
       titre: 'Munich, 5 et 6 septembre 1972',
       resume: 'Une prise d’otages, un jour et une nuit.',
       lines: [
-        'Le 5 septembre, vers 4 h du matin, huit membres de Septembre noir entrent dans le village olympique.',
+        'Le 5 septembre, vers 4 h du matin, huit membres de [[septembre-noir|Septembre noir]] entrent dans le village olympique.',
         'Deux membres de l’équipe d’Israël sont tués. Neuf sont pris en otages.',
         'Les ravisseurs réclament la libération de plus de 200 prisonniers, puis un avion pour Le Caire.',
         'Les échéances sont repoussées plusieurs fois.',
@@ -162,7 +162,7 @@ export const ficheMunichCuba: Fiche = {
       lines: [
         '**Avant** : ni plan de crise, ni unité spéciale, ni négociateur formé.',
         '**Ceux qui comptent** : la police relevait de la Bavière. L’armée, qui avait des tireurs entraînés, ne pouvait pas intervenir.',
-        '**L’autre** : Septembre noir servait de façade à un autre groupe, le Fatah.',
+        '**L’autre** : Septembre noir servait de façade à un autre groupe, le [[fatah|Fatah]].',
         'Ses chefs attendaient un succès de [[propagande]]. Ces Jeux étaient les premiers retransmis en direct, devant des centaines de millions de téléspectateurs.',
         '**Pendant** : les mêmes responsables parlaient au chef du commando et décidaient. Certains se sont offerts comme otages.',
         '**Conclure** : un départ vers Le Caire est promis. C’est une ruse, menée sans les moyens nécessaires.',
@@ -181,7 +181,7 @@ export const ficheMunichCuba: Fiche = {
         '**Un groupe** : Kennedy réunit un comité restreint, et s’absente de certaines séances.',
         'Le 16 octobre, la discussion porte surtout sur une frappe. Le 27, presque personne dans ce comité ne la défend.',
         'Les chefs d’état-major, eux, voulaient bombarder. Les enregistrements de ces séances sont incomplets.',
-        '**Un mot choisi** : le 22 octobre, Kennedy annonce une quarantaine navale autour de Cuba.',
+        '**Un mot choisi** : le 22 octobre, Kennedy annonce une [[quarantaine|quarantaine navale]] autour de Cuba.',
         'Le mot [[blocus]] aurait supposé un état de guerre.',
         '**Répondre à l’offre acceptable** : deux lettres de Khrouchtchev arrivent. Kennedy répond à la première. Il ignore la seconde, qui ajoutait les missiles américains de Turquie.',
         'L’idée vient de plusieurs conseillers, pas d’un seul.',

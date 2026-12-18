@@ -185,7 +185,7 @@ export const ficheInterculturel: Fiche = {
         'Ces modèles ne sont donc pas vérifiés partout.',
         'Une étude a filmé 236 duos : le rythme des échanges change selon la façon de communiquer.',
         'Les duos mixtes ont plus de mal à créer des gains communs.',
-        'Dans des simulations aux États-Unis, en Chine et au Qatar, une relation nouvelle commence parfois par des stratégies plus dures. Ce n’est pas une rupture.',
+        'Dans des [[simulation|simulations]] aux États-Unis, en Chine et au Qatar, une relation nouvelle commence parfois par des stratégies plus dures. Ce n’est pas une rupture.',
         'Une autre étude compare des négociateurs indiens et américains. La méfiance envers la personne va avec des résultats plus faibles.',
       ],
       sources: ['brett-2021', 'adair-brett-2005', 'aslani-2016', 'gunia-2011'],

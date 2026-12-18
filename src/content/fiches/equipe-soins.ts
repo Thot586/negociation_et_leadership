@@ -271,7 +271,7 @@ export const ficheEquipeSoins: Fiche = {
       titre: 'Diriger en crise',
       resume: 'Une personne dirige, et parle à voix haute.',
       lines: [
-        'Une revue porte sur le travail d’équipe en réanimation, surtout en simulation.',
+        'Une revue porte sur le travail d’équipe en réanimation, surtout en [[simulation]].',
         'Une équipe lente à se mettre en place, et un mauvais leadership, vont avec des défauts de réanimation.',
         'Former l’équipe au leadership améliore ensuite sa performance.',
         '**En pratique**',

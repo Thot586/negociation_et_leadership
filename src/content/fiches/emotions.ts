@@ -45,7 +45,7 @@ const gestes: Geste[] = [
   {
     id: 'pas-jouer',
     texte:
-      'Ne pas jouer la colère pour faire céder l’autre. En simulation, cela obtient parfois plus sur le moment. La confiance baisse. Dans des études, l’effet s’inverse chez des négociateurs asiatiques et américains d’origine asiatique.',
+      'Ne pas jouer la colère pour faire céder l’autre. En [[simulation]], cela obtient parfois plus sur le moment. La confiance baisse. Dans des études, l’effet s’inverse chez des négociateurs asiatiques et américains d’origine asiatique.',
     court: 'Ne pas jouer la colère : la confiance baisse.',
     preuve: 'A',
     sources: ['sharma-2020', 'adam-2010'],

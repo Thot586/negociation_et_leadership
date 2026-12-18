@@ -344,7 +344,7 @@ export const ficheStress: Fiche = {
         'Inspirer par le nez, puis expirer longtemps par la bouche.',
         'Une méta-analyse réunit 12 essais sur le stress.',
         'Pratiquée sur plusieurs séances, la respiration lente réduit un peu le stress ressenti.',
-        'Aucun essai n’est à faible risque de biais.',
+        'Aucun essai n’est à faible [[risque-de-biais|risque de biais]].',
         'Les essais auprès de personnes avec un trouble sont trop peu nombreux pour conclure.',
         'Un essai teste le [[soupir-cyclique|soupir cyclique]] : deux inspirations, puis une longue expiration.',
         'Chez 108 personnes, 5 minutes par jour pendant un mois améliorent l’humeur plus que la méditation, surtout avec le soupir cyclique.',
