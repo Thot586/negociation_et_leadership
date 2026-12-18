@@ -582,6 +582,66 @@ DESC_ACCORD = ("Cas fictif. Le tableau d'accord du planning des fêtes, en colon
                "La garde du 26 : personne n'est noté, point flou, à régler avant de partir.")
 
 
+# ------------------------------------------------------------------ fiche 14 : trois questions pour débriefer
+
+QUESTIONS_DEBRIEF = [
+    ("1", "Qu'est-ce qui a marché ?", "ciel"),
+    ("2", "Qu'est-ce que je change la prochaine fois ?", "jaune"),
+    ("3", "Quelle règle je garde ?", "sauge"),
+]
+
+
+def debrief_large():
+    W, H = 1100, 620
+    t = Toile(W, H, seed=121)
+    texte(t, 30, 50, "Trois questions pour débriefer, juste après", 30, 800)
+    texte(t, 30, 84, "Quelques minutes, seul ou en équipe, après chaque négociation importante.", 19, 500)
+    feuille(t, 30, 120, 700, 450)
+    for k, (num, q, coul) in enumerate(QUESTIONS_DEBRIEF):
+        y = 182 + k * 92
+        t.piece(ellipse(80, y - 8, 24, 24), coul, w=2.4, lisse=False)
+        texte(t, 80, y + 1, num, 22, 800, "middle")
+        texte(t, 120, y, q, 22, 700)
+        t.trait([(120, y + 30), (660, y + 30)], w=1.6, lisse=False)
+    boite(t, 770, 160, 1070, 410, "sauge", w=2.4)
+    lignes(t, 790, 210, ["En moyenne :", "environ 20 à 25 %", "de mieux après", "un débriefing."], 23, 800)
+    lignes(t, 790, 370, ["Seul ou en équipe,", "en médecine et ailleurs."], 18, 600)
+    bande(t, 30, 490, 1070, 600, "gris")
+    texte(t, 50, 528, "La troisième question garde la leçon pour la prochaine fois.", 21, 700)
+    texte(t, 50, 576, "Tannenbaum et Cerasoli, 2013 : méta-analyse de 46 échantillons, 2 136 personnes. Preuve A.", 17, 500)
+    return t
+
+
+def debrief_haute():
+    W, H = 600, 1030
+    t = Toile(W, H, seed=122)
+    lignes(t, 24, 50, ["Trois questions pour", "débriefer, juste après"], 32, 800)
+    lignes(t, 24, 140, ["Quelques minutes, seul ou en équipe,", "après chaque négociation importante."], 21, 500)
+    feuille(t, 24, 190, 576, 520)
+    for k, (num, q, coul) in enumerate(QUESTIONS_DEBRIEF):
+        y = 254 + k * 104
+        t.piece(ellipse(70, y - 8, 24, 24), coul, w=2.4, lisse=False)
+        texte(t, 70, y + 1, num, 22, 800, "middle")
+        mots = q.split(" ")
+        if len(q) > 26:
+            coupe = len(mots) // 2
+            lignes(t, 108, y, [" ".join(mots[:coupe]), " ".join(mots[coupe:])], 22, 700)
+        else:
+            texte(t, 108, y, q, 22, 700)
+    boite(t, 24, 550, 576, 730, "sauge", w=2.4)
+    lignes(t, 44, 598, ["En moyenne : environ 20 à 25 %", "de mieux après un débriefing."], 23, 800)
+    lignes(t, 44, 688, ["Seul ou en équipe, en médecine", "et ailleurs."], 21, 600)
+    bande(t, 24, 760, 576, 1006, "gris")
+    lignes(t, 44, 800, ["La troisième question garde", "la leçon pour la prochaine fois."], 22, 700)
+    lignes(t, 44, 930, ["Tannenbaum et Cerasoli, 2013.", "46 échantillons. Preuve A."], 20, 500)
+    return t
+
+
+DESC_DEBRIEF = ("Une fiche de débriefing en trois questions, à remplir juste après une négociation importante : qu'est-ce qui a "
+                "marché ? Qu'est-ce que je change la prochaine fois ? Quelle règle je garde ? En moyenne, un débriefing améliore "
+                "la performance d'environ 20 à 25 %, seul ou en équipe, d'après une méta-analyse de 46 échantillons.")
+
+
 if __name__ == "__main__":
     exporter(reperes_large(), "trois-reperes", "Trois repères écrits avant de négocier un salaire", DESC_REPERES)
     exporter(reperes_haute(), "trois-reperes.haut", "Trois repères écrits avant de négocier un salaire", DESC_REPERES)
@@ -599,4 +659,6 @@ if __name__ == "__main__":
     exporter(confiance_haute(), "confiance-mensonge.haut", "La confiance après une erreur, et après un mensonge", DESC_CONFIANCE)
     exporter(accord_large(), "accord-coche", "L'accord, redit et coché avant de partir", DESC_ACCORD)
     exporter(accord_haute(), "accord-coche.haut", "L'accord, redit et coché avant de partir", DESC_ACCORD)
+    exporter(debrief_large(), "debriefing", "Trois questions pour débriefer, juste après", DESC_DEBRIEF)
+    exporter(debrief_haute(), "debriefing.haut", "Trois questions pour débriefer, juste après", DESC_DEBRIEF)
     print("ok")

@@ -40,10 +40,16 @@ export function useRouter(onEnter: (r: Route) => void) {
         document.getElementById('view-title')?.focus({ preventScroll: true });
       }
     };
-    const doc = document as Document & { startViewTransition?: (cb: () => void) => unknown };
+    type Transition = { ready: Promise<void>; finished: Promise<void>; updateCallbackDone: Promise<void> };
+    const doc = document as Document & { startViewTransition?: (cb: () => void) => Transition };
     if (!sameView && kind !== 'load' && doc.startViewTransition && !reduced()) {
       document.documentElement.dataset.dir = rank(next.view) >= rank(prev.view) ? 'next' : 'prev';
-      doc.startViewTransition(apply);
+      const t = doc.startViewTransition(apply);
+      // Une transition interrompue (fenêtre redimensionnée, onglet masqué) n'est pas une erreur : la vue change quand même.
+      const ignorer = () => undefined;
+      t.ready.catch(ignorer);
+      t.finished.catch(ignorer);
+      t.updateCallbackDone.catch(ignorer);
     } else {
       apply();
     }

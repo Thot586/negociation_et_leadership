@@ -11,6 +11,24 @@ import type { Source } from './types';
 export const sources: Source[] = [
   // A
   {
+    id: 'tannenbaum-2013',
+    texte:
+      'Tannenbaum, S. I., & Cerasoli, C. P. (2013). Do team and individual debriefs enhance performance? A meta-analysis. Human Factors, 55(1), 231–245. https://doi.org/10.1177/0018720812448394',
+    // Résumé lu par PubMed (PMID 23516804) : 46 échantillons, 2 136 personnes, environ 25 % (d = 0,67) ; effet proche en équipe et seul.
+    type: 'meta-analyse',
+    niveau: 'A',
+    doi: '10.1177/0018720812448394',
+  },
+  {
+    id: 'fehr-2010',
+    texte:
+      'Fehr, R., Gelfand, M. J., & Nag, M. (2010). The road to forgiveness: A meta-analytic synthesis of its situational and dispositional correlates. Psychological Bulletin, 136(5), 894–914. https://doi.org/10.1037/a0019993. Correction : Psychological Bulletin, 137(2), 366.',
+    // Résumé lu par PubMed (PMID 20804242) : 175 études, 26 006 personnes ; excuse r = 0,42 ; intention perçue r = -0,49 ; empathie r = 0,51. Corrélations.
+    type: 'meta-analyse',
+    niveau: 'A',
+    doi: '10.1037/a0019993',
+  },
+  {
     id: 'hueffmeier-2014',
     texte:
       'Hüffmeier, J., Freund, P. A., Zerres, A., Backhaus, K., & Hertel, G. (2014). Being tough or being nice? A meta-analysis on the impact of hard- and softline strategies in distributive negotiations. Journal of Management, 40(3), 866–892. https://doi.org/10.1177/0149206311423788',
@@ -142,6 +160,15 @@ export const sources: Source[] = [
   },
 
   // B
+  {
+    id: 'loewenstein-1999',
+    texte:
+      'Loewenstein, J., Thompson, L., & Gentner, D. (1999). Analogical encoding facilitates knowledge transfer in negotiation. Psychonomic Bulletin & Review, 6(4), 586–597. https://doi.org/10.3758/BF03212967',
+    // Résumé lu (recherche/01) : 2 expériences ; comparer deux cas fait appliquer la stratégie environ trois fois plus souvent.
+    type: 'etude',
+    niveau: 'B',
+    doi: '10.3758/BF03212967',
+  },
   {
     id: 'rogers-2017',
     texte:
