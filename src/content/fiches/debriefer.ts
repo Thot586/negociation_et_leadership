@@ -127,6 +127,14 @@ const diapos: Diapo[] = [
       'Cas fictif. La veille, Jo a haussé le ton pendant une discussion de couple. Première version : Jo s’excuse avec un « mais », et la dispute repart. Seconde version : Jo reconnaît le tort précis, sans se justifier, et dit ce qui changera. La discussion peut reprendre.',
   },
   {
+    id: 'video-reunion',
+    gabarit: 'video',
+    titre: 'Dix minutes de retour, pas à pas',
+    media: { type: 'video', ref: 'reunion-tendue' },
+    notes:
+      'La vidéo dure une minute, sans son. D’abord, la cadre passe à autre chose après une réunion tendue, et la tension revient. Puis quatre étapes. Dix minutes de retour, ce qui a marché et ce qui change. Laisser dire ce qui a blessé. Reconnaître le tort précis, sans « mais ». Dire ce qui change, puis le faire. La réunion suivante commence par les chiffres et dure moitié moins. Cas fictif.',
+  },
+  {
     id: 'faire-eviter',
     gabarit: 'compare',
     titre: 'À faire, à éviter',
@@ -166,6 +174,64 @@ export const ficheDebriefer: Fiche = {
     munich: 'En 2022 : des enquêtes jugées trop lentes, un pardon du président, une commission d’historiens.',
     cuba: 'Après la crise, une ligne directe relie la Maison-Blanche et le Kremlin.',
     sources: ['bundesregierung-2022', 'state-historian-cuba'],
+  },
+  video: {
+    id: 'reunion-tendue',
+    src: 'videos/retour-reunion.mp4',
+    poster: 'videos/retour-reunion.jpg',
+    portrait: { src: 'videos/retour-reunion-portrait.mp4', poster: 'videos/retour-reunion-portrait.jpg' },
+    title: 'Après une réunion tendue, dix minutes de retour',
+    // Repères recalés sur tools/art/videos/retour_reunion.py (début de chaque scène, en secondes).
+    steps: [
+      {
+        t: 3.5,
+        label: 'Avant',
+        title: 'Avant : passer à autre chose',
+        lines: [
+          'Une réunion d’équipe sur les effectifs de l’été s’est mal passée. Le ton est monté.',
+          'La cadre : « C’est réglé, passons à autre chose. »',
+          'À la réunion suivante, la même tension revient.',
+        ],
+      },
+      {
+        t: 12.5,
+        label: 'Dix minutes',
+        title: 'Étape 1 : prendre dix minutes de retour',
+        lines: [
+          'Le lendemain, la cadre propose dix minutes de retour : « Qu’est-ce qui a marché ? »',
+          'Une infirmière : « L’accord sur les remplacements. » Puis : qu’est-ce qui change ?',
+        ],
+      },
+      {
+        t: 21.5,
+        label: 'Écouter',
+        title: 'Étape 2 : laisser dire ce qui a blessé',
+        lines: ['Une infirmière : « Je me suis sentie accusée quand j’ai parlé des absences. » La cadre écoute, sans se défendre.'],
+      },
+      {
+        t: 30,
+        label: 'Le tort',
+        title: 'Étape 3 : reconnaître le tort précis',
+        lines: ['La cadre : « Vous vous êtes sentie accusée par ma faute. Je le regrette. » Pas de « mais » qui transformerait l’excuse en justification.'],
+      },
+      {
+        t: 38.5,
+        label: 'Changer',
+        title: 'Étape 4 : dire ce qui change, puis le faire',
+        lines: ['La cadre : « La prochaine fois : les chiffres d’abord, envoyés la veille. »'],
+      },
+      {
+        t: 47,
+        label: 'Après',
+        title: 'Après : une réunion plus courte',
+        lines: [
+          'La réunion suivante commence par les chiffres, envoyés la veille. Elle dure moitié moins.',
+          'Débriefer : une méta-analyse sur des tâches de travail, niveau C pour une négociation. Reconnaître le tort précis : une méta-analyse sur le pardon, niveau A.',
+          'Dire ce qui change, puis le faire : une étude, niveau C. En équipe, un retour guidé : niveau B.',
+          'Cas fictif.',
+        ],
+      },
+    ],
   },
   lecture: [
     {
