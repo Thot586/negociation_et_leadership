@@ -229,7 +229,7 @@ export const ficheInterculturel: Fiche = {
         'Sa forme actuelle a été construite aux XIXe et XXe siècles. Ce n’est pas une tradition figée.',
         'Chez les Merina, l’autorité des aînés et des ancêtres dit surtout ce qu’il ne faut pas faire.',
         '**En soin**',
-        'À Antananarivo, une étude a revu les dossiers de 217 patients hospitalisés pour une psychose.',
+        'À Antananarivo, une étude a revu les dossiers de 217 patients hospitalisés pour une [[psychose]].',
         'Le premier recours était religieux pour 40 sur 100. Il était psychiatrique pour environ un tiers.',
         'L’amélioration était plus lente quand le recours religieux ou traditionnel venait en premier.',
         'Ce lien ne prouve pas une cause : la gravité de la maladie peut jouer.',

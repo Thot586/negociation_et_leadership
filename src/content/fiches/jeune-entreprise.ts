@@ -135,7 +135,7 @@ export const ficheJeuneEntreprise: Fiche = {
         'Un chercheur a réuni les données d’environ 10 000 fondateurs, dans près de 4 000 jeunes entreprises.',
         '73 équipes sur 100 partagent les parts dès le premier mois.',
         '33 sur 100 les partagent à égalité.',
-        'Une autre étude trouve que les parts égales vont avec moins de levées de fonds.',
+        'Une autre étude trouve que les parts égales vont avec moins de [[levee-de-fonds|levées de fonds]].',
         'Mais les équipes qui partagent à égalité sont différentes des autres : l’égalité n’est pas la cause démontrée.',
         'Ce sont des observations : elles ne disent pas quel partage marche le mieux.',
       ],

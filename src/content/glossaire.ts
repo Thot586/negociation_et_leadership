@@ -193,6 +193,26 @@ export const glossaire: Terme[] = [
     ],
   },
   {
+    id: 'contention',
+    mot: 'Contention',
+    definition: ['Attacher une personne agitée pour l’empêcher de se blesser ou de blesser les autres.', 'C’est une décision médicale, encadrée par la loi.'],
+  },
+  {
+    id: 'consensus-experts',
+    mot: 'Consensus d’experts',
+    definition: ['Des spécialistes lisent les études et se mettent d’accord sur des conseils.', 'C’est un avis collectif. Ce n’est pas un essai.'],
+  },
+  {
+    id: 'psychose',
+    mot: 'Psychose',
+    definition: ['Une maladie où la personne perd en partie le contact avec la réalité.', 'Elle peut entendre des voix, ou avoir des idées fausses dont elle est sûre.'],
+  },
+  {
+    id: 'levee-de-fonds',
+    mot: 'Levée de fonds',
+    definition: ['Une jeune entreprise reçoit de l’argent d’investisseurs, en échange d’une part de l’entreprise.'],
+  },
+  {
     id: 'propagande',
     mot: 'Propagande',
     definition: ['Des messages répandus pour faire connaître une cause et gagner des partisans.'],

@@ -611,7 +611,13 @@
 }
 
 @media (max-width: 1100px) {
-  .nav__volet,
+  .nav__volet {
+    display: none;
+  }
+}
+
+/* Quatre parties dans la barre : le nom du guide cède sa place avant de toucher les onglets. */
+@media (max-width: 1300px) {
   .nav__brand-text {
     display: none;
   }
@@ -661,7 +667,7 @@
 
 /* Barre compacte : téléphone, ou petit écran à l'horizontale.
    Le volet en cours garde son nom court, les autres se réduisent à leur numéro. */
-@media (max-width: 680px), (max-height: 520px) and (max-width: 900px) {
+@media (max-width: 800px), (max-height: 520px) and (max-width: 900px) {
   .nav__bar {
     grid-template-columns: auto 1fr auto;
     gap: 0.5rem;
@@ -716,9 +722,19 @@
   }
 }
 
-@media (min-width: 681px) and (min-height: 521px), (min-width: 901px) {
+@media (min-width: 801px) and (min-height: 521px), (min-width: 901px) {
   .seg__label--short {
     display: none;
+  }
+}
+
+/* Entre le téléphone et le grand écran : les quatre volets gardent leur nom court. */
+@media (min-width: 801px) and (max-width: 1040px) and (min-height: 521px), (min-width: 901px) and (max-width: 1040px) {
+  .seg__label--full {
+    display: none;
+  }
+  .seg__label--short {
+    display: inline;
   }
 }
 
