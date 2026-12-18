@@ -18,10 +18,10 @@
 export type Preuve = 'A' | 'B' | 'C' | 'D';
 
 export const PREUVES: Record<Preuve, { label: string; detail: string }> = {
-  A: { label: 'Preuve A', detail: 'Plusieurs méta-analyses ou revues systématiques' },
-  B: { label: 'Preuve B', detail: 'Études contrôlées ou une méta-analyse' },
-  C: { label: 'Preuve C', detail: 'Études isolées ou observations' },
-  D: { label: 'Preuve D', detail: 'Avis de praticiens' },
+  A: { label: 'Preuve A', detail: 'Au moins une méta-analyse, ou une revue systématique d’essais' },
+  B: { label: 'Preuve B', detail: 'Plusieurs études concordantes, ou une revue d’études d’observation' },
+  C: { label: 'Preuve C', detail: 'Une étude isolée, des observations, ou un résultat étendu à une autre situation' },
+  D: { label: 'Preuve D', detail: 'Avis de praticiens, principe, ou cas historique' },
 };
 
 /** Les 3 volets du guide, dans l'ordre de la barre : négociation, socle commun, leadership. */

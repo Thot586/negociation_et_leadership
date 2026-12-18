@@ -69,10 +69,10 @@ export const glossaire: Terme[] = [
     mot: 'Niveau de preuve',
     definition: [
       'Lettre qui dit si la recherche appuie un conseil.',
-      'A : plusieurs méta-analyses ou revues systématiques.',
-      'B : plusieurs études qui comparent des groupes, ou une méta-analyse.',
-      'C : une étude isolée, ou des observations.',
-      'D : avis de praticiens.',
+      'A : au moins une méta-analyse, ou une revue systématique d’essais.',
+      'B : plusieurs études concordantes, ou une revue d’études d’observation.',
+      'C : une étude isolée, des observations, ou un résultat étendu à une autre situation.',
+      'D : avis de praticiens, principe, ou cas historique.',
     ],
   },
   {

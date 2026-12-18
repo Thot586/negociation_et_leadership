@@ -129,6 +129,14 @@ const diapos: Diapo[] = [
       'Se parler par son prénom aide à prendre du recul : plusieurs expériences d’une même équipe, niveau B. La respiration lente, pratiquée chaque jour, réduit un peu le stress : niveau A, avec des essais de qualité moyenne. Nommer son émotion aide quand elle est forte, pas quand elle est faible : niveau C.',
   },
   {
+    id: 'video-respirer',
+    gabarit: 'video',
+    titre: 'Respirer lentement, pas à pas',
+    media: { type: 'video', ref: 'respirer' },
+    notes:
+      'La vidéo dure un peu plus d’une minute, sans son. Avant une réunion difficile, Camille a le souffle court et les épaules hautes. Elle inspire par le nez, ajoute une petite inspiration, puis expire longtemps par la bouche. Elle recommence deux fois. La tension disparaît, les épaules descendent. Pratiquée chaque jour, la respiration lente réduit un peu le stress. Juste avant une conversation, l’effet n’a pas été mesuré. Cas fictif.',
+  },
+  {
     id: 'se-relancer',
     gabarit: 'liste',
     titre: 'Se relancer avant de parler',
@@ -206,6 +214,67 @@ export const ficheStress: Fiche = {
       conclusion: 'Le fond se discute au milieu.',
     },
   ],
+  video: {
+    id: 'respirer',
+    src: 'videos/respirer.mp4',
+    poster: 'videos/respirer.jpg',
+    portrait: { src: 'videos/respirer-portrait.mp4', poster: 'videos/respirer-portrait.jpg' },
+    title: 'Respirer lentement, avec une longue expiration',
+    // Repères recalés sur tools/art/videos/respirer.py (début de chaque scène, en secondes).
+    steps: [
+      {
+        t: 3.5,
+        label: 'Avant',
+        title: 'Avant : un souffle court',
+        lines: [
+          'Il est 13 h 55. Camille encadre une équipe soignante.',
+          'Camille a une réunion difficile à 14 h.',
+          'Son souffle est court. Ses épaules montent.',
+          'Des traits de tension entourent sa tête.',
+        ],
+      },
+      {
+        t: 11,
+        label: 'Inspirer',
+        title: 'Étape 1 : inspirer par le nez',
+        lines: ['Camille inspire par le nez, sans forcer, en deux temps.', 'Le ventre se gonfle doucement.', 'La jauge d’air se remplit aux deux tiers.'],
+      },
+      {
+        t: 19,
+        label: 'Encore',
+        title: 'Étape 2 : une petite inspiration en plus',
+        lines: ['Camille ajoute une petite inspiration, par le nez.', 'La jauge d’air est pleine.', 'Deux inspirations : c’est le [[soupir-cyclique|soupir cyclique]].'],
+      },
+      {
+        t: 26.5,
+        label: 'Expirer',
+        title: 'Étape 3 : expirer longtemps par la bouche',
+        lines: ['Camille souffle lentement par la bouche, en six temps.', 'L’expiration dure plus longtemps que l’inspiration.', 'La jauge d’air se vide lentement.'],
+      },
+      {
+        t: 37,
+        label: 'Recommencer',
+        title: 'Étape 4 : recommencer quelques minutes',
+        lines: [
+          'Camille recommence deux fois, à son rythme, sans forcer.',
+          'Les traits de tension disparaissent. Les épaules descendent.',
+          'Dans un essai, les personnes pratiquaient 5 minutes par jour, pendant un mois.',
+          'En cas de crise de panique, ne forcez pas la respiration.',
+        ],
+      },
+      {
+        t: 58,
+        label: 'Après',
+        title: 'Après : un souffle plus lent',
+        lines: [
+          'À 14 h, Camille respire lentement. Ses épaules sont basses.',
+          'Pratiquée chaque jour, la respiration lente réduit un peu le stress.',
+          'Juste avant une conversation, l’effet n’a pas été mesuré.',
+          'Cas fictif.',
+        ],
+      },
+    ],
+  },
   lecture: [
     {
       id: 'carte',
