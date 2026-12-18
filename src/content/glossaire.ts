@@ -193,6 +193,16 @@ export const glossaire: Terme[] = [
     ],
   },
   {
+    id: 'propagande',
+    mot: 'Propagande',
+    definition: ['Des messages répandus pour faire connaître une cause et gagner des partisans.'],
+  },
+  {
+    id: 'blocus',
+    mot: 'Blocus',
+    definition: ['Fermer par la force l’accès à un pays, par la mer ou par la terre.', 'C’est un acte de guerre.'],
+  },
+  {
     id: 'saed',
     mot: 'SAED',
     definition: [

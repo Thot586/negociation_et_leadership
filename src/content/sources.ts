@@ -917,7 +917,7 @@ export const sources: Source[] = [
     id: 'state-historian-cuba',
     texte:
       'Office of the Historian, U.S. Department of State. (s. d.). The Cuban Missile Crisis, October 1962. Milestones in the history of U.S. foreign relations. https://history.state.gov/milestones/1961-1968/cuban-missile-crisis',
-    // Lu (recherche/05) : quarantaine navale annoncée le 22 octobre, le mot évitant les conséquences d'un blocus ; deux lettres de Khrouchtchev, la seconde ajoutant la Turquie ; retrait annoncé le 28 octobre ; ligne directe ensuite. Page retirée depuis.
+    // Lu (recherche/05) : quarantaine navale annoncée le 22 octobre, le mot « blocus » supposant un état de guerre ; deux lettres de Khrouchtchev, la seconde ajoutant la Turquie, réponse à la première ; retrait annoncé le 28 octobre ; ligne directe entre la Maison-Blanche et le Kremlin ensuite. Relu le 18 décembre 2026 : série « Milestones » plus tenue à jour, page encore en ligne.
     type: 'article',
     niveau: 'D',
   },

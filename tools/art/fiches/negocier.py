@@ -1152,11 +1152,11 @@ DESC_CULTURES = ("Schéma sans mesure : deux courbes en cloche, une bleue pour l
 
 # ------------------------------------------------------------------ fiche 23 : Munich 1972 et Cuba 1962, point par point
 
-LIGNES_CAS = [("Qui parle, qui décide ?", ["Les mêmes ministres parlent,", "décident, s'offrent en otages."], ["Un groupe délibère. Un frère", "porte les messages discrets."]),
-              ("Que veut l'autre ?", ["Le but du commando, l'écho", "mondial, n'est pas analysé."], ["L'autre doit pouvoir annoncer", "une issue chez lui."]),
-              ("Quel plan B ?", ["Un plan improvisé, des forces", "mal préparées."], ["Un geste ferme et réversible :", "la quarantaine navale."]),
-              ("Quelle sortie pour l'autre ?", ["Une promesse de départ,", "jamais tenue."], ["Non-invasion de Cuba, et une", "assurance discrète sur la Turquie."]),
-              ("Et après ?", ["Dossiers niés. Pardon officiel", "cinquante ans plus tard."], ["Une ligne directe entre", "Washington et Moscou."])]
+LIGNES_CAS = [("Qui parle, qui décide ?", ["Les mêmes responsables parlent", "et décident."], ["Un comité délibère. Robert Kennedy,", "frère du président, porte un message."]),
+              ("Que veut l'autre ?", ["Des prisonniers, un avion. Et ses", "chefs : un succès de propagande."], ["Deux lettres. Réponse à la première,", "la seconde ajoutait la Turquie."]),
+              ("Sans accord, quel plan ?", ["Ni plan de crise, ni négociateur", "formé. Des forces mal préparées."], ["Une « quarantaine » navale :", "le mot blocus supposait la guerre."]),
+              ("Quelle issue ?", ["Un départ promis : une ruse,", "sans les moyens de la mener."], ["Retrait contre non-invasion. Et une", "assurance orale sur la Turquie."]),
+              ("Et après ?", ["Enquêtes jugées trop lentes. En 2022,", "le président demande pardon."], ["Une ligne directe entre", "Washington et Moscou."])]
 
 
 def cas_large():
@@ -1166,9 +1166,9 @@ def cas_large():
     texte(t, 30, 84, "Deux crises, les mêmes questions. Un cas historique illustre : il ne prouve pas.", 19, 500)
     x_q, x_m, x_c = 30, 360, 720
     boite(t, x_m, 112, x_m + 350, 160, "peche", w=2.2)
-    texte(t, x_m + 175, 145, "Munich 1972 : échec", 21, 800, "middle")
+    texte(t, x_m + 175, 145, "Munich, septembre 1972", 21, 800, "middle")
     boite(t, x_c, 112, x_c + 350, 160, "sauge", w=2.2)
-    texte(t, x_c + 175, 145, "Cuba 1962 : réussite", 21, 800, "middle")
+    texte(t, x_c + 175, 145, "Cuba, octobre 1962", 21, 800, "middle")
     for k, (q, m, c) in enumerate(LIGNES_CAS):
         y = 200 + k * 108
         texte(t, x_q, y + 22, q, 20, 800)
@@ -1176,8 +1176,8 @@ def cas_large():
         lignes(t, x_c + 12, y + 22, c, 19, 600)
         t.trait([(30, y + 78), (1070, y + 78)], w=1.4, lisse=False)
     bande(t, 30, 760, 1070, 880, "gris")
-    lignes(t, 50, 796, ["Cuba a aussi eu de la chance, et une concession tenue secrète des années."], 20, 700)
-    texte(t, 50, 858, "Oberloskamp, Riegler, 2022. Bundesregierung, 2022. Welch et Blight, 1987. Kennedy, 1962. Hershberg, 1995.", 16.5, 500)
+    lignes(t, 50, 796, ["Cuba a aussi eu de la chance, et un secret gardé des années. Ces cas illustrent, sans prouver."], 20, 700)
+    texte(t, 50, 858, "Oberloskamp, Riegler, 2022. Gouvernement fédéral allemand, 2022. Welch et Blight, 1987. Kennedy, 1962. Hershberg, 1995.", 16.5, 500)
     return t
 
 
@@ -1197,18 +1197,19 @@ def cas_haute():
         lignes(t, 140, y + 162, c, 20, 600)
         y += 270
     bande(t, 24, y + 10, 576, y + 230, "gris")
-    lignes(t, 44, y + 52, ["Cuba a aussi eu de la chance,", "et une concession tenue secrète", "des années."], 22, 700)
+    lignes(t, 44, y + 52, ["Cuba a aussi eu de la chance,", "et un secret gardé des années.", "Ces cas illustrent, sans prouver."], 22, 700)
     lignes(t, 44, y + 172, ["Oberloskamp, Riegler, 2022.", "Welch et Blight, 1987."], 20, 500)
     return t
 
 
-DESC_CAS = ("Tableau comparatif, Munich 1972 et Cuba 1962. Qui parle, qui décide ? À Munich, les mêmes ministres parlent, décident "
-            "et s'offrent en otages ; à Cuba, un groupe délibère et un frère porte les messages discrets. Que veut l'autre ? À Munich, "
-            "le but du commando, l'écho mondial, n'est pas analysé ; à Cuba, l'autre doit pouvoir annoncer une issue chez lui. Quel plan B ? "
-            "Munich : un plan improvisé, des forces mal préparées ; Cuba : un geste ferme et réversible, la quarantaine navale. "
-            "Quelle sortie pour l'autre ? Munich : une promesse de départ jamais tenue ; Cuba : la non-invasion de Cuba et une assurance "
-            "discrète sur la Turquie. Et après ? Munich : dossiers niés, pardon officiel cinquante ans plus tard ; Cuba : une ligne directe "
-            "entre Washington et Moscou. En bas : Cuba a aussi eu de la chance, et une concession tenue secrète des années.")
+DESC_CAS = ("Tableau, Munich en septembre 1972 et Cuba en octobre 1962, les mêmes cinq questions. Qui parle, qui décide ? Munich : "
+            "les mêmes responsables parlent et décident. Cuba : un comité délibère, Robert Kennedy, frère du président, porte un message. "
+            "Que veut l'autre ? Munich : des prisonniers, un avion, et pour ses chefs un succès de propagande. Cuba : deux lettres, réponse "
+            "à la première, la seconde ajoutait la Turquie. Sans accord, quel plan ? Munich : ni plan de crise, ni négociateur formé, des "
+            "forces mal préparées. Cuba : une quarantaine navale, le mot blocus supposait la guerre. Quelle issue ? Munich : un départ "
+            "promis, une ruse sans les moyens de la mener. Cuba : retrait contre non-invasion, et une assurance orale sur la Turquie. "
+            "Et après ? Munich : enquêtes jugées trop lentes, en 2022 le président demande pardon. Cuba : une ligne directe entre "
+            "Washington et Moscou. En bas : Cuba a aussi eu de la chance, et un secret gardé des années. Ces cas illustrent, sans prouver.")
 
 
 # ------------------------------------------------------------------ fiche 24 : la carte de cinq lignes
