@@ -101,6 +101,14 @@ const diapos: Diapo[] = [
       'Cas fictif. Une réunion d’équipe sur le planning des fêtes. Trois points, chacun avec qui, quoi, quand. L’équipe redit chaque point, et la cadre coche. Un point reste flou : il est précisé avant de partir.',
   },
   {
+    id: 'video-engagement',
+    gabarit: 'video',
+    titre: 'Un engagement clair, pas à pas',
+    media: { type: 'video', ref: 'planning-des-fetes' },
+    notes:
+      'La vidéo dure moins d’une minute, sans son. D’abord, un oui de groupe : personne ne note rien, et le 24 au soir il manque une personne. Puis quatre étapes : relire qui fait quoi et pour quand, faire redire, demander ce qui gêne encore, écrire et dire quand le planning sera affiché. Le doute sur le 26 se règle en réunion. Le 24 au soir, Inès est là. Cas fictif.',
+  },
+  {
     id: 'complet',
     gabarit: 'liste',
     titre: 'Pour un accord important',
@@ -162,6 +170,68 @@ export const ficheEngagement: Fiche = {
     munich: 'Aucun accord n’est conclu. À Fürstenfeldbruck, les neuf otages sont tués.',
     cuba: 'Le 28 octobre, le retrait des missiles est annoncé publiquement.',
     sources: ['bpb-2022', 'state-historian-cuba'],
+  },
+  video: {
+    id: 'planning-des-fetes',
+    src: 'videos/engagement-clair.mp4',
+    poster: 'videos/engagement-clair.jpg',
+    portrait: { src: 'videos/engagement-clair-portrait.mp4', poster: 'videos/engagement-clair-portrait.jpg' },
+    title: 'Un engagement clair, point par point',
+    // Repères recalés sur tools/art/videos/engagement_clair.py (début de chaque scène, en secondes).
+    steps: [
+      {
+        t: 3.5,
+        label: 'Avant',
+        title: 'Avant : un oui de groupe',
+        lines: [
+          'En réunion, l’équipe parle du planning des fêtes.',
+          'La cadre : « Parfait, c’est réglé. » Tout le monde dit oui. Personne ne note rien.',
+          'Le 24 au soir, il manque une personne pour la nuit.',
+        ],
+      },
+      {
+        t: 12,
+        label: 'Relire',
+        title: 'Étape 1 : relire qui fait quoi, pour quand',
+        lines: ['La cadre relit et écrit au tableau : « Inès, nuits du 24 et du 25. Malo, le 31 au soir. »'],
+      },
+      {
+        t: 20,
+        label: 'Redire',
+        title: 'Étape 2 : faire redire, point par point',
+        lines: [
+          'La cadre : « Inès, tu peux me redire tes dates ? »',
+          'Inès redit ses nuits. Malo redit sa soirée. La cadre coche chaque ligne.',
+        ],
+      },
+      {
+        t: 29,
+        label: 'Gêne',
+        title: 'Étape 3 : demander ce qui gêne encore',
+        lines: [
+          'La cadre : « Qu’est-ce qui vous gêne encore ? »',
+          'Inès : « Et la nuit du 26 ? Personne n’est noté. »',
+          'La cadre prend la nuit du 26. Le doute est réglé tout de suite.',
+        ],
+      },
+      {
+        t: 38,
+        label: 'Afficher',
+        title: 'Étape 4 : écrire, afficher, dire quand',
+        lines: ['La cadre : « Le planning sera affiché demain à 9 h. »'],
+      },
+      {
+        t: 46,
+        label: 'Après',
+        title: 'Après : les fêtes sans trou',
+        lines: [
+          'Le 24 à 20 h, Inès est là, comme prévu. Le planning est affiché au poste de soins.',
+          'Faire redire : étudié avec des patients, niveau C pour un accord. Qui fait quoi, pour quand : montré pour des buts personnels, niveau C.',
+          'Demander ce qui gêne : une étude sur des embauches, niveau C.',
+          'Cas fictif.',
+        ],
+      },
+    ],
   },
   lecture: [
     {
