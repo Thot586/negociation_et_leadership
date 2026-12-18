@@ -128,4 +128,134 @@ export const vraiFauxSocle: VraiFaux = {
   ],
 };
 
-export const vraiFaux: VraiFaux[] = [vraiFauxSocle];
+export const vraiFauxNegocier: VraiFaux = {
+  id: 'vrai-faux-negocier',
+  volet: 'negociation',
+  phase: 'apres',
+  titre: 'Vrai ou faux : négocier',
+  court: 'Vrai ou faux',
+  questions: [
+    {
+      id: 'but-ambitieux',
+      affirmation: 'Un but ambitieux rapporte plus qu’un but facile.',
+      vrai: true,
+      court: 'Vrai. Il augmente votre part.',
+      explication: [
+        'Deux méta-analyses le montrent, dont une encore en prépublication.',
+        'Il augmente votre part. Ce que les deux obtiennent ensemble ne change pas.',
+      ],
+      fiche: 'mon-etat-et-mon-but',
+      sources: ['zetik-stuhlmacher-2002', 'hossiep-2020'],
+    },
+    {
+      id: 'plan-faible',
+      affirmation: 'Un plan sans accord, même faible, vaut toujours mieux qu’aucun plan.',
+      vrai: false,
+      court: 'Faux. Un plan faible fait demander moins.',
+      explication: [
+        'Dans des expériences, un plan faible fait demander moins qu’aucun plan.',
+        'Il devient un point de départ bas. Partir de votre but corrige cet effet.',
+      ],
+      fiche: 'sans-accord-et-pouvoir',
+      sources: ['schaerer-2015'],
+    },
+    {
+      id: 'inverse',
+      affirmation: 'En négociation, l’autre veut en général l’inverse de vous, sur tous les sujets.',
+      vrai: false,
+      court: 'Faux. Des points communs passent souvent inaperçus.',
+      explication: [
+        'Une méta-analyse de 32 expériences le montre.',
+        'Les intérêts communs sont souvent manqués, et l’accord est moins bon pour les deux.',
+      ],
+      fiche: 'l-autre-et-ceux-qui-comptent',
+      sources: ['thompson-hrebec-1996'],
+    },
+    {
+      id: 'premiere-offre',
+      affirmation: 'Faire la première offre donne en moyenne un avantage.',
+      vrai: true,
+      court: 'Vrai. À condition qu’elle ne soit pas extrême.',
+      explication: [
+        'Une méta-analyse de 90 études le confirme.',
+        'Une offre trop ambitieuse augmente les ruptures.',
+      ],
+      fiche: 'agrandir-et-premiere-offre',
+      sources: ['petrowsky-2025'],
+    },
+    {
+      id: 'trois-offres',
+      affirmation: 'Proposer trois offres en même temps vous fait passer pour indécis.',
+      vrai: false,
+      court: 'Faux. Elles semblent plus sincères et coopératives.',
+      explication: [
+        'Six expériences ont testé des offres de même valeur, présentées ensemble.',
+        'L’autre les trouve plus sincères, et leur auteur passe pour plus coopératif.',
+      ],
+      fiche: 'ce-qui-peut-s-echanger',
+      sources: ['leonardelli-2019'],
+    },
+    {
+      id: 'expliquer',
+      affirmation: 'Expliquer une décision défavorable la fait mieux accepter.',
+      vrai: true,
+      court: 'Vrai. Surtout quand la décision déplaît.',
+      explication: [
+        'Une méta-analyse de 54 échantillons le montre.',
+        'L’explication rend la décision plus juste aux yeux de l’autre.',
+      ],
+      fiche: 'tenir-sous-pression',
+      sources: ['shaw-2003'],
+    },
+    {
+      id: 'ressenti',
+      affirmation: 'Un an après une embauche, le ressenti compte plus que le salaire obtenu.',
+      vrai: true,
+      court: 'Vrai. Pour la satisfaction et l’envie de rester.',
+      explication: [
+        'Une enquête a suivi des salariés pendant un an.',
+        'Le ressenti prédit leur satisfaction. Le salaire obtenu n’a pas d’effet visible.',
+      ],
+      fiche: 'un-engagement-clair',
+      sources: ['curhan-2009'],
+    },
+    {
+      id: 'pression',
+      affirmation: 'Sous pression du temps, les accords sont meilleurs : chacun va à l’essentiel.',
+      vrai: false,
+      court: 'Faux. Pressé, chacun cherche moins d’options.',
+      explication: [
+        'Deux études le montrent : sous pression, les clichés comptent plus.',
+        'Les accords sont moins bons pour les deux.',
+      ],
+      fiche: 'tenir-sous-pression',
+      sources: ['de-dreu-2003'],
+    },
+    {
+      id: 'mensonge',
+      affirmation: 'Après un mensonge découvert, une excuse et une promesse suffisent à tout réparer.',
+      vrai: false,
+      court: 'Faux. La confiance ne revient pas en entier.',
+      explication: [
+        'Dans une expérience de 262 personnes, la confiance trompée ne revient jamais complètement.',
+        'Même avec une promesse, des excuses et des actes fiables.',
+      ],
+      fiche: 'honnetete-et-confiance',
+      sources: ['schweitzer-2006'],
+    },
+    {
+      id: 'debriefing',
+      affirmation: 'Quelques minutes de débriefing améliorent la performance.',
+      vrai: true,
+      court: 'Vrai. Environ 20 à 25 % en moyenne.',
+      explication: [
+        'Une méta-analyse de 46 échantillons le montre.',
+        'L’effet est proche en équipe et seul, en médecine et ailleurs.',
+      ],
+      fiche: 'debriefer-et-reparer',
+      sources: ['tannenbaum-2013'],
+    },
+  ],
+};
+
+export const vraiFaux: VraiFaux[] = [vraiFauxSocle, vraiFauxNegocier];
