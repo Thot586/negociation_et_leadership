@@ -64,6 +64,7 @@
   --p-peche: #f6d2c2;
   --p-lavande: #d9d2ee;
   --p-sable: #efe3c4;
+  --p-jaune: #f8e38a;
 
   /* Bouton principal */
   --btn-top: #2a3f55;
@@ -168,6 +169,7 @@
   --p-peche: #6b3d2c;
   --p-lavande: #463d68;
   --p-sable: #5a4d2c;
+  --p-jaune: #6a5a12;
   --btn-top: #e9eef3;
   --btn-bottom: #c9d3dd;
   --btn-ink: #0e141a;
@@ -219,6 +221,8 @@
     --p-peche: #6b3d2c;
     --p-lavande: #463d68;
     --p-sable: #5a4d2c;
+    --p-jaune: #6a5a12;
+  --p-jaune: #6a5a12;
     --btn-top: #e9eef3;
     --btn-bottom: #c9d3dd;
     --btn-ink: #0e141a;

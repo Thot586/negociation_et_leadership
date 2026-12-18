@@ -239,15 +239,17 @@ class Personnage:
             ang = math.atan2(d[1], d[0]) if b.angle_main is None else math.radians(b.angle_main)
             self.main(c[-1] - d / np.linalg.norm(d) * R * 0.06, ang, b.main, b.pouce, fond)
 
-    def main(self, o, ang, forme="ouverte", pouce=1, fond=None):
-        """Moufle avec un vrai pouce. o : poignet ; ang : direction des doigts ; pouce : côté du pouce."""
+    def main(self, o, ang, forme="ouverte", pouce=1, fond=None, ecrase=1.0):
+        """Moufle avec un vrai pouce. o : poignet ; ang : direction des doigts ; pouce : côté du pouce.
+        ecrase < 1 : main à plat sur une surface vue en perspective (hauteur réduite)."""
         R, t = self.R, self.t
         Lm, W = R * 0.74, R * 0.62
         u = V(math.cos(ang), math.sin(ang))
         v = V(-u[1], u[0]) * pouce
 
         def Q(a, b):
-            return o + u * (a * Lm) + v * (b * W)
+            d = u * (a * Lm) + v * (b * W)
+            return o + V(d[0], d[1] * ecrase)
 
         wf = self.wf * 0.85
         avant = t.decalage

@@ -2642,4 +2642,5 @@ html[data-dir='prev']::view-transition-new(page) {
 .illu .aplat-peche { fill: var(--p-peche); }
 .illu .aplat-lavande { fill: var(--p-lavande); }
 .illu .aplat-sable { fill: var(--p-sable); }
+.illu .aplat-jaune { fill: var(--p-jaune); }
 .illu text { fill: var(--d-ink); }

@@ -25,8 +25,8 @@ def chaise(t: Toile, x, y_sol, R, sens=1, couleur="sable", w=None):
     Le dossier est du côté opposé au sens : la personne assise lui tourne le dos.
     """
     u = R * CM
-    w = w or max(1.2, R * 0.07)
-    wf = w * 0.68
+    w = w or max(1.4, R * 0.08)
+    wf = w * 0.8
     s = sens
     Ld = 42 * u * 0.82                    # profondeur avant-arrière, presque de profil
     Dv = V(-s * 0.32, -0.36) * 42 * u * 0.55  # largeur de l'assise, fuyante

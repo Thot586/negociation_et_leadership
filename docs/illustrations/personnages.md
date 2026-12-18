@@ -14,11 +14,12 @@ un lecteur neuf lisait le personnage pêche comme « nu ».
 | ciel | `#B6D3F0` | `#2f4d72` | moi, le lecteur |
 | lavande | `#D9D2EE` | `#463d68` | l'autre partie |
 | sauge | `#C1DECB` | `#2e5442` | une collègue, l'équipe ; l'accord dans un schéma |
-| jaune | `#F6E7A4` | `#5c5122` | un enfant, les proches |
+| jaune | `#F8E38A` | `#6a5a12` | un enfant, les proches |
 | pêche | `#F6D2C2` | `#6b3d2c` | tension, alerte (schémas seulement) |
-| menthe | `#C8E6E2` | `#2b5752` | méthode, étapes (schémas seulement) |
 | sable | `#EFE3C4` | `#5a4d2c` | objets, décor |
-| gris | `#D5D8DC` | `#3b4046` | neutre, point de départ d'un graphique |
+| gris | `#D5D8DC` | `#3b4046` | neutre, étapes d'une méthode, point de départ d'un graphique |
+
+Menthe est écartée : un lecteur neuf la confondait avec sauge.
 
 ## Les personnages qui reviennent
 

@@ -30,7 +30,7 @@ PASTEL = {
     "menthe": "#C8E6E2",    # méthode, étapes
     "lavande": "#D9D2EE",   # diriger, l'équipe
     "sable": "#EFE3C4",     # objets, décor, données neutres
-    "jaune": "#F6E7A4",     # un enfant, les proches
+    "jaune": "#F8E38A",     # un enfant, les proches
 }
 PASTEL_DARK = {
     "gris": "#3b4046",
@@ -40,7 +40,7 @@ PASTEL_DARK = {
     "menthe": "#2b5752",
     "lavande": "#463d68",
     "sable": "#5a4d2c",
-    "jaune": "#5c5122",
+    "jaune": "#6a5a12",
 }
 
 
