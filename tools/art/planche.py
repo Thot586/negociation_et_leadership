@@ -10,7 +10,7 @@ from objets import (bulle, carnet_stylo, chaise, graphique_barres, nuage, poigne
                     presse_papiers, table, telephone)
 from personnage import Bras, Jambe, Personnage, Pose, assis, miroir
 
-W, H = 1600, 2220
+W, H = 1600, 2260
 t = Toile(W, H, seed=21)
 
 
@@ -110,40 +110,59 @@ for i, (nom, kw) in enumerate(exprs):
 
 # ---------------------------------------------------------------- D. mains
 y = 1020
-titre_section(y, "4. Les mains", "Une moufle avec un vrai pouce, dans une position qui a un sens.")
+titre_section(y, "4. Les mains", "Paume, quatre doigts et pouce construits, plis et ongles. Plus simples à la taille des personnages, jamais en moufle.")
 import math
-Rm = 92
-pm = Personnage(t, 0, 0, Rm, "ciel")
-pm.main((140, y + 175), math.radians(-80), "ouverte", -1)
-legende(150, y + 228, "Ouverte")
-pm.main((345, y + 178), math.radians(-70), "poing", -1)
-legende(360, y + 228, "Poing")
-pm.main((500, y + 140), math.radians(-6), "montre", 1)
-legende(570, y + 228, "Montre")
-# main posée à plat sur une table vue d'au-dessus
-t.piece([(690, y + 120), (900, y + 120), (930, y + 200), (660, y + 200)], "sable", w=2.2, lisse=False)
-pm2 = Personnage(t, 0, 0, Rm * 1.05, "ciel")
-t.membre([(680, y + 222), (708, y + 190), (738, y + 160)], Rm * 0.34, Rm * 0.29, "ciel", w=pm2.w * 0.9, ouvert=False)
-pm2.main((735, y + 162), math.radians(-14), "ouverte", 1, ecrase=0.62)
-t.couches.append(("papier", [(640, y + 201), (960, y + 201), (960, y + 260), (640, y + 260)], "#FFFFFF"))
-legende(795, y + 228, "Posée à plat")
-# poignée de main : deux personnes en buste
-Rb = 30
-cx, yb = 1230, y + 95
-gauche = Pose(regard=0.6, bouche="sourire", hanche_g=(-0.6, 2.2), hanche_d=(0.6, 2.2),
-              bras_g=Bras((0.6, 1.7), (1.8, 1.2), "aucune"),
-              bras_d=Bras((1.15, 1.6), (1.3, 2.4), "aucune"), devant=("g",))
-Personnage(t, cx - 2.05 * Rb, yb, Rb, "ciel", gauche, tour=0.3).dessiner()
-droite = miroir(Pose(regard=0.6, bouche="sourire", hanche_g=(-0.6, 2.2), hanche_d=(0.6, 2.2),
-                     bras_g=Bras((0.6, 1.7), (1.8, 1.2), "aucune"),
-                     bras_d=Bras((1.15, 1.6), (1.3, 2.4), "aucune"), devant=("g",)))
-Personnage(t, cx + 2.05 * Rb, yb, Rb, "lavande", droite, tour=-0.3, carrure=1.12).dessiner()
-poignee_de_main(t, cx, yb + 1.2 * Rb, Rb * 1.15, gauche="ciel", droite="lavande", bras=False)
-t.couches.append(("papier", [(cx - 200, yb + 2.15 * Rb), (cx + 200, yb + 2.15 * Rb), (cx + 200, y + 212), (cx - 200, y + 212)], "#FFFFFF"))
-legende(cx, y + 228, "Poignée de main : l'accord")
+from mains import Main, avant_bras, cadre, poignee
+WT = 3.0
+vy0, vy1 = y + 58, y + 248
+vign = []
+for i in range(5):
+    x0 = 62 + i * 206
+    vign.append((x0, vy0, x0 + 196, vy1))
+# 1. ouverte, paume
+x0, y0, x1, y1 = vign[0]
+cx = (x0 + x1) / 2
+avant_bras(t, [(cx - 6, y1 + 40), (cx - 2, y1 - 22)], 62, 54, "ciel", WT, vign[0])
+Main(t, (cx - 2, y1 - 22), -90, 150, "ciel", pouce=1, w=WT).ouverte()
+# 2. poing
+x0, y0, x1, y1 = vign[1]
+cx = (x0 + x1) / 2
+avant_bras(t, [(cx, y1 + 40), (cx, y1 - 30)], 58, 52, "ciel", WT, vign[1])
+Main(t, (cx, y1 - 30), -90, 148, "ciel", pouce=-1, w=WT).poing()
+# 3. montre
+x0, y0, x1, y1 = vign[2]
+cy = (y0 + y1) / 2
+avant_bras(t, [(x0 - 40, cy + 30), (x0 + 22, cy + 12)], 60, 52, "ciel", WT, vign[2])
+Main(t, (x0 + 22, cy + 12), -8, 152, "ciel", pouce=-1, w=WT).montre()
+# 4. détendue
+x0, y0, x1, y1 = vign[3]
+cx = (x0 + x1) / 2
+avant_bras(t, [(cx - 10, y0 - 40), (cx - 2, y0 + 30)], 60, 54, "ciel", WT, vign[3])
+Main(t, (cx - 2, y0 + 30), 84, 148, "ciel", pouce=1, w=WT).detendue()
+# 5. posée à plat sur une table
+x0, y0, x1, y1 = vign[4]
+t.piece([(x0 + 22, y0 + 52), (x1 - 22, y0 + 52), (x1 + 10, y1 + 10), (x0 - 10, y1 + 10)], "sable", w=2.4, lisse=False)
+t.couches.append(("papier", [(x0 - 30, y1), (x1 + 30, y1), (x1 + 30, y1 + 40), (x0 - 30, y1 + 40)], "#FFFFFF"))
+avant_bras(t, [(x0 + 60, y1 + 40), (x0 + 82, y1 - 34)], 60, 54, "ciel", WT, vign[4])
+Main(t, (x0 + 84, y1 - 36), -74, 150, "ciel", pouce=-1, ecrase=0.6, w=WT).ouverte(ecart=0.45, paume=False)
+for v in vign:
+    cadre(t, *v)
+noms_mains = ["Ouverte, paume", "Poing", "Montre", "Détendue", "Posée à plat"]
+for v, nom in zip(vign, noms_mains):
+    legende((v[0] + v[2]) / 2, y + 274, nom)
+# 6. poignée de main, plus large
+px0, px1 = 62 + 5 * 206, 1538
+cadre_p = (px0, vy0, px1, vy1)
+pcx, pcy = (px0 + px1) / 2, (vy0 + vy1) / 2 + 6
+HP = 205
+avant_bras(t, [(px0 - 40, pcy + 50), (pcx - 0.4 * HP, pcy + 0.02 * HP)], 0.3 * HP, 0.28 * HP, "ciel", WT, cadre_p)
+avant_bras(t, [(px1 + 40, pcy + 50), (pcx + 0.42 * HP, pcy + 0.03 * HP)], 0.3 * HP, 0.28 * HP, "lavande", WT, cadre_p)
+poignee(t, pcx, pcy, HP, gauche="ciel", droite="lavande", w=WT, avant_bras=False)
+cadre(t, *cadre_p)
+legende(pcx, y + 274, "Poignée de main : l'accord")
 
 # ---------------------------------------------------------------- E. postures
-y = 1290
+y = 1330
 titre_section(y, "5. Les postures", "La silhouette seule dit l'état : épaules, dos, mains, tête.")
 Rp = 26
 solp = y + 70 + 6.1 * Rp
@@ -188,7 +207,7 @@ bulle(t, 690, yp - 40, 30, 17, queue=(-0.6, 1))
 bulle(t, 262, yp - 18, 34, 18, queue=(-1, 0.55), couleur="lavande")
 
 # ---------------------------------------------------------------- F. scène assise
-y = 1590
+y = 1630
 titre_section(y, "6. La scène de base : deux personnes face à face", "Chaises de réunion à la même échelle. Elles se regardent. Bulle pour ce qui est dit, nuage pour ce qui est pensé.")
 Rs = 30
 sols = y + 70 + 6.1 * Rs
@@ -208,7 +227,7 @@ graphique_barres(t, 1120, y + 100, 360, 170, [2, 5, 4], ["Avant", "Juste\naprès
 t.texte(1300, y + 82, "Graphique au feutre (valeurs fictives)", taille=15, poids=600, ancre="middle")
 
 # ---------------------------------------------------------------- G. objets
-y = 1910
+y = 1950
 titre_section(y, "7. Les objets", "Dessinés d'après leur fiche : pièces et mesures vraies.")
 yo = y + 150
 chaise(t, 150, yo + 70, 30, 1)

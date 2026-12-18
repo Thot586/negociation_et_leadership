@@ -237,7 +237,31 @@ class Personnage:
         if b.main != "aucune":
             d = c[-1] - c[-6]
             ang = math.atan2(d[1], d[0]) if b.angle_main is None else math.radians(b.angle_main)
-            self.main(c[-1] - d / np.linalg.norm(d) * R * 0.06, ang, b.main, b.pouce, fond)
+            self.main_detaillee(c[-1] - d / np.linalg.norm(d) * R * 0.04, ang, b.main, b.pouce)
+
+    def main_detaillee(self, o, ang, forme="ouverte", pouce=1, ecrase=1.0, H=None):
+        """Main à doigts (module mains) à la taille du personnage."""
+        from mains import Main
+        H = H or self.R * 1.25
+        m = Main(self.t, o, math.degrees(ang), H, self.c, pouce=pouce, ecrase=ecrase,
+                 w=max(1.0, self.w * 0.68))
+        deg = math.degrees(ang) % 360
+        vers_le_bas = 55 <= deg <= 125
+        if forme == "poing":
+            m.poing()
+        elif forme == "montre":
+            m.montre()
+        elif forme == "levee":
+            m.ouverte(ecart=0.5)
+        elif forme == "posee":
+            m.detendue()
+        elif forme == "dos":
+            m.ouverte(ecart=0.4, paume=False)
+        elif forme == "ouverte" and vers_le_bas:
+            m.detendue()
+        else:
+            m.ouverte()
+        return m
 
     def main(self, o, ang, forme="ouverte", pouce=1, fond=None, ecrase=1.0):
         """Moufle avec un vrai pouce. o : poignet ; ang : direction des doigts ; pouce : côté du pouce.
