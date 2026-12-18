@@ -185,7 +185,7 @@ assis(b, (0, 0.72, 0.45), regard=0, buste=4)
 expression(a, "attentif"); expression(b, "inquiet")
 sol()
 lumieres(sc, (0, 0, 0.9), cle=(-0.9, -1.3, 6.5))
-camera((3.0, -0.9, 1.3), (0, 0.05, 0.78), focale=40)
+camera((3.4, -1.0, 1.35), (0, 0.0, 0.64), focale=40)
 rendre(sc, "scene-face-a-face")
 
 sc = scene_vide(760, 480, ECH)
