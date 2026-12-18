@@ -118,6 +118,14 @@ const diapos: Diapo[] = [
       'Cas fictif. Sam confie à Léo la refonte de la page de paiement. Première version : Sam dicte chaque étape et vérifie tous les jours. Léo attend les consignes, et le projet prend une semaine de retard. Seconde version : Sam donne le but et la date, laisse la méthode, et demande à être prévenu si la date bouge. Léo propose une solution plus simple, livrée la veille.',
   },
   {
+    id: 'video-staff',
+    gabarit: 'video',
+    titre: 'Décider à plusieurs, pas à pas',
+    media: { type: 'video', ref: 'sortie-samedi' },
+    notes:
+      'La vidéo dure une minute, sans son. D’abord, le médecin donne son avis en premier, et personne ne contredit. Puis quatre étapes. Chacun écrit son avis avant de parler. Chacun dit ce qu’il est seul à savoir. Le responsable parle en dernier. Et le patient, en soins libres, garde le dernier mot. Cas fictif.',
+  },
+  {
     id: 'faire-eviter',
     gabarit: 'compare',
     titre: 'À faire, à éviter',
@@ -151,6 +159,66 @@ export const ficheDecider: Fiche = {
     alt: 'Cas fictif : au staff, le patient du lit 7 peut-il sortir samedi ? Tous savent qu’il va mieux et qu’il veut sortir. Malo seul sait qu’il dort mal depuis deux nuits. Inès seule sait qu’il sera seul tout le week-end. Rose seule sait qu’une prise de sang est prévue lundi. En discussion libre, la discussion tourne autour de ce que tous savent : sortie samedi. Avec des avis écrits, puis la question « Qu’est-ce que toi seul sais ? », les trois faits sortent : l’équipe propose au patient une sortie mardi, après la prise de sang, et lui demande son avis. Quand l’information est répartie, les groupes trouvent huit fois moins souvent la bonne solution que s’ils avaient toute l’information, d’après une méta-analyse de 65 études.',
     legende: 'Cas fictif. Lu et coll., 2012.',
     conclusion: 'Ce que chacun est seul à savoir change la décision, à condition de le dire.',
+  },
+  video: {
+    id: 'sortie-samedi',
+    src: 'videos/sortie-samedi.mp4',
+    poster: 'videos/sortie-samedi.jpg',
+    portrait: { src: 'videos/sortie-samedi-portrait.mp4', poster: 'videos/sortie-samedi-portrait.jpg' },
+    title: 'La sortie du samedi : décider à plusieurs',
+    // Repères recalés sur tools/art/videos/sortie_samedi.py (début de chaque scène, en secondes).
+    steps: [
+      {
+        t: 3.5,
+        label: 'Avant',
+        title: 'Avant : l’avis du médecin d’abord',
+        lines: [
+          'Au staff, l’équipe décide si le patient du lit 7 peut sortir samedi.',
+          'Le médecin : « Il va mieux. Je pense qu’il peut sortir. Tout le monde est d’accord ? » Personne ne contredit.',
+          'Dimanche, seul et sans sommeil, le patient revient aux urgences.',
+        ],
+      },
+      {
+        t: 13.5,
+        label: 'Écrire',
+        title: 'Étape 1 : chacun écrit son avis avant de parler',
+        lines: ['Le médecin : « Chacun écrit son avis, et une raison. » Les avis différents restent visibles.'],
+      },
+      {
+        t: 21.5,
+        label: 'Seul à savoir',
+        title: 'Étape 2 : demander ce que chacun est seul à savoir',
+        lines: [
+          'Le médecin : « Qu’est-ce que toi seul sais, sur ce patient ? »',
+          'Malo : il dort mal. Inès : il sera seul ce week-end. Rose : une prise de sang est prévue lundi.',
+        ],
+      },
+      {
+        t: 31,
+        label: 'En dernier',
+        title: 'Étape 3 : le responsable parle en dernier',
+        lines: ['Le médecin donne son avis en dernier : en parler avec le patient, avec ces trois points.'],
+      },
+      {
+        t: 39.5,
+        label: 'Le patient',
+        title: 'Étape 4 : le patient garde le dernier mot',
+        lines: [
+          'Le médecin va voir le patient : « Vous dormez mal, et vous serez seul ce week-end. Qu’en pensez-vous ? »',
+          'Le patient, en soins libres : « Je préfère rester jusqu’à mardi, après la prise de sang. »',
+        ],
+      },
+      {
+        t: 48.5,
+        label: 'Après',
+        title: 'Après : une sortie préparée',
+        lines: [
+          'Le patient reste jusqu’à mardi. Sa sœur rentre lundi soir : il ne sera plus seul.',
+          'Faire dire ce que chacun est seul à savoir : deux méta-analyses, niveau A. Écrire avant, parler en dernier : extension de ces résultats, niveau C.',
+          'Cas fictif.',
+        ],
+      },
+    ],
   },
   lecture: [
     {

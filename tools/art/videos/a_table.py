@@ -229,6 +229,8 @@ def pose_assis(geste="posees", **visage):
     p = assis(**visage)
     p.jambe_devant = "g"
     p.taille_main = 1.0
+    for b in (p.bras_g, p.bras_d):   # mains posées sur les genoux, paume vers le bas
+        b.pouce = 1
     if geste == "parle":
         p.bras_g = Bras((0.25, 1.62), (1.05, 0.95), "levee", angle_main=-62, pouce=-1)
     return p
