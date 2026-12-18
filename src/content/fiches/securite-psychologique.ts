@@ -118,6 +118,14 @@ const diapos: Diapo[] = [
       'Cas fictif. Dans la jeune entreprise de Sam, la réunion du lundi est un monologue. Première version : un bug connu d’un développeur passe en production. Seconde version : Sam interroge chacun, en commençant par le plus récent. Léo signale le bug. Sam le remercie, et la mise en ligne est décalée d’un jour.',
   },
   {
+    id: 'video-doute',
+    gabarit: 'video',
+    titre: 'Oser dire un doute, pas à pas',
+    media: { type: 'video', ref: 'dose-inquiete' },
+    notes:
+      'La vidéo dure une minute, sans son. D’abord, le médecin demande « Des questions ? » en partant, et Inès garde son doute. Puis quatre étapes. Inviter nommément qui parle peu. Dire ce que j’ignore. Remercier, avant de corriger. Vérifier ensemble. Cas fictif.',
+  },
+  {
     id: 'faire-eviter',
     gabarit: 'compare',
     titre: 'À faire, à éviter',
@@ -151,6 +159,63 @@ export const ficheSecuritePsychologique: Fiche = {
     alt: 'Cas fictif, deux réunions côte à côte. À gauche, le médecin demande « Des questions ? Non ? » en rangeant ses papiers. Personne ne répond, et le doute d’une infirmière sur une dose reste tu. À droite, il demande : « Inès, qu’est-ce que je ne vois pas ? » Inès répond : « La dose du lit 4 m’inquiète. » Il répond : « Merci de le dire. Vérifions. »',
     legende: 'Cas fictif. Nembhard et Edmondson, 2006. Frazier et coll., 2017.',
     conclusion: 'Demander à quelqu’un par son prénom, puis le remercier, l’aide à dire son doute.',
+  },
+  video: {
+    id: 'dose-inquiete',
+    src: 'videos/dose-inquiete.mp4',
+    poster: 'videos/dose-inquiete.jpg',
+    portrait: { src: 'videos/dose-inquiete-portrait.mp4', poster: 'videos/dose-inquiete-portrait.jpg' },
+    title: 'La dose qui inquiète : oser dire un doute',
+    // Repères recalés sur tools/art/videos/dose_inquiete.py (début de chaque scène, en secondes).
+    steps: [
+      {
+        t: 3.5,
+        label: 'Avant',
+        title: 'Avant : « Des questions ? » en partant',
+        lines: [
+          'Visite du matin. Inès, infirmière, a un doute sur une dose.',
+          'Le médecin : « Des questions ? Non ? Parfait. » Il repart déjà. Inès se tait.',
+          'La dose est donnée. Le patient fait un malaise.',
+        ],
+      },
+      {
+        t: 13.5,
+        label: 'Inviter',
+        title: 'Étape 1 : inviter nommément qui parle peu',
+        lines: ['Le médecin : « Inès, tu connais bien ce patient. » Inès a une place pour parler.'],
+      },
+      {
+        t: 22,
+        label: 'Ce que j’ignore',
+        title: 'Étape 2 : dire ce que j’ignore',
+        lines: [
+          'Le médecin : « Je peux me tromper. Qu’est-ce que je ne vois pas ? »',
+          'Inès : « La dose du lit 4 m’inquiète, avec son poids. »',
+        ],
+      },
+      {
+        t: 31,
+        label: 'Merci',
+        title: 'Étape 3 : remercier, avant de corriger',
+        lines: ['Le médecin : « Merci de le dire. Vérifions. » Le doute devient une aide.'],
+      },
+      {
+        t: 39,
+        label: 'Vérifier',
+        title: 'Étape 4 : vérifier ensemble',
+        lines: ['Ils relisent la prescription. La dose était calculée pour 80 kg. Le patient pèse 48 kg. La dose est corrigée.'],
+      },
+      {
+        t: 47.5,
+        label: 'Après',
+        title: 'Après : le doute arrive à temps',
+        lines: [
+          'La semaine suivante, Malo signale un doute, sans attendre une question. Le médecin : « Merci de le dire. Je vérifie avec toi. »',
+          'Inviter à parler, remercier : une étude dans 23 services de soins, niveau C. Dire ce que j’ignore : des études sur les responsables humbles, niveau C. Ce sont des corrélations : la cause n’est pas démontrée.',
+          'Cas fictif.',
+        ],
+      },
+    ],
   },
   lecture: [
     {
