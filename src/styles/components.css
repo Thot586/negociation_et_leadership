@@ -2643,4 +2643,12 @@ html[data-dir='prev']::view-transition-new(page) {
 .illu .aplat-lavande { fill: var(--p-lavande); }
 .illu .aplat-sable { fill: var(--p-sable); }
 .illu .aplat-jaune { fill: var(--p-jaune); }
-.illu text { fill: var(--d-ink); }
+.illu text { fill: var(--d-ink); font-family: var(--font-body); }
+
+/* Version large ou version haute d'un dessin, selon la largeur de son conteneur */
+.art { container-type: inline-size; inline-size: 100%; }
+.art__haut { display: none; }
+@container (max-width: 34rem) {
+  .art--2 .art__large { display: none; }
+  .art--2 .art__haut { display: block; }
+}
