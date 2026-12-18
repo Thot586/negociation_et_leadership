@@ -112,6 +112,14 @@ const diapos: Diapo[] = [
       'Cas fictif. Un patient attend depuis trois heures aux urgences, et crie à l’accueil. Première version : l’infirmière lui demande de se calmer, et il crie plus fort. Seconde version : elle s’assoit à distance, nomme l’attente, promet un retour précis, et revient à l’heure dite. Elle ne promet que ce qui dépend d’elle.',
   },
   {
+    id: 'video-refus',
+    gabarit: 'video',
+    titre: 'Un refus de traitement, pas à pas',
+    media: { type: 'video', ref: 'traitement-poids' },
+    notes:
+      'La vidéo dure une minute, sans son. D’abord, la psychiatre argumente, et le patient arrête seul son traitement. Puis quatre étapes. Chercher ses raisons à lui : les dix kilos. Demander ce qui compte pour lui : garder son travail. Proposer plusieurs options. Lui laisser le choix. Un mois plus tard, il revient au rendez-vous. Cas fictif.',
+  },
+  {
     id: 'faire-eviter',
     gabarit: 'compare',
     titre: 'À faire, à éviter',
@@ -145,6 +153,60 @@ export const fichePatients: Fiche = {
     alt: 'Cas fictif : un patient veut arrêter un traitement qui le fait grossir. À gauche, convaincre : « Vous devez le prendre, sinon vous rechuterez. » Le patient : « Je ne le prendrai pas. » Il défend son refus, et ne revient pas. À droite, chercher ses raisons à lui : « Qu’est-ce qui vous gêne dans ce traitement ? » « J’ai pris dix kilos. » « Et qu’est-ce qui compte pour vous, en ce moment ? » « Garder mon travail. » Ils comparent trois options, et le patient choisit. En bas : en médecine, 48 essais montrent un avantage modeste de l’entretien motivationnel. Les gestes contraires à cette approche vont avec plus de paroles qui défendent l’habitude.',
     legende: 'Cas fictif. Lundahl et coll., 2013. Magill et coll., 2018.',
     conclusion: 'Chercher les raisons du patient ouvre des options, et le choix lui reste.',
+  },
+  video: {
+    id: 'traitement-poids',
+    src: 'videos/refus-traitement.mp4',
+    poster: 'videos/refus-traitement.jpg',
+    portrait: { src: 'videos/refus-traitement-portrait.mp4', poster: 'videos/refus-traitement-portrait.jpg' },
+    title: 'Le traitement qui fait grossir : un refus, repris avec le patient',
+    // Repères recalés sur tools/art/videos/refus_traitement.py (début de chaque scène, en secondes).
+    steps: [
+      {
+        t: 3.5,
+        label: 'Avant',
+        title: 'Avant : argumenter',
+        lines: [
+          'Un patient stabilisé depuis un an a pris dix kilos. Il veut arrêter son traitement.',
+          'La psychiatre : « Vous devez le prendre, sinon vous rechuterez. » Le patient : « Je ne le prendrai pas. »',
+          'Il arrête seul, et ne revient pas au rendez-vous suivant.',
+        ],
+      },
+      {
+        t: 13.5,
+        label: 'Ses raisons',
+        title: 'Étape 1 : chercher ses raisons à lui',
+        lines: ['La psychiatre : « Qu’est-ce qui vous gêne dans ce traitement ? » Le patient : « Les dix kilos. »'],
+      },
+      {
+        t: 22,
+        label: 'Ce qui compte',
+        title: 'Étape 2 : demander ce qui compte pour lui',
+        lines: ['« Et qu’est-ce qui compte pour vous, en ce moment ? » Le patient : « Garder mon travail. »'],
+      },
+      {
+        t: 30.5,
+        label: 'Options',
+        title: 'Étape 3 : proposer plusieurs options',
+        lines: ['Trois options, écrites ensemble : baisser la dose, changer de traitement, un suivi diététique.'],
+      },
+      {
+        t: 39,
+        label: 'Son choix',
+        title: 'Étape 4 : lui laisser le choix',
+        lines: ['« C’est vous qui choisissez. » Le patient choisit de changer de traitement, avec un contrôle dans un mois.'],
+      },
+      {
+        t: 48,
+        label: 'Après',
+        title: 'Après : il revient au rendez-vous',
+        lines: [
+          'Un mois plus tard, il revient au rendez-vous.',
+          'Chercher ses raisons, sans forcer : l’entretien motivationnel, une méta-analyse, avantage modeste. Lui laisser le choix : la loi, sauf exceptions, et un principe de soin.',
+          'Cas fictif.',
+        ],
+      },
+    ],
   },
   lecture: [
     {
