@@ -531,48 +531,16 @@ class MainV(Main):
         self.ongle(V(0.98, 0.09) + V(0.045, 0.0), d, n, 0.108)
         for c, r in boucles:
             self.ligne([c + V(-r * 0.6, r * 0.8), c + V(r * 0.55, r * 0.85), c + V(r * 0.98, 0.0), c + V(r * 0.6, -r * 0.8)], k=0.8)
-        pouce = [V(0.16, 0.06), V(0.34, 0.02), V(0.5, -0.02), V(0.6, -0.03)]
-        geo = _capsule(pouce, 0.13, 0.1)
-        ring = np.asarray(geo.exterior.coords)
-        ring, _ = resample(ring, 0.01)
-        ring = self.T(ring[:-1])
-        t = self.t
-        t.masque(ring, lisse=False)
-        t.aplat(ring, self.c, lisse=False, decalage=(self.H * 0.012, self.H * 0.01))
-        t.contour(ring, w=self.w * 0.9, lisse=False, tremble=0.15)
-        dd = V(1, -0.06) / np.linalg.norm(V(1, -0.06))
-        self.ongle(V(0.6, -0.03) + dd * 0.03, dd, V(-dd[1], dd[0]), 0.1)
+        # pouce court et large, couché sous l'index, ongle de profil (mains.Main.pouce)
+        self.pouce([V(0.2, 0.05), V(0.38, 0.0), V(0.53, -0.02)], 0.16, 0.13, vue="profil", dorsal=1)
 
     def pouce_dessus(self):
-        """Pouce posé sur la face avant de la planche, depuis le bord tenu."""
-        pouce = [V(0.3, 0.15), V(0.44, 0.17), V(0.57, 0.13), V(0.67, 0.07)]
-        geo = _capsule(pouce, 0.15, 0.115)
-        ring = np.asarray(geo.exterior.coords)
-        ring, _ = resample(ring, 0.01)
-        ring = self.T(ring[:-1])
-        t = self.t
-        t.masque(ring, lisse=False)
-        t.aplat(ring, self.c, lisse=False, decalage=(self.H * 0.014, self.H * 0.011))
-        t.contour(ring, w=self.w * 0.95, lisse=False, tremble=0.15)
-        dd = (pouce[3] - pouce[2]) / np.linalg.norm(pouce[3] - pouce[2])
-        self.ongle(pouce[3] + dd * 0.035, dd, V(-dd[1], dd[0]), 0.115)
-        if self.detail:
-            self.ligne([V(0.47, 0.11), V(0.5, 0.16), V(0.47, 0.21)], k=0.55)
+        """Pouce posé sur la face avant de la planche, depuis le bord tenu : vu de dessus, court et large."""
+        self.pouce([V(0.32, 0.15), V(0.47, 0.16), V(0.6, 0.12)], 0.17, 0.14, vue="dessus", dorsal=1)
 
     def pouce_devant(self):
-        pouce = [V(0.12, 0.2), V(0.34, 0.27), V(0.56, 0.22), V(0.72, 0.12)]
-        geo = _capsule(pouce, 0.145, 0.115)
-        ring = np.asarray(geo.exterior.coords)
-        ring, _ = resample(ring, 0.01)
-        ring = self.T(ring[:-1])
-        t = self.t
-        t.masque(ring, lisse=False)
-        t.aplat(ring, self.c, lisse=False, decalage=(self.H * 0.014, self.H * 0.011))
-        t.contour(ring, w=self.w * 0.95, lisse=False, tremble=0.15)
-        dd = (pouce[3] - pouce[2]) / np.linalg.norm(pouce[3] - pouce[2])
-        self.ongle(pouce[3] + dd * 0.035, dd, V(-dd[1], dd[0]), 0.115)
-        if self.detail:
-            self.ligne([V(0.46, 0.2), V(0.5, 0.25), V(0.46, 0.3)], k=0.55)
+        """Pouce devant l'index, vu de côté : court et large, ongle de profil."""
+        self.pouce([V(0.16, 0.21), V(0.38, 0.26), V(0.58, 0.2)], 0.16, 0.13, vue="profil", dorsal=1)
 
 
 # ====================================================================== personnages

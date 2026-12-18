@@ -104,6 +104,101 @@ class Main:
             c = p0 + d * L * f
             self.ligne([c - n * w * 0.28, c + d * w * 0.06, c + n * w * 0.28], k=0.65)
 
+
+    # ------------------------------------------------------------ pouce
+    def pouce(self, pts, w0=0.16, w1=0.125, vue="profil", dorsal=1, devant=True):
+        """Pouce construit comme un doigt court et large, jamais comme un tube :
+        base élargie qui se fond dans la paume (contour ouvert à la base), coussinet du côté de la paume,
+        pli de l'articulation, ongle posé sur le dessus (de profil : un trait le long du bord ;
+        vu de dessus : une plaque au bout carré), jamais un capuchon qui fait le tour du bout.
+        pts : base, articulation, bout (repère de la main). dorsal : côté de l'ongle, +1 ou -1 par rapport à l'axe."""
+        pts = [np.asarray(p, float) for p in pts]
+        base, bout = pts[0], pts[-1]
+        d = bout - pts[-2]
+        d = d / np.linalg.norm(d)
+        n = V(-d[1], d[0]) * dorsal          # vers l'ongle
+        L = sum(np.linalg.norm(b - a) for a, b in zip(pts, pts[1:]))
+        w1 = max(w1, w0 * 0.78)              # peu effilé : un pouce est large jusqu'au bout
+        morceaux = [_capsule(pts, w0, w1)]
+        # coussinet du côté de la paume, près du bout
+        morceaux.append(Point(*(bout - d * w1 * 0.55 - n * w1 * 0.12)).buffer(w1 * 0.56, 16))
+        geo = unary_union(morceaux)
+        if geo.geom_type != "Polygon":
+            geo = max(geo.geoms, key=lambda g: g.area)
+        axe = bout - base
+        axe = axe / np.linalg.norm(axe)
+        t = self.t
+        if devant:
+            # racine : peinte de la couleur de la main, sans liseré blanc, pour qu'elle se fonde dans la paume ;
+            # le reste du pouce : masque et aplat décalé, comme toute pièce posée devant
+            from shapely.geometry import box
+            from shapely import affinity
+            from feutre import PASTEL
+            ang = math.degrees(math.atan2(axe[1], axe[0]))
+
+            def demi_plan(x0, x1):
+                b = affinity.rotate(box(x0, -5, x1, 5), ang, origin=(0, 0))
+                return affinity.translate(b, base[0], base[1])
+
+            def anneau(g):
+                if g.is_empty:
+                    return None
+                if g.geom_type != "Polygon":
+                    g = max(g.geoms, key=lambda x: x.area)
+                r = np.asarray(g.exterior.coords)
+                r, _ = resample(r, 0.008)
+                return self.T(r[:-1])
+
+            loin = anneau(geo.intersection(demi_plan(0.3 * L, 5)))
+            racine = anneau(geo.intersection(demi_plan(-5, 0.42 * L)).buffer(0))
+            if loin is not None:
+                t.masque(loin, lisse=False)
+                t.aplat(loin, self.c, lisse=False, decalage=(self.H * 0.012, self.H * 0.01))
+            if racine is not None:
+                t.couches.append(("aplat", racine, PASTEL.get(self.c, self.c)))
+        ring = np.asarray(geo.exterior.coords)
+        ring, _ = resample(ring, 0.008)
+        ring = ring[:-1]
+        page = self.T(ring)
+        # contour ouvert du côté de la paume : le pouce sort de la main
+        proj = (ring - base) @ axe
+        garde = proj > 0.24 * L
+        if garde.all():
+            t.contour(page, w=self.w * 0.92, lisse=False, tremble=0.15)
+        else:
+            k = int(np.argmin(garde))
+            morceau = []
+            for i in np.roll(np.arange(len(ring)), -k):
+                if garde[i]:
+                    morceau.append(page[i])
+                elif morceau:
+                    if len(morceau) > 4:
+                        t.trait(np.asarray(morceau), w=self.w * 0.92, lisse=False, tremble=0.15)
+                    morceau = []
+            if len(morceau) > 4:
+                t.trait(np.asarray(morceau), w=self.w * 0.92, lisse=False, tremble=0.15)
+        if not self.detail:
+            return
+        art = pts[len(pts) // 2] if len(pts) > 2 else (base + bout) / 2
+        if vue == "profil":
+            # ongle de profil : trait le long du bord, crochet léger à sa racine
+            a0 = bout - d * w1 * 0.95 + n * w1 * 0.3
+            a1 = bout - d * w1 * 0.25 + n * w1 * 0.36
+            self.ligne([a0 - n * w1 * 0.14, a0, (a0 + a1) / 2 + n * w1 * 0.02, a1], k=0.7)
+            # pli de l'articulation, côté paume
+            self.ligne([art - n * w0 * 0.5, art - n * w0 * 0.18 + d * 0.01], k=0.6)
+        else:
+            # ongle vu de dessus : plaque au bout carré, en retrait du bout
+            c = bout - d * w1 * 0.62
+            hl, hw = w1 * 0.36, w1 * 0.27
+            plaque = [c - d * hl - n * hw * 0.85, c + d * hl * 0.8 - n * hw, c + d * hl - n * hw * 0.6,
+                      c + d * hl + n * hw * 0.6, c + d * hl * 0.8 + n * hw, c - d * hl + n * hw * 0.85]
+            self.ligne(plaque + [plaque[0]], k=0.7, lisse=False)
+            # plis du dos de l'articulation
+            for k_ in (-0.12, 0.12):
+                q = art + n * w0 * k_
+                self.ligne([q - d * 0.012 - n * w0 * 0.06, q + d * 0.006, q - d * 0.012 + n * w0 * 0.06], k=0.5)
+
     # ------------------------------------------------------------ poses
     def ouverte(self, ecart=1.0, paume=True):
         """Main ouverte, doigts un peu écartés, paume (ou dos) vers le spectateur."""
@@ -146,10 +241,12 @@ class Main:
                 if self.detail:  # jointures du dos de la main
                     c = pts[0] + d * 0.02
                     self.ligne([c - n * w * 0.25, c + d * w * 0.15, c + n * w * 0.25], k=0.6)
-            if self.detail:
-                d = V(math.cos(math.radians(48)), math.sin(math.radians(48)))
+            if self.detail:   # ongle du pouce, vu de dessus, en retrait du bout
+                d = V(math.cos(math.radians(30)), math.sin(math.radians(30)))
                 n = V(-d[1], d[0])
-                self.ongle(pouce[-1] + d * 0.035, d, n, 0.115)
+                c = pouce[-1] - d * 0.035
+                pl = [c - d * 0.04 - n * 0.026, c + d * 0.03 - n * 0.03, c + d * 0.04, c + d * 0.03 + n * 0.03, c - d * 0.04 + n * 0.026]
+                self.ligne(pl + [pl[0]], k=0.7, lisse=False)
 
     def poing(self):
         """Poing fermé, vu de face : 4 doigts repliés en rouleaux, pouce posé en travers."""
@@ -167,21 +264,8 @@ class Main:
         if self.detail:
             for b in (-0.2, -0.07, 0.065, 0.2):
                 self.ligne([V(0.36, b - 0.05), V(0.33, b), V(0.36, b + 0.05)], k=0.6)
-        # pouce en travers, par-dessus
-        pouce = [V(0.16, 0.3), V(0.32, 0.2), V(0.4, 0.04), V(0.41, -0.1)]
-        t = self.t
-        geo = _capsule(pouce, 0.15, 0.12)
-        ring = np.asarray(geo.exterior.coords)
-        ring, _ = resample(ring, 0.01)
-        ring = self.T(ring[:-1])
-        t.masque(ring, lisse=False)
-        t.aplat(ring, self.c, lisse=False, decalage=(self.H * 0.012, self.H * 0.01))
-        t.contour(ring, w=self.w * 0.9, lisse=False, tremble=0.15)
-        d = (pouce[-1] - pouce[-2]) / np.linalg.norm(pouce[-1] - pouce[-2])
-        n = V(-d[1], d[0])
-        self.ongle(pouce[-1] + d * 0.03, d, n, 0.12)
-        if self.detail:
-            self.ligne([V(0.25, 0.3), V(0.3, 0.22)], k=0.6)
+        # pouce en travers, par-dessus, vu de dessus
+        self.pouce([V(0.2, 0.22), V(0.34, 0.14), V(0.39, 0.0)], 0.165, 0.135, vue="dessus", dorsal=-1)
 
     def montre(self):
         """Index tendu, vu du côté du pouce ; les autres doigts repliés en dessous, le pouce posé sur le majeur."""
@@ -201,18 +285,8 @@ class Main:
         # bord de chaque doigt replié, avec son ongle rentré
         for c, r in boucles:
             self.ligne([c + V(-r * 0.6, r * 0.8), c + V(r * 0.55, r * 0.85), c + V(r * 0.98, 0.0), c + V(r * 0.6, -r * 0.8)], k=0.8)
-        # pouce couché sur le majeur replié, sous l'index
-        pouce = [V(0.16, 0.06), V(0.34, 0.02), V(0.5, -0.02), V(0.6, -0.03)]
-        t = self.t
-        geo = _capsule(pouce, 0.13, 0.1)
-        ring = np.asarray(geo.exterior.coords)
-        ring, _ = resample(ring, 0.01)
-        ring = self.T(ring[:-1])
-        t.masque(ring, lisse=False)
-        t.aplat(ring, self.c, lisse=False, decalage=(self.H * 0.012, self.H * 0.01))
-        t.contour(ring, w=self.w * 0.9, lisse=False, tremble=0.15)
-        dd = V(1, -0.06) / np.linalg.norm(V(1, -0.06))
-        self.ongle(V(0.6, -0.03) + dd * 0.03, dd, V(-dd[1], dd[0]), 0.1)
+        # pouce couché sur le majeur replié, sous l'index : court, large, ongle de profil
+        self.pouce([V(0.2, 0.05), V(0.38, 0.0), V(0.53, -0.02)], 0.16, 0.13, vue="profil", dorsal=1)
 
     def detendue(self):
         """Main qui pend, détendue, vue du côté du pouce : doigts serrés, un peu repliés vers la paume."""
@@ -232,18 +306,8 @@ class Main:
             n = V(-d[1], d[0])
             self.plis_doigt([p[0], None, p[2]], (p[2] - p[0]) / np.linalg.norm(p[2] - p[0]),
                             V(-(p[2] - p[0])[1], (p[2] - p[0])[0]) / np.linalg.norm(p[2] - p[0]), 0.11, positions=(0.5,))
-        # pouce devant, le long de l'index
-        pouce = [V(0.16, 0.15), V(0.34, 0.2), V(0.5, 0.2), V(0.6, 0.16)]
-        t = self.t
-        geo = _capsule(pouce, 0.13, 0.1)
-        ring = np.asarray(geo.exterior.coords)
-        ring, _ = resample(ring, 0.01)
-        ring = self.T(ring[:-1])
-        t.masque(ring, lisse=False)
-        t.aplat(ring, self.c, lisse=False, decalage=(self.H * 0.012, self.H * 0.01))
-        t.contour(ring, w=self.w * 0.9, lisse=False, tremble=0.15)
-        dd = (pouce[3] - pouce[2]) / np.linalg.norm(pouce[3] - pouce[2])
-        self.ongle(pouce[3] + dd * 0.03, dd, V(-dd[1], dd[0]), 0.1)
+        # pouce devant, le long de l'index : court, large, ongle de profil
+        self.pouce([V(0.18, 0.15), V(0.36, 0.2), V(0.52, 0.19)], 0.16, 0.13, vue="profil", dorsal=1)
 
 
 def poignee(t: Toile, cx, cy, H, gauche="ciel", droite="lavande", w=None, avant_bras=True):
@@ -300,9 +364,9 @@ def poignee(t: Toile, cx, cy, H, gauche="ciel", droite="lavande", w=None, avant_
         m2 = ((a[2][0] + b[2][0]) / 2, (a[2][1] + b[2][1]) / 2)
         ligne([m0, m1, (m1[0] * 0.3 + m2[0] * 0.7, m1[1] * 0.3 + m2[1] * 0.7)], k=0.85)
 
-    # pouce de la main de gauche : par-dessus le dos de la main de droite
-    forme(None, [([(-0.36, -0.1), (-0.12, -0.21), (0.1, -0.24), (0.2, -0.22)], 0.13, 0.105)], gauche, ww=w * 0.92)
-    ligne([(0.17, -0.265), (0.215, -0.225), (0.17, -0.185)], k=0.7)
+    # pouce de la main de gauche : court et large, posé sur le dos de la main de droite, vu de dessus
+    m = Main(t, (cx, cy), 0, H, gauche, pouce=1, w=w)
+    m.pouce([V(-0.3, -0.13), V(-0.12, -0.21), V(0.07, -0.22)], 0.155, 0.13, vue="dessus", dorsal=-1)
 
 
 def avant_bras(t: Toile, pts, w0, w1, couleur, w, cadre):

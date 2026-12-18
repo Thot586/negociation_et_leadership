@@ -38,7 +38,7 @@ la teinte suit la personne, jamais l'émotion.
 - Pantin articulé : épaules, coudes, poignets, hanches, genoux, chevilles, positions en unités de R.
 - Bras et jambes en tubes qui s'affinent ; au coude, aucun pli croisé.
 - Bras devant le buste : la couleur du corps continue sous le bras, sans liseré blanc.
-- Mains détaillées (`tools/art/mains.py`) : paume, quatre doigts et pouce construits, plis, ongles et jointures quand la main est assez grande ; poses ouverte (paume ou dos), poing, qui montre, détendue, posée à plat, poignée de main. Jamais de moufle. À la taille des personnages, la main fait 1,25 R et garde ses doigts.
+- Mains détaillées (`tools/art/mains.py`) : paume, quatre doigts et pouce construits, plis, ongles et jointures quand la main est assez grande ; poses ouverte (paume ou dos), poing, qui montre, détendue, posée à plat, poignée de main. Jamais de moufle. Le pouce est court et large, sa racine se fond dans la paume (contour ouvert), avec un coussinet, un pli d'articulation et un ongle posé sur le dessus : jamais un tube arrondi avec un ongle en capuchon au bout. À la taille des personnages, la main fait 1,25 R et garde ses doigts.
 - Trois quarts : le côté qui s'éloigne est raccourci, le visage se décale vers le regard.
 - Visage : yeux en tirets, sourcils et bouche qui portent l'émotion ; un petit nez sur le côté dès que la tête tourne, pour que le regard se lise ; zigzags pour la tension, goutte pour l'inquiétude, petit nuage d'expiration pour le soulagement.
 - Assis : hanches au niveau de l'assise, cuisses à l'horizontale, pieds au sol, chaise derrière.
