@@ -6,7 +6,8 @@ import type { Diapo, Fiche, Geste } from '../types';
  * Données de Wasserman (2012), lues via la page de la Harvard Business School ; Hellmann et Wasserman (2017), lu
  * pendant la recherche (recherche/03). Ce sont des observations : aucune cause démontrée.
  * Le chiffre de 28,6 % sur les associés amis vient d'une source secondaire : il n'est pas repris.
- * Une fiche de contexte renvoie aux gestes du cycle sans les réexpliquer.
+ * Une fiche de contexte renvoie aux gestes du cycle sans les réexpliquer : le but et le seuil restent dans la fiche 6.
+ * Wasserman ne sert de source qu'aux données ; les conseils sont des avis de praticiens, sans auteur attribué.
  */
 
 const gestes: Geste[] = [
@@ -24,7 +25,7 @@ const gestes: Geste[] = [
       'Prévoir le départ d’un associé avant qu’il arrive : que deviennent ses parts, ses tâches, et dans quel délai.',
     court: 'Prévoir le départ d’un associé.',
     preuve: 'D',
-    sources: ['wasserman-2012'],
+    sources: [],
   },
   {
     id: 'proche',
@@ -32,15 +33,7 @@ const gestes: Geste[] = [
       'Recruter un proche avec les mêmes critères qu’un autre candidat : une mission écrite, un entretien, une période d’essai.',
     court: 'Un proche, les mêmes critères.',
     preuve: 'D',
-    sources: ['wasserman-2012'],
-  },
-  {
-    id: 'reperes',
-    texte:
-      'Avant de parler prix, salaire ou part du capital : votre but, votre seuil, votre plan sans accord. Un but ambitieux et réaliste rapporte plus qu’un but facile.',
-    court: 'Avant tout chiffre : but, seuil, plan sans accord.',
-    preuve: 'A',
-    sources: ['zetik-stuhlmacher-2002'],
+    sources: [],
   },
 ];
 
@@ -62,19 +55,19 @@ const diapos: Diapo[] = [
     id: 'idee',
     gabarit: 'idee',
     titre: 'Régler tôt ce qui sépare',
-    puces: ['Les parts se partagent très tôt.', 'L’écrit protège l’amitié autant que l’entreprise.'],
+    puces: ['Les parts se partagent très tôt.', 'Écrire tôt, entre amis aussi : un avis de praticiens.'],
     etapes: 2,
     notes:
-      'Dans une base d’environ 4 000 jeunes entreprises, 73 équipes sur 100 partagent les parts dès le premier mois. 33 sur 100 le font à parts égales. Le partage se décide donc tôt, souvent avant de savoir qui fera quoi.',
+      'Dans une base d’environ 4 000 jeunes entreprises, 73 équipes sur 100 partagent les parts dès le premier mois. 33 sur 100 le font à parts égales. Le partage se décide donc tôt. Écrire ce qui sépare les associés est un avis de praticiens, sans essai.',
   },
   {
     id: 'gestes',
     gabarit: 'liste',
     titre: 'Entre associés, avec les proches',
-    puces: [puce('ecrit'), puce('depart'), puce('proche'), puce('reperes')],
-    etapes: 4,
+    puces: [puce('ecrit'), puce('depart'), puce('proche')],
+    etapes: 3,
     notes:
-      'Premier geste : régler par écrit les parts, les rôles, le temps et l’argent. Deuxième : prévoir le départ d’un associé. Troisième : un proche se recrute avec les mêmes critères qu’un autre. Ces trois gestes sont des avis de praticiens. Quatrième : avant tout chiffre, votre but, votre seuil, votre plan sans accord.',
+      'Premier geste : régler par écrit les parts, les rôles, le temps et l’argent. Deuxième : prévoir le départ d’un associé. Troisième : un proche se recrute avec les mêmes critères qu’un autre. Ces trois gestes sont des avis de praticiens. Avant tout chiffre, les repères de la fiche « Mon état et ce que je veux vraiment » s’appliquent.',
   },
   {
     id: 'questions',
@@ -92,7 +85,7 @@ const diapos: Diapo[] = [
       'Trois tiers, rien d’écrit.',
       'Un an après, Paul travaille deux jours par semaine.',
       'Le premier mois : parts acquises sur quatre ans, départ prévu.',
-      'Paul part. La règle s’applique, l’amitié tient.',
+      'Paul passe à deux jours. La règle s’applique, l’amitié tient.',
     ],
     etapes: 4,
     notes:
@@ -130,8 +123,8 @@ export const ficheJeuneEntreprise: Fiche = {
     id: 'questions-associes',
     src: 'art/questions-associes.svg',
     alt: 'Cinq questions à régler par écrit entre associés, le premier mois. Les parts : qui a combien, acquises sur combien de temps ? Les rôles : qui décide quoi, qui tranche un désaccord ? Le temps : combien de jours par semaine pour chacun ? L’argent : qui est payé, combien, à partir de quand ? Le départ : si quelqu’un part, que deviennent ses parts, ses tâches, et dans quel délai ? En bas : dans une base d’environ 4 000 jeunes entreprises, 73 équipes sur 100 partagent les parts dès le premier mois, 33 sur 100 à parts égales. Les parts égales vont avec moins de levées de fonds, sans cause démontrée.',
-    legende: 'Wasserman, 2012. Hellmann et Wasserman, 2017.',
-    conclusion: 'Cinq réponses écrites le premier mois évitent la dispute de la première année.',
+    legende: 'Questions : avis de praticiens. Données : Wasserman, 2012. Hellmann et Wasserman, 2017.',
+    conclusion: 'Cinq réponses écrites, le premier mois : un avis de praticiens, sans essai.',
   },
   lecture: [
     {
@@ -144,7 +137,7 @@ export const ficheJeuneEntreprise: Fiche = {
         '33 sur 100 les partagent à égalité.',
         'Une autre étude trouve que les parts égales vont avec moins de levées de fonds.',
         'Mais les équipes qui partagent à égalité sont différentes des autres : l’égalité n’est pas la cause démontrée.',
-        'Ces données sont surtout américaines, dans la technologie et les sciences de la vie.',
+        'Ce sont des observations : elles ne disent pas quel partage marche le mieux.',
       ],
       sources: ['wasserman-2012', 'hellmann-wasserman-2017'],
     },
@@ -154,13 +147,25 @@ export const ficheJeuneEntreprise: Fiche = {
       resume: 'Cinq questions, et un départ prévu.',
       lines: [
         'Les parts : qui a combien, et en combien de temps elles s’acquièrent.',
-        'Dans la pratique des jeunes entreprises, les parts s’acquièrent souvent sur plusieurs années.',
+        'Une règle possible, d’après des praticiens : des parts qui s’acquièrent sur plusieurs années.',
         'Les rôles : qui décide quoi, qui tranche un désaccord.',
         'Le temps et l’argent : combien de jours par semaine, qui est payé, à partir de quand.',
         'Le départ : ce que deviennent les parts et les tâches.',
         'Ces conseils viennent de [[praticien|praticiens]], sans essai pour les comparer.',
       ],
-      sources: ['wasserman-2012'],
+      sources: [],
+    },
+    {
+      id: 'proche',
+      titre: 'Avec un proche',
+      resume: 'Les mêmes critères qu’un autre candidat.',
+      lines: [
+        'Recruter un proche avec les mêmes critères : un entretien, une mission écrite, une période d’essai.',
+        'Une personne extérieure à la famille donne son avis.',
+        'Le point d’étape se fait au travail, pas à table.',
+        'Ce sont des avis de praticiens, sans étude pour les comparer.',
+      ],
+      sources: [],
     },
     {
       id: 'cycle',
@@ -218,7 +223,7 @@ export const ficheJeuneEntreprise: Fiche = {
       },
       debrief: [
         'Sans critères, il était impossible de parler du travail sans blesser.',
-        'Les mêmes critères ont protégé Tom, Sam, et la famille.',
+        'Ici, les mêmes critères ont protégé Tom, Sam, et la famille.',
         'L’associée, extérieure à la famille, a donné un avis neutre.',
       ],
     },

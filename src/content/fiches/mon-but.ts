@@ -22,8 +22,8 @@ const gestes: Geste[] = [
   {
     id: 'viser-haut',
     texte:
-      'Fixer un but ambitieux et réaliste, par écrit. Un but ambitieux rapporte plus qu’un but facile.',
-    court: 'Un but ambitieux et réaliste, par écrit.',
+      'Fixer un but ambitieux, par écrit. Un but difficile rapporte plus qu’un but facile ou flou.',
+    court: 'Un but ambitieux, par écrit.',
     preuve: 'A',
     sources: ['zetik-stuhlmacher-2002', 'hossiep-2020'],
   },
@@ -93,7 +93,7 @@ const diapos: Diapo[] = [
     puces: [puce('mon-etat'), puce('viser-haut'), puce('seuil'), puce('demande-besoin')],
     etapes: 4,
     notes:
-      'Premier geste : repérer votre état, et redescendre si besoin. Deuxième : écrire un but ambitieux et réaliste. Une méta-analyse soutient ce geste, niveau A. Troisième : écrire votre seuil, et ce que vous ferez sans accord. C’est un conseil de praticiens, niveau D. Quatrième : séparer votre demande de votre besoin, niveau D.',
+      'Premier geste : repérer votre état, et redescendre si besoin. Deuxième : écrire un but ambitieux. Deux méta-analyses soutiennent ce geste, niveau A. Troisième : écrire votre seuil, et ce que vous ferez sans accord. C’est un conseil de praticiens, niveau D. Quatrième : séparer votre demande de votre besoin, niveau D.',
   },
   {
     id: 'feuille',
