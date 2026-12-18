@@ -20,10 +20,11 @@ import { ficheDecider } from './fiches/decider';
 import { ficheEquipeSoins } from './fiches/equipe-soins';
 import { fichePatients } from './fiches/patients';
 import { ficheFamille } from './fiches/famille';
+import { ficheJeuneEntreprise } from './fiches/jeune-entreprise';
 export { vraiFaux } from './vrai-faux';
 
 /** Toutes les fiches, dans l'ordre de lecture. */
-export const fiches = [fichePostureDepart, ficheStress, ficheEcouterVerifier, ficheEmotions, ficheEmpathieAffirmation, ficheMonBut, ficheSansAccord, ficheLAutre, ficheEchanger, fichePremiereOffre, ficheSousPression, ficheHonnetete, ficheEngagement, ficheDebriefer, ficheSecuritePsychologique, ficheRetour, ficheDecider, ficheEquipeSoins, fichePatients, ficheFamille];
+export const fiches = [fichePostureDepart, ficheStress, ficheEcouterVerifier, ficheEmotions, ficheEmpathieAffirmation, ficheMonBut, ficheSansAccord, ficheLAutre, ficheEchanger, fichePremiereOffre, ficheSousPression, ficheHonnetete, ficheEngagement, ficheDebriefer, ficheSecuritePsychologique, ficheRetour, ficheDecider, ficheEquipeSoins, fichePatients, ficheFamille, ficheJeuneEntreprise];
 
 export const tousLesTermes = glossaire;
 export const toutesLesSources = sources;

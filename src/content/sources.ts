@@ -701,6 +701,23 @@ export const sources: Source[] = [
     doi: '10.1080/15374416.2015.1004681',
   },
   {
+    id: 'hellmann-wasserman-2017',
+    texte:
+      'Hellmann, T., & Wasserman, N. (2017). The first deal: The division of founder equity in new ventures. Management Science, 63(8), 2647–2666. https://doi.org/10.1287/mnsc.2016.2474',
+    // Lu (recherche/03) : les équipes qui partagent les parts à égalité lèvent moins souvent des fonds, mais le lien semble venir de différences entre équipes, sans cause démontrée.
+    type: 'etude',
+    niveau: 'C',
+    doi: '10.1287/mnsc.2016.2474',
+  },
+  {
+    id: 'wasserman-2012',
+    texte:
+      'Wasserman, N. (2012). The founder’s dilemmas: Anticipating and avoiding the pitfalls that can sink a startup. Princeton University Press.',
+    // Données lues via la page de la Harvard Business School (recherche/03) : environ 10 000 fondateurs de près de 4 000 jeunes entreprises ; 73 % des équipes décident du partage des parts dans le premier mois, 33 % à parts égales. Recommandations : avis de l'auteur.
+    type: 'ouvrage',
+    niveau: 'D',
+  },
+  {
     id: 'curhan-2009',
     texte:
       'Curhan, J. R., Elfenbein, H. A., & Kilduff, G. J. (2009). Getting off on the right foot: Subjective value versus economic value in predicting longitudinal job outcomes from job offer negotiations. Journal of Applied Psychology, 94(2), 524–534. https://doi.org/10.1037/a0013746',

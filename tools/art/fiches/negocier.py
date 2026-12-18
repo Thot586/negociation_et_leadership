@@ -1009,6 +1009,67 @@ DESC_ENTREE = ("Cas fictif : Jo et Alix, un soir, devant la maison en désordre.
                "prédictions de divorce à 90 % n'ont pas tenu sur d'autres couples.")
 
 
+# ------------------------------------------------------------------ fiche 21 : les questions du premier mois
+
+QUESTIONS_ASSOCIES = [("Les parts", "Qui a combien ? Acquises sur combien de temps ?"),
+                      ("Les rôles", "Qui décide quoi ? Qui tranche un désaccord ?"),
+                      ("Le temps", "Combien de jours par semaine, pour chacun ?"),
+                      ("L'argent", "Qui est payé, combien, à partir de quand ?"),
+                      ("Le départ", "Si quelqu'un part : ses parts, ses tâches, le délai ?")]
+
+
+def associes_large():
+    W, H = 1100, 820
+    t = Toile(W, H, seed=191)
+    texte(t, 30, 50, "Cinq questions à régler par écrit, le premier mois", 30, 800)
+    texte(t, 30, 84, "Entre associés, avant le premier client ou la première levée de fonds.", 19, 500)
+    feuille(t, 30, 116, 1070, 560)
+    for k, (titre, q) in enumerate(QUESTIONS_ASSOCIES):
+        y = 172 + k * 78
+        t.piece(ellipse(84, y - 8, 22, 22), "sable", w=2.2, lisse=False)
+        texte(t, 84, y + 1, str(k + 1), 20, 800, "middle")
+        texte(t, 124, y, titre, 22, 800)
+        texte(t, 300, y, q, 21, 600)
+        t.trait([(124, y + 28), (1030, y + 28)], w=1.4, lisse=False)
+    bande(t, 30, 590, 1070, 800, "gris")
+    lignes(t, 50, 628, ["Dans une base d'environ 4 000 jeunes entreprises, 73 équipes sur 100",
+                        "partagent les parts dès le premier mois. 33 sur 100, à parts égales."], 21, 700)
+    lignes(t, 50, 714, ["Les parts égales vont avec moins de levées de fonds.",
+                        "D'autres différences entre équipes semblent l'expliquer : pas de cause démontrée."], 19, 600)
+    texte(t, 50, 784, "Wasserman, 2012 : données de la Harvard Business School. Hellmann et Wasserman, 2017.", 17, 500)
+    return t
+
+
+def associes_haute():
+    W, H = 600, 1330
+    t = Toile(W, H, seed=192)
+    lignes(t, 24, 50, ["Cinq questions à régler", "par écrit, le premier mois"], 32, 800)
+    lignes(t, 24, 140, ["Entre associés, avant le premier", "client ou la première levée de fonds."], 21, 500)
+    feuille(t, 24, 190, 576, 860)
+    for k, (titre, q) in enumerate(QUESTIONS_ASSOCIES):
+        y = 248 + k * 124
+        t.piece(ellipse(66, y - 8, 22, 22), "sable", w=2.2, lisse=False)
+        texte(t, 66, y + 1, str(k + 1), 20, 800, "middle")
+        texte(t, 104, y, titre, 22, 800)
+        mots = q.split(" ")
+        coupe = len(mots) // 2
+        lignes(t, 104, y + 32, [" ".join(mots[:coupe]), " ".join(mots[coupe:])], 20, 600)
+    bande(t, 24, 890, 576, 1306, "gris")
+    lignes(t, 44, 930, ["Environ 4 000 jeunes entreprises :", "73 équipes sur 100 partagent", "les parts dès le premier mois.",
+                        "33 sur 100, à parts égales."], 22, 700)
+    lignes(t, 44, 1110, ["Les parts égales vont avec moins", "de levées de fonds. D'autres", "différences entre équipes",
+                         "semblent l'expliquer."], 21, 600)
+    lignes(t, 44, 1236, ["Wasserman, 2012.", "Hellmann et Wasserman, 2017."], 20, 500)
+    return t
+
+
+DESC_ASSOCIES = ("Cinq questions à régler par écrit entre associés, le premier mois. Les parts : qui a combien, acquises sur combien de "
+                 "temps ? Les rôles : qui décide quoi, qui tranche un désaccord ? Le temps : combien de jours par semaine pour chacun ? "
+                 "L'argent : qui est payé, combien, à partir de quand ? Le départ : si quelqu'un part, que deviennent ses parts, ses "
+                 "tâches, et dans quel délai ? En bas : dans une base d'environ 4 000 jeunes entreprises, 73 équipes sur 100 partagent "
+                 "les parts dès le premier mois, 33 sur 100 à parts égales. Les parts égales vont avec moins de levées de fonds, sans cause démontrée.")
+
+
 if __name__ == "__main__":
     exporter(reperes_large(), "trois-reperes", "Trois repères écrits avant de négocier un salaire", DESC_REPERES)
     exporter(reperes_haute(), "trois-reperes.haut", "Trois repères écrits avant de négocier un salaire", DESC_REPERES)
@@ -1040,4 +1101,6 @@ if __name__ == "__main__":
     exporter(refus_haute(), "refus-traitement.haut", "Un refus de traitement, deux réponses", DESC_REFUS)
     exporter(entree_large(), "deux-entrees", "Le même désaccord, deux façons de commencer", DESC_ENTREE)
     exporter(entree_haute(), "deux-entrees.haut", "Le même désaccord, deux façons de commencer", DESC_ENTREE)
+    exporter(associes_large(), "questions-associes", "Cinq questions à régler par écrit, le premier mois", DESC_ASSOCIES)
+    exporter(associes_haute(), "questions-associes.haut", "Cinq questions à régler par écrit, le premier mois", DESC_ASSOCIES)
     print("ok")
