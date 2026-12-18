@@ -30,7 +30,9 @@ import appel_saed as base  # noqa: E402
 from ecouter_verifier import (FORMATS, PAPIER, ToileV, carton, coupe, graine_fixe, largeur, polices, rond,  # noqa: E402
                               sous_titre, texte)
 from feutre import ellipse  # noqa: E402
-from personnage import Personnage, Pose  # noqa: E402
+from personnage import Bras, Personnage, Pose, miroir  # noqa: E402
+from a_table import SOL_DEBOUT, bureau_droit, clavier, pose_debout, pose_table  # noqa: E402
+from objets import CM, chaise  # noqa: E402
 from respirer import bureau, horloge  # noqa: E402
 
 FPS = 12
@@ -112,7 +114,7 @@ def etat(i, fmt_nom):
         feuille = False
         if tau < 3.4:
             ecran, heure, jour = "mail", (18, 0), "Lundi, 18 h"
-            sam.update(sourcils="inquiets", bouche="serree", tension=True)
+            sam.update(sourcils="inquiets", bouche="serree", tension=True, geste="serrees")
         elif tau < 6.7:
             ecran, heure, jour = "signe", (22, 15), "Lundi, 22 h"
             sam.update(sourcils="inquiets", bouche=parle if tau < 5.2 else "serree", tension=True)
@@ -135,11 +137,11 @@ def etat(i, fmt_nom):
         assoc = dict(regard=0.7, sourcils="calmes", bouche="neutre")
         if nom == "e3":
             if tau < 3.5:
-                assoc.update(sourcils="hauts", bouche=parle if tau > 0.6 else "neutre")
+                assoc.update(sourcils="hauts", bouche=parle if tau > 0.6 else "neutre", montre=tau > 0.6)
                 if tau > 0.6:
                     bulles["assoc"] = "Cette pénalité n'a pas de plafond."
             else:
-                sam.update(regard=-0.6, bouche=parle if tau < 5.5 else "sourire")
+                sam.update(regard=-0.6, bouche=parle if tau < 5.5 else "sourire", geste="parle")
                 bulles["sam"] = "Je la discute demain."
     elif nom in ("c4", "e4"):
         ecran, heure, jour = "raison", (10, 0), "Mardi, 10 h"
@@ -205,47 +207,59 @@ def pendule(t, cx, cy, r, st, taille, w):
         texte(t, cx, cy + r + taille * 1.3, st["jour"], taille, 700, "middle")
 
 
-def personne(t, x, yN, R, couleur, v, tour, carrure=1.0):
-    Personnage(t, x, yN, R, couleur, Pose(regard=v["regard"], regard_y=v.get("regard_y", 0.0), sourcils=v["sourcils"], bouche=v["bouche"],
-                                          tension=v.get("tension", False), souffle=v.get("souffle", False)),
-               tour=tour, carrure=carrure).dessiner()
-
-
 def scene_bureau(t, fmt, st):
+    """Sam assis au bout de son bureau, corps entier, face à l'écran ; l'associée debout derrière sa chaise."""
     y0, y1 = fmt.scene
     W = fmt.W
     w = 3.0
     if fmt.nom == "large":
-        R, yN, xs, xa = 62, 360, 300, 110
-        yt = yN + 1.75 * R
-        pendule(t, 435, y0 + 112, 38, st, 18, w)
+        R, sol = 60, 597
+        bx0, bx1 = 360, 930
         if st["feuille"]:
-            feuille_mur(t, 995, y0 + 84, 1245, y0 + 372, 20, w)
-        tb, haut = 22, y0 + 18
-        ecr = (540, y0 + 96, 960, y0 + 366, 22)
-        zone_b = (40, W - 40)
+            feuille_mur(t, 30, y0 + 84, 276, y0 + 320, 20, w)
+        pendule(t, 368, y0 + 100, 32, st, 17, w)
+        tb, haut = 22, y0 + 14
+        ecr = (470, y0 + 70, 890, y0 + 328, 22)
+        xa = 1172
     else:
-        R, yN, xs, xa = 58, 690, W - 110, 84
-        yt = yN + 1.75 * R
+        R, sol = 56, 922
+        bx0, bx1 = 30, 470
         if not st["affiche"]:
-            pendule(t, 110, y0 + 92, 44, st, 22, w)
             if st["feuille"]:
-                feuille_mur(t, 330, y0 + 26, 690, y0 + 322, 23, w)
+                feuille_mur(t, 24, y0 + 22, 384, y0 + 318, 23, w)
+            horloge(t, W - 74, y0 + 82, 44, st["heure"], w)
+            with graine_fixe(t, 45):
+                texte(t, W - 24, y0 + 82 + 44 + 30, st["jour"], 22, 700, "end")
         tb, haut = 23, y0 + 336
-        ecr = (178, y0 + 392, 545, y0 + 618, 20)
-        zone_b = (20, W - 20)
+        ecr = (52, y0 + 360, 432, y0 + 586, 20)
+        xa = 636
+    u = R * CM
+    yN = sol - 4.2 * R
+    xs = bx1 + 1.3 * R
+    t.trait([(0, sol), (W, sol)], w=2.4, tremble=0.5)
     if st["assoc"]:
-        personne(t, xa, yN, R, "lavande", st["assoc"], 0.45, carrure=0.95)
-    personne(t, xs, yN, R, "ciel", st["sam"], 0.3 if st["sam"]["regard"] > 0 else -0.3)
-    bureau(t, zone_b[0], zone_b[1], yt, y1, w, tasse=False)
-    ecran(t, *ecr[:4], st["ecran"], ecr[4], w, socle=yt)
+        a_ = st["assoc"]
+        bras = dict(bras_d=Bras((1.55, 0.9), (2.4, 0.45), "montre", pouce=-1)) if a_.get("montre") else {}
+        Personnage(t, xa, sol - SOL_DEBOUT * R, R, "lavande",
+                   miroir(pose_debout(regard=a_["regard"], sourcils=a_["sourcils"], bouche=a_["bouche"], **bras)),
+                   tour=-0.45, carrure=0.95).dessiner()
+    chaise(t, xs + 0.1 * R, sol, R, -1)
+    y_top, prof = bureau_droit(t, bx0, bx1, sol, R)
+    ecran(t, *ecr[:4], st["ecran"], ecr[4], w, socle=y_top - prof * 0.45)
+    clavier(t, bx1 - 50 * u, bx1 - 6 * u, y_top - prof * 0.22, R, w)
+    v = st["sam"]
+    Personnage(t, xs, yN, R, "ciel",
+               miroir(pose_table(v.get("geste", "posees"), regard=v["regard"], regard_y=v.get("regard_y", 0.0), sourcils=v["sourcils"],
+                                 bouche=v["bouche"], tension=v.get("tension", False), souffle=v.get("souffle", False))),
+               tour=-0.55).dessiner()
     rang = 0
     for q, x, coul in (("assoc", xa, "lavande"), ("sam", xs, "ciel")):
         if q in st["bulles"]:
             txt = st["bulles"][q]
             lb = largeur(txt, tb, 600) + 56
             x0b = min(max(24, x - lb / 2), W - 24 - lb)
-            base.bulle_auto(t, x0b, x0b + lb, haut + rang * 62, (x, yN - 2.0 * R), coul, txt, tb, w)
+            cible_y = (sol - SOL_DEBOUT * R if q == "assoc" else yN) - 2.0 * R
+            base.bulle_auto(t, x0b, x0b + lb, haut + rang * 62, (x, cible_y), coul, txt, tb, w)
             rang += 1
 
 
@@ -344,7 +358,7 @@ def dessiner(fmt_nom, st, graine):
 def _version():
     h = hashlib.md5()
     for f in (os.path.abspath(__file__), os.path.join(ICI, "appel_saed.py"), os.path.join(ICI, "ecouter_verifier.py"),
-              os.path.join(ICI, "respirer.py"), *(os.path.join(ART, n) for n in ("feutre.py", "personnage.py"))):
+              os.path.join(ICI, "respirer.py"), os.path.join(ICI, "a_table.py"), *(os.path.join(ART, n) for n in ("feutre.py", "personnage.py"))):
         with open(f, "rb") as fh:
             h.update(fh.read())
     return h.hexdigest()[:10]

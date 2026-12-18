@@ -125,7 +125,7 @@ def plan_table(t, fmt, gauche, droite, bulles, horloge_=None, sur_table=None, af
     horloge_ : fonction (t, x, y, r) qui dessine l'horloge, ou None.
     sur_table(t, cx, yc, b, R, w) : objets posés sur le plateau."""
     import appel_saed as base
-    from ecouter_verifier import largeur
+    from ecouter_verifier import coupe, largeur
     y0, _ = fmt.scene
     W = fmt.W
     w = 3.0
@@ -151,7 +151,57 @@ def plan_table(t, fmt, gauche, droite, bulles, horloge_=None, sur_table=None, af
     for rang, (cote, txt) in enumerate(bulles):
         x, yt = tetes[cote]
         coul = (gauche if cote == "gauche" else droite)["couleur"]
-        lb = min(zone[1] - zone[0], largeur(txt, tb, 600) + 56)
+        zw = zone[1] - zone[0]
+        lb = min(zw, largeur(txt, tb, 600) + 56)
+        if lb >= zw:   # texte sur plusieurs lignes : lignes équilibrées, sans mot seul sur la dernière
+            n = len(coupe(txt, tb, zw - 36, 600))
+            while lb > 200 and len(coupe(txt, tb, lb - 8 - 36, 600)) == n:
+                lb -= 8
         x0b = min(max(zone[0], x - lb / 2), zone[1] - lb)
         base.bulle_auto(t, x0b, x0b + lb, haut0 + rang * pas_l, (x, yt), coul, txt, tb, w)
     return tetes
+
+
+def pose_debout(**kw) -> Pose:
+    """Debout, détendu, de trois quarts vers la droite (même pose que la planche de référence)."""
+    base = dict(regard=0.4,
+                hanche_g=(-0.66, 2.16), hanche_d=(0.66, 2.24),
+                bras_g=Bras((-1.38, 1.45), (-1.12, 2.35), "ouverte", angle_main=100, pouce=-1),
+                bras_d=Bras((1.3, 1.5), (1.22, 2.42), "ouverte", angle_main=84, pouce=1),
+                jambe_g=Jambe((-0.34, 3.45), (-0.5, 4.75), 1),
+                jambe_d=Jambe((0.52, 3.42), (0.5, 4.72), 1),
+                devant=("g",), jambe_devant="g", taille_main=1.0)
+    base.update(kw)
+    return Pose(**base)
+
+
+SOL_DEBOUT = 5.05     # sol sous le cou, debout, chaussure comprise
+
+
+def bureau_droit(t, x0, x1, y_sol, R, couleur="sable", w=None):
+    """Bureau de travail vu de face, un peu d'en haut : plateau 74 cm, pieds en T rentrés de 20 cm,
+    pour qu'une personne assise au bout glisse les genoux dessous sans toucher le pied.
+    Renvoie le bord avant du plateau et sa profondeur vue."""
+    u = R * CM
+    w = w or max(1.2, R * 0.07)
+    wf = w * 0.7
+    y_top = y_sol - 74 * u
+    prof = 70 * u * 0.22
+    ep = 3 * u
+    for xx in (x0 + 20 * u, x1 - 20 * u):
+        t.piece([V(xx - 3 * u, y_top + ep), V(xx + 3 * u, y_top + ep), V(xx + 3 * u, y_sol - 3 * u), V(xx - 3 * u, y_sol - 3 * u)],
+                couleur, w=wf, lisse=False)
+        t.piece([V(xx - 7 * u, y_sol - 4 * u), V(xx + 7 * u, y_sol - 4 * u), V(xx + 8 * u, y_sol), V(xx - 8 * u, y_sol)],
+                couleur, w=wf, lisse=False)
+    t.piece([V(x0 + 6 * u, y_top - prof), V(x1 - 6 * u, y_top - prof), V(x1, y_top), V(x0, y_top)], couleur, w=w * 0.85, lisse=False)
+    t.piece([V(x0, y_top), V(x1, y_top), V(x1, y_top + ep), V(x0, y_top + ep)], couleur, w=wf, lisse=False)
+    return y_top, prof
+
+
+def clavier(t, x0, x1, y, R, w):
+    """Clavier posé à plat (44 x 14 cm), vu presque de face, avec ses rangées de touches."""
+    u = R * CM
+    h = 14 * u * 0.22 + 2 * u
+    t.piece([V(x0 + 1.5 * u, y - h), V(x1 - 1.5 * u, y - h), V(x1, y), V(x0, y)], "gris", w=w * 0.55, lisse=False)
+    for k in (0.35, 0.65):
+        t.trait([V(x0 + 3 * u, y - h * k), V(x1 - 3 * u, y - h * k)], w=w * 0.3, lisse=False, tremble=0.02)

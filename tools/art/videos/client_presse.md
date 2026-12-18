@@ -17,9 +17,10 @@ La feuille de préparation : un plan prévu d'avance aide à passer à l'acte, m
 ## Choix
 
 - Sam en ciel (moi, le lecteur), l'associée en lavande (l'équipe). Le client n'apparaît que par ses messages.
+- Corps entiers : Sam assis au bout de son bureau, les mains sur le clavier ; l'associée debout derrière sa chaise, à l'étape 3. Bureau à pieds en T rentrés de 20 cm, pour que les genoux de Sam passent dessous sans toucher le pied.
 - L'écran de Sam porte toute l'histoire : le message du client (en-tête pêche), la réponse de Sam (ciel), l'accord (sauge).
 - L'horloge murale et le jour, sous elle, situent chaque moment : lundi 18 h, 22 h, trois mois plus tard, mardi 10 h, midi.
-- La feuille de préparation est punaisée au mur, au-dessus du bureau, à partir de l'étape 2 : but, seuil, sans accord.
+- La feuille de préparation est punaisée au mur, à gauche de l'écran, à partir de l'étape 2 : but, seuil, sans accord.
 - Les traits de tension autour de la tête de Sam disparaissent quand Sam relit sa feuille.
 
 ## Déroulé (61 s)
