@@ -128,6 +128,14 @@ const diapos: Diapo[] = [
       'Cas fictif. Lou, 16 ans, demande 60 euros par mois. Première version : Alix répond 10 euros, par principe. La dispute éclate. Seconde version : Alix demande à quoi servira cet argent. Le bus pour le lycée, et les sorties. Alix propose 30 euros pour les sorties, et paie le pass de bus.',
   },
   {
+    id: 'video-devis',
+    gabarit: 'video',
+    titre: 'Face au premier chiffre, pas à pas',
+    media: { type: 'video', ref: 'devis-plateforme' },
+    notes:
+      'La vidéo dure une minute, sans son. D’abord, Ana répond au devis par un autre chiffre, et l’accord se fait autour du devis. Puis quatre étapes. Préparer ses repères : son but, et un autre devis. Noter le chiffre de l’autre, sans y répondre. Demander ce qui est compris dans le prix. Revenir à son but, et ajuster les sujets. Cas fictif.',
+  },
+  {
     id: 'faire-eviter',
     gabarit: 'compare',
     titre: 'À faire, à éviter',
@@ -166,6 +174,66 @@ export const fichePremiereOffre: Fiche = {
     munich: 'Les échéances sont repoussées plusieurs fois, sans autre option préparée.',
     cuba: 'Le 16 octobre, le comité parle surtout d’une frappe. Le 27, presque personne ne la défend.',
     sources: ['wolff-2002', 'oberloskamp-2022', 'welch-blight-1987'],
+  },
+  video: {
+    id: 'devis-plateforme',
+    src: 'videos/devis-plateforme.mp4',
+    poster: 'videos/devis-plateforme.jpg',
+    portrait: { src: 'videos/devis-plateforme-portrait.mp4', poster: 'videos/devis-plateforme-portrait.jpg' },
+    title: 'Le devis de la plateforme : face au premier chiffre',
+    // Repères recalés sur tools/art/videos/devis_plateforme.py (début de chaque scène, en secondes).
+    steps: [
+      {
+        t: 3.5,
+        label: 'Avant',
+        title: 'Avant : répondre dans le cadre du devis',
+        lines: [
+          'Une plateforme d’analyses envoie un devis à Ana : 40 000 euros. Son budget est de 25 000 euros.',
+          'Ana répond : « C’est trop. Pouvez-vous faire 32 000 ? » La plateforme propose de couper la poire en deux : 36 000 euros. Ana accepte.',
+          'Une partie de l’étude est abandonnée.',
+        ],
+      },
+      {
+        t: 13.5,
+        label: 'Repères',
+        title: 'Étape 1 : préparer ses repères',
+        lines: ['Avant le rendez-vous, Ana note son but : 25 000 euros. Elle demande un autre devis, ailleurs : 30 000 euros.'],
+      },
+      {
+        t: 21.5,
+        label: 'Je note',
+        title: 'Étape 2 : noter son chiffre, sans y répondre',
+        lines: ['La plateforme annonce 40 000 euros. Ana : « Je note votre chiffre. » Elle ne répond pas par un autre chiffre.'],
+      },
+      {
+        t: 30,
+        label: 'Le contenu',
+        title: 'Étape 3 : demander ce qui est compris',
+        lines: [
+          'Ana : « Qu’est-ce qui est compris dans ce prix ? »',
+          'La plateforme détaille : les analyses, le stockage pendant cinq ans, et un rapport complet.',
+        ],
+      },
+      {
+        t: 39,
+        label: 'Ajuster',
+        title: 'Étape 4 : revenir à son but, ajuster les sujets',
+        lines: [
+          'Ana : « Le stockage, mon laboratoire l’a déjà. Mon budget est de 25 000 euros. »',
+          'La plateforme retire le stockage et allège le rapport : 28 000 euros.',
+        ],
+      },
+      {
+        t: 48,
+        label: 'Après',
+        title: 'Après : toutes les analyses faites',
+        lines: [
+          'Le devis passe de 40 000 à 28 000 euros. Toutes les analyses prévues sont faites.',
+          'Le premier chiffre tire le résultat : une méta-analyse, niveau A. Penser à son but annule cet avantage : trois expériences, niveau B. Demander ce qui est compris dans le prix : avis de praticiens, niveau D.',
+          'Cas fictif.',
+        ],
+      },
+    ],
   },
   lecture: [
     {
