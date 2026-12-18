@@ -234,15 +234,17 @@ class Humain:
             if len(boucle) > 8:
                 pts = [M @ v.co for v in boucle]
                 n_b = len(pts)
-                for _ in range(25):
+                for _ in range(40):
                     pts = [pts[i] * 0.5 + (pts[i - 1] + pts[(i + 1) % n_b]) * 0.25 for i in range(n_b)]
                 for v, q in zip(boucle, pts):
-                    # le lissage fait rentrer la courbe : on la remet sur le cylindre
+                    # le lissage fait rentrer la courbe : on la remet sur le cylindre ; sur les côtés et derrière,
+                    # le bord se resserre contre le cou (un col qui monte des épaules, sans vide derrière la nuque)
                     dz = q.z - cz
                     ux, uy = q.x - cx, (q.y - cy) + dz * pente
                     rr = math.hypot(ux, uy)
                     if rr > 1e-6:
-                        q.x, q.y = cx + ux / rr * r, cy + uy / rr * r - dz * pente
+                        r_b = r - 0.016 * min(1.0, max(0.0, 0.5 + 0.7 * uy / rr))
+                        q.x, q.y = cx + ux / rr * r_b, cy + uy / rr * r_b - dz * pente
                     v.co = Mi3 @ q
                 fixes = set(boucle)
                 rangs, front = set(), set(boucle)
@@ -471,7 +473,7 @@ class Humain:
                     (cx, cy, cz), r, pente = trou
                     dz = q.z - cz
                     d_ = math.hypot(q.x - cx, (q.y - cy) + dz * pente) - r if dz > -0.15 else 1.0
-                    k = min(1.0, 0.35 + max(d_, 0) / 0.05)
+                    k = min(1.0, 0.2 + max(d_, 0) / 0.05)
                 e = ecart
                 if evase is not None:
                     z_ref, e_bas, hauteur = evase
@@ -494,7 +496,7 @@ class Humain:
                         (cx, cy, cz), r, pente = trou
                         q = M @ v.co
                         d_c = math.hypot(q.x - cx, (q.y - cy) + (q.z - cz) * pente) - r if q.z - cz > -0.15 else 1.0
-                        k_c = min(1.0, 0.7 + max(d_c, 0.0) / 0.05)
+                        k_c = min(1.0, 0.35 + max(d_c, 0.0) / 0.05)
                     vgd.add([v.index], float(min(1.0, 0.55 + dz / 0.02) * k_c), "REPLACE")
             de = g.modifiers.new("dessus", "DISPLACE")
             de.strength = 0.007
@@ -617,7 +619,8 @@ class Humain:
             for kp, kb in arbres:
                 # (tolérance : près du col, le tissu a été détendu et ne coïncide plus exactement avec la peau)
                 if kp.find(q)[2] < 0.015:
-                    w = max(w, min(1.0, kb.find(q)[2] / 0.03))
+                    # rentrée franche dès 2,5 cm sous un bord : le tissu peut rester près de la peau sans qu'elle perce
+                    w = max(w, min(1.0, kb.find(q)[2] / 0.025))
             # la peau du cou, dans l'ouverture du col, n'est pas couverte : elle ne rentre jamais
             dzc = q.z - cz_col
             if dzc > (-0.07 if q.y < cy_col else 0.005) - 0.005 and math.hypot(q.x, (q.y - cy_col) + dzc * 0.3) < r_cou + 0.004:

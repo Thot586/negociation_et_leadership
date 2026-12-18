@@ -36,6 +36,11 @@ def lumieres(sc, cible=(0, 0, 1.0)):
         sc.collection.objects.link(o)
         o.location = pos
         o.rotation_euler = (Vector(cible) - Vector(pos)).to_track_quat("-Z", "Y").to_euler()
+        if nom != "cle":
+            # seules les ombres de la lumière principale tombent au sol : les autres feraient un voile sombre
+            for cible_, attr in ((l, "use_shadow"), (getattr(l, "cycles", None), "cast_shadow")):
+                if cible_ is not None and hasattr(cible_, attr):
+                    setattr(cible_, attr, False)
 
 
 def personne(qui, nom=None):
