@@ -78,6 +78,14 @@ const diapos: Diapo[] = [
       'Avant de négocier, deux choses à préparer. Votre état, pour arriver prêt à réfléchir. Ce que vous voulez vraiment, écrit sur une feuille.',
   },
   {
+    id: 'munich',
+    gabarit: 'schema',
+    titre: 'Munich, septembre 1972',
+    media: { type: 'illustration', ref: 'frise-munich' },
+    notes:
+      'En ouverture, une prise d’otages. Le 5 septembre 1972, huit membres de Septembre noir entrent dans le village olympique de Munich. Onze membres de l’équipe d’Israël et un policier sont tués. Les historiens relèvent un manque à chaque étape : ni plan de crise, ni négociateur formé, les mêmes responsables qui parlent et décident, une ruse sans les moyens de la mener, des enquêtes jugées trop lentes. Chaque fiche du cycle reprend une de ces étapes, avec Cuba 1962 en regard. Un cas historique illustre : il ne prouve pas.',
+  },
+  {
     id: 'idee',
     gabarit: 'idee',
     titre: 'Savoir ce que je veux',

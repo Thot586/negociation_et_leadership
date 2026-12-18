@@ -44,7 +44,7 @@ type Media = { type: 'dessin'; nom: string } | { type: 'illustration'; ill: Illu
 function resoudre(fiche: Fiche, media: Diapo['media']): Media | null {
   if (!media) return null;
   if (media.type === 'illustration') {
-    const ill = [fiche.illustration, ...(fiche.illustrations ?? [])].find((i): i is Illustration => !!i && i.id === media.ref);
+    const ill = [fiche.ouverture, fiche.illustration, ...(fiche.illustrations ?? [])].find((i): i is Illustration => !!i && i.id === media.ref);
     if (ill) return { type: 'illustration', ill };
     // Un dessin de src/art/ désigné par son nom : il porte son propre titre et sa description.
     const nom = nomDessin(`art/${media.ref}.svg`);
