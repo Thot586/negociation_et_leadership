@@ -115,6 +115,14 @@ const diapos: Diapo[] = [
       'Cas fictif. Inès doit annoncer à un patient que sa permission de sortie est refusée par le médecin. Première version : sans préparation, elle cède à la première colère, et promet ce qui ne dépend pas d’elle. Seconde version : elle s’entraîne avec Malo, trois fois, de plus en plus difficile. Le jour venu, elle explique la décision, écoute le patient, et propose de revoir le médecin avec lui.',
   },
   {
+    id: 'video-jeu-de-role',
+    gabarit: 'video',
+    titre: 'S’entraîner en jeu de rôle, pas à pas',
+    media: { type: 'video', ref: 'jeu-de-role' },
+    notes:
+      'La vidéo dure une minute, sans son. D’abord, Inès annonce un refus sans préparation, et cède à la colère. Puis quatre étapes. Commencer facile. Puis la colère, puis la menace de partir. Un retour après chaque essai. Le jour venu, la vraie scène. Cas fictif.',
+  },
+  {
     id: 'faire-eviter',
     gabarit: 'compare',
     titre: 'À faire, à éviter',
@@ -149,6 +157,65 @@ export const ficheProgresser: Fiche = {
     alt: 'La carte de cinq lignes, à garder sur soi. Avant : mon état. Mon but, mon seuil, mon plan sans accord. Pendant : écouter, faire redire. Agrandir avant de partager. Conclure : qui fait quoi, pour quand, redit par l’autre. Après : ce qui a marché, ce que je change. Réparer. Toujours : l’accepterais-je contre moi ? Sinon, je renonce. Un aide-mémoire, sans mesure de son effet.',
     legende: 'Un aide-mémoire du guide.',
     conclusion: 'Cinq lignes, une par étape du cycle, et le filtre éthique.',
+  },
+  video: {
+    id: 'jeu-de-role',
+    src: 'videos/jeu-de-role.mp4',
+    poster: 'videos/jeu-de-role.jpg',
+    portrait: { src: 'videos/jeu-de-role-portrait.mp4', poster: 'videos/jeu-de-role-portrait.jpg' },
+    title: 'S’entraîner en jeu de rôle : le refus de permission',
+    // Repères recalés sur tools/art/videos/jeu_de_role.py (début de chaque scène, en secondes).
+    steps: [
+      {
+        t: 3.5,
+        label: 'Avant',
+        title: 'Avant : sans préparation',
+        lines: [
+          'Inès doit annoncer à un patient que sa permission de sortie est refusée. Elle n’a rien préparé.',
+          'Le patient : « Une semaine que j’attends cette sortie ! » Inès cède : « Bon, je vais voir ce que je peux faire. »',
+          'Le patient croit la sortie accordée. Le soir, la déception est pire.',
+        ],
+      },
+      {
+        t: 13.5,
+        label: 'Facile',
+        title: 'Étape 1 : commencer facile, un patient déçu',
+        lines: [
+          'La veille, Inès s’entraîne avec Malo. Malo : « Je joue le patient. D’abord, déçu. »',
+          'Inès : « Le médecin refuse la sortie. Je vous explique pourquoi. »',
+        ],
+      },
+      {
+        t: 22,
+        label: 'Difficile',
+        title: 'Étape 2 : puis la colère, puis la menace de partir',
+        lines: ['Malo, dans le rôle : « C’est injuste ! Je pars quand même ! »', 'Inès : « Vous êtes en colère. Je vous écoute. » Elle ne cède pas.'],
+      },
+      {
+        t: 30.5,
+        label: 'Retour',
+        title: 'Étape 3 : un retour après chaque essai',
+        lines: [
+          'Malo sort du rôle : « Ton explication est claire. Propose une suite. »',
+          'Inès retient la suite à proposer : revoir le médecin avec le patient, le lendemain.',
+        ],
+      },
+      {
+        t: 39,
+        label: 'Le jour venu',
+        title: 'Étape 4 : le jour venu, la vraie scène',
+        lines: [
+          'Le patient : « C’est injuste ! »',
+          'Inès : « Je vous entends. Je vous propose de revoir le médecin avec moi, demain. »',
+        ],
+      },
+      {
+        t: 47.5,
+        label: 'Après',
+        title: 'Après : le refus tient',
+        lines: ['Le patient : « D’accord. Demain, avec le médecin. »', 'Le refus tient. Le patient se sent entendu, et garde une voie.'],
+      },
+    ],
   },
   lecture: [
     {
