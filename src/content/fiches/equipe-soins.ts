@@ -92,7 +92,15 @@ const diapos: Diapo[] = [
     media: { type: 'illustration', ref: 'appel-saed' },
     notes:
       'Cas fictif. Malo, infirmier de nuit, appelle Rose, interne de garde. Sans ordre, Rose doit poser dix questions, et arrive une heure plus tard. En quatre phrases, elle sait tout de suite quoi faire. Une revue de 11 études sur cette méthode a mesuré 26 critères pour les patients : 8 nettement améliorés, 11 améliorés sans calcul pour le vérifier, 6 sans changement, 1 moins bon. Les études sont très différentes. La preuve est modérée.',
+  },  {
+    id: 'video-appel',
+    gabarit: 'video',
+    titre: 'Un appel en quatre phrases, pas à pas',
+    media: { type: 'video', ref: 'appel-de-nuit' },
+    notes:
+      'La vidéo dure moins d’une minute, sans son. À 23 h, Malo, infirmier de nuit, appelle Rose, interne de garde. Sans ordre, Rose doit poser beaucoup de questions. Puis Malo dit quatre phrases : la situation, les antécédents, son évaluation, sa demande avec un délai. Une carte se coche à chaque phrase, et Rose note. Rose arrive en quinze minutes. La preuve est modérée, surtout pour les appels d’infirmier à médecin. En psychiatrie, c’est une extension. Cas fictif.',
   },
+
   {
     id: 'complet',
     gabarit: 'liste',
@@ -150,6 +158,62 @@ export const ficheEquipeSoins: Fiche = {
     alt: 'Cas fictif : Malo, infirmier de nuit, appelle Rose, interne de garde. Sans ordre : « Allô, c’est Malo… Le patient de la 12 ne va pas bien. Il est bizarre. Je ne sais pas trop… » Rose pose dix questions et arrive une heure plus tard. En quatre phrases : Situation, le patient du lit 12 crie depuis 22 h, et dit qu’il ne supporte plus son traitement. Antécédents, il l’a arrêté il y a trois jours. Évaluation, il n’est pas violent, mais il veut partir. Demande, peux-tu venir dans les vingt minutes ? Rose arrive en quinze minutes. En bas : 11 études sur cette méthode ont mesuré 26 critères pour les patients. 8 nettement améliorés, 11 améliorés sans calcul pour le vérifier, 6 sans changement, 1 moins bon. Preuve modérée.',
     legende: 'Cas fictif. Müller et coll., 2018. Haute Autorité de santé, 2014.',
     conclusion: 'Quatre phrases dans le bon ordre : l’autre sait tout de suite quoi faire.',
+  },
+  video: {
+    id: 'appel-de-nuit',
+    src: 'videos/appel-saed.mp4',
+    poster: 'videos/appel-saed.jpg',
+    portrait: { src: 'videos/appel-saed-portrait.mp4', poster: 'videos/appel-saed-portrait.jpg' },
+    title: 'Un appel en quatre phrases, de nuit',
+    // Repères recalés sur tools/art/videos/appel_saed.py (début de chaque scène, en secondes).
+    steps: [
+      {
+        t: 3.5,
+        label: 'Avant',
+        title: 'Avant : un appel sans ordre',
+        lines: [
+          'Il est 23 h. Le patient du lit 12 crie et refuse son traitement.',
+          'Malo, infirmier de nuit, appelle Rose, interne de garde.',
+          'Malo : « Allô, c’est Malo… Le patient de la 12 ne va pas bien. Il est bizarre. »',
+          'Rose : « Bizarre comment ? Depuis quand ? Il a pris quoi ? »',
+        ],
+      },
+      {
+        t: 12.5,
+        label: 'Situation',
+        title: 'Étape 1 : la situation',
+        lines: ['Ce qui se passe maintenant.', 'Malo : « Le patient du lit 12 crie depuis 22 h. Il dit qu’il ne supporte plus son traitement. »', 'La ligne S de la carte se coche. Rose note.'],
+      },
+      {
+        t: 20.5,
+        label: 'Antécédents',
+        title: 'Étape 2 : les antécédents',
+        lines: ['Ce qu’il faut savoir du patient.', 'Malo : « Il a arrêté son traitement il y a trois jours. »'],
+      },
+      {
+        t: 27.5,
+        label: 'Évaluation',
+        title: 'Étape 3 : l’évaluation',
+        lines: ['Ce que Malo en pense.', 'Malo : « Il n’est pas violent, mais il veut partir. »'],
+      },
+      {
+        t: 34.5,
+        label: 'Demande',
+        title: 'Étape 4 : la demande',
+        lines: ['Ce que Malo attend, et pour quand.', 'Malo : « Peux-tu venir dans les vingt minutes ? »', 'Rose : « J’arrive. Je prends son dossier. »'],
+      },
+      {
+        t: 43.5,
+        label: 'Après',
+        title: 'Après : Rose arrive',
+        lines: [
+          'À 23 h 15, Rose arrive au poste de soins, avec ses notes.',
+          'La méthode [[saed|SAED]] : une revue de 11 études, preuve modérée, surtout pour les appels d’infirmier à médecin.',
+          'En psychiatrie, aucune étude lue : c’est une extension.',
+          'Cas fictif.',
+        ],
+      },
+    ],
   },
   lecture: [
     {
