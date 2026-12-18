@@ -12,7 +12,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
 import socle  # noqa: E402
 from feutre import Toile, ellipse  # noqa: E402
-from socle import bande, boite, lignes, texte  # noqa: E402
+from socle import bande, boite, bulle, lignes, texte  # noqa: E402
 
 socle.APERCU = "/tmp/art/negocier"
 os.makedirs(socle.APERCU, exist_ok=True)
@@ -382,6 +382,63 @@ DESC_DEVIS = ("Cas fictif. Sur un axe des prix, le devis d'une plateforme d'anal
               "cadre du devis finit à 36 000 euros.")
 
 
+# ------------------------------------------------------------------ fiche 11 : qui parle, qui décide
+
+def piece_role(t, x0, y0, x1, y1, titre, couleur, role, qui, taille):
+    boite(t, x0, y0, x1, y1, "gris", w=2.4)
+    texte(t, x0 + 20, y0 + 36, titre, taille * 0.9, 700)
+    boite(t, x0 + 20, y0 + 56, x1 - 20, y0 + 56 + taille * 3.4, couleur, w=2.4)
+    texte(t, x0 + 40, y0 + 56 + taille * 1.45, role, taille * 1.1, 800)
+    texte(t, x0 + 40, y0 + 56 + taille * 2.75, qui, taille, 600)
+
+
+def roles_large():
+    W, H = 1100, 660
+    t = Toile(W, H, seed=91)
+    texte(t, 30, 50, "Une personne parle, une autre décide", 30, 800)
+    texte(t, 30, 84, "Cas fictif aux urgences : un patient exige de sortir tout de suite.", 19, 500)
+    piece_role(t, 30, 120, 500, 420, "Dans la pièce, avec le patient", "ciel", "Parle", "l'interne", 21)
+    bulle(t, 50, 270, 480, 380, "sable", "gauche")
+    lignes(t, 72, 310, ["« Je dois en parler", "avant de vous répondre. »"], 20, 700)
+    piece_role(t, 600, 120, 1070, 420, "Hors de la pièce", "sauge", "Décide", "la psychiatre de garde", 21)
+    lignes(t, 620, 300, ["Elle voit le patient,", "puis explique sa décision."], 20, 600)
+    # flèches aller et retour
+    t.trait([(510, 210), (588, 210)], w=3, lisse=False)
+    t.trait([(574, 200), (590, 210), (574, 220)], w=3, lisse=False)
+    t.trait([(588, 330), (510, 330)], w=3, lisse=False)
+    t.trait([(524, 320), (508, 330), (524, 340)], w=3, lisse=False)
+    lignes(t, 549, 164, ["la", "question"], 17, 600, "middle")
+    lignes(t, 549, 362, ["la", "décision"], 17, 600, "middle")
+    bande(t, 30, 470, 1070, 636, "gris")
+    lignes(t, 50, 508, ["La pression ne pèse plus sur une seule personne.",
+                        "Devoir consulter quelqu'un donne du temps, et ce temps calme."], 21, 700)
+    texte(t, 50, 612, "Nelson, 2009 : une pratique des équipes de négociation de crise. Avis de praticiens, preuve D.", 17, 500)
+    return t
+
+
+def roles_haute():
+    W, H = 600, 1240
+    t = Toile(W, H, seed=92)
+    lignes(t, 24, 50, ["Une personne parle,", "une autre décide"], 32, 800)
+    lignes(t, 24, 140, ["Cas fictif aux urgences : un patient", "exige de sortir tout de suite."], 21, 500)
+    piece_role(t, 24, 190, 576, 500, "Dans la pièce, avec le patient", "ciel", "Parle", "l'interne", 22)
+    bulle(t, 44, 346, 556, 456, "sable", "gauche")
+    lignes(t, 66, 386, ["« Je dois en parler", "avant de vous répondre. »"], 22, 700)
+    t.trait([(300, 530), (300, 600)], w=3, lisse=False)
+    t.trait([(290, 586), (300, 602), (310, 586)], w=3, lisse=False)
+    piece_role(t, 24, 620, 576, 860, "Hors de la pièce", "sauge", "Décide", "la psychiatre de garde", 22)
+    lignes(t, 44, 800, ["Elle voit le patient,", "puis explique sa décision."], 21, 600)
+    bande(t, 24, 900, 576, 1216, "gris")
+    lignes(t, 44, 940, ["La pression ne pèse plus sur", "une seule personne. Devoir", "consulter quelqu'un donne", "du temps, et ce temps calme."], 22, 700)
+    lignes(t, 44, 1110, ["Nelson, 2009. Pratique des", "équipes de crise. Preuve D."], 20, 500)
+    return t
+
+
+DESC_ROLES = ("Cas fictif aux urgences : un patient exige de sortir tout de suite. Dans la pièce, l'interne parle et dit : "
+              "« Je dois en parler avant de vous répondre. » Hors de la pièce, la psychiatre de garde décide : elle voit le patient, "
+              "puis explique sa décision. La pression ne pèse plus sur une seule personne ; devoir consulter quelqu'un donne du temps.")
+
+
 if __name__ == "__main__":
     exporter(reperes_large(), "trois-reperes", "Trois repères écrits avant de négocier un salaire", DESC_REPERES)
     exporter(reperes_haute(), "trois-reperes.haut", "Trois repères écrits avant de négocier un salaire", DESC_REPERES)
@@ -393,4 +450,6 @@ if __name__ == "__main__":
     exporter(offres_haute(), "trois-offres.haut", "Trois offres de même valeur, un choix qui renseigne", DESC_OFFRES)
     exporter(devis_large(), "face-au-premier-chiffre", "Face au premier chiffre : revenir à son but et à ses options", DESC_DEVIS)
     exporter(devis_haute(), "face-au-premier-chiffre.haut", "Face au premier chiffre : revenir à son but et à ses options", DESC_DEVIS)
+    exporter(roles_large(), "qui-parle-qui-decide", "Une personne parle, une autre décide", DESC_ROLES)
+    exporter(roles_haute(), "qui-parle-qui-decide.haut", "Une personne parle, une autre décide", DESC_ROLES)
     print("ok")

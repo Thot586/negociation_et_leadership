@@ -11,6 +11,24 @@ import type { Source } from './types';
 export const sources: Source[] = [
   // A
   {
+    id: 'hueffmeier-2014',
+    texte:
+      'Hüffmeier, J., Freund, P. A., Zerres, A., Backhaus, K., & Hertel, G. (2014). Being tough or being nice? A meta-analysis on the impact of hard- and softline strategies in distributive negotiations. Journal of Management, 40(3), 866–892. https://doi.org/10.1177/0149206311423788',
+    // Résumé lu (université d'Amsterdam) : 34 études ; dur = plus de gain économique, doux = meilleur ressenti ; la douceur ne l'emporte pas quand la rupture coûte cher.
+    type: 'meta-analyse',
+    niveau: 'A',
+    doi: '10.1177/0149206311423788',
+  },
+  {
+    id: 'shaw-2003',
+    texte:
+      'Shaw, J. C., Wild, E., & Colquitt, J. A. (2003). To justify or excuse? A meta-analytic review of the effects of explanations. Journal of Applied Psychology, 88(3), 444–458. https://doi.org/10.1037/0021-9010.88.3.444',
+    // Résumé lu par PubMed (PMID 12814294) : 54 échantillons ; effets forts sur la justice perçue et les réactions ; plus forts après une issue défavorable, et pour une excuse que pour une justification.
+    type: 'meta-analyse',
+    niveau: 'A',
+    doi: '10.1037/0021-9010.88.3.444',
+  },
+  {
     id: 'petrowsky-2025',
     texte:
       'Petrowsky, H. M., Boecker, L., Escher, Y. A., Frech, M.-L., Friese, M., Galinsky, A. D., Gunia, B., Lee, A. J., Schaerer, M., Schweinsberg, M., Soliman, M., Swaab, R., Troll, E. S., Weber, M., & Loschelder, D. D. (2025). The power and peril of first offers in negotiations: A conceptual, meta-analytic, and experimental synthesis. Organizational Behavior and Human Decision Processes, 191, Article 104448. https://doi.org/10.1016/j.obhdp.2025.104448',
@@ -124,6 +142,15 @@ export const sources: Source[] = [
   },
 
   // B
+  {
+    id: 'de-dreu-2003',
+    texte:
+      'De Dreu, C. K. W. (2003). Time pressure and closing of the mind in negotiation. Organizational Behavior and Human Decision Processes, 91(2), 280–295. https://doi.org/10.1016/S0749-5978(03)00022-0',
+    // Résumé lu (université d'Amsterdam) : 2 études ; sous pression du temps, besoin de conclure, plus de stéréotypes, accords moins intégratifs.
+    type: 'etude',
+    niveau: 'B',
+    doi: '10.1016/S0749-5978(03)00022-0',
+  },
   {
     id: 'thompson-1991',
     texte:
@@ -497,6 +524,15 @@ export const sources: Source[] = [
   },
 
   // D
+  {
+    id: 'nelson-2009',
+    texte:
+      'Nelson, T. (2009). A team approach to crisis negotiation [Document de formation]. https://www.cji.edu/wp-content/uploads/2019/04/a-team-approach-to-crisis-negotiation.pdf',
+    // Lu (recherche/05) : celui qui parle ne commande pas ; consulter la hiérarchie fait gagner du temps. Avis de praticiens.
+    type: 'ouvrage',
+    niveau: 'D',
+    url: 'https://www.cji.edu/wp-content/uploads/2019/04/a-team-approach-to-crisis-negotiation.pdf',
+  },
   {
     id: 'mnookin-1996',
     texte:

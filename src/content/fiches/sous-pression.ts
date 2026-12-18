@@ -1,0 +1,343 @@
+import type { Diapo, Fiche, Geste } from '../types';
+
+/**
+ * Fiche 11, négocier, pendant : tenir sous pression.
+ *
+ * Sources ouvertes le 18 décembre 2026 (résumés) : De Dreu (2003), 2 études ; Hüffmeier et coll. (2014),
+ * méta-analyse de 34 études ; Shaw, Wild et Colquitt (2003), méta-analyse de 54 échantillons (PubMed).
+ * Brooks et Schweitzer (2011) et Gollwitzer et Sheeran (2006) : déjà vérifiées pour le socle.
+ * Nelson (2009), document de formation en négociation de crise : séparer les rôles, avis de praticiens.
+ */
+
+const gestes: Geste[] = [
+  {
+    id: 'ralentir',
+    texte:
+      'Quand le temps presse, ralentir la décision importante. « Je vous réponds demain à 10 h. » Sous la pression du temps, les personnes cherchent moins d’options et concluent des accords moins bons pour les deux.',
+    court: 'Pressé : « Je réponds demain, 10 h. »',
+    preuve: 'B',
+    sources: ['de-dreu-2003'],
+  },
+  {
+    id: 'pas-pour-calmer',
+    texte:
+      'Ne pas céder pour faire baisser la tension. Chaque concession se fait contre quelque chose. L’anxiété pousse à demander moins et à partir plus tôt.',
+    court: 'Ne pas céder pour calmer la tension.',
+    preuve: 'B',
+    sources: ['brooks-schweitzer-2011'],
+  },
+  {
+    id: 'roles',
+    texte:
+      'À plusieurs, séparer les rôles : une personne parle, une autre décide. Celle qui parle peut dire : « Je dois en parler avant de m’engager. »',
+    court: 'Celle qui parle ne décide pas seule.',
+    preuve: 'D',
+    sources: ['nelson-2009'],
+  },
+  {
+    id: 'expliquer',
+    texte:
+      'Annoncer une décision difficile avec sa raison. Une explication rend la décision plus juste aux yeux de l’autre, surtout quand elle lui est défavorable.',
+    court: 'Une décision difficile, avec sa raison.',
+    preuve: 'A',
+    sources: ['shaw-2003'],
+  },
+  {
+    id: 'feuille',
+    texte:
+      'Garder sous les yeux votre feuille de préparation : but, seuil, plan sans accord. Un plan écrit d’avance aide à agir comme prévu.',
+    court: 'Ma feuille sous les yeux.',
+    preuve: 'C',
+    sources: ['gollwitzer-sheeran-2006'],
+    vitesse: 'complet',
+  },
+];
+
+const parId = Object.fromEntries(gestes.map((g) => [g.id, g]));
+
+/** Puce de diapositive tirée du geste : rien n'est écrit deux fois. */
+const puce = (id: string) => `${parId[id].court} Preuve ${parId[id].preuve}.`;
+
+const diapos: Diapo[] = [
+  {
+    id: 'titre',
+    gabarit: 'titre',
+    titre: 'Tenir sous pression',
+    puces: ['Négocier, pendant la rencontre.'],
+    notes:
+      'Le temps presse, l’autre insiste, la tension monte. Dans ces moments, la réflexion se rétrécit. Quelques gestes simples protègent l’accord.',
+  },
+  {
+    id: 'idee',
+    gabarit: 'idee',
+    titre: 'Sous pression, la pensée se rétrécit',
+    puces: ['Pressé, je cherche moins d’options.', 'Ralentir et répartir les rôles protège l’accord.'],
+    etapes: 2,
+    notes:
+      'Deux études montrent que la pression du temps pousse à conclure vite. Les personnes s’appuient plus sur des clichés au sujet de l’autre. Elles trouvent moins d’accords bons pour les deux. La parade est simple : ralentir, et ne pas tout porter seul.',
+  },
+  {
+    id: 'gestes',
+    gabarit: 'liste',
+    titre: 'Pendant la rencontre',
+    puces: [puce('ralentir'), puce('pas-pour-calmer'), puce('roles'), puce('expliquer')],
+    etapes: 4,
+    notes:
+      'Premier geste : ralentir la décision importante, avec une heure de réponse. Deuxième : ne pas céder pour faire baisser la tension. Trois études montrent que l’anxiété fait demander moins et partir plus tôt. Troisième : séparer celle qui parle de celle qui décide. C’est une pratique des équipes de crise. Quatrième : annoncer une décision difficile avec sa raison. Une méta-analyse de 54 échantillons montre que l’explication rend la décision plus juste aux yeux de l’autre.',
+  },
+  {
+    id: 'roles-schema',
+    gabarit: 'schema',
+    titre: 'Une personne parle, une autre décide',
+    media: { type: 'illustration', ref: 'qui-parle-qui-decide' },
+    notes:
+      'Cas fictif. Un patient exige de sortir tout de suite. L’interne lui parle, au calme. La psychiatre de garde décide, hors de la pièce. L’interne peut dire : « Je dois en parler avant de vous répondre. » La pression ne pèse plus sur une seule personne.',
+  },
+  {
+    id: 'complet',
+    gabarit: 'liste',
+    titre: 'Pour un accord important',
+    puces: [puce('feuille'), 'Vérifier l’échéance réelle : « Pour quelle heure exactement ? »'],
+    etapes: 2,
+    notes:
+      'Gardez votre feuille de préparation sous les yeux : un plan écrit d’avance aide à agir comme prévu. Et vérifiez l’échéance réelle : elle laisse souvent plus de temps que la pression ne le fait croire. C’est un conseil de praticiens.',
+  },
+  {
+    id: 'cas',
+    gabarit: 'cas',
+    titre: 'Le client pressé',
+    puces: [
+      'Client : « Signez ce soir, sinon je vais ailleurs. »',
+      'Signer dans l’urgence : une clause coûteuse passe.',
+      '« Je vous réponds demain à 10 h. »',
+      'Le lendemain : la clause est retirée.',
+    ],
+    etapes: 4,
+    notes:
+      'Cas fictif. Un client exige une signature le soir même. Première version : Sam signe dans l’urgence, et une clause de pénalité passe. Seconde version : Sam promet une réponse le lendemain à 10 h. La nuit permet de relire. Le lendemain, la clause est retirée. Le client signe quand même.',
+  },
+  {
+    id: 'faire-eviter',
+    gabarit: 'compare',
+    titre: 'À faire, à éviter',
+    colonnes: ['À faire', 'À éviter'],
+    puces: [
+      'Une heure de réponse, pour ralentir.',
+      'Une personne parle, une autre décide.',
+      'Expliquer la décision difficile.',
+      'Décider dans l’urgence fixée par l’autre.',
+      'Céder pour calmer la tension.',
+      'Créer moi-même une fausse urgence.',
+    ],
+    notes:
+      'À faire : donner une heure de réponse pour ralentir. Séparer la personne qui parle de celle qui décide. Expliquer une décision difficile. À éviter : décider dans l’urgence fixée par l’autre. Céder pour calmer la tension. Créer soi-même une fausse urgence : c’est une manipulation.',
+  },
+];
+
+export const ficheSousPression: Fiche = {
+  id: 'tenir-sous-pression',
+  titre: 'Tenir sous pression',
+  court: 'Sous pression',
+  volet: 'negociation',
+  phase: 'pendant',
+  essentiel: {
+    idee: ['Sous pression, la pensée se rétrécit et les concessions viennent vite.', 'Ralentir et répartir les rôles protège l’accord.'],
+    gestes,
+  },
+  illustration: {
+    id: 'qui-parle-qui-decide',
+    src: 'art/qui-parle-qui-decide.svg',
+    alt: 'Cas fictif aux urgences. Dans une pièce, un patient exige de sortir tout de suite. L’interne lui parle et dit : « Je dois en parler avant de vous répondre. » Hors de la pièce, la psychiatre de garde décide. Une flèche va de l’une à l’autre. La pression ne pèse plus sur une seule personne.',
+    legende: 'Cas fictif. Nelson, 2009 : une pratique des équipes de négociation de crise, avis de praticiens.',
+    conclusion: 'Celle qui parle ne décide pas seule.',
+  },
+  lecture: [
+    {
+      id: 'temps',
+      titre: 'Le temps qui presse',
+      resume: 'Pressé, chacun cherche moins d’options.',
+      lines: [
+        'Deux études ont mis des négociateurs sous pression du temps.',
+        'Pressés, ils veulent conclure vite.',
+        'Ils s’appuient plus sur des clichés au sujet de l’autre.',
+        'Ils cherchent moins d’options, et concluent des accords moins bons pour les deux.',
+        '**En pratique**',
+        'Pour une décision importante, donner une heure de réponse.',
+        '« Je vous réponds demain à 10 h. » « Laissez-moi jusqu’à la fin de la réunion. »',
+        'Une heure précise rassure l’autre : la réponse viendra.',
+        'Ne jamais créer soi-même une fausse urgence : c’est une manipulation.',
+        'En soin, l’urgence est parfois réelle. Les protocoles décident alors à votre place.',
+      ],
+      sources: ['de-dreu-2003'],
+    },
+    {
+      id: 'anxiete',
+      titre: 'L’anxiété fait céder',
+      resume: 'Demander moins, répondre vite, partir tôt.',
+      lines: [
+        'Dans trois études, des négociateurs anxieux demandent moins dès le départ.',
+        'Ils répondent plus vite, et quittent la négociation plus tôt.',
+        'Ils obtiennent moins.',
+        'Céder pour faire baisser la tension soulage un moment.',
+        'Mais l’accord reste, avec ce qu’il coûte.',
+        'Les gestes pour redescendre sont dans la fiche « Le stress ».',
+      ],
+      sources: ['brooks-schweitzer-2011'],
+    },
+    {
+      id: 'dur-doux',
+      titre: 'Dur ou doux ?',
+      resume: 'Dur rapporte plus d’argent, doux garde la relation.',
+      lines: [
+        'Une [[meta-analyse]] réunit 34 études de marchandage sur un seul sujet.',
+        'Une stratégie dure rapporte plus, en argent.',
+        'Une stratégie douce donne de meilleurs liens et un meilleur ressenti.',
+        'Contre l’attente des chercheurs, la douceur ne l’emporte pas quand une rupture coûte cher.',
+        'Ces études portent sur des rencontres uniques, en simulation.',
+        'Dans une relation qui dure, ce guide propose : fermeté sur le but, courtoisie dans la forme.',
+      ],
+      sources: ['hueffmeier-2014'],
+    },
+    {
+      id: 'roles',
+      titre: 'À plusieurs : qui parle, qui décide',
+      resume: 'Une pratique des équipes de crise.',
+      lines: [
+        'Les équipes de négociation de crise séparent les rôles.',
+        'Une personne parle. Une autre décide.',
+        'Celle qui parle garde la vue sur l’autre, sans porter la décision.',
+        'Devoir consulter quelqu’un donne du temps : « Je dois en parler avant de m’engager. »',
+        'La pression ne pèse plus sur une seule personne.',
+        'Dans un service de soins, ce peut être : l’interne parle, le senior décide.',
+        'Ces pratiques viennent de praticiens. Elles n’ont pas été mesurées en négociation ordinaire.',
+      ],
+      sources: ['nelson-2009'],
+    },
+    {
+      id: 'expliquer',
+      titre: 'Annoncer une décision avec sa raison',
+      resume: 'Une méta-analyse de 54 échantillons.',
+      lines: [
+        'Un adage dit qu’il ne faut jamais se justifier.',
+        'Les études disent l’inverse pour une décision difficile.',
+        'Une méta-analyse réunit 54 échantillons.',
+        'Une explication rend la décision plus juste aux yeux de l’autre.',
+        'Elle améliore aussi sa réaction : plus de coopération, moins de représailles.',
+        'L’effet est plus fort quand la décision est défavorable à l’autre.',
+        'Il est plus fort aussi quand la cause vient de l’extérieur, et pas d’un simple choix.',
+        '« Je ne peux pas, le budget est gelé jusqu’en septembre. »',
+      ],
+      sources: ['shaw-2003'],
+    },
+  ],
+  exemples: [
+    {
+      id: 'sortie',
+      contexte: 'patients',
+      titre: 'Un patient qui exige de sortir',
+      situation: [
+        'Aux urgences, un patient hospitalisé depuis la veille exige de sortir tout de suite.',
+        'Il crie, et menace de porter plainte.',
+        'L’interne est seule dans la pièce avec lui.',
+      ],
+      maladroit: {
+        lines: ['L’interne veut faire baisser la tension.', 'Elle dit : « D’accord, vous pourrez sortir ce soir. »'],
+        suite: ['La psychiatre de garde n’est pas d’accord.', 'Le patient se sent trahi, et la crise reprend plus fort.'],
+      },
+      reussi: {
+        lines: [
+          'L’interne : « Je vous entends : vous voulez sortir, et vous êtes en colère. »',
+          '« La décision ne dépend pas que de moi. Je vais en parler à la psychiatre de garde. »',
+          '« Je reviens vers vous dans vingt minutes. »',
+          'La psychiatre de garde voit le patient, et explique sa décision.',
+        ],
+        suite: ['Le patient reste jusqu’au lendemain matin.', 'Il sort avec un rendez-vous, sans nouvelle crise.'],
+      },
+      debrief: [
+        'Céder pour calmer a créé une promesse impossible à tenir.',
+        'Séparer celle qui parle de celle qui décide a ôté la pression à l’interne.',
+        'Une heure de retour précise a aidé le patient à attendre.',
+      ],
+    },
+    {
+      id: 'client',
+      contexte: 'startup',
+      titre: 'Le client pressé',
+      situation: [
+        'Sam négocie un contrat avec un gros client.',
+        'À 18 h, le client écrit : « Signez ce soir, sinon je vais ailleurs. »',
+        'Le contrat contient une pénalité de retard très lourde.',
+      ],
+      maladroit: {
+        lines: ['Sam a peur de perdre le client.', 'Sam signe à 22 h, sans relire la pénalité.'],
+        suite: ['Trois mois plus tard, un retard de deux jours coûte 20 000 euros.'],
+      },
+      reussi: {
+        lines: [
+          'Sam répond : « Je tiens à ce contrat. Je vous donne ma réponse demain à 10 h. »',
+          'Le soir, Sam relit avec son associée.',
+          'Le lendemain : « Tout me convient, sauf la pénalité. Voici ce que je propose. »',
+        ],
+        suite: ['Le client accepte une pénalité plafonnée.', 'Il signe à midi.'],
+      },
+      debrief: [
+        'L’urgence venait du client, la décision restait à Sam.',
+        'Une heure de réponse précise a montré du sérieux, pas de l’hésitation.',
+        'Relire à deux a repéré la clause coûteuse.',
+      ],
+    },
+    {
+      id: 'diner',
+      contexte: 'famille',
+      titre: 'La dispute avant le dîner',
+      situation: [
+        'Il est 19 h. Jo rentre épuisé.',
+        'Son conjoint veut décider tout de suite des vacances : la réservation ferme ce soir.',
+        'Le ton monte.',
+      ],
+      maladroit: {
+        lines: ['Jo : « Fais comme tu veux ! »', 'La réservation est faite, sans Jo.'],
+        suite: ['Pendant les vacances, Jo fait la tête.', 'La dispute revient.'],
+      },
+      reussi: {
+        lines: [
+          'Jo : « Je suis trop fatigué pour bien choisir. »',
+          '« La réservation ferme à quelle heure ? »',
+          'Le conjoint : « Minuit. »',
+          'Jo : « Mangeons, puis décidons à 21 h. »',
+        ],
+        suite: ['À 21 h, ils choisissent ensemble en dix minutes.', 'Les vacances se passent bien.'],
+      },
+      debrief: [
+        'La fatigue et l’urgence ont poussé Jo à céder pour en finir.',
+        'Vérifier l’échéance réelle a montré qu’il restait du temps.',
+        'Une heure précise a calmé les deux.',
+      ],
+    },
+  ],
+  faireEviter: {
+    lignes: [
+      {
+        situation: 'Quand le temps presse',
+        faire: ['Vérifier l’échéance réelle.', 'Donner une heure de réponse précise.'],
+        eviter: ['Décider dans l’urgence fixée par l’autre.', 'Créer vous-même une fausse urgence.'],
+      },
+      {
+        situation: 'Quand la tension monte',
+        faire: ['Redescendre avant de répondre.', 'Garder votre feuille sous les yeux.'],
+        eviter: ['Céder pour calmer la tension.', 'Promettre ce que vous ne pouvez pas tenir.'],
+      },
+      {
+        situation: 'À plusieurs',
+        faire: ['Séparer celle qui parle de celle qui décide.'],
+        eviter: ['Tout porter seul.'],
+      },
+      {
+        situation: 'Pour annoncer un refus',
+        faire: ['Donner la raison de la décision.'],
+        eviter: ['Annoncer sans explication.'],
+      },
+    ],
+  },
+  diapos,
+};
