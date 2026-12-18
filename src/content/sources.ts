@@ -1229,8 +1229,17 @@ export const sources: Source[] = [
   {
     id: 'fisher-ury-patton-2011',
     texte:
-      'Fisher, R., Ury, W., & Patton, B. (2011). Getting to yes: Negotiating agreement without giving in (3rd ed.). Penguin Books. Traduction française : Comment réussir une négociation, Seuil.',
-    // Ouvrage de praticiens, non ouvert en ligne le 18 décembre 2026 (aucune page d'éditeur lisible) : idées citées comme avis (niveau D) ; à relire dans l'ouvrage avant d'attribuer un conseil précis.
+      'Fisher, R., Ury, W., & Patton, B. (2011). Getting to yes: Negotiating agreement without giving in (3rd ed.). Penguin Books. Traduction française : Comment réussir une négociation, Seuil, 2022.',
+    // Lu le 18 décembre 2026 dans la traduction française (Seuil, 2022), fournie par l'auteur du guide. Passages vérifiés :
+    // ch. 2, écouter et montrer qu'on a compris, s'intéresser d'abord aux préoccupations de l'autre ; ch. 3, intérêts et positions,
+    // « Pourquoi ? » se demander à la place de l'autre ou le lui demander sans exiger de justification ; ch. 4, inventer avant de décider,
+    // agrandir avant de partager, intérêts communs pris comme objectif commun, différences qui coûtent peu à l'un et rapportent à l'autre,
+    // qui décide, faciliter la décision de l'autre, imaginer la critique la plus dure de son camp ; ch. 5, « Comment êtes-vous arrivé à
+    // ce chiffre ? » ; ch. 6, seuil non négociable jugé trop rigide, meilleure solution de rechange, signal d'alarme, le pouvoir tient à
+    // la solution de rechange, la développer en trois temps (inventer, concrétiser, choisir), excès d'optimisme ; ch. 8, réciprocité,
+    // autorité mal définie, clause si un engagement n'est pas tenu, menaces, questions de bonne foi (« contre moi », rendu public).
+    // Non trouvé dans l'ouvrage : fixer une date de suivi (conseil retiré de la fiche 13), « toujours en échange » (retiré de la fiche 9).
+    // Ouvrage de praticiens : niveau D.
     type: 'ouvrage',
     niveau: 'D',
   },

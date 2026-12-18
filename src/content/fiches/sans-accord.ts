@@ -176,7 +176,7 @@ export const ficheSansAccord: Fiche = {
         'Un autre poste. Un autre partenaire. Une autre date. Ou la règle qui s’applique déjà.',
         'Listez ces options, puis gardez la meilleure.',
         'C’est votre [[solution-de-rechange|solution de rechange]].',
-        'Elle fixe votre [[seuil]] : un accord moins bon ne vaut pas la peine.',
+        'Elle sert de repère : un accord moins bon qu’elle ne vaut pas la peine.',
         'Améliorez-la avant la rencontre.',
         '**Ce que montrent les études**',
         'Une étude de 1996 rapporte ce résultat, en simulation.',

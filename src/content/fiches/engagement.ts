@@ -51,9 +51,10 @@ const gestes: Geste[] = [
     vitesse: 'complet',
   },
   {
-    id: 'point-suivi',
-    texte: 'Fixer une date pour vérifier, ensemble, que l’accord tient.',
-    court: 'Une date pour vérifier que l’accord tient.',
+    id: 'si-pas-tenu',
+    texte:
+      'Vous doutez qu’un point sera tenu ? Prévoir dans l’accord ce qui se passe alors. « Si le matériel n’arrive pas le 15, la commande passe chez l’autre fournisseur. » Ce n’est pas un procès : la clause ne joue que si le point n’est pas tenu.',
+    court: 'Prévoir ce qui se passe si un point n’est pas tenu.',
     preuve: 'D',
     sources: ['fisher-ury-patton-2011'],
     vitesse: 'complet',
@@ -112,10 +113,10 @@ const diapos: Diapo[] = [
     id: 'complet',
     gabarit: 'liste',
     titre: 'Pour un accord important',
-    puces: [puce('pour-les-siens'), puce('point-suivi')],
+    puces: [puce('pour-les-siens'), puce('si-pas-tenu')],
     etapes: 2,
     notes:
-      'Aidez l’autre à présenter l’accord à son équipe ou à sa famille. Un accord qu’il ne peut pas défendre chez lui sera remis en cause. Et fixez une date pour vérifier, ensemble, que l’accord tient. Ces deux conseils viennent de praticiens.',
+      'Aidez l’autre à présenter l’accord à son équipe ou à sa famille. Un accord qu’il ne peut pas défendre chez lui sera remis en cause. Imaginez avec lui la critique la plus dure qu’il entendra, et sa réponse. Et si vous doutez qu’un point sera tenu, prévoyez dans l’accord ce qui se passe alors. Ces deux conseils viennent de Fisher, Ury et Patton, des praticiens.',
   },
   {
     id: 'cas',
@@ -291,8 +292,9 @@ export const ficheEngagement: Fiche = {
         'S’il ne peut pas le défendre, l’accord sera remis en cause.',
         '« Comment allez-vous l’expliquer à votre équipe ? »',
         '« Qu’est-ce qui vous aiderait à le présenter ? »',
-        'Puis fixez une date pour vérifier, ensemble, que l’accord tient.',
-        'Ces conseils viennent de [[praticien|praticiens]].',
+        'Imaginez ensemble la critique la plus dure qu’il entendra, et sa réponse.',
+        'Un doute sur un point ? Prévoyez dans l’accord ce qui se passe s’il n’est pas tenu.',
+        'Ces conseils viennent de [[praticien|praticiens]], Fisher, Ury et Patton.',
       ],
       sources: ['fisher-ury-patton-2011'],
     },

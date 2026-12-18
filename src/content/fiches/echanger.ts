@@ -22,7 +22,7 @@ const gestes: Geste[] = [
   {
     id: 'echanger',
     texte:
-      'Céder ce qui compte peu pour vous, contre ce qui compte beaucoup. Toujours en échange, jamais seul.',
+      'Proposer ce qui compte peu pour vous et beaucoup pour l’autre. Demander en retour ce qui compte beaucoup pour vous.',
     court: 'Céder ce qui compte peu, contre ce qui compte beaucoup.',
     preuve: 'D',
     sources: ['fisher-ury-patton-2011'],

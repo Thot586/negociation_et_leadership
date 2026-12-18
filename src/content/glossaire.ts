@@ -142,6 +142,7 @@ export const glossaire: Terme[] = [
       'Ce que vous ferez si la négociation échoue.',
       'Par exemple : garder votre poste, ou chercher un autre partenaire.',
       'Plus elle est bonne, plus vous pouvez dire non.',
+      'Fisher, Ury et Patton parlent de « meilleure solution de rechange ».',
     ],
   },
   {
