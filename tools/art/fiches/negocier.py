@@ -257,6 +257,64 @@ DESC_AUTRE = ("Cas fictif d'un hôpital. Un iceberg : au-dessus de l'eau, ce qui
               "la cadre ; dehors, concernés, l'équipe de nuit. Demander ce que la demande permet, savoir qui décide avant de conclure.")
 
 
+# ------------------------------------------------------------------ fiche 9 : trois offres de même valeur
+
+OFFRES = [
+    ("A", [("Prix", "12 000 €"), ("Livraison", "2 mois"), ("Assistance", "6 mois")], False),
+    ("B", [("Prix", "10 000 €"), ("Livraison", "4 mois"), ("Assistance", "6 mois")], True),
+    ("C", [("Prix", "14 000 €"), ("Livraison", "2 mois"), ("Assistance", "12 mois")], False),
+]
+
+
+def carte_offre(t, x0, y0, larg, haut, nom, lignes_offre, choisie, taille):
+    boite(t, x0, y0, x0 + larg, y0 + haut, "sauge" if choisie else "sable", w=3.2 if choisie else 2.4)
+    texte(t, x0 + 20, y0 + 44, f"Offre {nom}", taille * 1.15, 800)
+    for k, (cle, val) in enumerate(lignes_offre):
+        yy = y0 + 92 + k * taille * 1.9
+        texte(t, x0 + 20, yy, cle, taille * 0.9, 500)
+        texte(t, x0 + larg - 20, yy, val, taille, 800, "end")
+    if choisie:
+        cx, cy = x0 + larg - 34, y0 + 34
+        t.piece(ellipse(cx, cy, 20, 20), "jaune", w=2.4, lisse=False)
+        t.trait([(cx - 9, cy + 1), (cx - 2, cy + 8), (cx + 10, cy - 8)], w=3, lisse=False)
+
+
+def offres_large():
+    W, H = 1100, 640
+    t = Toile(W, H, seed=71)
+    texte(t, 30, 50, "Trois offres de même valeur, un choix qui renseigne", 30, 800)
+    texte(t, 30, 84, "Cas fictif : une jeune entreprise et son premier client, une clinique.", 19, 500)
+    texte(t, 30, 130, "Pour l'entreprise, les trois offres se valent.", 21, 700)
+    for k, (nom, lg, ch) in enumerate(OFFRES):
+        carte_offre(t, 30 + k * 360, 156, 320, 216, nom, lg, ch, 20)
+    texte(t, 390 + 160, 414, "Le client choisit B", 21, 800, "middle")
+    bande(t, 30, 490, 1070, 618, "gris")
+    lignes(t, 50, 528, ["Le client tient au prix, moins au délai.", "La suite de la discussion peut porter sur le délai."], 21, 700)
+    texte(t, 50, 598, "Leonardelli et coll., 2019 : six expériences, en laboratoire. Preuve B.", 17, 500)
+    return t
+
+
+def offres_haute():
+    W, H = 600, 1360
+    t = Toile(W, H, seed=72)
+    lignes(t, 24, 50, ["Trois offres de même valeur,", "un choix qui renseigne"], 32, 800)
+    lignes(t, 24, 140, ["Cas fictif : une jeune entreprise", "et son premier client, une clinique."], 21, 500)
+    lignes(t, 24, 220, ["Pour l'entreprise, les trois", "offres se valent."], 22, 700)
+    for k, (nom, lg, ch) in enumerate(OFFRES):
+        carte_offre(t, 24, 280 + k * 270, 552, 240, nom, lg, ch, 22)
+    texte(t, 300, 1110, "Le client choisit B", 24, 800, "middle")
+    bande(t, 24, 1140, 576, 1340, "gris")
+    lignes(t, 44, 1178, ["Le client tient au prix,", "moins au délai."], 22, 700)
+    lignes(t, 44, 1260, ["Leonardelli et coll., 2019.", "Six expériences. Preuve B."], 20, 500)
+    return t
+
+
+DESC_OFFRES = ("Cas fictif. Une jeune entreprise propose trois offres de même valeur pour elle à une clinique. "
+               "Offre A : 12 000 euros, livraison en 2 mois, assistance 6 mois. Offre B : 10 000 euros, livraison en 4 mois, "
+               "assistance 6 mois. Offre C : 14 000 euros, livraison en 2 mois, assistance 12 mois. Le client choisit B : "
+               "il tient au prix, moins au délai. La suite de la discussion peut porter sur le délai.")
+
+
 if __name__ == "__main__":
     exporter(reperes_large(), "trois-reperes", "Trois repères écrits avant de négocier un salaire", DESC_REPERES)
     exporter(reperes_haute(), "trois-reperes.haut", "Trois repères écrits avant de négocier un salaire", DESC_REPERES)
@@ -264,4 +322,6 @@ if __name__ == "__main__":
     exporter(plan_haute(), "plan-sans-accord.haut", "Avant de négocier, améliorer son plan sans accord", DESC_PLAN)
     exporter(autre_large(), "demande-et-decideurs", "Derrière la demande, un besoin. Derrière celle qui parle, qui décide.", DESC_AUTRE)
     exporter(autre_haute(), "demande-et-decideurs.haut", "Derrière la demande, un besoin. Derrière celle qui parle, qui décide.", DESC_AUTRE)
+    exporter(offres_large(), "trois-offres", "Trois offres de même valeur, un choix qui renseigne", DESC_OFFRES)
+    exporter(offres_haute(), "trois-offres.haut", "Trois offres de même valeur, un choix qui renseigne", DESC_OFFRES)
     print("ok")

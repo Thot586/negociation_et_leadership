@@ -105,6 +105,24 @@ export const sources: Source[] = [
 
   // B
   {
+    id: 'thompson-1991',
+    texte:
+      'Thompson, L. L. (1991). Information exchange in negotiation. Journal of Experimental Social Psychology, 27(2), 161–179. https://doi.org/10.1016/0022-1031(91)90020-7',
+    // Résumé lu (page de l'université) : 2 expériences, donner ou chercher l'information suffit d'un seul côté.
+    type: 'etude',
+    niveau: 'B',
+    doi: '10.1016/0022-1031(91)90020-7',
+  },
+  {
+    id: 'leonardelli-2019',
+    texte:
+      'Leonardelli, G. J., Gu, J., McRuer, G., Medvec, V. H., & Galinsky, A. D. (2019). Multiple equivalent simultaneous offers (MESOs) reduce the negotiator dilemma: How a choice of first offers increases economic and relational outcomes. Organizational Behavior and Human Decision Processes, 152, 64–83. https://doi.org/10.1016/j.obhdp.2019.01.007',
+    // Résumé lu : six expériences, en laboratoire.
+    type: 'etude',
+    niveau: 'B',
+    doi: '10.1016/j.obhdp.2019.01.007',
+  },
+  {
     id: 'magee-2007',
     texte:
       'Magee, J. C., Galinsky, A. D., & Gruenfeld, D. H. (2007). Power, propensity to negotiate, and moving first in competitive interactions. Personality and Social Psychology Bulletin, 33(2), 200–212. https://doi.org/10.1177/0146167206294413',
@@ -266,6 +284,15 @@ export const sources: Source[] = [
   },
 
   // C
+  {
+    id: 'murnighan-1999',
+    texte:
+      'Murnighan, J. K., Babcock, L., Thompson, L., & Pillutla, M. (1999). The information dilemma in negotiations: Effects of experience, incentives, and integrative potential. International Journal of Conflict Management, 10(4), 313–339. https://doi.org/10.1108/eb022828',
+    // Résumé lu chez l'éditeur : 2 expériences, une petite et une grande.
+    type: 'etude',
+    niveau: 'C',
+    doi: '10.1108/eb022828',
+  },
   {
     id: 'amit-2020',
     texte:
