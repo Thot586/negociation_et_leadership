@@ -1,0 +1,193 @@
+/**
+ * Types des contenus du guide.
+ *
+ * Un contenu s'écrit une fois, dans une fiche, et s'affiche en deux modes :
+ * - lecture : le texte complet, en facile à lire et à comprendre (FALC) ;
+ * - présentation : des diapositives en style télégraphique, avec les phrases complètes dans les notes.
+ *
+ * Syntaxe des textes :
+ * - **mot** : gras ;
+ * - [[id]] ou [[id|texte affiché]] : mot du glossaire, surligné, avec sa définition au survol.
+ * Une phrase par chaîne : chaque phrase s'affiche sur sa propre ligne.
+ *
+ * Les identifiants sont stables et lisibles (`avant-ce-que-je-veux`) : ils servent d'adresse
+ * et ne changent pas quand on réordonne les fiches.
+ */
+
+/** Niveau de preuve d'un geste. */
+export type Preuve = 'A' | 'B' | 'C' | 'D';
+
+export const PREUVES: Record<Preuve, { label: string; detail: string }> = {
+  A: { label: 'Preuve A', detail: 'Plusieurs méta-analyses ou revues systématiques' },
+  B: { label: 'Preuve B', detail: 'Études contrôlées ou une méta-analyse' },
+  C: { label: 'Preuve C', detail: 'Études isolées ou observations' },
+  D: { label: 'Preuve D', detail: 'Avis de praticiens' },
+};
+
+/** Les 3 volets du guide, dans l'ordre de la barre : négociation, socle commun, leadership. */
+export type VoletId = 'negociation' | 'socle' | 'leadership';
+
+/** Étape du cycle de négociation, ou famille de fiches hors cycle. */
+export type Phase = 'avant' | 'pendant' | 'conclure' | 'apres' | 'transversal' | 'socle' | 'leadership';
+
+/** Contextes des exemples. */
+export type Contexte = 'equipe-soignante' | 'startup' | 'famille' | 'patients' | 'recherche' | 'interculturel';
+
+export const CONTEXTES: Record<Contexte, string> = {
+  'equipe-soignante': 'Équipe soignante',
+  startup: 'Jeune entreprise',
+  famille: 'Famille',
+  patients: 'Patients',
+  recherche: 'Collaboration de recherche',
+  interculturel: 'Entre cultures',
+};
+
+/** Un geste : ce qu'on fait, avec son niveau de preuve et ses sources. */
+export type Geste = {
+  id: string;
+  /** Texte complet de la lecture, en FALC, avec [[glossaire]]. */
+  texte: string;
+  /** Version télégraphique pour la diapositive. À écrire à la main. */
+  court: string;
+  preuve: Preuve;
+  /** Identifiants de `sources.ts`. */
+  sources: string[];
+};
+
+/** Une version d'une scène : la maladroite ou la réussie. */
+export type Version = {
+  /** La scène, une phrase par ligne. */
+  lines: string[];
+  /** Ce qui se passe ensuite. */
+  suite: string[];
+};
+
+/** Un exemple, replié d'avance, avec sa version maladroite, sa version réussie et son débriefing. Les cas sont fictifs. */
+export type Exemple = {
+  id: string;
+  contexte: Contexte;
+  titre: string;
+  situation: string[];
+  maladroit: Version;
+  reussi: Version;
+  debrief: string[];
+};
+
+/** Tableau à faire et à éviter : en colonnes sur grand écran, en cartes sur téléphone. */
+export type FaireEviter = {
+  titre?: string;
+  lignes: { situation: string; faire: string[]; eviter: string[] }[];
+};
+
+/** Illustration facultative. Elle se comprend seule : titre, légende, conclusion. */
+export type Illustration = {
+  id: string;
+  /** Chemin dans `public/` ou identifiant d'un dessin de `src/art/`. */
+  src: string;
+  /** Description pour les lecteurs d'écran. */
+  alt: string;
+  legende: string;
+  conclusion?: string;
+};
+
+/**
+ * Vidéo pas à pas facultative : version 16:9 et version recomposée en hauteur pour téléphone.
+ * Chaque étape a son repère dans le temps, son libellé court et son texte complet.
+ */
+export type Video = {
+  id: string;
+  src: string;
+  poster: string;
+  portrait?: { src: string; poster: string };
+  title: string;
+  steps: { t: number; label: string; title: string; lines: string[] }[];
+};
+
+/**
+ * Tableau de comparaison : des colonnes, des lignes avec leur intitulé, une ou plusieurs phrases par case.
+ * En colonnes sur grand écran, une carte par ligne sur téléphone, intitulés de colonnes gardés.
+ */
+export type Tableau = {
+  id: string;
+  titre: string;
+  /** Intitulé de la colonne des lignes (par exemple « Situation »). */
+  coin: string;
+  colonnes: string[];
+  lignes: { intitule: string; cellules: string[][] }[];
+};
+
+/** Section de la lecture : repliée derrière un titre qui dit ce qu'elle contient. */
+export type SectionLecture = {
+  id: string;
+  titre: string;
+  resume: string;
+  lines: string[];
+};
+
+/** Gabarits de diapositive du mode présentation. */
+export type Gabarit = 'titre' | 'idee' | 'liste' | 'compare' | 'schema' | 'video' | 'cas';
+
+/**
+ * Diapositive : écrite à la main, jamais dérivée du texte de lecture.
+ * Puces télégraphiques, phrases complètes dans les notes de l'orateur.
+ *
+ * Mise en page fluide : la diapositive s'adapte à chaque taille et chaque format d'écran
+ * (conteneur `container-type: size`, unités `cqw`, `cqh`, `cqmin` avec `clamp()`).
+ * Aucune scène fixe mise à l'échelle : le contenu s'écrit donc pour tenir à tous les ratios,
+ * environ 6 lignes courtes ou 4 puces, un seul média.
+ */
+export type Diapo = {
+  /** Stable : fixe l'adresse de la diapositive. */
+  id: string;
+  gabarit: Gabarit;
+  titre: string;
+  /** Style télégraphique, 12 mots au plus par puce. */
+  puces?: string[];
+  /** Nombre de révélations progressives : la diapositive montre `puces.slice(0, etape)`. */
+  etapes?: number;
+  media?: { type: 'illustration' | 'video'; ref: string };
+  /** Phrases complètes pour l'orateur. Absentes du DOM tant qu'elles ne sont pas affichées. */
+  notes: string;
+};
+
+export type Fiche = {
+  id: string;
+  titre: string;
+  /** Titre court, pour la barre de navigation. */
+  court: string;
+  volet: VoletId;
+  phase: Phase;
+  /** L'essentiel, visible en haut : une idée, quelques gestes. */
+  essentiel: { idee: string[]; gestes: Geste[] };
+  lecture: SectionLecture[];
+  exemples: Exemple[];
+  faireEviter?: FaireEviter;
+  /** Comparaisons : chacune devient une sous-partie repliée. */
+  tableaux?: Tableau[];
+  illustration?: Illustration;
+  video?: Video;
+  diapos: Diapo[];
+};
+
+export type Terme = {
+  id: string;
+  /** Mot tel qu'il s'affiche dans le glossaire. */
+  mot: string;
+  /** Forme développée, ou « mot anglais ». */
+  full?: string;
+  /** Définition en FALC, une phrase par ligne. */
+  definition: string[];
+};
+
+export type TypeSource = 'meta-analyse' | 'etude' | 'ouvrage' | 'article' | 'interculturel';
+
+/** Référence citée. Chaque fiche renvoie à ses sources par identifiant. */
+export type Source = {
+  id: string;
+  /** Référence complète. */
+  texte: string;
+  type: TypeSource;
+  niveau: Preuve;
+  doi?: string;
+  url?: string;
+};

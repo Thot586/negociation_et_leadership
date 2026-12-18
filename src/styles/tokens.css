@@ -1,0 +1,235 @@
+/*
+ * Jetons de design. Toute couleur du site passe par ces variables.
+ * Une teinte par volet :
+ *   bleu   = négociation (--tone-negociation)
+ *   vert   = socle commun (--tone-socle)
+ *   braise = leadership (--tone-leadership)
+ * Les verdicts servent au « faire » (vert) et à l'« éviter » (rouge).
+ */
+
+:root {
+  color-scheme: light;
+
+  /* Papier et surfaces */
+  --paper: #edf0f3;
+  --paper-2: #e3e7ec;
+  --surface: #ffffff;
+  --surface-2: #f6f8fa;
+  --surface-3: #eef1f5;
+
+  /* Encre */
+  --ink: #15202b;
+  --ink-2: #3f4c59;
+  --ink-3: #5f6b78;
+  --line: rgb(21 32 43 / 0.1);
+  --line-strong: rgb(21 32 43 / 0.2);
+
+  /* Teintes */
+  --oc: #2457a6;
+  --oc-ink: #1a427f;
+  --oc-tint: #e4edf9;
+  --oc-soft: #c8daf2;
+  --uc: #bd4419;
+  --uc-ink: #973612;
+  --uc-tint: #fbe9e0;
+  --uc-soft: #f3cdb9;
+  --nt: #3c5165;
+  --nt-tint: #e6ebf1;
+
+  /* Volets */
+  --tone-negociation: var(--oc);
+  --tone-socle: var(--ok);
+  --tone-leadership: var(--uc);
+
+  /* Verdicts */
+  --ok: #26734f;
+  --ok-tint: #e1f1e8;
+  --warn: #93590a;
+  --warn-tint: #fbefd8;
+  --bad: #b1222e;
+  --bad-tint: #fbe4e5;
+
+  /* Liens, focus */
+  --link: #1d4ed8;
+  --link-visited: #6d28d9;
+  --focus: #1d4ed8;
+
+  /* Pictogrammes au feutre */
+  --d-ink: #141818;
+  --p-ciel: #b6d3f0;
+  --p-gris: #c8d9eb;
+  --p-sauge: #c1decb;
+  --p-menthe: #c8e6e2;
+  --p-peche: #f6d2c2;
+
+  /* Bouton principal */
+  --btn-top: #2a3f55;
+  --btn-bottom: #15202b;
+  --btn-ink: #ffffff;
+
+  /* Profondeur : contact net + ambiance large + liseré de lumière */
+  --edge: inset 0 1px 0 rgb(255 255 255 / 0.8);
+  --sh-1: 0 1px 1px rgb(16 26 38 / 0.06), 0 2px 4px -1px rgb(16 26 38 / 0.06), 0 8px 18px -10px rgb(16 26 38 / 0.16);
+  --sh-2: 0 1px 2px rgb(16 26 38 / 0.08), 0 6px 12px -4px rgb(16 26 38 / 0.1), 0 18px 36px -14px rgb(16 26 38 / 0.24);
+  --sh-3: 0 2px 4px rgb(16 26 38 / 0.1), 0 14px 28px -8px rgb(16 26 38 / 0.18), 0 32px 64px -20px rgb(16 26 38 / 0.32);
+  --sh-in: inset 0 1px 2px rgb(16 26 38 / 0.12), inset 0 2px 6px rgb(16 26 38 / 0.06);
+
+  /* Typographie */
+  --font-body: 'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', Arial, sans-serif;
+  --font-head: 'Bricolage Grotesque Variable', 'Bricolage Grotesque', Arial, sans-serif;
+  --fs-body: 1.1875rem; /* 19 px : seuil du FALC */
+  --fs-small: 1.1875rem;
+  --fs-lead: 1.375rem;
+  --fs-h4: 1.4rem;
+  --fs-h3: clamp(1.55rem, min(1.15rem + 1.5vw, 4.6vh), 2.4rem);
+  --fs-h2: clamp(1.9rem, min(1.3rem + 2.6vw, 6.2vh), 3.6rem);
+  --fs-h1: clamp(2.2rem, min(1.2rem + 4.4vw, 9vh), 5.2rem);
+  --lh: 1.55;
+
+  /* Mise en page */
+  --w-text: 46rem;
+  --w-wide: 96rem;
+  --gutter: clamp(1rem, 0.4rem + 2.6vw, 3.5rem);
+  /* Rythme vertical : suit la hauteur de l'écran. */
+  --space-v: clamp(1rem, 3.2vh, 2.5rem);
+  --nav-h: 4rem;
+  --sub-h: 3rem;
+  --r-s: 10px;
+  --r-m: 16px;
+  --r-l: 24px;
+
+  /* Mouvement */
+  /* Durées : 100, 150, 200, 300 ms. Entrée en sortie douce, sortie en accélération. */
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --t-fast: 150ms;
+  --t-med: 200ms;
+  --t-slow: 300ms;
+
+  --grain-opacity: 1;
+}
+
+/* Écrans bas (portable, tablette à l'horizontale) : barre plus fine. */
+@media (max-height: 800px) and (min-width: 861px) {
+  :root {
+    --nav-h: 3.5rem;
+    --sub-h: 2.75rem;
+  }
+}
+
+/* Téléphone à l'horizontale : une seule ligne de barre. */
+@media (max-height: 520px) {
+  :root {
+    --nav-h: 3.25rem;
+    --sub-h: 0px;
+  }
+}
+
+/* Thème sombre : une pièce plus haute est aussi plus claire. */
+:root[data-theme='sombre'] {
+  color-scheme: dark;
+  --paper: #0e141a;
+  --paper-2: #0a0f14;
+  --surface: #172029;
+  --surface-2: #1c2731;
+  --surface-3: #22303c;
+  --ink: #e8edf2;
+  --ink-2: #b9c4cf;
+  --ink-3: #93a0ad;
+  --line: rgb(255 255 255 / 0.08);
+  --line-strong: rgb(255 255 255 / 0.16);
+  --oc: #86aef0;
+  --oc-ink: #a9c6f6;
+  --oc-tint: rgb(134 174 240 / 0.12);
+  --oc-soft: rgb(134 174 240 / 0.28);
+  --uc: #f2916b;
+  --uc-ink: #f6b093;
+  --uc-tint: rgb(242 145 107 / 0.12);
+  --uc-soft: rgb(242 145 107 / 0.28);
+  --nt: #a8b9ca;
+  --nt-tint: rgb(168 185 202 / 0.12);
+  --ok: #72c99f;
+  --ok-tint: rgb(114 201 159 / 0.13);
+  --warn: #e9b65a;
+  --warn-tint: rgb(233 182 90 / 0.13);
+  --bad: #f4848b;
+  --bad-tint: rgb(244 132 139 / 0.13);
+  --link: #8db6ff;
+  --link-visited: #c6a8ff;
+  --focus: #8db6ff;
+  --d-ink: #e4e9ee;
+  --p-ciel: #2f4d72;
+  --p-gris: #34485e;
+  --p-sauge: #2e5442;
+  --p-menthe: #2b5752;
+  --p-peche: #6b3d2c;
+  --btn-top: #e9eef3;
+  --btn-bottom: #c9d3dd;
+  --btn-ink: #0e141a;
+  --edge: inset 0 1px 0 rgb(255 255 255 / 0.07);
+  --sh-1: 0 1px 1px rgb(0 0 0 / 0.3), 0 8px 18px -10px rgb(0 0 0 / 0.6);
+  --sh-2: 0 1px 2px rgb(0 0 0 / 0.35), 0 18px 36px -14px rgb(0 0 0 / 0.7);
+  --sh-3: 0 2px 4px rgb(0 0 0 / 0.4), 0 32px 64px -20px rgb(0 0 0 / 0.8);
+  --sh-in: inset 0 1px 2px rgb(0 0 0 / 0.5), inset 0 2px 8px rgb(0 0 0 / 0.3);
+  --grain-opacity: 0.5;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='clair']) {
+    color-scheme: dark;
+    --paper: #0e141a;
+    --paper-2: #0a0f14;
+    --surface: #172029;
+    --surface-2: #1c2731;
+    --surface-3: #22303c;
+    --ink: #e8edf2;
+    --ink-2: #b9c4cf;
+    --ink-3: #93a0ad;
+    --line: rgb(255 255 255 / 0.08);
+    --line-strong: rgb(255 255 255 / 0.16);
+    --oc: #86aef0;
+    --oc-ink: #a9c6f6;
+    --oc-tint: rgb(134 174 240 / 0.12);
+    --oc-soft: rgb(134 174 240 / 0.28);
+    --uc: #f2916b;
+    --uc-ink: #f6b093;
+    --uc-tint: rgb(242 145 107 / 0.12);
+    --uc-soft: rgb(242 145 107 / 0.28);
+    --nt: #a8b9ca;
+    --nt-tint: rgb(168 185 202 / 0.12);
+    --ok: #72c99f;
+    --ok-tint: rgb(114 201 159 / 0.13);
+    --warn: #e9b65a;
+    --warn-tint: rgb(233 182 90 / 0.13);
+    --bad: #f4848b;
+    --bad-tint: rgb(244 132 139 / 0.13);
+    --link: #8db6ff;
+    --link-visited: #c6a8ff;
+    --focus: #8db6ff;
+    --d-ink: #e4e9ee;
+    --p-ciel: #2f4d72;
+    --p-gris: #34485e;
+    --p-sauge: #2e5442;
+    --p-menthe: #2b5752;
+    --p-peche: #6b3d2c;
+    --btn-top: #e9eef3;
+    --btn-bottom: #c9d3dd;
+    --btn-ink: #0e141a;
+    --edge: inset 0 1px 0 rgb(255 255 255 / 0.07);
+    --sh-1: 0 1px 1px rgb(0 0 0 / 0.3), 0 8px 18px -10px rgb(0 0 0 / 0.6);
+    --sh-2: 0 1px 2px rgb(0 0 0 / 0.35), 0 18px 36px -14px rgb(0 0 0 / 0.7);
+    --sh-3: 0 2px 4px rgb(0 0 0 / 0.4), 0 32px 64px -20px rgb(0 0 0 / 0.8);
+    --sh-in: inset 0 1px 2px rgb(0 0 0 / 0.5), inset 0 2px 8px rgb(0 0 0 / 0.3);
+    --grain-opacity: 0.5;
+  }
+}
+
+/* Contraste renforcé : pas de grain, filets plus marqués. */
+@media (prefers-contrast: more) {
+  :root {
+    --line: rgb(21 32 43 / 0.35);
+    --line-strong: rgb(21 32 43 / 0.6);
+    --ink-3: var(--ink-2);
+    --grain-opacity: 0;
+  }
+}

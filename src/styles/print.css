@@ -1,0 +1,282 @@
+/*
+ * Impression.
+ * - Ctrl+P : tout le guide, volets ouverts, sans le jeu ni la navigation.
+ * - Bouton « Imprimer le tableau » : seulement le tableau, en A4 paysage.
+ * Les couleurs sont gardées. Les tailles sont en points :
+ * le zoom de l'écran ne change rien à la page imprimée.
+ */
+
+@page {
+  size: A4 portrait;
+  margin: 14mm 13mm;
+}
+
+@page paysage {
+  size: A4 landscape;
+  margin: 10mm 11mm;
+}
+
+@media print {
+  :root {
+    color-scheme: light;
+    /* Toujours le thème clair sur papier. */
+    --paper: #ffffff;
+    --paper-2: #eef1f4;
+    --surface: #ffffff;
+    --surface-2: #f6f8fa;
+    --surface-3: #eef1f5;
+    --ink: #15202b;
+    --ink-2: #3f4c59;
+    --ink-3: #5f6b78;
+    --line: rgb(21 32 43 / 0.18);
+    --line-strong: rgb(21 32 43 / 0.3);
+    --oc: #2457a6;
+    --oc-ink: #1a427f;
+    --oc-tint: #e4edf9;
+    --uc: #bd4419;
+    --uc-ink: #973612;
+    --uc-tint: #fbe9e0;
+    --nt: #3c5165;
+    --nt-tint: #e6ebf1;
+    --ok: #26734f;
+    --ok-tint: #e1f1e8;
+    --warn: #93590a;
+    --warn-tint: #fbefd8;
+    --bad: #b1222e;
+    --bad-tint: #fbe4e5;
+    --d-ink: #141818;
+    --p-ciel: #b6d3f0;
+    --p-gris: #c8d9eb;
+    --p-sauge: #c1decb;
+    --p-menthe: #c8e6e2;
+    --p-peche: #f6d2c2;
+    --sh-1: none;
+    --sh-2: none;
+    --sh-3: none;
+    --edge: 0 0 0 transparent;
+    font-size: 10.5pt;
+  }
+
+  *,
+  *::before,
+  *::after {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    transition: none !important;
+    animation: none !important;
+  }
+
+  html,
+  body {
+    min-height: 0 !important;
+    background: #ffffff !important;
+    background-image: none !important;
+  }
+
+  body {
+    font-size: 11pt;
+    line-height: 1.4;
+  }
+
+  .nav,
+  .skip,
+  .crumbs,
+  .pager,
+  .foot,
+  .part__tools,
+  .board__bar,
+  .adder,
+  .idea__del,
+  .game,
+  .gloss__back,
+  .no-print {
+    display: none !important;
+  }
+
+  .page {
+    padding-top: 0;
+  }
+
+  .wrap {
+    max-width: none;
+    padding: 0;
+  }
+
+  /* Volets ouverts à l'impression */
+  .acc__panel {
+    grid-template-rows: 1fr !important;
+  }
+
+  .acc__clip {
+    visibility: visible !important;
+    overflow: visible !important;
+  }
+
+  .acc__chev {
+    display: none;
+  }
+
+  .step,
+  .card,
+  .state,
+  .exo,
+  .say__col,
+  .face,
+  .gloss__item,
+  .idea,
+  .cmp tr,
+  .vs tr {
+    break-inside: avoid;
+  }
+
+  h2,
+  h3,
+  h4,
+  .acc__btn,
+  .block__head {
+    break-after: avoid;
+  }
+
+  .view {
+    padding: 0;
+  }
+
+  .question {
+    box-shadow: none;
+  }
+
+  .term {
+    background: none !important;
+    box-shadow: none !important;
+    font-weight: 700;
+  }
+
+  a {
+    color: var(--ink) !important;
+  }
+
+  /* Le tableau : une page à lui, en paysage. */
+  .board {
+    page: paysage;
+    box-shadow: none !important;
+    border: 0;
+    padding: 0;
+    font-size: 12pt;
+  }
+
+  .board__bigtitle,
+  .print-only {
+    display: block !important;
+  }
+
+  .board__bigtitle {
+    font-size: 18pt;
+    margin: 0 0 4mm;
+  }
+
+  .print-date {
+    font-size: 10pt;
+    color: var(--ink-3);
+    margin: -2mm 0 4mm;
+  }
+
+  .quad {
+    display: table !important;
+    width: 100% !important;
+    margin: 0 !important;
+    border-spacing: 2.5mm !important;
+    table-layout: fixed;
+  }
+
+  .quad thead {
+    display: table-header-group !important;
+  }
+
+  .quad tbody {
+    display: table-row-group !important;
+  }
+
+  .quad tr {
+    display: table-row !important;
+    break-inside: auto;
+  }
+
+  .quad th,
+  .quad td {
+    display: table-cell !important;
+    width: auto !important;
+  }
+
+  .quad__corner {
+    width: 34mm !important;
+  }
+
+  .quad__col {
+    font-size: 14pt;
+    padding: 2.5mm 3.5mm;
+  }
+
+  .quad__col .doodle {
+    width: 9mm;
+  }
+
+  .quad__row {
+    padding: 3mm;
+  }
+
+  .quad__row-title {
+    font-size: 13pt;
+  }
+
+  .quad__row-sub {
+    font-size: 9.5pt;
+  }
+
+  .quad__cell {
+    padding: 2.5mm 3mm;
+    min-height: 0;
+    height: 55mm;
+  }
+
+  .quad__cell::before {
+    display: none !important;
+  }
+
+  .idea {
+    padding: 0.8mm 0 0.8mm 5mm;
+    grid-template-columns: 1fr;
+  }
+
+  .idea::before {
+    top: 2.6mm;
+    left: 1mm;
+    width: 2mm;
+    height: 2mm;
+  }
+
+  .idea__text {
+    font-size: 12pt;
+    line-height: 1.3;
+  }
+
+  /* Mode « imprimer le tableau » : rien d'autre que le tableau. */
+  :root:has(body.print-tableau),
+  body.print-tableau,
+  body.print-tableau #root,
+  body.print-tableau .page {
+    page: paysage;
+  }
+
+  body.print-tableau .view > *:not(.board) {
+    display: none !important;
+  }
+}
+
+@media print {
+  /* Sur fond d'encre, le mot du glossaire garde la couleur du bloc. */
+  .claim .term,
+  .claim a,
+  .final a {
+    color: inherit !important;
+  }
+}

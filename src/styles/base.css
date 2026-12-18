@@ -1,0 +1,199 @@
+/* Base : polices, rythme, liens, focus. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  /* 16 px jusqu'à 1600 px de large, puis le texte grandit sur les grands écrans. */
+  font-size: clamp(16px, calc(16px + (100vw - 1600px) * 0.004), 24px);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--nav-h) + var(--sub-h) + 1rem);
+  background: var(--paper);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh);
+  color: var(--ink);
+  background-color: var(--paper);
+  background-image: url('../assets/grain.png');
+  background-size: 140px 140px;
+  background-blend-mode: normal;
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+:root[data-theme='sombre'] body {
+  background-image: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='clair']) body {
+    background-image: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  body {
+    background-image: none;
+  }
+}
+
+h1,
+h2,
+h3,
+h4,
+h5 {
+  font-family: var(--font-head);
+  font-optical-sizing: auto;
+  line-height: 1.12;
+  margin: 0;
+  text-wrap: balance;
+  letter-spacing: -0.012em;
+}
+
+p {
+  margin: 0;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+/* Liens : bleus et soulignés, violets une fois visités. Seuls les liens sont soulignés. */
+a {
+  color: var(--link);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.2em;
+}
+
+a:visited {
+  color: var(--link-visited);
+}
+
+@media (hover: hover) {
+  a:hover {
+    text-decoration-thickness: 2.5px;
+  }
+}
+
+/* Au toucher, aucun rectangle gris ne clignote sur ce qu'on appuie : chaque contrôle a son propre retour. */
+a,
+button,
+summary,
+label,
+[role='button'],
+[role='menuitemradio'] {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+::selection {
+  background: var(--oc-soft);
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Une phrase par ligne. */
+.lines .line {
+  display: block;
+}
+
+.lines .line + .line {
+  margin-top: 0.15em;
+}
+
+strong {
+  font-weight: 700;
+}
+
+.skip {
+  position: fixed;
+  left: 1rem;
+  top: 1rem;
+  transform: translateY(-200%);
+  z-index: 100;
+  padding: 0.75rem 1rem;
+  border-radius: var(--r-s);
+  background: var(--surface);
+  box-shadow: var(--sh-3);
+  font-weight: 700;
+}
+
+.skip:not(:focus) {
+  box-shadow: none;
+}
+
+.skip:focus {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Fondu court au changement de thème */
+.theme-fade,
+.theme-fade *,
+.theme-fade *::before,
+.theme-fade *::after {
+  transition:
+    background-color 280ms ease,
+    color 280ms ease,
+    border-color 280ms ease,
+    fill 280ms ease !important;
+}

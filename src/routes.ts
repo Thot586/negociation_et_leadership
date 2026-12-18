@@ -1,0 +1,82 @@
+import { fiches } from './content';
+import type { VoletId } from './content/types';
+
+/**
+ * Le guide est découpé en vues : une vue par fiche, plus l'accueil et le glossaire.
+ * L'adresse garde une ancre simple :
+ * - #exemple-ecouter-et-verifier ouvre une fiche ;
+ * - #exemple-ecouter-et-verifier--exemples ouvre sa sous-partie et s'y cale ;
+ * - #g-ecoute-active ouvre l'entrée du glossaire.
+ * Lisible partout, y compris dans un aperçu où le chemin ne change pas.
+ */
+export type ViewId = string;
+
+export type View = {
+  id: ViewId;
+  kind: 'accueil' | 'fiche' | 'glossaire';
+  volet?: VoletId;
+  /** Position dans le volet, à partir de 1. */
+  num?: number;
+  title: string;
+  short: string;
+  /** Couleur de la vue : un jeton, jamais une couleur en dur. */
+  tone: string;
+};
+
+/** `court` sert sur téléphone, où la barre n'a pas la place du libellé complet. */
+export const VOLETS: { id: VoletId; label: string; court: string; title: string }[] = [
+  { id: 'negociation', label: 'Négociation', court: 'Négocier', title: 'Négocier' },
+  { id: 'socle', label: 'Socle', court: 'Socle', title: 'Le socle commun : stress, écoute, émotions' },
+  { id: 'leadership', label: 'Leadership', court: 'Diriger', title: 'Diriger' },
+];
+
+export const voletParId = Object.fromEntries(VOLETS.map((v) => [v.id, v])) as Record<VoletId, (typeof VOLETS)[number]>;
+
+const fichesTriees = VOLETS.flatMap((v) => fiches.filter((f) => f.volet === v.id));
+
+export const VIEWS: View[] = [
+  { id: 'accueil', kind: 'accueil', title: 'Accueil', short: 'Accueil', tone: 'var(--ink)' },
+  ...VOLETS.flatMap((v) =>
+    fichesTriees
+      .filter((f) => f.volet === v.id)
+      .map((f, i): View => ({ id: f.id, kind: 'fiche', volet: v.id, num: i + 1, title: f.titre, short: f.court, tone: `var(--tone-${v.id})` })),
+  ),
+  { id: 'glossaire', kind: 'glossaire', title: 'Glossaire et sources', short: 'Glossaire', tone: 'var(--warn)' },
+];
+
+export const viewById: Record<string, View> = Object.fromEntries(VIEWS.map((v) => [v.id, v]));
+
+/** Ordre de lecture : les fiches des volets, puis le glossaire. */
+export const ORDER: ViewId[] = fichesTriees.map((f) => f.id);
+
+export const SEP = '--';
+
+export type Route = { view: ViewId; target: string | null };
+
+export function parseHash(hash: string): Route {
+  const id = decodeURIComponent(hash.replace(/^#/, ''));
+  if (!id) return { view: 'accueil', target: null };
+  if (id in viewById) return { view: id, target: null };
+  if (id.startsWith('g-')) return { view: 'glossaire', target: id };
+  if (id === 'sources') return { view: 'glossaire', target: 'sources' };
+  const [fiche] = id.split(SEP);
+  if (id.includes(SEP) && fiche in viewById) return { view: fiche, target: id };
+  return { view: 'accueil', target: null };
+}
+
+export function neighbours(view: ViewId): { prev: View | null; next: View | null } {
+  const i = ORDER.indexOf(view);
+  if (view === 'glossaire') return { prev: ORDER.length ? viewById[ORDER[ORDER.length - 1]] : viewById.accueil, next: null };
+  if (i < 0) return { prev: null, next: viewById[ORDER[0] ?? 'glossaire'] };
+  return {
+    prev: i > 0 ? viewById[ORDER[i - 1]] : viewById.accueil,
+    next: i < ORDER.length - 1 ? viewById[ORDER[i + 1]] : viewById.glossaire,
+  };
+}
+
+/** L'ancre mène-t-elle à une vue ? « #contenu » (lien d'évitement) reste une ancre ordinaire. */
+export function isRouteHash(hash: string): boolean {
+  const id = decodeURIComponent(hash.replace(/^#/, ''));
+  if (id === '' || id in viewById || id.startsWith('g-') || id === 'sources') return true;
+  return id.includes(SEP) && id.split(SEP)[0] in viewById;
+}

@@ -1,0 +1,126 @@
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { fiches } from './content';
+import { fr } from './lib/text';
+import { useRouter } from './hooks/useRouter';
+import { neighbours, type Route } from './routes';
+import { NavBar } from './components/NavBar';
+import { Accueil } from './components/Accueil';
+import { FicheView } from './components/Fiche';
+import type { OpenMap } from './components/Accordion';
+import { GlossaireView } from './components/Glossaire';
+import { pageDown, pageUp } from './lib/paging';
+import { loadPosition, openSectionId, savePosition } from './lib/resume';
+
+const VUES = 'vues';
+
+function loadVisited(): Set<string> {
+  try {
+    return new Set(JSON.parse(sessionStorage.getItem(VUES) ?? '[]') as string[]);
+  } catch {
+    return new Set();
+  }
+}
+
+const typing = (el: EventTarget | null) =>
+  el instanceof HTMLElement && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT|IFRAME)$/.test(el.tagName));
+
+export function App() {
+  // Sous-parties ouvertes : gardées d'une vue à l'autre.
+  const [open, setOpen] = useState<OpenMap>({});
+  const [visited, setVisited] = useState<Set<string>>(loadVisited);
+  // Fiches cochées pendant cette visite : leur coche apparaît avec une petite animation.
+  const [fresh, setFresh] = useState<Set<string>>(new Set());
+
+  const onEnter = useCallback((r: Route) => {
+    if (r.target && r.view !== 'glossaire') setOpen((o) => ({ ...o, [r.target as string]: true }));
+  }, []);
+  const { route, go } = useRouter(onEnter);
+  // Position de la visite précédente : l'accueil propose de la reprendre, relue à chaque retour à l'accueil.
+  const reprise = useMemo(loadPosition, [route.view === 'accueil']);
+
+  // Dernière position gardée sur l'appareil : fiche, sous-partie ouverte, hauteur de lecture.
+  useEffect(() => {
+    if (route.view === 'accueil' || route.view === 'glossaire') return;
+    let t = 0;
+    const save = () => savePosition({ view: route.view, y: Math.round(window.scrollY), section: openSectionId() });
+    const on = () => {
+      window.clearTimeout(t);
+      t = window.setTimeout(save, 400);
+    };
+    window.addEventListener('scroll', on, { passive: true });
+    window.addEventListener('pagehide', save);
+    return () => {
+      window.clearTimeout(t);
+      window.removeEventListener('scroll', on);
+      window.removeEventListener('pagehide', save);
+    };
+  }, [route.view]);
+
+  // Fiches vues pendant la visite, cochées dans la navigation et le sommaire.
+  useEffect(() => {
+    if (route.view === 'accueil' || route.view === 'glossaire') return;
+    setVisited((s) => {
+      if (s.has(route.view)) return s;
+      const n = new Set(s).add(route.view);
+      setFresh((f) => new Set(f).add(route.view));
+      try {
+        sessionStorage.setItem(VUES, JSON.stringify([...n]));
+      } catch {
+        /* la visite n'est pas gardée : sans gravité */
+      }
+      return n;
+    });
+  }, [route.view]);
+
+  // Lecture écran par écran, comme un diaporama.
+  // Entrée, →, Espace ou Page suivante : un écran plus bas, puis la fiche suivante une fois en bas.
+  // ←, Maj + Espace ou Page précédente : un écran plus haut, puis la fin de la fiche précédente.
+  // Ces touches ne servent qu'à la lecture : le mode présentation aura son propre module de touches.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.altKey || e.ctrlKey || e.metaKey || typing(e.target)) return;
+      // Dans le lecteur vidéo, les touches pilotent la vidéo.
+      if (e.target instanceof Element && e.target.closest('video, .vid')) return;
+      if (document.fullscreenElement || document.querySelector('.menu__pop, .pick__menu')) return;
+      const t = e.target instanceof Element ? e.target : null;
+      const onControl = !!t?.closest('a, button, summary, [role="button"], [role="menuitemradio"], [tabindex]:not([tabindex="-1"])');
+      const fwd =
+        e.key === 'ArrowRight' || e.key === 'PageDown' || ((e.key === 'Enter' || e.key === ' ') && !e.shiftKey && !onControl);
+      const back = e.key === 'ArrowLeft' || e.key === 'PageUp' || (e.key === ' ' && e.shiftKey && !onControl);
+      if (!fwd && !back) return;
+      e.preventDefault();
+      const { prev, next } = neighbours(route.view);
+      if (fwd && !pageDown() && next) go(`#${next.id}`);
+      if (back && !pageUp() && prev) go(`#${prev.id}`, { end: prev.id !== 'accueil' });
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [route.view, go]);
+
+  const fiche = fiches.find((f) => f.id === route.view);
+
+  return (
+    <>
+      <a className="skip" href="#contenu">
+        Aller au contenu
+      </a>
+      <NavBar route={route} visited={visited} fresh={fresh} go={go} />
+      <div className="page">
+        <main id="contenu" className="wrap">
+          {route.view === 'accueil' && <Accueil visited={visited} reprise={reprise} go={go} />}
+          {fiche && <FicheView key={fiche.id} fiche={fiche} open={open} setOpen={setOpen} />}
+          {route.view === 'glossaire' && <GlossaireView target={route.target} />}
+        </main>
+
+        <footer className="foot">
+          <div className="wrap foot__inner">
+            <p className="foot__credit">{fr('Dr FENOHASINA T.J. Felicien, Psychiatre, Développeur d’application web')}</p>
+            <a className="foot__link" href="#glossaire">
+              Glossaire et sources
+            </a>
+          </div>
+        </footer>
+      </div>
+    </>
+  );
+}

@@ -1,0 +1,31 @@
+import { PREUVES, type Preuve as P } from '../content/types';
+import { sourceParId } from '../content';
+
+/** Niveau de preuve d'un geste : une lettre, son libellé complet au survol et pour les lecteurs d'écran. */
+export function Preuve({ niveau, small = false }: { niveau: P; small?: boolean }) {
+  const p = PREUVES[niveau];
+  return (
+    <span className={`preuve${small ? ' preuve--small' : ''}`} data-preuve={niveau} title={p.detail}>
+      <span aria-hidden="true">{niveau}</span>
+      <span className="visually-hidden">
+        {p.label} : {p.detail}
+      </span>
+    </span>
+  );
+}
+
+/** Liens vers les sources d'un geste, dans le glossaire. */
+export function SourceLinks({ ids }: { ids: string[] }) {
+  const known = ids.filter((i) => sourceParId[i]);
+  if (!known.length) return null;
+  return (
+    <span className="src-links">
+      {known.map((i, k) => (
+        <a key={i} href="#sources" className="src-links__a" title={sourceParId[i].texte}>
+          {k + 1}
+          <span className="visually-hidden"> source {sourceParId[i].texte}</span>
+        </a>
+      ))}
+    </span>
+  );
+}
