@@ -162,18 +162,90 @@ def personne(t, x, yN, R, couleur, v, cote, w):
     telephone(t, x, yN, R, cote, w, couleur)
 
 
+ECART_TETE = 34    # pointe d'une bulle : de son bas jusqu'au-dessus de la tête de qui parle, en pixels
+MARGE_TETE = 12    # une bulle reste à cette distance de toute tête dessinée
+
+
 def bulle(t, rect, cible, couleur, lignes, taille, w):
     x0, y0, x1, y1 = rect
+    debut = len(t.couches)
     t.piece(rond(rect, 16), couleur, w=w * 0.8, lisse=False)
     cx = min(max(cible[0], x0 + 30), x1 - 30)
+    n_avant_pointe = len(t.couches)
     t.piece([(cx - 14, y1 - 2), (cx + 14, y1 - 2), (cible[0], cible[1])], couleur, w=w * 0.8, lisse=False)
+    pointe = (n_avant_pointe, len(t.couches))
     t.couches.append(("papier", np.array([(cx - 12, y1 - 3), (cx + 12, y1 - 3), (cx + 12, y1 - 5), (cx - 12, y1 - 5)]), PAPIER))
     with graine_fixe(t, 5):
         for i, l in enumerate(lignes):
             texte(t, x0 + 18, y0 + taille * 1.25 + i * taille * 1.22, l, taille, 600)
+    _descendre(t, debut, pointe, rect, cible)
+
+
+def _decaler(t, i0, i1, dy, pointe, cible, bas_avant):
+    """Décale de dy les couches [i0, i1) d'une bulle. La pointe se resserre vers son bout,
+    qui reste au-dessus de la tête de qui parle : bas_avant est le bas de la bulle avant ce décalage."""
+    cy = cible[1]
+    rapport = (cy - (bas_avant + dy)) / (cy - bas_avant) if abs(cy - bas_avant) > 1e-6 else 1.0
+    for i in range(i0, i1):
+        genre, geo, coul = t.couches[i][:3]
+        reste = t.couches[i][3:]
+        if genre == "texte":
+            x, y, *autres = geo
+            t.couches[i] = (genre, (x, y + dy, *autres), coul, *reste)
+            continue
+        g = np.asarray(geo, float).copy()
+        if pointe[0] <= i < pointe[1]:
+            g[:, 1] = np.where(g[:, 1] <= bas_avant, g[:, 1] + dy, cy + (g[:, 1] - cy) * rapport)
+        else:
+            g[:, 1] += dy
+        t.couches[i] = (genre, g, coul, *reste)
+
+
+def _descendre(t, debut, pointe, rect, cible):
+    """Pose les bulles juste au-dessus de la tête de qui parle.
+    Les bulles dessinées l'une après l'autre forment un groupe qui descend d'un seul bloc, sans changer leur ordre,
+    jusqu'à ce que la plus basse touche presque sa tête, sans jamais recouvrir une tête dessinée."""
+    fin = len(t.couches)
+    groupe = getattr(t, "groupe_bulles", None)
+    if not groupe or groupe["fin"] != debut:
+        groupe = {"bulles": [], "dy": 0.0}
+        t.groupe_bulles = groupe
+    # une bulle du même groupe ne recouvre jamais celle d'avant : elle passe dessous, à 12 px
+    x0, y0, x1, y1 = rect
+    propre = 0.0
+    for _, _, _, (a0, b0, a1, b1), _ in groupe["bulles"]:
+        if x1 > a0 and x0 < a1:
+            propre = max(propre, b1 + 12 - y0)
+    if propre > 0:
+        _decaler(t, debut, fin, propre + groupe["dy"], pointe, cible, y1)
+        rect = (x0, y0 + propre, x1, y1 + propre)
+    elif groupe["dy"]:
+        _decaler(t, debut, fin, groupe["dy"], pointe, cible, y1)
+    groupe["bulles"].append((debut, fin, pointe, rect, cible))
+    groupe["fin"] = fin
+    tetes = getattr(t, "tetes_dessinees", [])
+    dy = float("inf")
+    for _, _, _, (x0, y0, x1, y1), (cxb, cyb) in groupe["bulles"]:
+        dy = min(dy, cyb - ECART_TETE - y1)
+        for hx, hy, hr in tetes:
+            if x1 > hx - hr - MARGE_TETE and x0 < hx + hr + MARGE_TETE:
+                dy = min(dy, hy - hr - MARGE_TETE - y1)
+    dy = max(0.0, dy)
+    delta = dy - groupe["dy"]
+    if abs(delta) > 0.01:
+        for i0, i1, pt, (_, _, _, y1b), cib in groupe["bulles"]:
+            _decaler(t, i0, i1, delta, pt, cib, y1b + groupe["dy"])
+        groupe["dy"] = dy
 
 
 def bulle_auto(t, x0, x1, y0, cible, couleur, s, taille, w, equilibre=False):
+    if t.h > t.w:
+        # téléphone : texte des bulles 17 % plus grand, la bulle s'élargit autant autour de son milieu
+        taille = round(taille * 1.17)
+        lb = min(t.w - 48, (x1 - x0 - 36) * 1.17 + 36)
+        x0 = min(max(24, (x0 + x1) / 2 - lb / 2), t.w - 24 - lb)
+        x1 = x0 + lb
+        equilibre = True
     lignes = coupe(s, taille, x1 - x0 - 36, 600)
     if equilibre and len(lignes) > 1:   # même nombre de lignes, plus étroites : pas de mot seul en dernière ligne
         n = len(lignes)

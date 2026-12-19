@@ -740,18 +740,41 @@ def y_cou(sol, R, qui, extra=0.0):
 def bulle_vers(t, fmt, texte_, qui, tete, R, cote, taille, w, zone, obstacles=()):
     """Bulle de parole au-dessus de la tête, pointe vers la bouche, teinte de qui parle.
     cote : +1 la bulle part vers la droite de la tête, -1 vers la gauche."""
-    lignes = coupe(texte_, taille, fmt.W * (0.4 if fmt.nom == "large" else 0.78), 600)
-    tw = max(largeur(fr(l), taille, 600) for l in lignes)
-    th = len(lignes) * taille * 1.22
-    rx, ry = tw / 2 * 1.38 + taille * 0.55, th / 2 * 1.38 + taille * 0.5
-    cx = tete[0] + cote * (rx * 0.55 + R * 0.4)
-    cy = tete[1] - R * 1.55 - ry
     x0, y0, x1, y1 = zone
-    cx = min(max(cx, x0 + rx + 8), x1 - rx - 8)
-    cy = max(cy, y0 + ry + 8)
+
+    def mesure(part, libres=False):
+        # libres : les coupures écrites à la main sont pour la largeur d'origine ; plus étroit, le texte se recoupe seul
+        lignes = coupe(texte_.replace(" | ", " ").replace("|", " ") if libres else texte_, taille, fmt.W * part, 600)
+        tw = max(largeur(fr(l), taille, 600) for l in lignes)
+        th = len(lignes) * taille * 1.22
+        rx, ry = tw / 2 * 1.38 + taille * 0.55, th / 2 * 1.38 + taille * 0.5
+        cx = tete[0] + cote * (rx * 0.55 + R * 0.4)
+        cy = tete[1] - R * 1.55 - ry
+        return lignes, th, rx, ry, min(max(cx, x0 + rx + 8), x1 - rx - 8), max(cy, y0 + ry + 8)
+
+    def libre_(x, y, rx, ry):
+        return all(not (x + rx > o[0] - 8 and x - rx < o[2] + 8 and y + ry > o[1] - 8 and y - ry < o[3] + 8) for o in obstacles)
+
+    lignes, th, rx, ry, cx, cy = mesure(0.4 if fmt.nom == "large" else 0.78)
+    if obstacles and not libre_(cx, cy, rx, ry):
+        # la bulle reste juste au-dessus de la tête : plus étroite, à côté de l'objet du décor qui la gênait
+        essais_ = [(p_, lib) for p_ in ((0.32, 0.26, 0.22) if fmt.nom == "large" else (0.62, 0.5, 0.42)) for lib in (False, True)]
+        retenus = []
+        for part, lib in essais_:
+            l2, th2, rx2, ry2, cx2, cy2 = mesure(part, libres=lib)
+            places = [cx2] + [min(max(x, x0 + rx2 + 8), x1 - rx2 - 8) for o in obstacles for x in (o[2] + 10 + rx2, o[0] - 10 - rx2)]
+            bonnes = [x for x in places if libre_(x, cy2, rx2, ry2) and x - rx2 < tete[0] + 0.9 * R and x + rx2 > tete[0] - 0.9 * R]
+            if bonnes:
+                lw = [largeur(fr(l), taille, 600) for l in l2]
+                courtes = sum(1 for v in lw if v < 0.45 * max(lw))     # une ligne d'un seul mot court se lit mal
+                x_ = min(bonnes, key=lambda x: abs(x - cx2))
+                retenus.append((courtes, len(l2), abs(x_ - cx2), (l2, th2, rx2, ry2, cy2, x_)))
+        if retenus:
+            lignes, th, rx, ry, cy, cx = min(retenus, key=lambda r: r[:3])[3]
+
     # la bulle s'écarte des objets du décor (horloge, plaque) sans les toucher : la place libre la plus proche
     def libre(x, y):
-        return all(not (x + rx > o[0] - 8 and x - rx < o[2] + 8 and y + ry > o[1] - 8 and y - ry < o[3] + 8) for o in obstacles)
+        return libre_(x, y, rx, ry)
 
     if obstacles and not libre(cx, cy):
         xs_ = [cx] + [x for o in obstacles for x in (o[2] + 10 + rx, o[0] - 10 - rx)]
