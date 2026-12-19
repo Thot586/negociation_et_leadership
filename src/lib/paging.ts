@@ -16,10 +16,17 @@ const MIN_STEP = 48; // un saut plus petit ne vaut pas la peine
 
 let pending: { target: number; at: number } | null = null;
 
-function area() {
+/**
+ * Zone lisible après le saut. La barre se retire quand la page descend et revient quand elle remonte :
+ * en descendant, le haut lisible est le trait de progression (3 px), sauf si le focus est dans la barre ;
+ * en remontant, c'est le bas de la barre. `actuel` : bas de la barre maintenant, pour l'en-tête collant.
+ */
+function area(sens: 'bas' | 'haut') {
   const nav = document.querySelector<HTMLElement>('.nav');
-  const top = nav?.getBoundingClientRect().bottom ?? 0;
-  return { top, h: window.innerHeight - top };
+  const actuel = nav ? Math.max(0, nav.getBoundingClientRect().bottom) : 0;
+  const reste = !nav || sens === 'haut' || nav.contains(document.activeElement);
+  const top = reste ? (nav?.offsetHeight ?? 0) : 3;
+  return { top, h: window.innerHeight - top, actuel };
 }
 
 const maxScroll = () => document.documentElement.scrollHeight - window.innerHeight;
@@ -116,12 +123,12 @@ function root(): Element {
 /** Descend d'un écran. Renvoie false si la vue est déjà en bas. */
 export function pageDown(): boolean {
   if (atBottom()) return false;
-  const { top, h } = area();
+  const { top, h, actuel } = area('bas');
   const cur = from();
-  const line = cur + top; // haut de la zone lisible, dans la page
-  const cut = cur + top + h; // bas de l'écran, dans la page
+  const line = cur + actuel; // haut de la zone lisible maintenant, dans la page
+  const cut = cur + window.innerHeight; // bas de l'écran, dans la page
   // Sous une sous-partie ouverte, son en-tête collant cache le haut de l'écran.
-  const hidden = stuckHeader(top);
+  const hidden = stuckHeader(actuel);
   const b = breakAfter(root(), line + hidden, cut);
   const lift = b ? stickyAbove(b.el) : 0;
   const next = b && b.top - top - lift - GAP > cur + MIN_STEP ? b.top - top - lift - GAP : cur + h - hidden - 64;
@@ -132,10 +139,10 @@ export function pageDown(): boolean {
 /** Remonte d'un écran. Renvoie false si la vue est déjà en haut. */
 export function pageUp(): boolean {
   if (atTop()) return false;
-  const { top, h } = area();
+  const { top, h, actuel } = area('haut');
   const cur = from();
-  const hidden = stuckHeader(top);
-  const line = cur + top + hidden;
+  const hidden = stuckHeader(actuel);
+  const line = cur + actuel + hidden;
   // Le nouvel écran se termine là où commence l'écran actuel.
   const wanted = line - h + hidden + GAP;
   const tops = allTops(root())
