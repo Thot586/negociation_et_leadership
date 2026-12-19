@@ -1,5 +1,5 @@
 import { fiches, vraiFaux } from './content';
-import type { VoletId } from './content/types';
+import type { Phase, VoletId } from './content/types';
 
 /**
  * Le guide est découpé en vues : une vue par fiche, plus l'accueil et le glossaire.
@@ -15,21 +15,33 @@ export type View = {
   id: ViewId;
   kind: 'accueil' | 'fiche' | 'vrai-faux' | 'glossaire';
   volet?: VoletId;
-  /** Position dans le volet, à partir de 1. */
+  /** Numéro de la fiche dans tout le guide, à partir de 1. */
   num?: number;
+  /** Étape du cycle ou famille de la fiche. */
+  phase?: Phase;
   title: string;
   short: string;
   /** Couleur de la vue : un jeton, jamais une couleur en dur. */
   tone: string;
 };
 
-/** `court` sert sur téléphone, où la barre n'a pas la place du libellé complet. */
-/** Ordre du plan : le socle commun d'abord (fiches 1 à 5), puis négocier, puis diriger. */
-export const VOLETS: { id: VoletId; label: string; court: string; title: string }[] = [
-  { id: 'socle', label: 'Socle', court: 'Socle', title: 'Le socle commun : stress, écoute, émotions' },
-  { id: 'negociation', label: 'Négociation', court: 'Négocier', title: 'Négocier' },
-  { id: 'leadership', label: 'Leadership', court: 'Diriger', title: 'Diriger' },
-  { id: 'pratique', label: 'En pratique', court: 'Pratiquer', title: 'En pratique' },
+/**
+ * Les quatre parties, avec un seul nom chacune, le même partout : barre, accueil, fiches, présentation.
+ * `desc` : ce que la partie contient, en une ligne, pour l'accueil et le plan.
+ */
+export const VOLETS: { id: VoletId; label: string; court: string; title: string; desc: string }[] = [
+  { id: 'socle', label: 'Socle', court: 'Socle', title: 'Socle', desc: 'Le stress, l’écoute, les émotions.' },
+  { id: 'negociation', label: 'Négocier', court: 'Négocier', title: 'Négocier', desc: 'Avant, pendant, après une discussion qui compte.' },
+  { id: 'leadership', label: 'Diriger', court: 'Diriger', title: 'Diriger', desc: 'Faire parler, faire un retour, décider, déléguer.' },
+  { id: 'pratique', label: 'En pratique', court: 'En pratique', title: 'En pratique', desc: 'Patients, famille, jeune entreprise, entre cultures.' },
+];
+
+/** Étapes du cycle de négociation : nom court pour la barre, le plan et la carte de l'accueil. */
+export const ETAPES: { id: 'avant' | 'pendant' | 'conclure' | 'apres'; label: string }[] = [
+  { id: 'avant', label: 'Avant' },
+  { id: 'pendant', label: 'Pendant' },
+  { id: 'conclure', label: 'Conclure' },
+  { id: 'apres', label: 'Après' },
 ];
 
 export const voletParId = Object.fromEntries(VOLETS.map((v) => [v.id, v])) as Record<VoletId, (typeof VOLETS)[number]>;
@@ -43,10 +55,10 @@ const numero = (id: string) => fichesTriees.findIndex((f) => f.id === id) + 1;
 const vuesDuVolet = (v: VoletId): View[] => {
   const fs = fichesTriees.filter((f) => f.volet === v);
   return [
-    ...fs.map((f): View => ({ id: f.id, kind: 'fiche', volet: v, num: numero(f.id), title: f.titre, short: f.court, tone: `var(--tone-${v})` })),
+    ...fs.map((f): View => ({ id: f.id, kind: 'fiche', volet: v, num: numero(f.id), phase: f.phase, title: f.titre, short: f.court, tone: `var(--tone-${v})` })),
     ...vraiFaux
       .filter((q) => q.volet === v && fs.length > 0)
-      .map((q): View => ({ id: q.id, kind: 'vrai-faux', volet: v, title: q.titre, short: q.court, tone: `var(--tone-${v})` })),
+      .map((q): View => ({ id: q.id, kind: 'vrai-faux', volet: v, phase: q.phase, title: q.titre, short: q.court, tone: `var(--tone-${v})` })),
   ];
 };
 

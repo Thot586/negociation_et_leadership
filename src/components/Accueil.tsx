@@ -1,19 +1,75 @@
 import { fr } from '../lib/text';
 import type { Position } from '../lib/resume';
-import { VIEWS, VOLETS, viewById } from '../routes';
+import { ETAPES, VIEWS, VOLETS, viewById, type View } from '../routes';
+import type { VoletId } from '../content/types';
 import { Icon } from './Icon';
-import { fiches, vraiFaux } from '../content';
 
-const sansBalises = (t: string) => t.replace(/\[\[([^\]|]+)\|?([^\]]*)\]\]/g, (_m, a: string, b: string) => b || a).replace(/\*\*/g, '');
+/** Quatre entrées, une par besoin : le lecteur choisit ce qu'il vient faire, pas une partie du sommaire. */
+const PORTES: { volet: VoletId; kicker: string; titre: string; texte: string; href: string }[] = [
+  {
+    volet: 'socle',
+    kicker: 'Socle',
+    titre: 'Les bases',
+    texte: 'Le stress, l’écoute, les émotions. Elles servent dans toute discussion.',
+    href: '#posture-de-depart',
+  },
+  {
+    volet: 'negociation',
+    kicker: 'Négocier',
+    titre: 'Préparer une discussion qui compte',
+    texte: 'Avant, pendant, après : les gestes de chaque étape.',
+    href: '#mon-etat-et-mon-but',
+  },
+  {
+    volet: 'leadership',
+    kicker: 'Diriger',
+    titre: 'Diriger une équipe',
+    texte: 'Faire parler, faire un retour, décider, déléguer.',
+    href: '#securite-psychologique',
+  },
+  {
+    volet: 'pratique',
+    kicker: 'Mon profil',
+    titre: 'Faire le point sur moi',
+    texte: 'Dix questions, puis deux ou trois fiches pour commencer.',
+    href: '#s-entrainer-et-progresser--mon-profil',
+  },
+];
 
-const RESUMES: Record<string, string> = {
-  ...Object.fromEntries(fiches.map((f) => [f.id, sansBalises(f.essentiel.idee[0] ?? '')])),
-  ...Object.fromEntries(vraiFaux.map((q) => [q.id, `${q.questions.length} affirmations, vraies ou fausses.`])),
-};
+/** Situations précises : un accès direct aux fiches de contexte. */
+const SITUATIONS: { id: string; label: string }[] = [
+  { id: 'avec-les-patients', label: 'Avec un patient' },
+  { id: 'equipe-de-soins', label: 'En équipe de soins' },
+  { id: 'en-famille', label: 'En famille' },
+  { id: 'jeune-entreprise', label: 'Dans une jeune entreprise' },
+  { id: 'entre-cultures', label: 'Entre cultures' },
+  { id: 'munich-et-cuba', label: 'Munich et Cuba' },
+];
 
-const resume = (id: string) => RESUMES[id] || null;
+function Num({ v, vu }: { v: View; vu: boolean }) {
+  return (
+    <span className="step-num" style={{ '--tone': v.tone } as React.CSSProperties}>
+      {v.kind === 'vrai-faux' ? '?' : v.num}
+      {vu && (
+        <span className="step-num__done">
+          <Icon name="check" />
+        </span>
+      )}
+    </span>
+  );
+}
 
-/** Accueil : le guide en une phrase, puis le sommaire par volet. */
+function Lien({ v, vu }: { v: View; vu: boolean }) {
+  return (
+    <a className="som__a" href={`#${v.id}`} style={{ '--tone': v.tone } as React.CSSProperties}>
+      <Num v={v} vu={vu} />
+      <span>{fr(v.short)}</span>
+      {vu && <span className="visually-hidden"> (déjà vue)</span>}
+    </a>
+  );
+}
+
+/** Accueil : le guide en une phrase, quatre entrées par besoin, le cycle de négociation en carte, puis tout le plan. */
 export function Accueil({
   visited,
   reprise,
@@ -24,69 +80,114 @@ export function Accueil({
   go: (hash: string, opts?: { y?: number }) => void;
 }) {
   const vue = reprise ? viewById[reprise.view] : undefined;
+  const negocier = VIEWS.filter((x) => x.volet === 'negociation' && x.kind === 'fiche');
   return (
     <article className="view home" aria-labelledby="view-title">
       <header className="home__head">
         <h1 id="view-title" tabIndex={-1} className="home__title">
           Négociation et leadership
         </h1>
-        <p className="home__sub">{fr('Un guide pratique pour négocier et diriger au quotidien. Il s’appuie sur la recherche et sur l’expérience de terrain.')}</p>
+        <p className="home__sub">{fr('Des gestes simples pour négocier et diriger au quotidien. Chacun dit sur quelles études il s’appuie.')}</p>
+        {reprise && (vue?.kind === 'fiche' || vue?.kind === 'vrai-faux') && (
+          <a
+            className="resume"
+            href={`#${reprise.section ?? vue.id}`}
+            onClick={(e) => {
+              e.preventDefault();
+              go(`#${reprise.section ?? vue.id}`, { y: reprise.y });
+            }}
+          >
+            <Icon name="next" />
+            <span>{fr(`Reprendre : ${vue.title}`)}</span>
+          </a>
+        )}
       </header>
 
-      {reprise && (vue?.kind === 'fiche' || vue?.kind === 'vrai-faux') && (
-        <a
-          className="resume"
-          href={`#${reprise.section ?? vue.id}`}
-          onClick={(e) => {
-            e.preventDefault();
-            go(`#${reprise.section ?? vue.id}`, { y: reprise.y });
-          }}
-        >
-          <Icon name="next" />
-          <span>{fr(`Reprendre : ${vue.title}`)}</span>
-        </a>
-      )}
+      <section className="portes" aria-labelledby="portes-t">
+        <h2 id="portes-t" className="home__h2">
+          {fr('Par où commencer ?')}
+        </h2>
+        <ul className="portes__list">
+          {PORTES.map((p) => (
+            <li key={p.href}>
+              <a className="porte" href={p.href} style={{ '--tone': `var(--tone-${p.volet})` } as React.CSSProperties}>
+                <span className="porte__k">{fr(p.kicker)}</span>
+                <span className="porte__t">{fr(p.titre)}</span>
+                <span className="porte__x">{fr(p.texte)}</span>
+                <span className="porte__go" aria-hidden="true">
+                  <Icon name="next" />
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <div className="situations">
+          <p className="situations__t">{fr('Une situation précise :')}</p>
+          <ul className="situations__list">
+            {SITUATIONS.filter((s) => viewById[s.id]).map((s) => (
+              <li key={s.id}>
+                <a className="chip" href={`#${s.id}`}>
+                  {fr(s.label)}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
 
-      <section className="toc" aria-label="Sommaire">
-        <div className="toc__volets">
-          {VOLETS.map((v, i) => {
+      <section className="cycle" aria-labelledby="cycle-t" style={{ '--tone': 'var(--tone-negociation)' } as React.CSSProperties}>
+        <h2 id="cycle-t" className="home__h2">
+          {fr('Négocier, étape par étape')}
+        </h2>
+        <ol className="cycle__steps">
+          {ETAPES.map((e, i) => {
+            const vues = negocier.filter((x) => x.phase === e.id);
+            if (!vues.length) return null;
+            return (
+              <li className="cycle__step" key={e.id}>
+                <p className="cycle__h">
+                  <span className="cycle__n" aria-hidden="true">
+                    {i + 1}
+                  </span>
+                  {fr(e.label)}
+                </p>
+                <ul className="cycle__fiches">
+                  {vues.map((v) => (
+                    <li key={v.id}>
+                      <Lien v={v} vu={visited.has(v.id)} />
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            );
+          })}
+        </ol>
+      </section>
+
+      <section className="som" aria-labelledby="som-t">
+        <h2 id="som-t" className="home__h2">
+          {fr('Toutes les fiches')}
+        </h2>
+        <div className="som__cols">
+          {VOLETS.map((v) => {
             const vues = VIEWS.filter((x) => x.volet === v.id);
             if (!vues.length) return null;
             return (
-              <div className="toc__volet" key={v.id}>
-                <div className="toc__vhead">
-                  <span className="toc__vnum" style={{ '--tone': `var(--tone-${v.id})` } as React.CSSProperties}>
-                    {i + 1}
-                  </span>
-                  <h2 className="toc__vtitle">{fr(v.title)}</h2>
-                </div>
-                <div className="toc__list">
+              <section className="som__part" key={v.id} style={{ '--tone': `var(--tone-${v.id})` } as React.CSSProperties}>
+                <h3 className="som__h">{fr(v.label)}</h3>
+                <p className="som__d">{fr(v.desc)}</p>
+                <ul>
                   {vues.map((x) => (
-                    <a className="toc-card" key={x.id} href={`#${x.id}`} style={{ '--tone': x.tone } as React.CSSProperties}>
-                      <span className="toc-card__body">
-                        <span className="toc-card__kicker">
-                          {fr(x.kind === 'vrai-faux' ? 'Pour finir' : `Fiche ${x.num}`)}
-                          {visited.has(x.id) && (
-                            <span className="toc-card__seen">
-                              <Icon name="check" />
-                              <span className="visually-hidden">déjà vue</span>
-                            </span>
-                          )}
-                        </span>
-                        <span className="toc-card__title">{fr(x.title)}</span>
-                        {resume(x.id) && <span className="toc-card__contents">{fr(resume(x.id) as string)}</span>}
-                      </span>
-                      <span className="toc-card__go" aria-hidden="true">
-                        <Icon name="next" />
-                      </span>
-                    </a>
+                    <li key={x.id}>
+                      <Lien v={x} vu={visited.has(x.id)} />
+                    </li>
                   ))}
-                </div>
-              </div>
+                </ul>
+              </section>
             );
           })}
         </div>
-        <a className="toc-gloss" href="#glossaire">
+        <a className="som__gloss" href="#glossaire">
           <Icon name="book" />
           <span>{fr('Glossaire et sources')}</span>
         </a>

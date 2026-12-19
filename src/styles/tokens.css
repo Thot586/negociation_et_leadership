@@ -89,7 +89,7 @@
   --fs-body: 1.1875rem; /* 19 px : seuil du FALC */
   --fs-small: 1.1875rem;
   --fs-lead: 1.375rem;
-  --fs-h4: 1.4rem;
+  --fs-h4: var(--fs-lead);
   --fs-h3: clamp(1.55rem, min(1.15rem + 1.5vw, 4.6vh), 2.4rem);
   --fs-h2: clamp(1.9rem, min(1.3rem + 2.6vw, 6.2vh), 3.6rem);
   --fs-h1: clamp(2.2rem, min(1.2rem + 4.4vw, 9vh), 5.2rem);
@@ -102,7 +102,7 @@
   /* Rythme vertical : suit la hauteur de l'écran. */
   --space-v: clamp(1rem, 3.2vh, 2.5rem);
   --nav-h: 4rem;
-  --sub-h: 3rem;
+  --sub-h: 0px;
   --r-s: 10px;
   --r-m: 16px;
   --r-l: 24px;
@@ -118,21 +118,21 @@
   --grain-opacity: 1;
 }
 
-/* Écrans bas (portable, tablette à l'horizontale) : barre plus fine. */
-@media (max-height: 800px) and (min-width: 861px) {
+/* Une seule ligne de barre : --sub-h reste à zéro, gardé pour les calculs qui l'additionnent. */
+/* Téléphone à l'horizontale : barre plus fine, le titre seul. */
+@media (max-height: 520px) {
   :root {
     --nav-h: 3.5rem;
-    /* 44 px de cible, plus le filet du haut */
-    --sub-h: 2.875rem;
   }
 }
 
-/* Téléphone à l'horizontale : une seule ligne de barre. */
-@media (max-height: 520px) {
-  :root {
-    --nav-h: 3.25rem;
-    --sub-h: 0px;
-  }
+/* Haut des éléments collés sous la barre : sous la barre quand elle est là, en haut de l'écran quand elle se retire. */
+:root {
+  --nav-off: var(--nav-h);
+}
+
+:root[data-nav='cachee'] {
+  --nav-off: 3px;
 }
 
 /* Thème sombre : une pièce plus haute est aussi plus claire. */

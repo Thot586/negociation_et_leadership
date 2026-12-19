@@ -3,7 +3,7 @@ import { PREUVES } from '../content/types';
 import { Lines, fr } from '../lib/text';
 import { Icon } from './Icon';
 import { RETOUR } from './Term';
-import { Crumbs, ViewTitle } from './ViewParts';
+import { ViewTitle } from './ViewParts';
 
 const termes = [...tousLesTermes].sort((a, b) => a.mot.localeCompare(b.mot, 'fr', { sensitivity: 'base' }));
 
@@ -20,7 +20,6 @@ export function GlossaireView({ target }: { target: string | null }) {
   const from = fromTerm();
   return (
     <article className="view" aria-labelledby="view-title">
-      <Crumbs view="glossaire" />
       <header className="gloss-head">
         <ViewTitle className="view__title">Glossaire</ViewTitle>
       </header>

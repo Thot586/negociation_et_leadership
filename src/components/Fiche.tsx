@@ -13,19 +13,20 @@ import { VideoPlayer } from './VideoPlayer';
 import { MonProfil } from './MonProfil';
 import { Carnet } from './Carnet';
 import { Preuve, SourceLinks } from './Preuve';
-import { Crumbs, Pager, ViewTitle } from './ViewParts';
+import { Pager, ViewTitle } from './ViewParts';
 
+/** Partie et étape de la fiche, avec les mêmes noms que la barre et l'accueil. */
 const PHASES: Record<Phase, string> = {
-  avant: 'Avant la négociation',
-  pendant: 'Pendant la négociation',
-  conclure: 'Conclure',
-  apres: 'Après la négociation',
-  transversal: 'À chaque étape',
-  socle: 'Socle commun',
-  leadership: 'Leadership',
-  contextes: 'Contextes',
-  cas: 'Cas d’école',
-  progresser: 'Progresser',
+  avant: 'Négocier · Avant',
+  pendant: 'Négocier · Pendant',
+  conclure: 'Négocier · Conclure',
+  apres: 'Négocier · Après',
+  transversal: 'Négocier · À chaque étape',
+  socle: 'Socle',
+  leadership: 'Diriger',
+  contextes: 'En pratique',
+  cas: 'En pratique · Cas d’école',
+  progresser: 'En pratique',
 };
 
 /** Une phrase par ligne (FALC), sans couper « coll. » ni les mots du glossaire. */
@@ -65,8 +66,16 @@ export function FicheView({ fiche, open, setOpen }: { fiche: Fiche; open: OpenMa
       : { id: 'carnet', titre: 'Mon carnet de débriefing', resume: 'Trois questions après une négociation importante.', corps: <Carnet /> },
   );
 
+  // Ordre fixe : les outils, les exemples, ce qu'il faut faire et éviter, les comparaisons, puis le détail.
   const sections: Section[] = [
     ...outils,
+    ...(fiche.exemples.length
+      ? [{ id: 'exemples', titre: 'Exemples', resume: 'Une scène maladroite, une scène réussie, puis le débriefing.', corps: <Exemples exemples={fiche.exemples} /> }]
+      : []),
+    ...(fiche.faireEviter
+      ? [{ id: 'faire-eviter', titre: 'À faire et à éviter', resume: 'Situation par situation.', corps: <FaireEviter data={fiche.faireEviter} /> }]
+      : []),
+    ...(fiche.tableaux ?? []).map((t) => ({ id: `tableau-${t.id}`, titre: t.titre, corps: <Tableau data={t} /> })),
     ...lecture.map((s) => ({
       id: s.id,
       titre: s.titre,
@@ -78,14 +87,6 @@ export function FicheView({ fiche, open, setOpen }: { fiche: Fiche; open: OpenMa
         </>
       ),
     })),
-    ...(fiche.exemples.length
-      ? [{ id: 'exemples', titre: 'Exemples', resume: 'Une scène maladroite, une scène réussie, puis le débriefing.', corps: <Exemples exemples={fiche.exemples} /> }]
-      : []),
-    ...(fiche.faireEviter
-      ? [{ id: 'faire-eviter', titre: 'À faire et à éviter', resume: 'Situation par situation.', corps: <FaireEviter data={fiche.faireEviter} /> }]
-      : []),
-    ...(fiche.tableaux ?? []).map((t) => ({ id: `tableau-${t.id}`, titre: t.titre, corps: <Tableau data={t} /> })),
-    ...(fiche.video ? [{ id: 'video', titre: fiche.video.title, resume: 'Pas à pas, en images.', corps: <VideoPlayer video={fiche.video} /> }] : []),
   ];
   const allOpen = sections.every((s) => open[key(s.id)]);
 
@@ -98,7 +99,6 @@ export function FicheView({ fiche, open, setOpen }: { fiche: Fiche; open: OpenMa
 
   return (
     <article className={`view part part--${fiche.volet}`} aria-labelledby="view-title">
-      <Crumbs view={fiche.id} />
       <header className="part__head">
         <span className="part__num" aria-hidden="true">
           {v.num}
@@ -144,6 +144,16 @@ export function FicheView({ fiche, open, setOpen }: { fiche: Fiche; open: OpenMa
           </ul>
         </section>
 
+        {fiche.video && (
+          <section className="fiche-video" id={key('video')} aria-labelledby={`video-${fiche.id}`}>
+            <h2 className="fiche-h" id={`video-${fiche.id}`}>
+              <span className="fiche-h__k">Pas à pas, en vidéo</span>
+              {fr(fiche.video.title)}
+            </h2>
+            <VideoPlayer video={fiche.video} />
+          </section>
+        )}
+
         {fiche.illustration && <IllustrationFigure ill={fiche.illustration} />}
 
         {fiche.histoire && (
@@ -165,6 +175,7 @@ export function FicheView({ fiche, open, setOpen }: { fiche: Fiche; open: OpenMa
           </aside>
         )}
 
+        <h2 className="fiche-h fiche-h--suite">{fr('Pour aller plus loin')}</h2>
         <div className="part__tools">
           <button
             type="button"

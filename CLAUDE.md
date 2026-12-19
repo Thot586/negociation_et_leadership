@@ -104,6 +104,17 @@ Recherche : `recherche/01` à `08` (sources), `recherche/09-synthese.md` (tri, b
 - Textes du site en FALC, mots difficiles reliés au glossaire.
 - Aucune formulation robotique ou forcée, aucun mode d'emploi de la page dans le texte.
 
+## Navigation et accueil
+
+- Un seul nom par partie, partout : Socle, Négocier, Diriger, En pratique. La couleur désigne la partie.
+- Une seule barre, fine et opaque : elle se retire quand le lecteur descend et revient dès qu'il remonte.
+  Au centre, où l'on est (partie, étape du cycle, fiche, rang), qui ouvre le plan complet.
+- Accueil : quatre entrées par besoin, les situations précises, la carte du cycle Avant, Pendant, Conclure, Après,
+  puis toutes les fiches en colonnes, sans cartes.
+- Une fiche, toujours dans le même ordre : l'idée, les gestes numérotés, la vidéo juste après,
+  puis « Pour aller plus loin » replié (outils, exemples, à faire et à éviter, comparaisons, détail).
+- Le niveau de preuve est une jauge neutre, de 1 à 4 points, à côté de chaque geste.
+
 ## Deux modes, un seul contenu
 
 - Lecture : texte complet en FALC, défilement écran par écran au clavier.

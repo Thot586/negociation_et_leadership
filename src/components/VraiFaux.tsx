@@ -7,7 +7,7 @@ import { Accordion, reveal, type OpenMap } from './Accordion';
 import { citationCourte } from './Fiche';
 import { Icon } from './Icon';
 import { SourceLinks } from './Preuve';
-import { Crumbs, Pager, ViewTitle } from './ViewParts';
+import { Pager, ViewTitle } from './ViewParts';
 
 type Choix = Record<string, boolean>;
 
@@ -26,7 +26,6 @@ export function VraiFauxView({ quiz, open, setOpen }: { quiz: VraiFaux; open: Op
 
   return (
     <article className={`view part part--${quiz.volet} vf`} aria-labelledby="view-title">
-      <Crumbs view={quiz.id} />
       <header className="part__head">
         <span className="part__num" aria-hidden="true">
           ?

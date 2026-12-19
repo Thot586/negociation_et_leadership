@@ -98,7 +98,7 @@ const transversal = (re: RegExp) => (f: Fiche) => f.phase === 'transversal' && r
  * se reconnaissent à leur identifiant tant que le type `Fiche` n'a pas de champ pour la partie.
  */
 export const MODULES: Module[] = [
-  { id: 'socle', titre: 'Socle commun', ton: 'var(--tone-socle)', accepte: (f) => f.phase === 'socle' },
+  { id: 'socle', titre: 'Socle', ton: 'var(--tone-socle)', accepte: (f) => f.phase === 'socle' },
   { id: 'avant', titre: 'Négocier : avant', ton: 'var(--tone-negociation)', accepte: (f) => f.phase === 'avant' },
   { id: 'pendant', titre: 'Négocier : pendant', ton: 'var(--tone-negociation)', accepte: (f) => f.phase === 'pendant' },
   {

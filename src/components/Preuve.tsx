@@ -1,12 +1,22 @@
 import { PREUVES, type Preuve as P } from '../content/types';
 import { sourceParId } from '../content';
 
-/** Niveau de preuve d'un geste : une lettre, son libellé complet au survol et pour les lecteurs d'écran. */
+/** Niveau de preuve d'un geste : une lettre et une jauge de quatre points, en couleur neutre. Le libellé complet s'affiche au survol et se lit avec un lecteur d'écran. */
 export function Preuve({ niveau, small = false }: { niveau: P; small?: boolean }) {
   const p = PREUVES[niveau];
   return (
     <span className={`preuve${small ? ' preuve--small' : ''}`} data-preuve={niveau} title={p.detail}>
-      <span aria-hidden="true">{niveau}</span>
+      <span className="preuve__l" aria-hidden="true">
+        {niveau}
+      </span>
+      {!small && (
+        <span className="preuve__m" aria-hidden="true">
+          <i />
+          <i />
+          <i />
+          <i />
+        </span>
+      )}
       <span className="visually-hidden">
         {p.label} : {p.detail}
       </span>

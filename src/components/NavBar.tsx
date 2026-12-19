@@ -1,7 +1,7 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useTheme, type Theme } from '../hooks/useTheme';
 import { fr } from '../lib/text';
-import { VIEWS, VOLETS, neighbours, viewById, voletParId, type Route, type View } from '../routes';
+import { ETAPES, VIEWS, VOLETS, neighbours, viewById, voletParId, type Route, type View } from '../routes';
 import type { VoletId } from '../content/types';
 import { Icon, type IconName } from './Icon';
 import { PageStepper } from './PageStepper';
@@ -92,6 +92,21 @@ function ThemeMenu() {
   );
 }
 
+/** Choix du thème dans le plan, sur téléphone, où la barre n'a pas la place du bouton. */
+function ThemeChoice() {
+  const { theme, setTheme } = useTheme();
+  return (
+    <div className="gplan__theme" role="group" aria-label="Thème">
+      {THEMES.map((t) => (
+        <button key={t.id} type="button" aria-pressed={theme === t.id} onClick={() => setTheme(t.id)}>
+          <Icon name={t.icon} />
+          {t.label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
 function BrandMark() {
   return (
     <svg viewBox="0 0 32 32" aria-hidden="true">
@@ -146,10 +161,39 @@ function Arrows({ prev, next, className }: { prev: View | null; next: View | nul
   );
 }
 
+/** Le plan du guide, groupé par partie. Négocier est rangé par étape du cycle. */
+function groupes() {
+  return VOLETS.map((v) => {
+    const vues = VIEWS.filter((x) => x.volet === v.id);
+    const etapes =
+      v.id === 'negociation'
+        ? ETAPES.map((e) => ({ label: e.label, vues: vues.filter((x) => x.kind === 'fiche' && x.phase === e.id) })).concat([
+            { label: 'Pour finir', vues: vues.filter((x) => x.kind === 'vrai-faux') },
+          ])
+        : [{ label: '', vues }];
+    return { volet: v, etapes: etapes.filter((e) => e.vues.length) };
+  }).filter((g) => g.etapes.length);
+}
+
+const etapeDe = (v: View) => ETAPES.find((e) => e.id === v.phase)?.label;
+
+/** Ce que la barre dit de la vue : la partie (et l'étape), le titre court, la place dans la partie. */
+function repere(view: View) {
+  if (view.kind === 'accueil') return { kicker: 'Accueil', titre: 'Choisir une fiche', compte: '' };
+  if (view.kind === 'glossaire') return { kicker: 'Pour aller plus loin', titre: 'Glossaire et sources', compte: '' };
+  const v = voletParId[view.volet as VoletId];
+  const vues = VIEWS.filter((x) => x.volet === view.volet);
+  const etape = view.volet === 'negociation' && view.kind === 'fiche' ? etapeDe(view) : undefined;
+  return {
+    kicker: etape ? `${v.label} · ${etape}` : v.label,
+    titre: view.short,
+    compte: `${vues.findIndex((x) => x.id === view.id) + 1} sur ${vues.length}`,
+  };
+}
+
 /**
- * Barre fixe et opaque.
- * Ligne 1 : accueil, les volets, glossaire, thème.
- * Ligne 2 : les fiches du volet en cours, la fiche affichée, précédent et suivant.
+ * Une seule barre, fine et opaque. Elle se retire quand le lecteur descend et revient dès qu'il remonte.
+ * À gauche, l'accueil ; au centre, où l'on est, qui ouvre le plan complet ; à droite, avancer et les outils.
  */
 export function NavBar({
   route,
@@ -162,83 +206,44 @@ export function NavBar({
   fresh: Set<string>;
   go: (hash: string) => void;
 }) {
-  const segRef = useRef<HTMLElement>(null);
-  const stepsRef = useRef<HTMLOListElement>(null);
   const barRef = useRef<HTMLSpanElement>(null);
-  const [thumb, setThumb] = useState<{ x: number; w: number } | null>(null);
-  const [mark, setMark] = useState<{ x: number; w: number } | null>(null);
+  const navRef = useRef<HTMLElement>(null);
   const [scrolled, setScrolled] = useState(false);
-  const [pick, setPick] = useState(false);
-  const pickRef = useRef<HTMLDivElement>(null);
-  useOutside(pickRef, pick, () => setPick(false));
+  const [hidden, setHidden] = useState(false);
+  const [plan, setPlan] = useState(false);
+  const planRef = useRef<HTMLDivElement>(null);
+  useOutside(planRef, plan, () => setPlan(false));
 
   useEffect(() => {
-    const on = () => setScrolled(window.scrollY > 4);
+    setPlan(false);
+    setHidden(false);
+  }, [route.view]);
+
+  // Barre partiellement persistante : cachée en descendant, de retour dès quelques pixels de remontée.
+  useEffect(() => {
+    let last = window.scrollY;
+    const on = () => {
+      const y = window.scrollY;
+      setScrolled(y > 4);
+      const d = y - last;
+      if (Math.abs(d) < 6) return;
+      last = y;
+      const focusDedans = !!navRef.current?.contains(document.activeElement);
+      if (d > 0 && y > 120 && !focusDedans) setHidden(true);
+      else if (d < 0) setHidden(false);
+    };
     on();
     window.addEventListener('scroll', on, { passive: true });
     return () => window.removeEventListener('scroll', on);
   }, []);
 
-  useEffect(() => setPick(false), [route.view]);
+  // Le plan ouvert ou le focus clavier dans la barre la gardent visible.
+  const visible = !hidden || plan;
+  useEffect(() => {
+    document.documentElement.dataset.nav = visible ? 'visible' : 'cachee';
+  }, [visible]);
 
-  // Trop de fiches pour la largeur disponible : la liste se replie en menu, sans rien cacher sous les boutons.
-  const [crowded, setCrowded] = useState(false);
-  useLayoutEffect(() => {
-    const inner = document.querySelector<HTMLElement>('.nav__sub-inner');
-    const ol = stepsRef.current;
-    if (!inner || !ol) return;
-    const check = () => {
-      const cs = getComputedStyle(inner);
-      const gap = parseFloat(cs.columnGap || cs.gap) || 0;
-      const kids = Array.from(inner.children) as HTMLElement[];
-      const autres = kids.filter((k) => !k.classList.contains('steps-nav') && !k.classList.contains('pick') && k.offsetWidth > 0);
-      const pris = autres.reduce((n, k) => n + k.offsetWidth, 0) + gap * autres.length;
-      const dispo = inner.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - pris;
-      setCrowded(ol.scrollWidth > dispo + 1);
-    };
-    check();
-    const ro = new ResizeObserver(check);
-    ro.observe(inner);
-    ro.observe(ol);
-    return () => ro.disconnect();
-  }, [route.view]);
-
-  // Hauteur réelle de la seconde ligne : sur petit écran, le titre de la fiche peut passer sur 2 lignes.
-  // Le contenu, les ancres et les titres collés se calent sur cette hauteur mesurée.
-  useLayoutEffect(() => {
-    const sub = document.querySelector<HTMLElement>('.nav__sub');
-    if (!sub) return;
-    const root = document.documentElement;
-    const measure = () => {
-      // Hauteur naturelle : celle de la feuille de style, ou celle du contenu quand la ligne s'adapte.
-      root.style.removeProperty('--sub-h');
-      root.style.setProperty('--sub-h', `${Math.round(sub.getBoundingClientRect().height)}px`);
-    };
-    measure();
-    const ro = new ResizeObserver(measure);
-    ro.observe(sub);
-    return () => {
-      ro.disconnect();
-      root.style.removeProperty('--sub-h');
-    };
-  }, []);
-
-  // Le curseur du volet et le trait de la partie glissent vers l'élément actif.
-  useLayoutEffect(() => {
-    const place = () => {
-      const a = segRef.current?.querySelector<HTMLElement>('[aria-current="true"]');
-      setThumb(a ? { x: a.offsetLeft, w: a.offsetWidth } : null);
-      const s = stepsRef.current?.querySelector<HTMLElement>('[aria-current="page"]');
-      setMark(s ? { x: s.offsetLeft + 10, w: s.offsetWidth - 20 } : null);
-    };
-    place();
-    const ro = new ResizeObserver(place);
-    if (segRef.current) ro.observe(segRef.current);
-    if (stepsRef.current) ro.observe(stepsRef.current);
-    return () => ro.disconnect();
-  }, [route.view]);
-
-  // Progression de la lecture dans la vue : un trait sous la barre.
+  // Progression de la lecture dans la vue : un trait sous la barre, qui reste visible quand la barre se retire.
   useEffect(() => {
     const on = () => {
       const max = document.documentElement.scrollHeight - window.innerHeight;
@@ -256,52 +261,97 @@ export function NavBar({
   }, [route.view]);
 
   const view = viewById[route.view];
-  // Hors fiche (accueil, glossaire), la barre montre le premier volet qui a des fiches.
-  const volet = view.volet ?? VOLETS.find((v) => VIEWS.some((x) => x.volet === v.id))?.id ?? VOLETS[0].id;
-  const voletInfo = voletParId[volet];
-  const steps = VIEWS.filter((v) => v.volet === volet);
   const { prev, next } = neighbours(route.view);
-  const inSteps = steps.some((s) => s.id === view.id);
+  const ici = repere(view);
+  const plans = groupes();
 
   return (
-    <header className="nav" data-scrolled={scrolled} data-crowded={crowded}>
+    <header
+      className="nav"
+      ref={navRef}
+      data-scrolled={scrolled}
+      data-hidden={!visible}
+      onFocus={() => setHidden(false)}
+    >
       <div className="nav__bar">
-        <a className="nav__brand" href="#accueil" aria-current={route.view === 'accueil' ? 'page' : undefined}>
+        <a className="nav__brand" href="#accueil" aria-label="Accueil" aria-current={route.view === 'accueil' ? 'page' : undefined}>
           <span className="brand-mark">
             <BrandMark />
           </span>
           <span className="nav__brand-text">Négociation et leadership</span>
         </a>
 
-        <nav className="seg" aria-label="Les volets" ref={segRef}>
-          {thumb && <span className="seg__thumb" style={{ transform: `translateX(${thumb.x - 4}px)`, width: thumb.w }} />}
-          {VOLETS.map((v, i) => {
-            const first = VIEWS.find((x) => x.volet === v.id);
-            const on = view.volet === v.id;
-            const inner = (
-              <>
-                <span className="seg__num">{i + 1}</span>
-                <span className="seg__label seg__label--full">{v.label}</span>
-                <span className="seg__label seg__label--short" aria-hidden="true">
-                  {v.court}
-                </span>
-              </>
-            );
-            return first ? (
-              <a key={v.id} className="seg__item" href={`#${first.id}`} aria-label={v.label} aria-current={on ? 'true' : undefined}>
-                {inner}
-              </a>
-            ) : (
-              <span key={v.id} className="seg__item is-off" aria-disabled="true">
-                {inner}
+        <div className="where" ref={planRef}>
+          <button
+            type="button"
+            className="where__btn"
+            aria-expanded={plan}
+            aria-controls="plan"
+            aria-label={`${ici.kicker}, ${ici.titre}${ici.compte ? `, fiche ${ici.compte}` : ''}. Ouvrir le plan du guide`}
+            onClick={() => setPlan((o) => !o)}
+            style={{ '--tone': view.tone } as React.CSSProperties}
+          >
+            {(view.kind === 'fiche' || view.kind === 'vrai-faux') && <StepNum v={view} done={false} />}
+            <span className="where__txt" aria-hidden="true">
+              <span className="where__kicker">{fr(ici.kicker)}</span>
+              <span className="where__title">{fr(ici.titre)}</span>
+            </span>
+            {ici.compte && (
+              <span className="where__count" aria-hidden="true">
+                {ici.compte}
               </span>
-            );
-          })}
-        </nav>
+            )}
+            <Icon name="chevron" />
+          </button>
+          {plan && (
+            <nav className="gplan" id="plan" aria-label="Plan du guide" onKeyDown={menuKeys}>
+              <a className="gplan__home" href="#accueil" aria-current={route.view === 'accueil' ? 'page' : undefined}>
+                <Icon name="home" />
+                Accueil
+              </a>
+              <div className="gplan__cols">
+                {plans.map((g) => (
+                  <section className="gplan__part" key={g.volet.id} style={{ '--tone': `var(--tone-${g.volet.id})` } as React.CSSProperties}>
+                    <h2 className="gplan__h">{fr(g.volet.label)}</h2>
+                    {g.etapes.map((e) => (
+                      <div className="gplan__etape" key={e.label || g.volet.id}>
+                        {e.label && <p className="gplan__etape-t">{fr(e.label)}</p>}
+                        <ul>
+                          {e.vues.map((s) => (
+                            <li key={s.id}>
+                              <a href={`#${s.id}`} aria-current={s.id === view.id ? 'page' : undefined} autoFocus={s.id === view.id}>
+                                <StepNum v={s} done={visited.has(s.id) && s.id !== view.id} fresh={fresh.has(s.id)} />
+                                <span>{fr(s.short)}</span>
+                                {visited.has(s.id) && s.id !== view.id && <span className="visually-hidden"> (déjà vue)</span>}
+                              </a>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))}
+                  </section>
+                ))}
+              </div>
+              <div className="gplan__foot">
+                <a href="#glossaire" aria-current={route.view === 'glossaire' ? 'page' : undefined}>
+                  <Icon name="book" />
+                  Glossaire et sources
+                </a>
+                <a href="#/presenter">
+                  <Icon name="present" />
+                  Présenter
+                </a>
+                <ThemeChoice />
+              </div>
+            </nav>
+          )}
+        </div>
 
-        <div className="nav__tools">
+        <div className="nav__end">
+          <PageStepper view={route.view} go={go} />
+          <Arrows prev={prev} next={next} />
           <a
-            className="icon-btn"
+            className="icon-btn nav__tool"
             href="#glossaire"
             aria-label="Glossaire"
             title="Glossaire"
@@ -309,84 +359,10 @@ export function NavBar({
           >
             <Icon name="book" />
           </a>
-          <a className="icon-btn" href="#/presenter" aria-label="Présenter" title="Présenter">
+          <a className="icon-btn nav__tool" href="#/presenter" aria-label="Présenter" title="Présenter">
             <Icon name="present" />
           </a>
           <ThemeMenu />
-          <span className="nav__arrows--top">
-            <PageStepper view={route.view} go={go} />
-            <Arrows prev={prev} next={next} />
-          </span>
-        </div>
-      </div>
-
-      <div className="nav__sub">
-        <div className="nav__sub-inner">
-          <p className="nav__volet">
-            {view.kind === 'glossaire' ? 'Glossaire et sources' : view.kind === 'accueil' ? 'Sommaire' : fr(voletInfo.title.split(' : ')[0])}
-          </p>
-
-          <nav className="steps-nav" aria-label={`Fiches : ${voletInfo.title}`}>
-            {mark && (
-              <span
-                className="steps-nav__mark"
-                style={{ transform: `translateX(${mark.x}px) scaleX(${mark.w / 100})`, '--tone': view.tone } as React.CSSProperties}
-              />
-            )}
-            <ol ref={stepsRef}>
-              {steps.map((s) => (
-                <li key={s.id}>
-                  <a className="step-link" href={`#${s.id}`} aria-current={s.id === view.id ? 'page' : undefined}>
-                    <StepNum v={s} done={visited.has(s.id) && s.id !== view.id} fresh={fresh.has(s.id)} />
-                    <span className="step-link__label">{fr(s.short)}</span>
-                    {visited.has(s.id) && s.id !== view.id && <span className="visually-hidden"> (déjà vue)</span>}
-                  </a>
-                </li>
-              ))}
-            </ol>
-          </nav>
-
-          {/* Petit écran : une liste à ouvrir */}
-          <div className="pick" ref={pickRef}>
-            <button
-              type="button"
-              className="pick__btn"
-              aria-expanded={pick}
-              aria-controls="pick-menu"
-              onClick={() => setPick((o) => !o)}
-            >
-              {inSteps ? (
-                <>
-                  <StepNum v={view} done={false} />
-                  <span className="pick__label">{fr(view.short)}</span>
-                  <span className="pick__count">
-                    {steps.findIndex((s) => s.id === view.id) + 1} sur {steps.length}
-                  </span>
-                </>
-              ) : (
-                <span className="pick__label">{view.kind === 'glossaire' ? 'Glossaire' : 'Choisir une fiche'}</span>
-              )}
-              <Icon name="chevron" />
-            </button>
-            {pick && (
-              <ul className="pick__menu" id="pick-menu" onKeyDown={menuKeys}>
-                {VIEWS.filter((v) => v.kind === 'fiche' || v.kind === 'vrai-faux').map((s, i, all) => (
-                  <li key={s.id} className={i > 0 && all[i - 1].volet !== s.volet ? 'pick__sep' : undefined}>
-                    <a href={`#${s.id}`} aria-current={s.id === view.id ? 'page' : undefined} autoFocus={s.id === view.id}>
-                      <StepNum v={s} done={visited.has(s.id) && s.id !== view.id} />
-                      <span>
-                        <span className="pick__volet">{voletParId[s.volet as VoletId].label}</span>
-                        {fr(s.short)}
-                      </span>
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
-
-          <PageStepper view={route.view} go={go} />
-          <Arrows prev={prev} next={next} />
         </div>
       </div>
       <div className="nav__progress" aria-hidden="true">
