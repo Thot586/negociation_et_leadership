@@ -108,6 +108,14 @@ const diapos: Diapo[] = [
       'Cas fictif. Sam présente son offre à une clinique, à l’étranger. Le directeur dit non, devant toute son équipe. Première version : Sam insiste, chiffres à l’appui. Le directeur se ferme, et la clinique ne répond plus. Seconde version : Sam accepte le non en public, et propose d’en reparler le lendemain, en privé. Le directeur explique alors son vrai frein : la formation de son équipe. Sam ajoute deux jours de formation. La clinique signe un mois plus tard.',
   },
   {
+    id: 'video-refus',
+    gabarit: 'video',
+    titre: 'Une sortie honorable, pas à pas',
+    media: { type: 'video', ref: 'refus-public' },
+    notes:
+      'La vidéo dure une minute, sans son. D’abord, Sam insiste devant l’équipe, et la clinique ne répond plus. Puis quatre étapes. Accepter le non devant l’équipe. Proposer d’en reparler en privé. Chercher le vrai frein. Répondre au vrai frein. Cas fictif.',
+  },
+  {
     id: 'faire-eviter',
     gabarit: 'compare',
     titre: 'À faire, à éviter',
@@ -141,6 +149,62 @@ export const ficheInterculturel: Fiche = {
     alt: 'Schéma sans mesure : deux courbes en cloche sur une valeur comme dire les choses directement. Une courbe bleu clair pour le groupe A, dont les personnes sont des ronds. Une courbe orangé clair pour le groupe B, dont les personnes sont des carrés. Les moyennes sont différentes, mais les courbes se chevauchent largement, et les ronds et les carrés se mélangent. En bas : dans 598 études, la culture d’un pays prédit faiblement ce que fait une personne. Les modèles de stratégie prédisent les gains communs en Occident, pas en Asie de l’Est, du Sud, ni au Moyen-Orient. Cette méta-analyse n’a aucun échantillon africain.',
     legende: 'Schéma, sans mesure. Taras et coll., 2010. Brett et coll., 2021.',
     conclusion: 'Deux groupes peuvent différer en moyenne, et deux personnes se ressembler d’un groupe à l’autre.',
+  },
+  video: {
+    id: 'refus-public',
+    src: 'videos/refus-public.mp4',
+    poster: 'videos/refus-public.jpg',
+    portrait: { src: 'videos/refus-public-portrait.mp4', poster: 'videos/refus-public-portrait.jpg' },
+    title: 'Le refus devant l’équipe : une sortie honorable',
+    // Repères recalés sur tools/art/videos/refus_public.py (début de chaque scène, en secondes).
+    steps: [
+      {
+        t: 3.5,
+        label: 'Avant',
+        title: 'Avant : insister devant l’équipe',
+        lines: [
+          'Sam présente son offre à une clinique, à l’étranger. Le directeur : « Non. Ce logiciel ne convient pas à ma clinique. »',
+          'Sam insiste, devant toute l’équipe : « Regardez les chiffres : deux heures gagnées par jour ! »',
+          'Le directeur se ferme. La clinique ne répond plus.',
+        ],
+      },
+      {
+        t: 13.5,
+        label: 'Accepter',
+        title: 'Étape 1 : accepter le non devant l’équipe',
+        lines: ['Le même non, devant l’équipe.', 'Sam : « Je comprends. » Il ne discute pas devant les autres.'],
+      },
+      {
+        t: 22,
+        label: 'En privé',
+        title: 'Étape 2 : proposer d’en reparler en privé',
+        lines: [
+          'Sam : « Je vous propose d’en reparler demain, tous les deux. » Le directeur : « D’accord, demain. »',
+          'Le directeur garde sa place devant son équipe.',
+        ],
+      },
+      {
+        t: 30.5,
+        label: 'Le frein',
+        title: 'Étape 3 : chercher le vrai frein',
+        lines: [
+          'Le lendemain, en privé, Sam : « Qu’est-ce qui vous retient ? »',
+          'Le directeur : « Mon équipe n’est pas formée à ce logiciel. » Le vrai frein n’est pas le prix.',
+        ],
+      },
+      {
+        t: 39,
+        label: 'Répondre',
+        title: 'Étape 4 : répondre au vrai frein',
+        lines: ['Sam : « J’ajoute deux jours de formation pour votre équipe. »', 'Le directeur : « Alors, c’est possible. »'],
+      },
+      {
+        t: 47.5,
+        label: 'Après',
+        title: 'Après : la clinique signe',
+        lines: ['Un mois plus tard, le directeur : « Voici le contrat signé. »', 'Il a gardé sa place devant son équipe.'],
+      },
+    ],
   },
   lecture: [
     {
