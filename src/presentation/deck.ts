@@ -115,7 +115,7 @@ export const MODULES: Module[] = [
     id: 'contextes',
     titre: 'Contextes',
     ton: 'var(--nt)',
-    accepte: transversal(/patient|famille|entreprise|interculturel|madagascar|contexte/),
+    accepte: transversal(/patient|famille|entreprise|interculturel|contexte/),
   },
   { id: 'cas', titre: 'Cas d’école', ton: 'var(--nt)', accepte: transversal(/munich|cuba|cas-/) },
   { id: 'progresser', titre: 'Progresser', ton: 'var(--nt)', accepte: transversal(/entrain|profil|progress|carte/) },

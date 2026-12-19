@@ -370,7 +370,7 @@ export const ficheLAutre: Fiche = {
       contexte: 'patients',
       titre: 'Une décision prise en famille',
       situation: [
-        'Une jeune femme suivie pour une psychose va mieux.',
+        'Une jeune femme suivie pour une [[psychose]] va mieux.',
         'Sa sœur l’accompagne et annonce : « Elle arrête le traitement le mois prochain. »',
         'La famille veut d’abord consulter un guérisseur.',
       ],

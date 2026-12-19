@@ -1,13 +1,12 @@
 import type { Diapo, Fiche, Geste } from '../types';
 
 /**
- * Fiche 22, contextes : entre cultures, avec un encadré sur Madagascar.
+ * Fiche 22, contextes : entre cultures.
  *
  * Résumés PubMed lus le 18 décembre 2026 : Oyserman et coll. (2002) ; Karliner et coll. (2007) ; Flores (2005).
  * Lus pendant la recherche (recherche/04) : Taras et coll. (2010), Brett et coll. (2021), Adair et Brett (2005),
- * Aslani et coll. (2016), Gunia et coll. (2011), Oetzel et Ting-Toomey (2003), Kneitz (2022), Graeber (2023),
- * Bakohariliva et coll. (2018).
- * Aucun score de pays, aucun « les Malgaches sont... ». L'encadré Madagascar dit aussi ce qui n'est pas connu.
+ * Aslani et coll. (2016), Gunia et coll. (2011), Oetzel et Ting-Toomey (2003).
+ * Public neutre : aucun pays mis en avant, aucun lieu réel dans les cas fictifs. Aucun score de pays, aucun « les gens de ce pays sont... ».
  * Une fiche de contexte renvoie aux gestes du cycle sans les réexpliquer.
  */
 
@@ -64,7 +63,7 @@ const diapos: Diapo[] = [
     id: 'titre',
     gabarit: 'titre',
     titre: 'Entre cultures',
-    puces: ['Avec un encadré sur Madagascar.'],
+    puces: ['Négocier, diriger, soigner, avec une autre culture.'],
     notes:
       'Les grands cadres culturels décrivent des moyennes de pays. Ils aident à poser des questions. Ils ne disent pas qui est la personne en face.',
   },
@@ -95,40 +94,18 @@ const diapos: Diapo[] = [
       'Schéma, sans mesure. Deux groupes ont des moyennes différentes sur une valeur, par exemple dire les choses directement. Mais les courbes se chevauchent largement : beaucoup de personnes des deux groupes se ressemblent. Une personne du groupe A peut être plus directe qu’une personne du groupe B.',
   },
   {
-    id: 'madagascar',
-    gabarit: 'liste',
-    titre: 'Encadré : Madagascar',
-    puces: [
-      'Fihavanana : lien, solidarité, règlement des conflits. Construit, pas figé.',
-      'Chez les Merina : une autorité des aînés surtout faite d’interdits.',
-      '217 patients à Antananarivo : 40 sur 100, recours religieux d’abord.',
-      'Aucune étude expérimentale trouvée sur la négociation.',
-    ],
-    etapes: 4,
-    notes:
-      'Ces repères viennent d’études d’anthropologues, en partie chez les Merina, et d’une étude rétrospective de 217 patients hospitalisés pour une psychose à Antananarivo, dans un seul centre. L’île compte de nombreux groupes. Aucune étude expérimentale n’a été trouvée sur la négociation à Madagascar, ni sur la façon de dire non. Ce sont des hypothèses à vérifier avec chaque personne.',
-  },
-  {
     id: 'cas',
     gabarit: 'cas',
-    titre: 'Un partenariat Lyon, Antananarivo',
+    titre: 'Le refus devant l’équipe',
     puces: [
-      'Un courriel détaillé, une date limite. Puis le silence.',
-      'Le silence est pris pour un accord.',
-      '« Comment préférez-vous procéder ? »',
-      '« Ce sera difficile en juin. » « Qu’est-ce qui rendrait juin difficile ? »',
+      'Un non du directeur, devant toute son équipe.',
+      'Insister en public : la porte se ferme.',
+      '« Je vous propose d’en reparler demain, tous les deux. »',
+      'En privé, le vrai frein : la formation de l’équipe.',
     ],
     etapes: 4,
     notes:
-      'Cas fictif. Kim propose une étude commune à un service d’Antananarivo. Première version : un courriel détaillé avec une date limite, puis le silence, pris pour un accord. Seconde version : un premier appel pour se connaître, et la question « comment préférez-vous procéder ? ». Quand le docteur Rabe dit « ce sera difficile en juin », Kim pose une question ouverte. Elle apprend un vrai problème de date. Ce n’était pas un refus.',
-  },
-  {
-    id: 'video-partenariat',
-    gabarit: 'video',
-    titre: 'Un silence n’est pas un accord, pas à pas',
-    media: { type: 'video', ref: 'partenariat' },
-    notes:
-      'La vidéo dure une minute, sans son. D’abord, Kim prend un silence pour un accord, et annonce le projet. Puis quatre étapes. Un appel pour se connaître. Demander comment l’autre préfère avancer. Une question ouverte sur « difficile ». Ajuster la date. Cas fictif.',
+      'Cas fictif. Sam présente son offre à une clinique, à l’étranger. Le directeur dit non, devant toute son équipe. Première version : Sam insiste, chiffres à l’appui. Le directeur se ferme, et la clinique ne répond plus. Seconde version : Sam accepte le non en public, et propose d’en reparler le lendemain, en privé. Le directeur explique alors son vrai frein : la formation de son équipe. Sam ajoute deux jours de formation. La clinique signe un mois plus tard.',
   },
   {
     id: 'faire-eviter',
@@ -150,7 +127,7 @@ const diapos: Diapo[] = [
 
 export const ficheInterculturel: Fiche = {
   id: 'entre-cultures',
-  titre: 'Entre cultures, avec un encadré sur Madagascar',
+  titre: 'Entre cultures',
   court: 'Entre cultures',
   volet: 'pratique',
   phase: 'contextes',
@@ -164,68 +141,6 @@ export const ficheInterculturel: Fiche = {
     alt: 'Schéma sans mesure : deux courbes en cloche sur une valeur comme dire les choses directement. Une courbe bleu clair pour le groupe A, dont les personnes sont des ronds. Une courbe orangé clair pour le groupe B, dont les personnes sont des carrés. Les moyennes sont différentes, mais les courbes se chevauchent largement, et les ronds et les carrés se mélangent. En bas : dans 598 études, la culture d’un pays prédit faiblement ce que fait une personne. Les modèles de stratégie prédisent les gains communs en Occident, pas en Asie de l’Est, du Sud, ni au Moyen-Orient. Cette méta-analyse n’a aucun échantillon africain.',
     legende: 'Schéma, sans mesure. Taras et coll., 2010. Brett et coll., 2021.',
     conclusion: 'Deux groupes peuvent différer en moyenne, et deux personnes se ressembler d’un groupe à l’autre.',
-  },
-  video: {
-    id: 'partenariat',
-    src: 'videos/partenariat.mp4',
-    poster: 'videos/partenariat.jpg',
-    portrait: { src: 'videos/partenariat-portrait.mp4', poster: 'videos/partenariat-portrait.jpg' },
-    title: 'Un partenariat Lyon, Antananarivo : un silence n’est pas un accord',
-    // Repères recalés sur tools/art/videos/partenariat.py (début de chaque scène, en secondes).
-    steps: [
-      {
-        t: 3.5,
-        label: 'Avant',
-        title: 'Avant : un courriel, puis le silence',
-        lines: [
-          'Kim, chercheuse à Lyon, envoie au Dr Rabe un projet de trois pages, avec une date limite : le 15 juin.',
-          'Pas de réponse. Le Dr Rabe attend la réunion de son équipe. Kim prend le silence pour un accord.',
-          'Elle annonce le projet, sans l’accord du Dr Rabe. Il se demande : « Décidé sans mon équipe ? »',
-        ],
-      },
-      {
-        t: 13.5,
-        label: 'L’appel',
-        title: 'Étape 1 : un appel, d’abord, pour se connaître',
-        lines: [
-          'Kim : « Bonjour. Je voulais d’abord vous présenter mon service. »',
-          'Le Dr Rabe : « Avec plaisir. Et parlez-moi de vos patients. »',
-        ],
-      },
-      {
-        t: 22,
-        label: 'Procéder',
-        title: 'Étape 2 : demander comment l’autre préfère avancer',
-        lines: [
-          'Kim : « Comment préférez-vous procéder ? »',
-          'Le Dr Rabe : « J’en parle d’abord à mon équipe, à la réunion du mois. »',
-        ],
-      },
-      {
-        t: 30.5,
-        label: 'Question',
-        title: 'Étape 3 : une question ouverte sur « difficile »',
-        lines: [
-          'Après la réunion, le Dr Rabe : « Ce sera difficile en juin. » Un refus poli, ou un vrai problème ?',
-          'Kim : « Qu’est-ce qui rendrait juin difficile ? »',
-        ],
-      },
-      {
-        t: 39,
-        label: 'Ajuster',
-        title: 'Étape 4 : ajuster la date',
-        lines: [
-          'Le Dr Rabe : « En juin, la moitié de l’équipe part en formation. Septembre irait mieux. »',
-          'Kim : « Alors septembre. Merci de me l’avoir dit. » C’était un vrai problème de date.',
-        ],
-      },
-      {
-        t: 47.5,
-        label: 'Après',
-        title: 'Après : l’étude commence en septembre',
-        lines: ['Le Dr Rabe : « Mon équipe est prête pour septembre. »', 'Les deux équipes signent ensemble.'],
-      },
-    ],
   },
   lecture: [
     {
@@ -290,28 +205,6 @@ export const ficheInterculturel: Fiche = {
       sources: ['karliner-2007', 'flores-2005'],
     },
     {
-      id: 'madagascar',
-      titre: 'Encadré : Madagascar',
-      resume: 'Ce qui est décrit, et ce qui n’est pas connu.',
-      lines: [
-        '**Ce que décrivent les anthropologues**',
-        'Le [[fihavanana]] : une valeur de lien et de solidarité. Elle sert aussi à régler les conflits et à garder la paix.',
-        'Sa forme actuelle a été construite aux XIXe et XXe siècles. Ce n’est pas une tradition figée.',
-        'Chez les Merina, l’autorité des aînés et des ancêtres dit surtout ce qu’il ne faut pas faire.',
-        '**En soin**',
-        'À Antananarivo, une étude a revu les dossiers de 217 patients hospitalisés pour une [[psychose]].',
-        'Le premier recours était religieux pour 40 sur 100. Il était psychiatrique pour environ un tiers.',
-        'L’amélioration était plus lente quand le recours religieux ou traditionnel venait en premier.',
-        'Ce lien ne prouve pas une cause : la gravité de la maladie peut jouer.',
-        'C’est une étude rétrospective, dans un seul centre.',
-        '**Ce qui n’est pas connu**',
-        'Aucune étude expérimentale n’a été trouvée sur la négociation à Madagascar.',
-        'Rien de solide non plus sur la façon de dire non, le silence ou le désaccord au travail.',
-        'L’île compte de nombreux groupes. Ces repères sont des hypothèses à vérifier avec chaque personne.',
-      ],
-      sources: ['kneitz-2022', 'graeber-2023', 'bakohariliva-2018'],
-    },
-    {
       id: 'cycle',
       titre: 'Les gestes du cycle, entre cultures',
       resume: 'Les mêmes gestes, vérifiés plus souvent.',
@@ -325,34 +218,6 @@ export const ficheInterculturel: Fiche = {
     },
   ],
   exemples: [
-    {
-      id: 'partenariat',
-      contexte: 'interculturel',
-      titre: 'Un partenariat Lyon, Antananarivo',
-      situation: [
-        'Kim, chercheuse à Lyon, propose une étude commune à un service d’Antananarivo.',
-        'Le docteur Rabe dirige ce service.',
-      ],
-      maladroit: {
-        lines: ['Kim envoie un courriel de trois pages, avec une date limite : le 15 juin.', 'Pas de réponse.'],
-        suite: ['Kim prend le silence pour un accord, et annonce le projet.', 'Le service d’Antananarivo se sent mis devant le fait accompli.'],
-      },
-      reussi: {
-        lines: [
-          'Kim propose d’abord un appel, pour se présenter et parler des patients des deux services.',
-          '« Comment préférez-vous procéder ? » Le docteur Rabe veut en parler avec son équipe, à la réunion du mois.',
-          'Après la réunion : « Ce sera difficile en juin. »',
-          'Kim : « Qu’est-ce qui rendrait juin difficile ? »',
-          '« En juin, la moitié de l’équipe part en formation. Septembre irait mieux. »',
-        ],
-        suite: ['L’étude commence en septembre.', 'Les deux équipes signent ensemble.'],
-      },
-      debrief: [
-        'Le silence n’était ni un oui ni un non : le docteur Rabe attendait la réunion de son équipe.',
-        '« Ce sera difficile » pouvait être un refus poli, ou un vrai problème de date. C’était un problème de date.',
-        'Une hypothèse culturelle aurait pu tromper Kim. La question ouverte a tranché.',
-      ],
-    },
     {
       id: 'langue',
       contexte: 'patients',

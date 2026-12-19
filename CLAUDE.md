@@ -4,7 +4,8 @@ Guide pratique de négociation et de leadership, en site web interactif.
 Il s'appuie à la fois sur les ouvrages de praticiens et sur la recherche scientifique,
 avec la dimension interculturelle, pour rester utilisable partout.
 
-Public : toute personne qui négocie ou dirige au quotidien.
+Public : toute personne qui négocie ou dirige au quotidien. Public neutre : l'auteur n'est pas la cible.
+Aucun pays mis en avant, aucun lieu réel ni détail tiré de sa vie (ville, hôpital, pays d'origine) dans les cas et les encadrés.
 Contextes visés : une équipe soignante, une jeune entreprise, la famille,
 les patients, les collaborations de recherche.
 
@@ -49,7 +50,7 @@ Un interrupteur « Court / Complet », un champ `vitesse` par geste : rien n'est
 - Conclure et après : 13 Un engagement clair ; 14 Débriefer et réparer.
 - Diriger : 15 Autorité, influence et sécurité psychologique ; 16 Donner et recevoir un retour ;
   17 Décider et déléguer ; 18 Équipe de soins : briefings, alerte, crise.
-- Contextes : 19 Patients ; 20 Famille ; 21 Jeune entreprise ; 22 Interculturel, encadré Madagascar.
+- Contextes : 19 Patients ; 20 Famille ; 21 Jeune entreprise ; 22 Entre cultures, sans pays mis en avant.
 - Cas d'école : 23 Munich et Cuba côte à côte.
 - Progresser : 24 S'entraîner, carte de cinq lignes, « Mon profil ».
 

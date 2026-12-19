@@ -243,14 +243,6 @@ export const glossaire: Terme[] = [
     ],
   },
   {
-    id: 'fihavanana',
-    mot: 'Fihavanana',
-    definition: [
-      'Un mot malgache pour le lien, la parenté et la solidarité entre les personnes.',
-      'Il sert aussi à régler les conflits et à garder la paix.',
-    ],
-  },
-  {
     id: 'contention',
     mot: 'Contention',
     definition: ['Attacher une personne agitée pour l’empêcher de se blesser ou de blesser les autres.', 'C’est une décision médicale, encadrée par la loi.'],

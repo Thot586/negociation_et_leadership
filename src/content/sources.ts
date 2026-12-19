@@ -823,33 +823,6 @@ export const sources: Source[] = [
     doi: '10.1177/0093650203257841',
   },
   {
-    id: 'kneitz-2022',
-    texte:
-      'Kneitz, P. (2022). Negotiating modernity by concepts of relatedness: Towards the construction of Malagasy solidarity (fihavanana gasy). Journal of Southern African Studies, 48(4), 727–745. https://doi.org/10.1080/03057070.2022.2082101',
-    // Lu (recherche/04) : le fihavanana est une valeur de solidarité qui sert au contrôle social, au règlement des conflits et à la paix ; sa forme actuelle a été construite aux XIXe et XXe siècles.
-    type: 'interculturel',
-    niveau: 'C',
-    doi: '10.1080/03057070.2022.2082101',
-  },
-  {
-    id: 'graeber-2023',
-    texte:
-      'Graeber, D. (2023). Autoridade negativa (R. M. Soares & L. V. Braga, trad.). Cadernos de Campo, 32(2). https://doi.org/10.11606/issn.2316-9133.v32i2pe215736',
-    // Résumé lu (recherche/04) : chez les Merina, l'autorité des aînés et des ancêtres dit surtout ce qu'il ne faut pas faire ; elle reste ambivalente.
-    type: 'interculturel',
-    niveau: 'C',
-    doi: '10.11606/issn.2316-9133.v32i2pe215736',
-  },
-  {
-    id: 'bakohariliva-2018',
-    texte:
-      'Bakohariliva, H. A., Rafehivola, I. H., Raobelle, E. N., Raharivelo, A., & Rajaonarison, B. H. (2018). État des lieux des soins de premier recours des malades mentaux à Antananarivo : étude rétrospective. Pan African Medical Journal, 29, 1. https://doi.org/10.11604/pamj.2018.29.1.11168',
-    // Lu (recherche/04) : 217 patients hospitalisés pour une psychose à Antananarivo ; premier recours religieux dans 40 % des cas, psychiatrique dans 32,5 % ; amélioration plus lente quand le recours religieux ou traditionnel venait en premier. Étude rétrospective, un seul centre.
-    type: 'etude',
-    niveau: 'C',
-    doi: '10.11604/pamj.2018.29.1.11168',
-  },
-  {
     id: 'oberloskamp-2022',
     texte:
       'Oberloskamp, E. (2022). Terrorismusbekämpfung nach Olympia. Aus Politik und Zeitgeschichte, 36/2022. Bundeszentrale für politische Bildung. https://www.bpb.de/shop/zeitschriften/apuz/muenchen-1972-2022/512571/terrorismusbekaempfung-nach-olympia/',
