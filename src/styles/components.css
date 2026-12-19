@@ -313,6 +313,8 @@
   font-family: var(--font-head);
   font-weight: 800;
   font-size: 1.1875rem;
+  line-height: 1;
+  font-variant-numeric: lining-nums tabular-nums;
   background: transparent;
   border: 1.5px solid currentColor;
 }
@@ -427,6 +429,8 @@
   font-family: var(--font-head);
   font-weight: 800;
   font-size: 1.1875rem;
+  line-height: 1;
+  font-variant-numeric: lining-nums tabular-nums;
   background: var(--surface);
 }
 
@@ -708,7 +712,7 @@
     display: none;
   }
   .seg__item[aria-current='true'] .seg__num {
-    display: inline-flex;
+    display: grid;
   }
   .seg__item[aria-current='true'] {
     min-width: 2.75rem;
@@ -924,6 +928,10 @@
   font-family: var(--font-head);
   font-weight: 800;
   font-size: 1.8rem;
+  line-height: 1;
+  /* À cette taille, l'encre des chiffres monte de 1 px : centrage à l'œil. */
+  padding-top: 0.07em;
+  font-variant-numeric: lining-nums tabular-nums;
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.18), var(--sh-1);
 }
 
