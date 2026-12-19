@@ -180,7 +180,7 @@ const etapeDe = (v: View) => ETAPES.find((e) => e.id === v.phase)?.label;
 /** Ce que la barre dit de la vue : la partie (et l'étape), le titre court, la place dans la partie. */
 function repere(view: View) {
   if (view.kind === 'accueil') return { kicker: 'Accueil', titre: 'Choisir une fiche', compte: '' };
-  if (view.kind === 'glossaire') return { kicker: 'Pour aller plus loin', titre: 'Glossaire et sources', compte: '' };
+  if (view.kind === 'glossaire') return { kicker: 'Ressources', titre: 'Glossaire et sources', compte: '' };
   const v = voletParId[view.volet as VoletId];
   const vues = VIEWS.filter((x) => x.volet === view.volet);
   const etape = view.volet === 'negociation' && view.kind === 'fiche' ? etapeDe(view) : undefined;

@@ -37,13 +37,23 @@ function phrases(texte: string): string[] {
     .filter(Boolean);
 }
 
-/** « Huang et coll., 2017 » à partir de la référence complète. */
+/** Un auteur personne : « Nom, I. », avec sa particule en minuscules (« van Dijk, R. »). */
+const PERSONNE = /((?:(?:van|von|de|der|den|du|di|da|la|le) )*[A-ZÀ-Ü][\p{L}’'-]+(?: [A-ZÀ-Ü][\p{L}’'-]+)*), (?:[A-ZÀ-Ü]\.[ -]?)+/gu;
+
+/**
+ * « Huang et coll., 2017 » à partir de la référence complète.
+ * Un auteur institutionnel garde son nom entier, sans le service qui suit : « Office of the Historian, s. d. ».
+ */
 export function citationCourte(ref: string): string {
-  const auteurs = ref.split('(')[0];
-  const annee = /\((\d{4})/.exec(ref)?.[1] ?? '';
-  const noms = [...auteurs.matchAll(/([A-ZÀ-Ü][\p{L}’'-]+(?: [A-ZÀ-Ü][\p{L}’'-]+)*), (?:[A-ZÀ-Ü]\.[ -]?)+/gu)].map((m) => m[1]);
-  if (noms.length === 0) return auteurs.trim();
-  const qui = noms.length === 1 ? noms[0] : noms.length === 2 ? `${noms[0]} et ${noms[1]}` : `${noms[0]} et coll.`;
+  const auteurs = ref.split(' (')[0].trim();
+  const annee = /\((\d{4})/.exec(ref)?.[1] ?? (/\(s\. d\.\)/.test(ref) ? 's. d.' : '');
+  const noms = [...auteurs.matchAll(PERSONNE)];
+  if (noms.length === 0 || noms[0].index !== 0) {
+    const inst = auteurs.replace(/\.$/, '').split(', ')[0];
+    return annee ? `${inst}, ${annee}` : inst;
+  }
+  const n = noms.map((m) => m[1]);
+  const qui = n.length === 1 ? n[0] : n.length === 2 ? `${n[0]} et ${n[1]}` : `${n[0]} et coll.`;
   return annee ? `${qui}, ${annee}` : qui;
 }
 

@@ -744,7 +744,22 @@ def bulle_vers(t, fmt, texte_, qui, tete, R, cote, taille, w, zone, obstacles=()
 
     def mesure(part, libres=False):
         # libres : les coupures écrites à la main sont pour la largeur d'origine ; plus étroit, le texte se recoupe seul
-        lignes = coupe(texte_.replace(" | ", " ").replace("|", " ") if libres else texte_, taille, fmt.W * part, 600)
+        if libres:
+            # coupé phrase par phrase, chaque phrase en lignes équilibrées : la plus étroite largeur qui garde son nombre de lignes
+            import re as _re
+            lignes = []
+            for phrase in _re.split(r"(?<=[.?!])\s+", texte_.replace(" | ", " ").replace("|", " ")):
+                ls = coupe(phrase, taille, fmt.W * part, 600)
+                n, bas, haut = len(ls), fmt.W * part * 0.35, fmt.W * part
+                for _ in range(12):
+                    milieu = (bas + haut) / 2
+                    if len(coupe(phrase, taille, milieu, 600)) > n:
+                        bas = milieu
+                    else:
+                        haut = milieu
+                lignes += coupe(phrase, taille, haut, 600)
+        else:
+            lignes = coupe(texte_, taille, fmt.W * part, 600)
         tw = max(largeur(fr(l), taille, 600) for l in lignes)
         th = len(lignes) * taille * 1.22
         rx, ry = tw / 2 * 1.38 + taille * 0.55, th / 2 * 1.38 + taille * 0.5
@@ -758,7 +773,7 @@ def bulle_vers(t, fmt, texte_, qui, tete, R, cote, taille, w, zone, obstacles=()
     lignes, th, rx, ry, cx, cy = mesure(0.4 if fmt.nom == "large" else 0.78)
     if obstacles and not libre_(cx, cy, rx, ry):
         # la bulle reste juste au-dessus de la tête : plus étroite, à côté de l'objet du décor qui la gênait
-        essais_ = [(p_, lib) for p_ in ((0.32, 0.26, 0.22) if fmt.nom == "large" else (0.62, 0.5, 0.42)) for lib in (False, True)]
+        essais_ = [(p_, lib) for p_ in ((0.32, 0.26, 0.22, 0.18) if fmt.nom == "large" else (0.62, 0.5, 0.42, 0.34, 0.28)) for lib in (False, True)]
         retenus = []
         for part, lib in essais_:
             l2, th2, rx2, ry2, cx2, cy2 = mesure(part, libres=lib)
@@ -766,11 +781,13 @@ def bulle_vers(t, fmt, texte_, qui, tete, R, cote, taille, w, zone, obstacles=()
             bonnes = [x for x in places if libre_(x, cy2, rx2, ry2) and x - rx2 < tete[0] + 0.9 * R and x + rx2 > tete[0] - 0.9 * R]
             if bonnes:
                 lw = [largeur(fr(l), taille, 600) for l in l2]
-                courtes = sum(1 for v in lw if v < 0.45 * max(lw))     # une ligne d'un seul mot court se lit mal
+                # une ligne bien plus courte que les autres se lit mal, sauf si elle finit une phrase
+                fin = lambda l: fr(l).rstrip(" \u00a0\u202f»").endswith((".", "?", "!", "…"))
+                courtes = sum(1 for v, l in zip(lw, l2) if v < 0.6 * max(lw) and not fin(l))
                 x_ = min(bonnes, key=lambda x: abs(x - cx2))
-                retenus.append((courtes, len(l2), abs(x_ - cx2), (l2, th2, rx2, ry2, cy2, x_)))
+                retenus.append((courtes, len(l2), lib, abs(x_ - cx2), (l2, th2, rx2, ry2, cy2, x_)))
         if retenus:
-            lignes, th, rx, ry, cy, cx = min(retenus, key=lambda r: r[:3])[3]
+            lignes, th, rx, ry, cy, cx = min(retenus, key=lambda r: r[:4])[4]
 
     # la bulle s'écarte des objets du décor (horloge, plaque) sans les toucher : la place libre la plus proche
     def libre(x, y):

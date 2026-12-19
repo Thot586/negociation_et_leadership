@@ -1020,9 +1020,9 @@ def _refus(large):
         def bas(t, x, x1, y):
             texte(t, x + 20, y + 38, "En médecine, 48 essais : un avantage modeste de l'entretien motivationnel.", 21, 700)
             texte(t, x + 20, y + 74, "Les gestes contraires à cette approche vont avec plus de paroles qui défendent l'habitude.", 19, 600)
-            texte(t, x + 20, y + 128, "Lundahl et coll., 2013 : 48 essais randomisés. Magill et coll., 2018 : 36 études.", 17, 500)
+            texte(t, x + 20, y + 112, "Lundahl et coll., 2013 : 48 essais randomisés. Magill et coll., 2018 : 36 études.", 17, 500)
         return _deux(True, 171, "Un refus de traitement, deux réponses",
-                     "Cas fictif : un patient veut arrêter un traitement qui le fait grossir.", scenes, 150, bas)
+                     "Cas fictif : un patient veut arrêter un traitement qui le fait grossir.", scenes, 136, bas)
 
     def bas(t, x, x1, y):
         lignes(t, x + 20, y + 40, ["En médecine, 48 essais :", "un avantage modeste."], 22, 700)
@@ -1066,11 +1066,11 @@ def _entree(large):
         def bas(t, x, x1, y):
             lignes(t, x + 20, y + 38, ["Chez 124 jeunes couples, le climat des trois premières minutes",
                                        "d'une dispute allait avec le devenir du couple, six ans plus tard."], 21, 700)
-            lignes(t, x + 20, y + 124, ["Une corrélation, sans preuve de cause. Ces prédictions n'avaient pas été vérifiées",
+            lignes(t, x + 20, y + 106, ["Une corrélation, sans preuve de cause. Ces prédictions n'avaient pas été vérifiées",
                                         "sur d'autres couples. Un repère, jamais un verdict."], 19, 600)
-            texte(t, x + 20, y + 218, "Carrère et Gottman, 1999 : 124 couples. Heyman et Slep, 2001 : la vérification sur d'autres couples.", 17, 500)
+            texte(t, x + 20, y + 182, "Carrère et Gottman, 1999 : 124 couples. Heyman et Slep, 2001 : la vérification sur d'autres couples.", 17, 500)
         return _deux(True, 181, "Le même désaccord, deux façons de commencer",
-                     "Cas fictif : Jo et Alix, un soir, devant la maison en désordre.", scenes, 240, bas)
+                     "Cas fictif : Jo et Alix, un soir, devant la maison en désordre.", scenes, 204, bas)
 
     def bas(t, x, x1, y):
         lignes(t, x + 20, y + 40, ["Chez 124 jeunes couples, le climat", "des trois premières minutes", "d'une dispute allait avec le devenir",

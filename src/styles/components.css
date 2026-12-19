@@ -2697,6 +2697,8 @@ html[data-dir='prev']::view-transition-new(page) {
 /* Interrupteur Court / Complet */
 .vitesse {
   display: inline-grid;
+  justify-self: start;
+  width: fit-content;
   grid-template-columns: repeat(2, minmax(0, auto));
   gap: 0.25rem;
   padding: 0.25rem;
@@ -3173,4 +3175,119 @@ html[data-dir='prev']::view-transition-new(page) {
 
 .sources li[id] {
   scroll-margin-top: calc(var(--nav-h) + var(--sub-h) + 1rem);
+}
+
+/* ==========================================================================
+   Textures : lavis d'aquarelle, trait de feutre, grain du papier, papier pointé
+   Toutes passent par des jetons : elles suivent le thème sombre. Le contraste renforcé et l'impression les retirent.
+   ========================================================================== */
+
+/* Lavis derrière le titre de l'accueil : trois tons pastel, posés comme une aquarelle. */
+.home__head {
+  position: relative;
+  isolation: isolate;
+}
+
+.home__head::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: clamp(-3rem, -4vh, -1rem);
+  right: 0;
+  width: min(46rem, 88%);
+  aspect-ratio: 3 / 2;
+  background: linear-gradient(115deg, var(--p-sauge), var(--p-ciel) 52%, var(--p-sable));
+  -webkit-mask: url('../assets/lavis.svg') center / contain no-repeat;
+  mask: url('../assets/lavis.svg') center / contain no-repeat;
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+/* Lavis de la couleur de la partie derrière le numéro et le titre d'une fiche. */
+.part__head {
+  position: relative;
+  isolation: isolate;
+}
+
+.part__head::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: -2.25rem;
+  left: -2.75rem;
+  width: min(24rem, 80vw);
+  aspect-ratio: 3 / 2;
+  background: color-mix(in srgb, var(--tone) 20%, transparent);
+  -webkit-mask: url('../assets/lavis.svg') center / contain no-repeat;
+  mask: url('../assets/lavis.svg') center / contain no-repeat;
+  pointer-events: none;
+}
+
+/* Trait de feutre sous les titres de section. */
+.home__h2::after,
+.fiche-h::after {
+  content: '';
+  display: block;
+  width: 5.5rem;
+  height: 0.75rem;
+  margin-top: 0.35rem;
+  background: linear-gradient(90deg, var(--oc), var(--ok), var(--uc));
+  -webkit-mask: url('../assets/trait.svg') left center / 100% 100% no-repeat;
+  mask: url('../assets/trait.svg') left center / 100% 100% no-repeat;
+}
+
+.fiche-h::after {
+  background: var(--tone);
+}
+
+/* Grain du papier sur les panneaux principaux, comme sur le fond de la page. */
+.porte,
+.gestes__list {
+  background-image: url('../assets/grain.png');
+  background-size: 140px 140px;
+}
+
+/* Papier pointé au pied de la page. */
+.foot {
+  background-image: radial-gradient(circle, color-mix(in srgb, var(--ink) 10%, transparent) 1px, transparent 1.4px);
+  background-size: 18px 18px;
+}
+
+:root[data-theme='sombre'] :is(.porte, .gestes__list) {
+  background-image: none;
+}
+
+:root[data-theme='sombre'] .home__head::before {
+  opacity: 0.55;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-theme='auto'] :is(.porte, .gestes__list) {
+    background-image: none;
+  }
+  :root[data-theme='auto'] .home__head::before {
+    opacity: 0.55;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .home__head::before,
+  .part__head::before {
+    display: none;
+  }
+  :is(.porte, .gestes__list, .foot) {
+    background-image: none;
+  }
+}
+
+@media print {
+  .home__head::before,
+  .part__head::before,
+  .home__h2::after,
+  .fiche-h::after {
+    display: none;
+  }
+  .foot {
+    background-image: none;
+  }
 }
