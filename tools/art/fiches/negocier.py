@@ -648,31 +648,40 @@ DESC_DEBRIEF = ("Une fiche de débriefing en trois questions, à remplir juste a
 
 def _deux(large, seed, titre, cas, scenes, bande_h, bas):
     """Deux scènes comparées en cases de bande dessinée, puis une bande de conclusion.
-    large : version ordinateur, une rangée de cases par scène ; sinon version téléphone, deux cases par rangée.
-    bas(t, x0, y) : écrit la conclusion dans la bande qui commence à y."""
+    large : version ordinateur et diapositive, les deux scènes côte à côte, chacune en une rangée de cases ;
+    sinon version téléphone, les scènes l'une sous l'autre, deux cases par rangée.
+    bas(t, x0, x1, y) : écrit la conclusion dans la bande qui commence à y."""
     if large:
-        W, x0, x1, y0, taille = 1100, 30, 1070, 120, 20
-    else:
-        W, x0, x1, y0, taille = 600, 24, 576, 190, 22
-    plans = []
-    for sc in scenes:
-        col = len(sc["repliques"]) if large else 2
-        R = None
-        plans.append((col, R, bd.hauteur(x0, x1, sc["repliques"], taille, col, sc["issue"], R)))
-    yb = y0 + sum(h for _, _, h in plans) + 24 * (len(scenes) - 1) + 24
-    t = Toile(W, yb + bande_h + 24, seed=seed)
-    if large:
+        W, x0, x1, y0, taille, ecart = 1600, 30, 1570, 120, 20, 30
+        n = [len(sc["repliques"]) for sc in scenes]
+        dispo = x1 - x0 - ecart * (len(scenes) - 1)
+        bornes, xa = [], x0
+        for k in n:
+            xb = xa + dispo * k / sum(n)
+            bornes.append((xa, xb, k))
+            xa = xb + ecart
+        # les cases des deux scènes ont la même hauteur : leurs tables sont à la même ligne
+        rang = max(bd.mise_en_page(a, b, sc["repliques"], taille, k)["hauts"][0] for (a, b, k), sc in zip(bornes, scenes))
+        h = max(bd.hauteur(a, b, sc["repliques"], taille, k, sc["issue"], rang_min=rang) for (a, b, k), sc in zip(bornes, scenes))
+        yb = y0 + h + 24
+        t = Toile(W, yb + bande_h + 24, seed=seed)
         texte(t, 30, 50, titre, 30, 800)
         texte(t, 30, 84, cas, 19, 500)
+        for (a, b, k), sc in zip(bornes, scenes):
+            bd.scene(t, a, y0, b, sc["titre"], sc["couleur"], sc["repliques"], sc["issue"], taille, sc["duo"], k, y1=y0 + h, rang_min=rang)
     else:
+        W, x0, x1, y0, taille = 600, 24, 576, 190, 22
+        hs = [bd.hauteur(x0, x1, sc["repliques"], taille, 2, sc["issue"]) for sc in scenes]
+        yb = y0 + sum(hs) + 24 * (len(scenes) - 1) + 24
+        t = Toile(W, yb + bande_h + 24, seed=seed)
         lignes(t, 24, 50, titre, 32, 800)
         lignes(t, 24, 140, cas, 21, 500)
-    y = y0
-    for sc, (col, R, h) in zip(scenes, plans):
-        bd.scene(t, x0, y, x1, sc["titre"], sc["couleur"], sc["repliques"], sc["issue"], taille, sc["duo"], col, R)
-        y += h + 24
+        y = y0
+        for sc, h in zip(scenes, hs):
+            bd.scene(t, x0, y, x1, sc["titre"], sc["couleur"], sc["repliques"], sc["issue"], taille, sc["duo"], 2)
+            y += h + 24
     bande(t, x0, yb, x1, yb + bande_h, "gris")
-    bas(t, x0, yb)
+    bas(t, x0, x1, yb)
     return t
 
 
@@ -746,13 +755,13 @@ def _reunions(large):
               dict(titre="Une question nominative, un merci" if large else "Une question, un merci", couleur="sauge", repliques=DROITE,
                    issue=["La dose est corrigée."], duo=(("sable", CALME_PARLE), ("ciel", dict(CALME_PARLE, sourcils="inquiets"))))]
     if large:
-        def bas(t, x, y):
+        def bas(t, x, x1, y):
             texte(t, x + 20, y + 34, "Inviter et remercier : ce que fait un responsable inclusif.", 21, 700)
             texte(t, x + 20, y + 64, "Nembhard et Edmondson, 2006 : 23 services de réanimation néonatale. Corrélations, preuve C.", 17, 500)
         return _deux(True, 131, "Deux réunions, la même erreur possible",
                      "Cas fictif : à la visite du matin, Inès a un doute sur une dose.", scenes, 80, bas)
 
-    def bas(t, x, y):
+    def bas(t, x, x1, y):
         lignes(t, x + 20, y + 38, ["Inviter et remercier : ce que fait", "un responsable inclusif."], 22, 700)
         lignes(t, x + 20, y + 126, ["Nembhard et Edmondson, 2006.", "Corrélations, preuve C."], 20, 500)
     return _deux(False, 132, ["Deux réunions,", "la même erreur possible"],
@@ -794,15 +803,15 @@ def _retours(large):
               dict(titre="Sur le travail, avec confiance", couleur="sauge", repliques=DROITE_R,
                    issue=["Les dossiers suivants", "sont complets."], duo=(("sable", CALME_PARLE), ("ciel", CALME_ECOUTE)))]
     if large:
-        def bas(t, x, y):
+        def bas(t, x, x1, y):
             texte(t, x + 20, y + 36, "Un retour peut nuire. Sur 607 résultats étudiés :", 21, 700)
-            tiers(t, x + 20, y + 58, 1000, 18)
+            tiers(t, x + 20, y + 58, x1 - x - 40, 18)
             texte(t, x + 20, y + 158, "Selon les auteurs, un retour qui vise la personne aide le moins.", 19, 600)
             texte(t, x + 20, y + 190, "Kluger et DeNisi, 1996 : méta-analyse, surtout en laboratoire. Yeager et coll., 2014 : collégiens.", 17, 500)
         return _deux(True, 141, "Deux retours sur le même oubli",
                      "Cas fictif : la date du suivi manque dans trois dossiers de Rose, interne.", scenes, 210, bas)
 
-    def bas(t, x, y):
+    def bas(t, x, x1, y):
         lignes(t, x + 20, y + 38, ["Un retour peut nuire.", "Sur 607 résultats étudiés :"], 22, 700)
         boite(t, x + 20, y + 92, x + 532, y + 120, "sauge", w=2.2)
         boite(t, x + 20, y + 92, x + 20 + 512 * 0.34, y + 120, "peche", w=2.2)
@@ -1008,14 +1017,14 @@ def _refus(large):
                    issue=["Ils comparent trois options.", "Le patient choisit."],
                    duo=(("sable", CALME_PARLE), ("ciel", CALME_ECOUTE)))]
     if large:
-        def bas(t, x, y):
+        def bas(t, x, x1, y):
             texte(t, x + 20, y + 38, "En médecine, 48 essais : un avantage modeste de l'entretien motivationnel.", 21, 700)
             texte(t, x + 20, y + 74, "Les gestes contraires à cette approche vont avec plus de paroles qui défendent l'habitude.", 19, 600)
             texte(t, x + 20, y + 128, "Lundahl et coll., 2013 : 48 essais randomisés. Magill et coll., 2018 : 36 études.", 17, 500)
         return _deux(True, 171, "Un refus de traitement, deux réponses",
                      "Cas fictif : un patient veut arrêter un traitement qui le fait grossir.", scenes, 150, bas)
 
-    def bas(t, x, y):
+    def bas(t, x, x1, y):
         lignes(t, x + 20, y + 40, ["En médecine, 48 essais :", "un avantage modeste."], 22, 700)
         lignes(t, x + 20, y + 138, ["Les gestes contraires vont avec", "plus de paroles qui défendent", "l'habitude."], 21, 600)
         lignes(t, x + 20, y + 270, ["Lundahl et coll., 2013.", "Magill et coll., 2018."], 20, 500)
@@ -1054,7 +1063,7 @@ def _entree(large):
                    issue=["Le partage est fait", "en cinq minutes."],
                    duo=(("sable", dict(CALME_PARLE, sourcils="inquiets")), ("ciel", CALME_ECOUTE)))]
     if large:
-        def bas(t, x, y):
+        def bas(t, x, x1, y):
             lignes(t, x + 20, y + 38, ["Chez 124 jeunes couples, le climat des trois premières minutes",
                                        "d'une dispute allait avec le devenir du couple, six ans plus tard."], 21, 700)
             lignes(t, x + 20, y + 124, ["Une corrélation, sans preuve de cause. Ces prédictions n'avaient pas été vérifiées",
@@ -1063,7 +1072,7 @@ def _entree(large):
         return _deux(True, 181, "Le même désaccord, deux façons de commencer",
                      "Cas fictif : Jo et Alix, un soir, devant la maison en désordre.", scenes, 240, bas)
 
-    def bas(t, x, y):
+    def bas(t, x, x1, y):
         lignes(t, x + 20, y + 40, ["Chez 124 jeunes couples, le climat", "des trois premières minutes", "d'une dispute allait avec le devenir",
                                    "du couple, six ans plus tard."], 22, 700)
         lignes(t, x + 20, y + 192, ["Une corrélation, sans preuve", "de cause. Ces prédictions n'avaient", "pas été vérifiées sur d'autres",

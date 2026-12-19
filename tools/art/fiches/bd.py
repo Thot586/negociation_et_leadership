@@ -95,7 +95,7 @@ def _pose(v, parle, muet=False):
     return pose_table(geste, regard=abs(v.get("regard", 0.8)), **visage)
 
 
-def mise_en_page(x0, x1, repliques, taille, colonnes, R=None, issue=None):
+def mise_en_page(x0, x1, repliques, taille, colonnes, R=None, issue=None, rang_min=0):
     """Calcule les cases : largeur, lignes de chaque bulle, hauteur de chaque rangée."""
     pad, gap = 20, 16
     larg = (x1 - x0 - 2 * pad - (colonnes - 1) * gap) / colonnes
@@ -108,24 +108,24 @@ def mise_en_page(x0, x1, repliques, taille, colonnes, R=None, issue=None):
     hauts = []
     for r in range(rangs):
         hb = max(28 + taille * 0.85 + 10 + taille * 1.22 * len(textes[k]) for k in range(r * colonnes, min(n, (r + 1) * colonnes)))
-        hauts.append(10 + hb + 34 + 0.5 * R + haut_fig)
+        hauts.append(max(rang_min, 10 + hb + 34 + 0.5 * R + haut_fig))
     return dict(pad=pad, gap=gap, larg=larg, textes=textes, hauts=hauts, rangs=rangs, R=R)
 
 
-def hauteur(x0, x1, repliques, taille, colonnes, issue, R=None):
+def hauteur(x0, x1, repliques, taille, colonnes, issue, R=None, rang_min=0):
     """Hauteur totale de l'encadré : titre, cases, conclusion."""
-    m = mise_en_page(x0, x1, repliques, taille, colonnes, R)
+    m = mise_en_page(x0, x1, repliques, taille, colonnes, R, rang_min=rang_min)
     n = len(repliques)
     issue_dessous = n % colonnes == 0
     return 64 + sum(m["hauts"]) + m["gap"] * (m["rangs"] - 1) + (24 + len(issue) * taille * 1.22 if issue_dessous else 0) + 24
 
 
-def scene(t, x0, y0, x1, titre, couleur, repliques, issue, taille, duo, colonnes, R=None, y1=None):
+def scene(t, x0, y0, x1, titre, couleur, repliques, issue, taille, duo, colonnes, R=None, y1=None, rang_min=0):
     """Dessine l'encadré et renvoie son bas.
     repliques : [(qui, lignes, couleur de bulle)] ; la première personne qui parle est assise à gauche.
     duo : ((couleur, visage), (couleur, visage)) des personnes de gauche et de droite, dans l'état de la scène.
     issue : lignes de conclusion, dans la case libre de la dernière rangée, ou sous les cases."""
-    m = mise_en_page(x0, x1, repliques, taille, colonnes, R)
+    m = mise_en_page(x0, x1, repliques, taille, colonnes, R, rang_min=rang_min)
     R = m["R"]
     n = len(repliques)
     issue_dessous = n % colonnes == 0
@@ -174,5 +174,5 @@ def scene(t, x0, y0, x1, titre, couleur, repliques, issue, taille, duo, colonnes
             lignes(t, xa + 16, ba + 26 + taille * 1.15, lg, taille, 600)
         y += h + m["gap"]
     if issue_dessous:
-        lignes(t, x0 + 20, y + 6 + taille * 0.9, issue, taille, 700)
+        lignes(t, x0 + 20, y1 - 24 - (len(issue) - 1) * taille * 1.22 - 4, issue, taille, 700)
     return y1
