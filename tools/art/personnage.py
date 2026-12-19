@@ -117,6 +117,10 @@ class Personnage:
         # léger aplat du menton et front plus ample : moins de cercle parfait
         pts = [q + (self.t.rng.normal(0, R * 0.012, 2)) for q in pts]
         self.fond_tete = self.t.piece(pts, self.c, w=self.w)
+        # la tête est notée sur la toile : les bulles des vidéos se posent au-dessus sans la recouvrir
+        if not hasattr(self.t, "tetes_dessinees"):
+            self.t.tetes_dessinees = []
+        self.t.tetes_dessinees.append((float(c[0]), float(c[1]), R * 1.05))
         return c, a
 
     def visage(self, c, a):

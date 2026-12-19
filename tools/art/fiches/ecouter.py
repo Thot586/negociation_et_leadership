@@ -14,6 +14,11 @@ from feutre import Toile  # noqa: E402
 from mains import cadre  # noqa: E402
 from objets import bulle  # noqa: E402
 from personnage import Personnage, Pose  # noqa: E402
+sys.path.insert(0, os.path.dirname(__file__))
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "videos"))
+import bd  # noqa: E402
+from a_table import pose_table, scene_table  # noqa: E402
+from socle import bulle as socle_bulle  # noqa: E402
 
 RACINE = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
 SORTIE_SITE = os.path.join(RACINE, "src", "art")
@@ -70,26 +75,34 @@ VIGNETTES = [
 
 
 def vignette(t, x0, y0, x1, y1, num, titre, visages, qui, mots, taille, R):
-    """Deux personnes en buste face à face ; celle qui parle a la bulle."""
-    larg, haut = x1 - x0, y1 - y0
-    ys = y1 - 0.05 * haut                     # bas du buste coupé par le cadre
-    yN = ys - 1.55 * R
-    xg, xd = x0 + larg * 0.25, x1 - larg * 0.25
-    Personnage(t, xg, yN, R, "ciel", Pose(**visages["gauche"]), tour=0.45).dessiner()
-    Personnage(t, xd, yN, R, "lavande", Pose(**dict(visages["droite"], regard=-visages["droite"]["regard"])),
-               tour=-0.45, carrure=1.1).dessiner()
-    t.couches.append(("papier", [(x0 - 2, y1), (x1 + 2, y1), (x1 + 2, y1 + 4 * R), (x0 - 2, y1 + 4 * R)], "#FFFFFF"))
-    # bulle de celle qui parle, au-dessus de l'espace entre les deux
-    n = len(mots)
-    tw = max(len(m) for m in mots) * taille * 0.53   # largeur du texte, police à chasse moyenne
-    th = n * taille * 1.22
-    bw, bh = tw * 1.36 + taille, th * 1.42 + taille * 0.4   # l'ellipse contient le rectangle du texte
-    by = y0 + taille * 2.4 + bh / 2
-    bx = (x0 + x1) / 2 + (larg * 0.04 if qui == "droite" else -larg * 0.04)
-    sens = 1 if qui == "droite" else -1
-    bulle(t, bx, by, bw / 2, bh / 2, queue=(0.55 * sens, 1),
-          couleur="lavande" if qui == "droite" else "ciel", w=2.2)
-    lignes(t, bx, by - th / 2 + taille * 0.86, mots, taille, poids=600)
+    """Deux personnes assises face à face à une table ronde, en corps entiers ;
+    la bulle de celle qui parle est posée juste au-dessus de sa tête, la pointe vers elle."""
+    larg = x1 - x0
+    place = larg - 2 * 18 - 2 * 16
+    lg = bd.couper(mots, taille, place)
+    hb = 18 + taille * 1.22 * len(lg) + 12
+    haut_titre = 12 + taille * 1.7 + 14
+    R = min(R, (y1 - y0 - haut_titre - hb - 34 - 30) / 6.1, larg / 9.5)
+    sol = y1 - 14
+    t.trait([(x0 + 14, sol), (x1 - 14, sol)], w=1.5, lisse=False, tremble=0.3)
+
+    def pose(v, parle):
+        geste = "parle" if parle else "posees"
+        visage = {k: val for k, val in v.items() if k in ("sourcils", "bouche", "yeux", "joues")}
+        return pose_table(geste, regard=abs(v.get("regard", 0.8)), **visage)
+
+    tetes = scene_table(t, (x0 + x1) / 2, sol, R,
+                        dict(couleur="ciel", pose=pose(visages["gauche"], qui == "gauche")),
+                        dict(couleur="lavande", pose=pose(visages["droite"], qui == "droite"), carrure=1.1), w=2.0)
+    hx, hy = tetes[qui]
+    bb = hy - 30
+    ba = bb - hb
+    nat = max(bd.largeur(x, taille) for x in lg) + 34
+    lb = min(max(nat, 120), larg - 36)
+    xa = min(max(hx - lb / 2, x0 + 18), x1 - 18 - lb)
+    socle_bulle(t, xa, ba, xa + lb, bb, "lavande" if qui == "droite" else "ciel", qui, r=16, w=2.1, px=hx)
+    for k, ligne in enumerate(lg):
+        texte(t, xa + 17, ba + 18 + taille * 0.9 + k * taille * 1.22, ligne, taille, 600)
     # numéro et titre de la vignette
     t.piece([(x0 + 14, y0 + 12), (x0 + 14 + taille * 1.7, y0 + 12), (x0 + 14 + taille * 1.7, y0 + 12 + taille * 1.7),
              (x0 + 14, y0 + 12 + taille * 1.7)], "gris", w=2.0)
@@ -103,21 +116,21 @@ def fleche(t, x0, y, x1):
 
 
 def boucle_large():
-    W, H = 1200, 600
+    W, H = 1200, 680
     t = Toile(W, H, seed=31)
     texte(t, 30, 48, "Écouter, redire avec ses mots, vérifier", 32, 800)
-    y0, y1 = 78, 468
+    y0, y1 = 78, 548
     boites = [(30, y0, 386, y1), (422, y0, 778, y1), (814, y0, 1170, y1)]
     for (x0, a, x1, b), (num, titre, vis, qui, mots) in zip(boites, VIGNETTES):
-        vignette(t, x0, a, x1, b, num, titre, vis, qui, mots, 19, 37)
+        vignette(t, x0, a, x1, b, num, titre, vis, qui, mots, 19, 36)
     for b in boites:
         cadre(t, *b, w=1.6)
-    fleche(t, 390, 290, 418)
-    fleche(t, 782, 290, 810)
-    bande(t, 30, 490, 1170, 572)
-    texte(t, 50, 524, "Redire avec ses mots, puis demander si c'est juste.", 21, 700)
-    texte(t, 50, 554, "L'autre se sent compris. Ce qu'on a mal compris se corrige tout de suite.", 19, 500)
-    texte(t, 1150, 554, "Cas fictif", 15, 500, "end")
+    fleche(t, 390, 330, 418)
+    fleche(t, 782, 330, 810)
+    bande(t, 30, 570, 1170, 652)
+    texte(t, 50, 604, "Redire avec ses mots, puis demander si c'est juste.", 21, 700)
+    texte(t, 50, 634, "L'autre se sent compris. Ce qu'on a mal compris se corrige tout de suite.", 19, 500)
+    texte(t, 1150, 634, "Cas fictif", 17, 500, "end")
     return t
 
 

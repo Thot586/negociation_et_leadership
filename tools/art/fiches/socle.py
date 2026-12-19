@@ -242,20 +242,29 @@ DESC_COMPRENDRE = ("Graphique en barres. Vente simulée entre étudiants en éco
 
 # ------------------------------------------------------------------ fiche 1 : avant de répondre
 
-def bulle(t, x0, y0, x1, y1, couleur, queue="gauche", r=22, w=2.6):
-    """Bulle de parole : rectangle arrondi, pointe vers le bas, à gauche ou à droite."""
+def bulle(t, x0, y0, x1, y1, couleur, queue="gauche", r=22, w=2.6, px=None):
+    """Bulle de parole : rectangle arrondi avec sa pointe vers celle ou celui qui parle.
+    queue : « gauche » ou « droite », pointe vers le bas ; « haut-gauche » ou « haut-droite », pointe vers le haut,
+    quand la personne est dessinée au-dessus de la bulle ; px : abscisse de la personne visée par la pointe du haut."""
     pts = []
     def arc(cx, cy, a0, a1):
         for k in range(9):
             a = a0 + (a1 - a0) * k / 8
             pts.append((cx + r * math.cos(a), cy + r * math.sin(a)))
     arc(x0 + r, y0 + r, math.pi, 1.5 * math.pi)
+    if queue.startswith("haut"):
+        c = px if px is not None else (x0 + 50 if queue == "haut-gauche" else x1 - 50)
+        c = min(max(c, x0 + r + 18), x1 - r - 18)
+        pts += [(c - 16, y0), (c + (-6 if queue == "haut-gauche" else 6), y0 - 30), (c + 16, y0)]
     arc(x1 - r, y0 + r, 1.5 * math.pi, 2 * math.pi)
     arc(x1 - r, y1 - r, 0, 0.5 * math.pi)
     # bord du bas, de droite à gauche, avec la pointe
-    if queue == "droite":
+    if queue in ("gauche", "droite") and px is not None:
+        c = min(max(px, x0 + r + 18), x1 - r - 18)
+        pts += [(c + 15, y1), (min(max(px, c - 24), c + 24), y1 + 26), (c - 15, y1)]
+    elif queue == "droite":
         pts += [(x1 - 40, y1), (x1 - 12, y1 + 30), (x1 - 70, y1)]
-    else:
+    elif queue == "gauche":
         pts += [(x0 + 70, y1), (x0 + 12, y1 + 30), (x0 + 40, y1)]
     arc(x0 + r, y1 - r, 0.5 * math.pi, math.pi)
     t.piece(pts, couleur, w=w, lisse=False)
