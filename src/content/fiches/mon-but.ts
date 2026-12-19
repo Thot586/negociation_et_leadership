@@ -246,6 +246,15 @@ export const ficheMonBut: Fiche = {
       },
     ],
   },
+  essai: {
+    quand: 'Avant une négociation qui compte : un salaire, un planning, un prix.',
+    etapes: [
+      'Écrire son but : ambitieux, et défendable.',
+      'Écrire son [[seuil]] : en dessous, c’est non.',
+      'Écrire le besoin qui se cache derrière sa demande.',
+    ],
+    bilan: 'Le résultat dépasse-t-il votre seuil ? Approche-t-il votre but ?',
+  },
   lecture: [
     {
       id: 'feuille',

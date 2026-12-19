@@ -208,6 +208,15 @@ export const fichePatients: Fiche = {
       },
     ],
   },
+  essai: {
+    quand: 'Quand un patient refuse un soin.',
+    etapes: [
+      'Lui demander ce qui le gêne dans ce soin.',
+      'Redire ses raisons avec ses propres mots.',
+      'Dire clairement ce qu’il peut choisir, et ce qui ne se discute pas.',
+    ],
+    bilan: 'Avez-vous appris une raison que vous ne connaissiez pas ?',
+  },
   lecture: [
     {
       id: 'motivationnel',

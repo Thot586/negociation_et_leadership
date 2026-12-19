@@ -239,6 +239,15 @@ export const ficheHonnetete: Fiche = {
       },
     ],
   },
+  essai: {
+    quand: 'Quand une information vous gêne à donner.',
+    etapes: [
+      'Choisir : la dire, ou dire « Je ne peux pas le dire. »',
+      'Vérifier qu’aucune phrase vraie ne trompe l’autre.',
+      'Le test : accepteriez-vous ce procédé contre vous ?',
+    ],
+    bilan: 'Votre réponse tiendrait-elle si l’autre savait tout ?',
+  },
   lecture: [
     {
       id: 'mensonge',

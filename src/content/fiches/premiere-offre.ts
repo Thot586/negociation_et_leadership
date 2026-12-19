@@ -235,6 +235,15 @@ export const fichePremiereOffre: Fiche = {
       },
     ],
   },
+  essai: {
+    quand: 'Avant une négociation avec un chiffre : un prix, un délai, un budget.',
+    etapes: [
+      'Lister tous les sujets avant de parler chiffres.',
+      'Terrain connu : préparer une première offre ambitieuse et défendable.',
+      'Si l’autre ouvre, demander : « Sur quoi repose ce chiffre ? »',
+    ],
+    bilan: 'Le premier chiffre a-t-il tiré l’accord vers lui ?',
+  },
   lecture: [
     {
       id: 'agrandir',

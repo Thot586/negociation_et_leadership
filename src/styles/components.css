@@ -3177,6 +3177,73 @@ html[data-dir='prev']::view-transition-new(page) {
   scroll-margin-top: calc(var(--nav-h) + var(--sub-h) + 1rem);
 }
 
+/* « À essayer » : le moment, les étapes numérotées, puis la question de bilan. Une feuille de carnet, sans carte de plus. */
+.essai__etapes {
+  counter-reset: etape;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.essai__etapes > li {
+  counter-increment: etape;
+  position: relative;
+  padding-left: 3rem;
+  padding-top: max(0px, calc((2.25rem - 1lh) / 2));
+  min-height: 2.25rem;
+}
+
+.essai__etapes > li::before {
+  content: counter(etape);
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  border: 2px solid var(--tone);
+  color: var(--tone);
+  font-family: var(--font-head);
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.essai__bilan {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.85rem;
+  margin-top: 1.25rem;
+  padding: 0.85rem 1rem;
+  border-left: 4px solid var(--tone);
+  border-radius: 0 var(--r-m) var(--r-m) 0;
+  background: color-mix(in srgb, var(--tone) 8%, var(--surface));
+}
+
+.essai__k {
+  color: var(--tone);
+  font-weight: 800;
+}
+
+.essai__bilan a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.75rem;
+  margin-left: auto;
+  font-weight: 700;
+}
+
+.essai__bilan a svg {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
 /* ==========================================================================
    Textures : lavis d'aquarelle, trait de feutre, grain du papier, papier pointé
    Toutes passent par des jetons : elles suivent le thème sombre. Le contraste renforcé et l'impression les retirent.

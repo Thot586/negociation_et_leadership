@@ -230,6 +230,15 @@ export const ficheSousPression: Fiche = {
       },
     ],
   },
+  essai: {
+    quand: 'La prochaine fois qu’une personne vous presse de répondre tout de suite.',
+    etapes: [
+      'Répondre : « Je vous réponds demain, à 10 h. »',
+      'Relire sa feuille : but, seuil, [[solution-de-rechange|plan sans accord]].',
+      'Répondre à l’heure dite, avec sa raison.',
+    ],
+    bilan: 'Auriez-vous cédé en répondant tout de suite ?',
+  },
   lecture: [
     {
       id: 'temps',

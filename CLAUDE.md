@@ -112,7 +112,8 @@ Recherche : `recherche/01` à `08` (sources), `recherche/09-synthese.md` (tri, b
 - Accueil : quatre entrées par besoin, les situations précises, la carte du cycle Avant, Pendant, Conclure, Après,
   puis toutes les fiches en colonnes, sans cartes.
 - Une fiche, toujours dans le même ordre : l'idée, les gestes numérotés, la vidéo juste après,
-  puis « Pour aller plus loin » replié (outils, exemples, à faire et à éviter, comparaisons, détail).
+  « À essayer » (un moment du quotidien, deux ou trois étapes tirées des gestes, une question de bilan reliée au carnet ;
+  ni en fiche 23, cas historique, ni en fiche 24, l'entraînement lui-même), puis « Pour aller plus loin » replié (outils, exemples, à faire et à éviter, comparaisons, détail).
 - Le niveau de preuve est une jauge neutre, de 1 à 4 points, à côté de chaque geste.
 
 ## Deux modes, un seul contenu

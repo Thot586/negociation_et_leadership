@@ -250,6 +250,15 @@ export const fichePostureDepart: Fiche = {
       },
     ],
   },
+  essai: {
+    quand: 'Lors de votre prochaine discussion qui compte, même petite.',
+    etapes: [
+      'Laisser l’autre finir, sans couper.',
+      'Compter 3 secondes dans sa tête avant de répondre.',
+      'Poser une question avant de proposer quoi que ce soit.',
+    ],
+    bilan: 'Qu’avez-vous appris de l’autre grâce à votre question ?',
+  },
   lecture: [
     {
       id: 'silence',

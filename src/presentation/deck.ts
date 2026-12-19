@@ -3,7 +3,7 @@
  * Tout se calcule à partir des fiches : rien n'est écrit deux fois.
  */
 import { fiches as fichesGuide, vraiFaux } from '../content';
-import type { Diapo, Fiche, VraiFaux } from '../content/types';
+import type { Diapo, Essai, Fiche, VraiFaux } from '../content/types';
 import { demoFiches } from './demo';
 
 /** Par diapositive : 4 affirmations au plus, pour tenir à tous les formats d'écran. */
@@ -73,8 +73,22 @@ export function ficheDeVraiFaux(q: VraiFaux): Fiche {
   };
 }
 
+/** L'exercice de la fiche, en dernière diapositive : les étapes à l'écran, le moment et le bilan dans les notes. */
+function diapoEssai(e: Essai): Diapo {
+  return {
+    id: 'a-essayer',
+    gabarit: 'liste',
+    titre: 'À essayer',
+    numeroDepart: 1,
+    puces: e.etapes,
+    notes: `${e.quand} ${e.etapes.join(' ')} Après : ${e.bilan}`.replace(/\[\[[^|\]]+\|([^\]]+)\]\]/g, '$1').replace(/\[\[([^\]]+)\]\]/g, '$1'),
+  };
+}
+
+const avecEssai = (f: Fiche): Fiche => (f.essai ? { ...f, diapos: [...f.diapos, diapoEssai(f.essai)] } : f);
+
 /** Les fiches du guide, chaque partie suivie de son vrai ou faux. */
-const guide: Fiche[] = [...fichesGuide, ...vraiFaux.map(ficheDeVraiFaux)];
+const guide: Fiche[] = [...fichesGuide.map(avecEssai), ...vraiFaux.map(ficheDeVraiFaux)];
 
 /** En développement, des fiches d'essai complètent les fiches du guide pour vérifier tous les gabarits. */
 export const fichesPresentables: Fiche[] = import.meta.env.DEV ? [...guide, ...demoFiches] : guide;

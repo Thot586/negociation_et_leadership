@@ -206,6 +206,15 @@ export const ficheInterculturel: Fiche = {
       },
     ],
   },
+  essai: {
+    quand: 'Avant de travailler avec une personne d’une autre culture.',
+    etapes: [
+      'Noter une hypothèse sur sa façon de faire.',
+      'Demander : « Comment préférez-vous procéder ? »',
+      'Ajuster selon sa réponse, pas selon l’hypothèse.',
+    ],
+    bilan: 'Votre hypothèse était-elle juste pour cette personne ?',
+  },
   lecture: [
     {
       id: 'cadres',

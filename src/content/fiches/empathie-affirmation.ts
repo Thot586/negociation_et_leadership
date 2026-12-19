@@ -233,6 +233,15 @@ export const ficheEmpathieAffirmation: Fiche = {
       },
     ],
   },
+  essai: {
+    quand: 'Face à une demande que vous ne voulez pas accepter telle quelle.',
+    etapes: [
+      'Dire ce qui a été compris de la demande et de sa raison.',
+      'Puis dire sa limite, en une phrase.',
+      'Comprendre ne veut pas dire accepter : garder sa limite.',
+    ],
+    bilan: 'Avez-vous dit votre limite après avoir montré que vous aviez compris ?',
+  },
   lecture: [
     {
       id: 'la-phrase',

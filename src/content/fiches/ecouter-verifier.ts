@@ -342,6 +342,15 @@ export const ficheEcouterVerifier: Fiche = {
       },
     ],
   },
+  essai: {
+    quand: 'Quand une personne vous explique un problème.',
+    etapes: [
+      'Poser une [[question-de-suivi|question de suivi]] sur ce qu’elle vient de dire.',
+      'Redire avec ses mots ce qui a été compris.',
+      'Demander : « C’est bien ça ? », puis la laisser corriger.',
+    ],
+    bilan: 'Qu’a-t-elle corrigé dans ce que vous aviez compris ?',
+  },
   lecture: [
     {
       id: 'reformuler',

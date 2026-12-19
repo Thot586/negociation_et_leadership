@@ -233,6 +233,15 @@ export const ficheDebriefer: Fiche = {
       },
     ],
   },
+  essai: {
+    quand: 'Juste après une discussion importante, en cinq minutes.',
+    etapes: [
+      'Noter ce qui a marché.',
+      'Noter une chose à changer la prochaine fois.',
+      'Comparer le résultat à son seuil, puis à son but.',
+    ],
+    bilan: 'Quelle règle gardez-vous pour la prochaine fois ?',
+  },
   lecture: [
     {
       id: 'debrief',

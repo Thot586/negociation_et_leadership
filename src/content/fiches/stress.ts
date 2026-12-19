@@ -275,6 +275,15 @@ export const ficheStress: Fiche = {
       },
     ],
   },
+  essai: {
+    quand: 'Avant un moment qui vous stresse : un appel, une réunion, un rendez-vous.',
+    etapes: [
+      'Noter son état en un mot : agité, prêt ou éteint.',
+      'Agité : une minute de respiration lente, avec une expiration longue.',
+      'Se parler par son prénom, comme à un ami.',
+    ],
+    bilan: 'Votre état a-t-il changé avant d’entrer ?',
+  },
   lecture: [
     {
       id: 'carte',

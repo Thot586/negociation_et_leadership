@@ -226,6 +226,15 @@ export const ficheFamille: Fiche = {
       },
     ],
   },
+  essai: {
+    quand: 'Lors du prochain désaccord à la maison.',
+    etapes: [
+      'Commencer par un fait, sans reproche.',
+      'Dire son ressenti, puis sa demande.',
+      'Écouter la réponse jusqu’au bout.',
+    ],
+    bilan: 'La discussion est-elle restée calme dans les premières minutes ?',
+  },
   lecture: [
     {
       id: 'couple',

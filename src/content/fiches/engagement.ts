@@ -234,6 +234,15 @@ export const ficheEngagement: Fiche = {
       },
     ],
   },
+  essai: {
+    quand: 'À la fin d’une réunion ou d’un accord.',
+    etapes: [
+      'Demander à l’autre de redire l’accord, point par point.',
+      'Écrire qui fait quoi, et pour quand.',
+      'Demander : « Qu’est-ce qui vous gêne encore ? »',
+    ],
+    bilan: 'Un point compris autrement est-il apparu ?',
+  },
   lecture: [
     {
       id: 'point-par-point',

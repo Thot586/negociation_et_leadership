@@ -217,6 +217,15 @@ export const ficheSecuritePsychologique: Fiche = {
       },
     ],
   },
+  essai: {
+    quand: 'À votre prochaine réunion d’équipe.',
+    etapes: [
+      'Inviter par son prénom une personne qui parle peu.',
+      'Dire : « Je peux me tromper. Que voyez-vous ? »',
+      'Remercier la première personne qui signale un doute.',
+    ],
+    bilan: 'Qui a parlé, qui ne parlait pas d’habitude ?',
+  },
   lecture: [
     {
       id: 'definition',

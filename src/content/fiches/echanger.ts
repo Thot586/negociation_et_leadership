@@ -228,6 +228,15 @@ export const ficheEchanger: Fiche = {
       },
     ],
   },
+  essai: {
+    quand: 'Avant une discussion avec plusieurs sujets à régler.',
+    etapes: [
+      'Classer ses sujets : ce qui compte beaucoup, ce qui compte peu.',
+      'Préparer deux ou trois offres de même valeur pour soi.',
+      'Pendant l’échange, demander à l’autre ses priorités.',
+    ],
+    bilan: 'Qu’avez-vous cédé, et contre quoi ?',
+  },
   lecture: [
     {
       id: 'priorites',

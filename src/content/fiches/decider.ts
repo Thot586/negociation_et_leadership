@@ -220,6 +220,15 @@ export const ficheDecider: Fiche = {
       },
     ],
   },
+  essai: {
+    quand: 'À la prochaine décision prise en groupe.',
+    etapes: [
+      'Demander à chacun d’écrire son avis avant de parler.',
+      'Demander : « Qu’est-ce que toi seul sais ? »',
+      'La personne qui dirige parle en dernier.',
+    ],
+    bilan: 'Une information nouvelle est-elle apparue ?',
+  },
   lecture: [
     {
       id: 'profil-cache',

@@ -196,6 +196,15 @@ export const ficheJeuneEntreprise: Fiche = {
       },
     ],
   },
+  essai: {
+    quand: 'Avant de vous associer, ou à la prochaine réunion d’associés.',
+    etapes: [
+      'Écrire ensemble les parts, les rôles, le temps et l’argent.',
+      'Écrire ce qui se passe si l’un des associés part.',
+      'Appliquer les mêmes règles à un proche.',
+    ],
+    bilan: 'Un point est-il resté flou, ou évité ?',
+  },
   lecture: [
     {
       id: 'donnees',

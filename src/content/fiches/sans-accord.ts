@@ -234,6 +234,15 @@ export const ficheSansAccord: Fiche = {
       },
     ],
   },
+  essai: {
+    quand: 'Avant une négociation où vous avez peu de choix.',
+    etapes: [
+      'Lister ce qui sera fait si aucun accord n’est trouvé.',
+      'Améliorer la meilleure option : un appel, une date, un chiffre.',
+      'Noter ce que l’autre fera sans accord.',
+    ],
+    bilan: 'Pouviez-vous vous permettre de perdre cet accord ?',
+  },
   lecture: [
     {
       id: 'plan',

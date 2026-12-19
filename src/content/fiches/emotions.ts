@@ -259,6 +259,15 @@ export const ficheEmotions: Fiche = {
       },
     ],
   },
+  essai: {
+    quand: 'La prochaine fois qu’une émotion forte monte pendant une discussion.',
+    etapes: [
+      'Mettre un mot précis sur son émotion, pour soi.',
+      'Se demander comment l’autre voit la situation.',
+      'Si l’autre est en colère, lui demander où est sa vraie limite.',
+    ],
+    bilan: 'Le mot posé a-t-il changé votre façon de répondre ?',
+  },
   lecture: [
     {
       id: 'ma-colere',

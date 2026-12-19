@@ -174,6 +174,19 @@ export type Diapo = {
   notes: string;
 };
 
+/**
+ * Un exercice court, à faire dans la vie réelle : le moment, deux ou trois étapes tirées des gestes de la fiche,
+ * puis une question de bilan à noter dans le carnet. Aucune affirmation nouvelle : les gestes portent déjà leurs sources.
+ */
+export type Essai = {
+  /** Le moment où le faire, une situation du quotidien. */
+  quand: string;
+  /** Deux ou trois étapes, une phrase chacune, avec [[glossaire]]. */
+  etapes: string[];
+  /** La question à se poser après. */
+  bilan: string;
+};
+
 export type Fiche = {
   id: string;
   titre: string;
@@ -192,6 +205,8 @@ export type Fiche = {
   /** Autres dessins de la fiche, appelés par une section de lecture (`illustration`) ou une diapositive (`media.ref`). */
   illustrations?: Illustration[];
   video?: Video;
+  /** Exercice à faire dans la vie réelle, juste après la vidéo. Absent des fiches 23 (cas historique) et 24 (l'entraînement). */
+  essai?: Essai;
   /** Écran d'ouverture d'une partie, avant les gestes : la frise de Munich en tête de la négociation. */
   ouverture?: Illustration;
   /**

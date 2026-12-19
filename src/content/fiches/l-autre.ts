@@ -227,6 +227,15 @@ export const ficheLAutre: Fiche = {
       },
     ],
   },
+  essai: {
+    quand: 'Avant de rencontrer une personne qui vous demande quelque chose.',
+    etapes: [
+      'Écrire sa demande, puis le besoin qu’elle cache peut-être.',
+      'Lister qui décide, qui parle, qui peut bloquer.',
+      'Pendant l’échange, vérifier ce besoin par une question.',
+    ],
+    bilan: 'Le besoin supposé était-il le bon ?',
+  },
   lecture: [
     {
       id: 'besoin',

@@ -205,6 +205,15 @@ export const ficheRetour: Fiche = {
       },
     ],
   },
+  essai: {
+    quand: 'La prochaine fois que vous faites une remarque sur un travail.',
+    etapes: [
+      'Décrire un fait et son effet, sans juger la personne.',
+      'Dire l’exigence et la confiance : « J’attends beaucoup, et tu peux y arriver. »',
+      'Demander ce qui l’aiderait à changer.',
+    ],
+    bilan: 'La personne a-t-elle parlé du travail, ou s’est-elle défendue ?',
+  },
   lecture: [
     {
       id: 'pas-toujours',

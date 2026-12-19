@@ -215,6 +215,15 @@ export const ficheEquipeSoins: Fiche = {
       },
     ],
   },
+  essai: {
+    quand: 'À votre prochain appel pour un patient qui vous inquiète.',
+    etapes: [
+      'Préparer quatre phrases : situation, antécédents, évaluation, demande. C’est la méthode [[saed|SAED]].',
+      'Commencer par : « Je suis inquiet. »',
+      'Faire redire la décision, avec l’heure.',
+    ],
+    bilan: 'Votre demande a-t-elle été comprise du premier coup ?',
+  },
   lecture: [
     {
       id: 'formation',

@@ -164,6 +164,28 @@ export function FicheView({ fiche, open, setOpen }: { fiche: Fiche; open: OpenMa
           </section>
         )}
 
+        {fiche.essai && (
+          <section className="essai" id={key('essai')} aria-labelledby={`essai-${fiche.id}`}>
+            <h2 className="fiche-h" id={`essai-${fiche.id}`}>
+              <span className="fiche-h__k">À essayer</span>
+              {fr(fiche.essai.quand.replace(/\.$/, ''))}
+            </h2>
+            <ol className="essai__etapes">
+              {fiche.essai.etapes.map((e, i) => (
+                <li key={i}>{rich(e)}</li>
+              ))}
+            </ol>
+            <p className="essai__bilan">
+              <span className="essai__k">Après</span>
+              <span>{fr(fiche.essai.bilan)}</span>
+              <a href="#debriefer-et-reparer--carnet">
+                <Icon name="book" />
+                {fr('Le noter dans le carnet')}
+              </a>
+            </p>
+          </section>
+        )}
+
         {fiche.illustration && <IllustrationFigure ill={fiche.illustration} />}
 
         {fiche.histoire && (
