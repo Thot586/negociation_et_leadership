@@ -10,7 +10,7 @@ Après : la clinique garde le contrat et recommande Sam à une autre clinique.
 
 Après un mensonge découvert, la confiance ne revient pas en entier, même avec une promesse et des actes fiables :
 une expérience de 262 personnes (Schweitzer, Hershey et Bradlow, 2006), niveau C.
-Après une erreur sans mensonge, une promesse et des actes fiables font revenir la confiance : même expérience.
+Après des actes peu fiables, sans mensonge, des actes fiables font revenir la confiance : même expérience.
 Prévenir tôt, avec la cause et un plan : avis de praticiens, niveau D.
 
 ## Choix

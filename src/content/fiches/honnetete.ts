@@ -17,8 +17,8 @@ const gestes: Geste[] = [
   {
     id: 'pas-mentir',
     texte:
-      'Ne pas mentir, ni sur un fait, ni sur vos options. Après un mensonge découvert, la confiance ne revient jamais complètement, même avec une promesse et des actes fiables.',
-    court: 'Ne pas mentir : la confiance ne revient pas.',
+      'Ne pas mentir, ni sur un fait, ni sur vos options. Dans une expérience, la confiance trompée n’est pas revenue en entier. Même avec une promesse et des actes fiables.',
+    court: 'Ne pas mentir : la confiance revient mal.',
     preuve: 'C',
     sources: ['schweitzer-2006'],
   },
@@ -35,13 +35,13 @@ const gestes: Geste[] = [
     texte:
       'Si vous ne pouvez pas répondre, le dire : « Je ne peux pas vous le dire. » Une réponse vraie qui trompe, face à une question directe, est jugée particulièrement malhonnête.',
     court: '« Je ne peux pas le dire. » Aucune ruse.',
-    preuve: 'B',
+    preuve: 'C',
     sources: ['rogers-2017'],
   },
   {
     id: 'verifier',
     texte:
-      'Vérifier les faits, sans deviner. Personne ne lit le mensonge sur un visage : 54 bonnes réponses sur 100.',
+      'Vérifier les faits, sans deviner. Repérer un mensonge en observant quelqu’un marche mal : 54 bonnes réponses sur 100.',
     court: 'Vérifier les faits, ne pas lire le visage.',
     preuve: 'A',
     sources: ['bond-depaulo-2006'],
@@ -84,10 +84,10 @@ const diapos: Diapo[] = [
     id: 'idee',
     gabarit: 'idee',
     titre: 'Un mensonge coûte longtemps',
-    puces: ['La confiance se répare après une erreur.', 'Après un mensonge, elle ne revient pas en entier.'],
+    puces: ['La confiance se répare après des actes peu fiables.', 'Après un mensonge, elle revient moins bien.'],
     etapes: 2,
     notes:
-      'Dans une expérience de 262 personnes, la confiance abîmée par des actes peu fiables revient avec des actes fiables. Mais si un mensonge s’ajoute, elle ne revient jamais complètement. Même avec une promesse, des excuses, et des actes fiables ensuite.',
+      'Dans une expérience de 262 personnes, la confiance abîmée par des actes peu fiables revient avec des actes fiables. Mais quand un mensonge s’ajoutait, elle n’est pas revenue en entier. Même avec une promesse, des excuses, et des actes fiables ensuite.',
   },
   {
     id: 'gestes',
@@ -104,7 +104,7 @@ const diapos: Diapo[] = [
     titre: 'La confiance après une erreur, et après un mensonge',
     media: { type: 'illustration', ref: 'confiance-mensonge' },
     notes:
-      'Le dessin compare deux histoires, de façon schématique. Après une erreur, des actes fiables font remonter la confiance. Après une erreur cachée par un mensonge, la confiance remonte aussi, mais elle reste en dessous. Une seule expérience, en laboratoire : les courbes montrent le sens de l’effet, pas des mesures.',
+      'Le dessin compare deux histoires, de façon schématique. Après des actes peu fiables, des actes fiables font remonter la confiance. Quand un mensonge s’ajoute, la confiance remonte aussi, mais elle reste en dessous. Une seule expérience, en laboratoire : les courbes montrent le sens de l’effet, pas des mesures.',
   },
   {
     id: 'complet',
@@ -168,9 +168,9 @@ export const ficheHonnetete: Fiche = {
   illustration: {
     id: 'confiance-mensonge',
     src: 'art/confiance-mensonge.svg',
-    alt: 'Schéma de deux courbes de confiance dans le temps. Après une erreur, la confiance baisse, puis remonte avec des actes fiables, jusqu’à son niveau de départ. Après une erreur cachée par un mensonge, elle baisse plus, puis remonte sans jamais revenir au niveau de départ, même après une promesse. Les courbes montrent le sens de l’effet, pas des mesures.',
+    alt: 'Schéma de deux courbes de confiance dans le temps. Après des actes peu fiables, la confiance baisse, puis remonte avec des actes fiables, jusqu’à son niveau de départ. Quand un mensonge s’ajoute, elle baisse plus, puis remonte sans revenir au niveau de départ, même après une promesse. Les courbes montrent le sens de l’effet, pas des mesures.',
     legende: 'Schweitzer, Hershey et Bradlow, 2006 : une expérience, 262 personnes. Courbes schématiques.',
-    conclusion: 'Après un mensonge, la confiance ne revient pas en entier.',
+    conclusion: 'Après un mensonge, la confiance revient moins bien.',
   },
   histoire: {
     munich: 'Un départ vers Le Caire est promis : une ruse, sans les moyens de la mener.',
@@ -252,16 +252,18 @@ export const ficheHonnetete: Fiche = {
     {
       id: 'mensonge',
       titre: 'Ce que coûte un mensonge',
-      resume: 'La confiance se répare après une erreur, pas après un mensonge.',
+      resume: 'Après un mensonge, la confiance revient moins bien.',
       lines: [
-        'Une expérience a suivi 262 personnes dans un jeu d’argent répété.',
+        'Une expérience a suivi 262 étudiants dans un jeu d’argent répété.',
         'Leur partenaire les déçoit plusieurs fois.',
         'Quand il a seulement manqué de fiabilité, la confiance revient avec des actes fiables.',
-        'Quand il a aussi menti, elle ne revient jamais complètement.',
+        'Quand il a aussi menti, elle n’est pas revenue en entier.',
         'Même après une promesse, des excuses, et une série d’actes fiables.',
-        'Une promesse de changer accélère le retour de la confiance.',
+        'Une promesse de changer accélère le début du retour.',
+        'À la fin, la promesse ne fait plus de différence.',
+        'Les excuses n’ont pas eu d’effet visible.',
         'Après un mensonge, la promesse aide moins.',
-        'Une seule expérience, en laboratoire. Le sens du résultat reste clair.',
+        'Une seule expérience, en laboratoire : à confirmer.',
       ],
       sources: ['schweitzer-2006'],
     },

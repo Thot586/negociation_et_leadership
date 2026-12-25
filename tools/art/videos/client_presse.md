@@ -8,7 +8,7 @@ Après : le client accepte une pénalité plafonnée et signe à midi.
 
 ## Ce que la vidéo ne dit pas
 
-Une heure précise : sous la pression du temps, moins d'options et des accords moins bons (De Dreu et coll.), niveau B.
+Une heure précise : sous la pression du temps, des raccourcis et des accords moins bons (De Dreu et coll.), niveau B.
 Ne pas céder pour calmer : l'anxiété pousse à demander moins et à partir plus tôt (Brooks et Schweitzer), niveau B.
 Une décision avec sa raison : méta-analyse sur les explications (Shaw et coll.), niveau A.
 Relire à deux, celui qui parle ne décide pas seul : avis de praticiens (Nelson ; Combalbert et Mery), niveau D.
@@ -29,7 +29,7 @@ La feuille de préparation : un plan prévu d'avance aide à passer à l'acte, m
 | --- | --- | --- |
 | Affiche | Sam sourit, l'accord à l'écran, titre | Le client presse. La décision reste à Sam. |
 | Avant | « Signez ce soir, sinon je vais ailleurs. » ; 22 h, « Bon, je signe. » ; la facture de 20 000 € | 18 h : le client exige une signature ce soir. / Sous pression, Sam signe sans relire la pénalité. / Trois mois plus tard, un retard de deux jours coûte 20 000 euros. |
-| Une heure | À l'écran : « Je tiens à ce contrat. Je vous réponds demain à 10 h. » | Donner une heure précise pour répondre. / Pressé, chacun cherche moins d'options. |
+| Une heure | À l'écran : « Je tiens à ce contrat. Je vous réponds demain à 10 h. » | Donner une heure précise pour répondre. / Pressé, chacun raisonne avec des raccourcis. |
 | Sa feuille | Sam lève les yeux vers sa feuille ; la tension tombe | Relire sa feuille : but, seuil, plan sans accord. / Ne pas céder pour calmer la tension. |
 | À deux | L'associée : « Cette pénalité n'a pas de plafond. » Sam : « Je la discute demain. » Clause surlignée | Relire à deux, avant de s'engager. / L'associée repère la clause coûteuse. |
 | Sa raison | Mardi 10 h, à l'écran : « Tout me convient, sauf la pénalité. Je propose un plafond : un retard ne doit pas couler l'entreprise. » | À 10 h, Sam répond, comme promis. / Une décision difficile, avec sa raison. |

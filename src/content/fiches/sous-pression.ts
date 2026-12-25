@@ -13,7 +13,7 @@ const gestes: Geste[] = [
   {
     id: 'ralentir',
     texte:
-      'Quand le temps presse, ralentir la décision importante. « Je vous réponds demain à 10 h. » Sous la pression du temps, les personnes cherchent moins d’options et concluent des accords moins bons pour les deux.',
+      'Quand le temps presse, ralentir la décision importante. « Je vous réponds demain à 10 h. » Sous la pression du temps, les personnes raisonnent avec des raccourcis. Elles concluent des accords moins bons pour les deux.',
     court: 'Pressé : « Je réponds demain, 10 h. »',
     preuve: 'B',
     sources: ['de-dreu-2003', 'combalbert-mery-2019'],
@@ -45,7 +45,7 @@ const gestes: Geste[] = [
   {
     id: 'feuille',
     texte:
-      'Garder sous les yeux votre feuille de préparation : but, seuil, plan sans accord. Un plan prévu d’avance aide à passer à l’acte. Cela n’a pas été testé en négociation.',
+      'Garder sous les yeux votre feuille de préparation : but, seuil, plan sans accord. Un plan prévu d’avance aide à passer à l’acte. La feuille sous les yeux n’a pas été testée.',
     court: 'Ma feuille sous les yeux.',
     preuve: 'C',
     sources: ['gollwitzer-sheeran-2006'],
@@ -71,7 +71,7 @@ const diapos: Diapo[] = [
     id: 'idee',
     gabarit: 'idee',
     titre: 'Sous pression, la pensée se rétrécit',
-    puces: ['Pressé, je cherche moins d’options.', 'Ralentir et répartir les rôles protège l’accord.'],
+    puces: ['Pressé, je raisonne avec des raccourcis.', 'Ralentir et répartir les rôles protège l’accord.'],
     etapes: 2,
     notes:
       'Deux études montrent que la pression du temps pousse à conclure vite. Les personnes s’appuient plus sur des clichés au sujet de l’autre. Elles trouvent moins d’accords bons pour les deux. La parade est simple : ralentir, et ne pas tout porter seul.',
@@ -83,7 +83,7 @@ const diapos: Diapo[] = [
     puces: [puce('ralentir'), puce('pas-pour-calmer'), puce('roles'), puce('expliquer')],
     etapes: 4,
     notes:
-      'Premier geste : ralentir la décision importante, avec une heure de réponse. Deuxième : ne pas céder pour faire baisser la tension. Trois études montrent que l’anxiété fait demander moins et partir plus tôt. Troisième : séparer celle qui parle de celle qui décide. C’est une pratique des équipes de crise. Quatrième : annoncer une décision difficile avec sa raison. Une méta-analyse de 54 échantillons montre que l’explication rend la décision plus juste aux yeux de l’autre.',
+      'Premier geste : ralentir la décision importante, avec une heure de réponse. Deuxième : ne pas céder pour faire baisser la tension. Quatre expériences montrent que l’anxiété pèse sur la négociation : demandes plus basses, départ plus tôt. Troisième : séparer celle qui parle de celle qui décide. C’est une pratique des équipes de crise. Quatrième : annoncer une décision difficile avec sa raison. Une méta-analyse de 54 échantillons montre que l’explication rend la décision plus juste aux yeux de l’autre.',
   },
   {
     id: 'roles-schema',
@@ -188,7 +188,7 @@ export const ficheSousPression: Fiche = {
         title: 'Étape 1 : donner une heure précise',
         lines: [
           'Sam répond : « Je tiens à ce contrat. Je vous réponds demain à 10 h. »',
-          'Sous la pression du temps, chacun cherche moins d’options.',
+          'Sous la pression du temps, les accords sont moins bons.',
         ],
       },
       {
@@ -223,7 +223,7 @@ export const ficheSousPression: Fiche = {
         title: 'Après : signé, avec un plafond',
         lines: [
           'Le client accepte une pénalité plafonnée. Il signe à midi.',
-          'Une heure précise : sous pression du temps, des accords moins bons, niveau B. Ne pas céder pour calmer : l’anxiété fait céder, niveau B.',
+          'Une heure précise : sous pression du temps, des accords moins bons, niveau B. Ne pas céder pour calmer : l’anxiété fait demander moins, niveau B.',
           'Une décision avec sa raison : une méta-analyse, niveau A. Relire à deux : avis de praticiens, niveau D.',
           'Cas fictif.',
         ],
@@ -243,17 +243,18 @@ export const ficheSousPression: Fiche = {
     {
       id: 'temps',
       titre: 'Le temps qui presse',
-      resume: 'Pressé, chacun cherche moins d’options.',
+      resume: 'Pressé, chacun raisonne avec des raccourcis.',
       lines: [
         'Deux études ont mis des négociateurs sous pression du temps.',
         'Pressés, ils veulent conclure vite.',
         'Ils s’appuient plus sur des clichés au sujet de l’autre.',
-        'Ils cherchent moins d’options, et concluent des accords moins bons pour les deux.',
+        'Ils corrigent moins l’idée que l’autre veut l’inverse.',
+        'Ils concluent des accords moins bons pour les deux.',
         '**En pratique**',
         'Pour une décision importante, donner une heure de réponse.',
         '« Je vous réponds demain à 10 h. » « Laissez-moi jusqu’à la fin de la réunion. »',
         'Ne jamais créer soi-même une fausse urgence : c’est une manipulation.',
-        'En soin, l’urgence est parfois réelle. Les protocoles décident alors à votre place.',
+        'En soin, l’urgence est parfois réelle. Les protocoles guident alors les gestes.',
       ],
       sources: ['de-dreu-2003'],
     },
@@ -262,9 +263,10 @@ export const ficheSousPression: Fiche = {
       titre: 'L’anxiété fait céder',
       resume: 'Demander moins, partir tôt.',
       lines: [
-        'Dans quatre expériences, des étudiants rendus anxieux demandent moins dès le départ.',
-        'Ils s’attendent à obtenir moins, et quittent la négociation plus tôt.',
-        'Ils obtiennent moins.',
+        'Quatre expériences ont rendu des étudiants anxieux.',
+        'Ils s’attendent à obtenir moins.',
+        'Ils demandent moins au départ, ou quittent la négociation plus tôt.',
+        'Dans la seule expérience qui l’a mesuré, ils gagnent moins.',
         'Céder pour faire baisser la tension soulage un moment.',
         'Mais l’accord reste, avec ce qu’il coûte.',
         'Les gestes pour redescendre sont dans la fiche « Le stress ».',

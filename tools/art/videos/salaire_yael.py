@@ -219,7 +219,8 @@ def affiche(t, fmt):
 
 
 PREUVES_FIN = ["Un but ambitieux, écrit : des méta-analyses, niveau A.",
-               "Garder le but en tête, relire le seuil après : des expériences, niveau B.",
+               "Garder le but en tête : des expériences, niveau B.",
+               "Relire le seuil après : une expérience, niveau C.",
                "Le seuil et le plan sans accord : avis de praticiens, niveau D."]
 
 

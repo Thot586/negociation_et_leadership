@@ -6,7 +6,8 @@ import type { Diapo, Fiche, Geste } from '../types';
  * Résumés PubMed lus le 18 décembre 2026 : Hughes et coll. (2016) ; Neily et coll. (2010) ; Müller et coll. (2018) ;
  * Okuyama, Wagner et Bijnen (2014) ; Hunziker et coll. (2011). Guide SAED de la HAS (2014), lu pendant la recherche.
  * SBAR et SAED ont été pensés pour des situations somatiques urgentes : en psychiatrie, c'est une extension, dite sur la page.
- * Aucune promesse sur la mortalité : une seule étude, sans tirage au sort.
+ * Aucune promesse sur la mortalité : l’étude citée n’a pas tiré au sort.
+ * Relecture scientifique du 25 décembre 2026 : qualité des études SAED, limite du débriefing, sécurité en crise.
  */
 
 const gestes: Geste[] = [
@@ -21,7 +22,7 @@ const gestes: Geste[] = [
   {
     id: 'saed',
     texte:
-      'Pour un appel urgent, quatre phrases : la situation, les antécédents, votre évaluation, votre demande. C’est la méthode [[saed|SAED]]. La preuve est modérée, surtout pour les appels d’infirmier à médecin.',
+      'Pour un appel urgent, quatre phrases : la situation, les antécédents, votre évaluation, votre demande. C’est la méthode [[saed|SAED]]. La preuve est modérée au mieux : la plupart des études sont de faible qualité. Elle porte surtout sur les appels d’infirmier à médecin.',
     court: 'Un appel en quatre phrases : la méthode SAED.',
     preuve: 'B',
     sources: ['muller-2018', 'has-saed-2014'],
@@ -45,10 +46,10 @@ const gestes: Geste[] = [
   {
     id: 'debrief',
     texte:
-      'Après un événement, un débriefing court : ce qui a marché, ce qui change. En médecine comme ailleurs, un débriefing améliore la performance d’environ 20 à 25 %.',
+      'Après un événement, un débriefing court sur le travail : ce qui a marché, ce qui change. En médecine comme ailleurs, ce débriefing améliore la performance d’environ 20 à 25 %. Après un choc traumatisant, le débriefing psychologique n’est pas conseillé.',
     court: 'Après : ce qui a marché, ce qui change.',
     preuve: 'A',
-    sources: ['tannenbaum-2013'],
+    sources: ['tannenbaum-2013', 'rose-2002'],
     vitesse: 'complet',
   },
 ];
@@ -91,7 +92,7 @@ const diapos: Diapo[] = [
     titre: 'Un appel de nuit, en quatre phrases',
     media: { type: 'illustration', ref: 'appel-saed' },
     notes:
-      'Cas fictif. Malo, infirmier de nuit, appelle Rose, interne de garde. Sans ordre, Rose doit poser dix questions, et arrive une heure plus tard. En quatre phrases, elle sait tout de suite quoi faire. Une revue de 11 études sur cette méthode a mesuré 26 critères pour les patients : 8 nettement améliorés, 11 améliorés sans calcul pour le vérifier, 6 sans changement, 1 moins bon. Les études sont très différentes. La preuve est modérée.',
+      'Cas fictif. Malo, infirmier de nuit, appelle Rose, interne de garde. Sans ordre, Rose doit poser dix questions, et arrive une heure plus tard. En quatre phrases, elle sait tout de suite quoi faire. Une revue de 11 études sur cette méthode a mesuré 26 critères pour les patients : 8 nettement améliorés, 11 améliorés sans calcul pour le vérifier, 6 sans changement, 1 moins bon. Les études sont très différentes. La plupart des études sont de faible qualité. La preuve est modérée au mieux.',
   },  {
     id: 'video-appel',
     gabarit: 'video',
@@ -105,10 +106,10 @@ const diapos: Diapo[] = [
     id: 'complet',
     gabarit: 'liste',
     titre: 'Pour aller plus loin',
-    puces: [puce('debrief'), 'Mortalité : une seule étude de ce type, sans tirage au sort.'],
+    puces: [puce('debrief'), 'Mortalité : une grande étude, sans tirage au sort.'],
     etapes: 2,
     notes:
-      'Après un événement, un débriefing court : ce qui a marché, ce qui change. Et restez prudents sur les promesses. Une étude dans 108 hôpitaux a vu la mortalité baisser après un programme de formation d’équipe, avec briefings, débriefings et listes de contrôle. Mais elle n’a pas tiré au sort les hôpitaux : d’autres causes restent possibles.',
+      'Après un événement, un débriefing court sur le travail : ce qui a marché, ce qui change. Ce n’est pas un débriefing psychologique, qui n’est pas conseillé après un traumatisme. Et restez prudents sur les promesses. Une étude dans 108 hôpitaux a vu la mortalité baisser après un programme de formation d’équipe, avec briefings, débriefings et listes de contrôle. Mais elle n’a pas tiré au sort les hôpitaux : d’autres causes restent possibles.',
   },
   {
     id: 'cas',
@@ -209,7 +210,7 @@ export const ficheEquipeSoins: Fiche = {
         lines: [
           'À 23 h 15, Rose arrive au poste de soins, avec ses notes.',
           'La méthode [[saed|SAED]] : une revue de 11 études, preuve modérée, surtout pour les appels d’infirmier à médecin.',
-          'En psychiatrie, aucune étude lue : c’est une extension.',
+          'Aucune de ces 11 études ne porte sur la psychiatrie. Là, c’est une extension.',
           'Cas fictif.',
         ],
       },
@@ -255,8 +256,9 @@ export const ficheEquipeSoins: Fiche = {
         'Une revue réunit 11 études sur la version anglaise de cette méthode. Elles sont très différentes.',
         'Sur 26 critères mesurés pour les patients, 8 sont nettement améliorés.',
         '11 sont décrits comme améliorés, sans calcul pour le vérifier. 6 ne changent pas. 1 est moins bon.',
-        'La preuve est modérée, surtout pour les appels d’infirmier à médecin.',
-        'Aucune des études lues ne porte sur la psychiatrie. Là, c’est une extension.',
+        'La plupart de ces études sont de faible qualité.',
+        'La preuve est modérée au mieux, surtout pour les appels d’infirmier à médecin.',
+        'Aucune de ces 11 études ne porte sur la psychiatrie. Là, c’est une extension.',
       ],
       sources: ['has-saed-2014', 'muller-2018'],
     },
@@ -286,10 +288,11 @@ export const ficheEquipeSoins: Fiche = {
         '**En pratique**',
         'Une seule personne dirige, et le dit : « Je dirige. »',
         'Elle dit la situation, la priorité, et qui fait quoi.',
-        'Une seule personne parle au patient.',
+        'Une seule personne parle au patient. Des collègues restent à portée.',
+        'Arme ou danger immédiat : se mettre à l’abri, appeler du renfort et le 17.',
         'Ces gestes sont des [[praticien|avis de praticiens]], sans essai.',
       ],
-      sources: ['hunziker-2011'],
+      sources: ['hunziker-2011', 'richmond-2012'],
     },
   ],
   exemples: [
@@ -336,7 +339,7 @@ export const ficheEquipeSoins: Fiche = {
       reussi: {
         lines: [
           'La cadre, à voix haute : « Je dirige. Priorité : mettre les autres patients à l’abri. »',
-          '« Inès, tu accompagnes les autres patients. Malo, tu parles au patient, seul. »',
+          '« Inès, tu accompagnes les autres patients. Malo, toi seul parles au patient. Je reste à côté. »',
           'Malo parle calmement au patient, à distance : « Qu’est-ce qui se passe ? De quoi avez-vous besoin ? »',
           'Le patient : « Quelqu’un a pris mon téléphone. »',
         ],

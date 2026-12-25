@@ -65,7 +65,7 @@ SCENES = [
                                         (6.7, 10.0, "Trois mois plus tard, un retard | de deux jours coûte 20 000 euros.")]),
     ("c1", 2.0, "bureau", 1, ("Étape 1", "Donner une heure précise"), []),
     ("e1", 6.5, "bureau", 1, None, [(0, 3.2, "Donner une heure précise | pour répondre."),
-                                    (3.2, 6.5, "Pressé, chacun cherche | moins d'options.")]),
+                                    (3.2, 6.5, "Pressé, chacun raisonne | avec des raccourcis.")]),
     ("c2", 2.0, "bureau", 2, ("Étape 2", "Relire sa feuille"), []),
     ("e2", 6.5, "bureau", 2, None, [(0, 3.2, "Relire sa feuille : but, seuil, | plan sans accord."),
                                     (3.2, 6.5, "Ne pas céder | pour calmer la tension.")]),
@@ -284,7 +284,7 @@ def affiche(t, fmt):
 
 
 PREUVES_FIN = ["Une heure précise : sous pression du temps, des accords moins bons, niveau B.",
-               "Ne pas céder pour calmer : l'anxiété fait céder, niveau B.",
+               "Ne pas céder pour calmer : l'anxiété fait demander moins, niveau B.",
                "Une décision avec sa raison : une méta-analyse, niveau A.",
                "Relire à deux : avis de praticiens, niveau D."]
 

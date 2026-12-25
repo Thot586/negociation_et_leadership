@@ -238,7 +238,7 @@ def affiche(t, fmt):
 
 
 PREUVES_FIN = ["Le premier chiffre tire le résultat : une méta-analyse, niveau A.",
-               "Penser à son but annule cet avantage : trois expériences, niveau B.",
+               "Penser à un autre repère annule cet avantage : trois expériences, niveau B.",
                "Demander ce qui est compris dans le prix : avis de praticiens, niveau D."]
 
 

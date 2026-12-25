@@ -486,9 +486,9 @@ def affiche(t, fmt):
             texte(t, 60 + lw, 202, "Cas fictif", 24, 500)
 
 
-PREUVES_FIN = ["Méthode SAED : une revue de 11 études, preuve modérée, niveau B.",
+PREUVES_FIN = ["Méthode SAED : une revue de 11 études, preuve modérée au mieux, niveau B.",
                "Surtout pour les appels d'infirmier à médecin.",
-               "En psychiatrie, aucune étude lue : c'est une extension."]
+               "En psychiatrie, très peu d'études : c'est une extension."]
 
 
 def carte_fin(t, fmt, st):

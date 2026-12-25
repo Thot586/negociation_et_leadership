@@ -254,8 +254,8 @@ export const ficheEmpathieAffirmation: Fiche = {
         '« Sans ingénieur, le projet ne tient pas. »',
         '3. Ouvrir une recherche commune.',
         '« Qu’est-ce qui serait possible pour vous ? »',
-        'D’après des [[praticien|praticiens]], le mot « mais » entre les deux peut effacer la première partie.',
-        'Deux phrases, ou « et », évitent cet effet.',
+        'Conseil courant : deux phrases, ou « et », au lieu de « mais ».',
+        'Ce conseil n’a pas été testé.',
       ],
       sources: ['mnookin-1996'],
     },
@@ -316,7 +316,7 @@ export const ficheEmpathieAffirmation: Fiche = {
     {
       id: 'affirmation',
       titre: 'S’affirmer : ce que disent les cliniciens',
-      resume: 'Un entraînement ancien, utile en clinique, sans étude en négociation.',
+      resume: 'Un entraînement ancien, utile en clinique. La revue ne parle pas de négociation.',
       lines: [
         'L’entraînement à l’[[affirmation-de-soi|affirmation de soi]] est une méthode de thérapie ancienne.',
         'Une revue de 2018 le juge utile, surtout pour l’anxiété.',

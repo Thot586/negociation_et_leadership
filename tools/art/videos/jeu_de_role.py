@@ -229,7 +229,7 @@ def affiche(t, fmt):
 
 PREUVES_FIN = ["Un jeu de rôle gradué : proche d'un entraînement au stress étudié, niveau C.",
                "Un retour après chaque essai : niveau C.",
-               "Répéter sans retour aide peu : une méta-analyse, niveau A."]
+               "L'entraînement seul explique peu les écarts entre professionnels : une méta-analyse, niveau A."]
 
 
 def carte_fin(t, fmt, st):

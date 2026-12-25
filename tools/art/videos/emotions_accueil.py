@@ -250,7 +250,7 @@ def affiche(t, fmt):
 
 
 PREUVES_FIN = ["Mettre un mot sur son émotion : des expériences, niveau C.",
-               "Changer de point de vue : une méta-analyse, en laboratoire, niveau A.",
+               "Voir la situation de son côté : avis de praticiens, niveau D.",
                "Ne pas céder à l'intensité, chercher le besoin : avis de praticiens, niveau D."]
 
 

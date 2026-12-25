@@ -10,7 +10,7 @@ Après : le refus tient, le patient se sent entendu, il garde une voie : revoir 
 
 Un entraînement au stress en plusieurs étapes réduit l'anxiété et améliore la performance sous pression
 (Saunders et coll., 1996) ; un jeu de rôle avec un collègue en est une version proche : niveau C.
-Un retour après chaque essai : niveau C (Tannenbaum et Cerasoli, 2013). Répéter sans retour aide peu (Macnamara et coll., 2014), niveau A.
+Un retour après chaque essai : niveau C (Tannenbaum et Cerasoli, 2013). L'entraînement seul explique peu les écarts entre professionnels (Macnamara et coll., 2014), niveau A.
 
 ## Choix
 

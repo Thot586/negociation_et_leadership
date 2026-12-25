@@ -55,9 +55,9 @@ const gestes: Geste[] = [
   {
     id: 'seuil-apres',
     texte:
-      'Après l’accord, comparer le résultat à votre seuil, et à votre but. Centré sur le but, un bon accord peut décevoir. Relire le seuil rend la satisfaction.',
+      'Après l’accord, comparer le résultat à votre seuil, et à votre but. Centré sur le but, un bon accord peut décevoir. Dans une expérience, relire le seuil rend la satisfaction.',
     court: 'Après : comparer aussi au seuil.',
-    preuve: 'B',
+    preuve: 'C',
     sources: ['galinsky-mussweiler-medvec-2002'],
     vitesse: 'complet',
   },
@@ -83,7 +83,7 @@ const diapos: Diapo[] = [
     titre: 'Munich, septembre 1972',
     media: { type: 'illustration', ref: 'frise-munich' },
     notes:
-      'En ouverture, une prise d’otages. Le 5 septembre 1972, huit membres de Septembre noir entrent dans le village olympique de Munich. Onze membres de l’équipe d’Israël et un policier sont tués. Les historiens relèvent un manque à chaque étape : ni plan de crise, ni négociateur formé, les mêmes responsables qui parlent et décident, une ruse sans les moyens de la mener, des enquêtes jugées trop lentes. Chaque fiche du cycle reprend une de ces étapes, avec Cuba 1962 en regard. Un cas historique illustre : il ne prouve pas.',
+      'En ouverture, une prise d’otages. Le 5 septembre 1972, huit membres de Septembre noir entrent dans le village olympique de Munich. Onze membres de l’équipe d’Israël et un policier sont tués. Les historiens relèvent un manque à chaque étape : ni plan de crise, ni négociateur formé, les mêmes responsables qui parlent et décident, une ruse sans les moyens de la mener, des questions restées trop longtemps sans réponse. Chaque fiche du cycle reprend une de ces étapes, avec Cuba 1962 en regard. Un cas historique illustre : il ne prouve pas.',
   },
   {
     id: 'idee',
@@ -118,7 +118,7 @@ const diapos: Diapo[] = [
     puces: [puce('but-pendant'), puce('seuil-apres')],
     etapes: 2,
     notes:
-      'Trois expériences d’une même équipe. Les négociateurs centrés sur leur but obtiennent plus que ceux centrés sur leur seuil. Mais ils sont moins satisfaits de leur résultat. Leur rappeler leur seuil, après l’accord, rend la satisfaction.',
+      'Trois expériences d’une même équipe. Les négociateurs centrés sur leur but obtiennent plus que ceux centrés sur leur seuil. Mais ils sont moins satisfaits de leur résultat. Dans la troisième, leur rappeler leur seuil après l’accord rend la satisfaction.',
   },
   {
     id: 'cas',
@@ -180,7 +180,7 @@ export const ficheMonBut: Fiche = {
   ouverture: {
     id: 'frise-munich',
     src: 'art/frise-munich.svg',
-    alt: 'Frise, Munich, septembre 1972, une prise d’otages, en cinq moments. Le 5 septembre, vers 4 h, huit membres de Septembre noir entrent dans le village olympique. Le même jour, deux membres de l’équipe d’Israël sont tués, neuf sont pris en otages. Les ravisseurs réclament plus de 200 prisonniers, puis un avion, et les échéances reculent. À la base de Fürstenfeldbruck, les neuf otages sont tués, avec un policier et cinq ravisseurs. En 2022, le président allemand demande pardon, et une commission d’historiens est annoncée. Sous chaque moment, ce que les historiens relèvent. Avant : ni plan de crise, ni négociateur formé. Ceux qui comptent : la police relevait de la Bavière, l’armée ne pouvait pas intervenir. Pendant : les mêmes responsables parlent et décident. Conclure : un départ promis, une ruse sans les moyens de la mener. Après : des enquêtes jugées trop lentes. En bas : en mémoire des onze membres de l’équipe olympique d’Israël, et du policier tué. Un cas historique illustre : il ne prouve pas.',
+    alt: 'Frise, Munich, septembre 1972, une prise d’otages, en cinq moments. Le 5 septembre, vers 4 h, huit membres de Septembre noir entrent dans le village olympique. Le même jour, deux membres de l’équipe d’Israël sont tués, neuf sont pris en otages. Les ravisseurs réclament plus de 200 prisonniers, puis un avion, et les échéances reculent. À la base de Fürstenfeldbruck, les neuf otages sont tués, avec un policier et cinq ravisseurs. En 2022, le président allemand demande pardon, et une commission d’historiens est annoncée. Sous chaque moment, ce que les historiens relèvent. Avant : ni plan de crise, ni négociateur formé. Ceux qui comptent : la police relevait de la Bavière, l’armée ne pouvait pas intervenir. Pendant : les mêmes responsables parlent et décident. Conclure : un départ promis, une ruse sans les moyens de la mener. Après : des questions restées trop longtemps sans réponse. En bas : en mémoire des onze membres de l’équipe olympique d’Israël, et du policier tué. Un cas historique illustre : il ne prouve pas.',
     legende: 'Oberloskamp, Riegler, 2022. Agence fédérale d’éducation civique, 2022. Gouvernement fédéral allemand, 2022. Wolff, 2002.',
     conclusion: 'Chaque fiche du cycle reprend une de ces étapes, avec Cuba 1962 en regard.',
   },
@@ -239,7 +239,8 @@ export const ficheMonBut: Fiche = {
         title: 'Après : signer, satisfaite',
         lines: [
           'Elle signe, satisfaite.',
-          'Un but ambitieux, écrit : des méta-analyses, niveau A. Garder le but en tête, relire le seuil après : des expériences, niveau B.',
+          'Un but ambitieux, écrit : des méta-analyses, niveau A. Garder le but en tête : des expériences, niveau B.',
+          'Relire le seuil après : une expérience, niveau C.',
           'Le seuil et le plan sans accord : avis de praticiens, niveau D.',
           'Cas fictif.',
         ],
@@ -309,7 +310,7 @@ export const ficheMonBut: Fiche = {
         'Les personnes centrées sur leur but obtiennent plus.',
         'Les personnes centrées sur leur seuil obtiennent moins.',
         'Pourtant, les premières sont moins satisfaites de leur accord.',
-        'Après l’accord, les chercheurs leur rappellent leur seuil.',
+        'Dans la troisième expérience, les chercheurs rappellent ensuite leur seuil.',
         'Leur satisfaction remonte.',
         'En pratique : pendant, pensez au but.',
         'Après, relisez votre seuil avant de juger l’accord.',

@@ -26,7 +26,7 @@ const gestes: Geste[] = [
     id: 'questions-ouvertes',
     texte:
       'Poser des [[question-ouverte|questions ouvertes]] : l’autre répond avec ses mots. Pour certains [[praticien|praticiens]], « Pourquoi ? » sonne souvent comme un reproche. Ils préfèrent : « Qu’est-ce qui compte pour vous ? »',
-    court: 'Questions ouvertes. « Qu’est-ce qui compte ? » au lieu de « Pourquoi ? »',
+    court: 'Questions ouvertes : « Qu’est-ce qui compte pour vous ? »',
     preuve: 'D',
     sources: ['lamb-2007', 'voss-raz-2016'],
     vitesse: 'complet',
@@ -153,7 +153,7 @@ const diapos: Diapo[] = [
     puces: ['Études surtout des États-Unis et d’Iran.', 'Accord négocié : pas testé.'],
     media: { type: 'illustration', ref: 'teach-back-20-etudes' },
     notes:
-      'Les soignants appellent cette méthode le teach-back. Les études viennent surtout des États-Unis et d’Iran. Les patients souffrent surtout de diabète ou de maladies du cœur. Dans une étude, l’effet a disparu après 2 semaines. Pour un accord négocié, ce geste n’a pas été testé.',
+      'Les soignants appellent cette méthode le teach-back. Les études viennent surtout des États-Unis et d’Iran. Beaucoup de patients ont une maladie chronique, comme le diabète. Dans une étude, l’effet a disparu après 2 semaines. Pour un accord négocié, ce geste n’a pas été testé.',
   },
   {
     id: 'ecoute-mesuree',
@@ -403,8 +403,8 @@ export const ficheEcouterVerifier: Fiche = {
         'Ce modèle vient de prises d’otages et de crises suicidaires.',
         'Pour une discussion ordinaire, il donne un repère : écouter d’abord, proposer ensuite.',
         'Aucune étude trouvée ne compare cet ordre à un autre.',
-        'Ce modèle de terrain a le [[niveau-de-preuve]] C.',
-        'L’idée d’un ordre obligatoire reste un avis de praticiens : D.',
+        'Ce modèle vient de praticiens : [[niveau-de-preuve]] D.',
+        'L’idée d’un ordre obligatoire n’est pas prouvée.',
       ],
       sources: ['vecchi-2005'],
       vitesse: 'complet',
@@ -439,7 +439,7 @@ export const ficheEcouterVerifier: Fiche = {
         'Aucune de ces études ne porte sur une négociation.',
         '**Faire redire avec ses mots**',
         'Les 20 études de la [[revue-systematique|revue]] viennent surtout des États-Unis et d’Iran.',
-        'Les patients souffrent surtout de diabète ou de maladies du cœur.',
+        'Beaucoup de patients ont une maladie chronique, comme le diabète.',
         'Dans une étude, les patients retiennent mieux sur le moment.',
         'Après 2 semaines, la différence a disparu.',
         'Pour un accord négocié, ce geste n’a pas été testé.',

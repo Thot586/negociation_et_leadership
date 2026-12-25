@@ -13,16 +13,16 @@ const gestes: Geste[] = [
   {
     id: 'nommer',
     texte:
-      'Mettre un mot sur votre émotion, pour vous : « Je sens de la colère. » Dans des expériences, nommer son émotion calme à peu près autant que relire la situation.',
-    court: 'Mettre un mot sur son émotion.',
+      'Mettre un mot sur votre émotion, pour vous : « Je sens de la colère. » En laboratoire, cela aide quand l’émotion est forte. Quand elle est faible, cela peut l’augmenter.',
+    court: 'Émotion forte : la nommer pour soi.',
     preuve: 'C',
-    sources: ['lieberman-2007', 'lieberman-2011', 'torre-lieberman-2018'],
+    sources: ['levy-gigi-2022', 'torre-lieberman-2018'],
   },
   {
     id: 'autre-regard',
     texte:
-      'Quand la colère monte, regarder la situation d’un autre point de vue, par exemple celui de l’autre. En laboratoire, sur des émotions variées, changer de point de vue calme l’émotion un peu, ou moyennement.',
-    court: 'Se demander comment l’autre voit la situation.',
+      'Quand la colère monte, regarder la scène comme un témoin extérieur. Ce recul calme l’émotion un peu, ou moyennement. C’est mesuré en laboratoire, sur des émotions variées.',
+    court: 'Regarder la scène avec du recul, comme un témoin.',
     preuve: 'A',
     sources: ['webb-2012'],
   },
@@ -45,10 +45,10 @@ const gestes: Geste[] = [
   {
     id: 'pas-jouer',
     texte:
-      'Ne pas jouer la colère pour faire céder l’autre. En [[simulation]], cela obtient parfois plus sur le moment. La confiance baisse. Dans des études, l’effet s’inverse chez des négociateurs asiatiques et américains d’origine asiatique.',
-    court: 'Ne pas jouer la colère : la confiance baisse.',
-    preuve: 'A',
-    sources: ['sharma-2020', 'adam-2010'],
+      'Ne pas jouer la colère pour faire céder l’autre. C’est le tromper. Une colère affichée abîme aussi la confiance. Chez des négociateurs asiatiques, elle fait même moins céder.',
+    court: 'Ne pas jouer la colère : c’est tromper.',
+    preuve: 'D',
+    sources: ['campagna-2016', 'sharma-2020', 'adam-2010'],
   },
   {
     id: 'offre-ecrite',
@@ -100,7 +100,7 @@ const diapos: Diapo[] = [
     puces: [puce('nommer'), puce('autre-regard'), puce('cacher')],
     etapes: 3,
     notes:
-      'Nommer son émotion calme à peu près autant que relire la situation, dans des expériences avec des photos : niveau C. Adopter un autre point de vue sur la situation calme l’émotion un peu, ou moyennement : une méta-analyse de laboratoire, niveau A. Retenir l’expression de sa colère la calme un peu. Chasser le ressenti ou les pensées ne marche pas. Même méta-analyse, niveau A.',
+      'En laboratoire, nommer son émotion aide quand elle est forte, et peut gêner quand elle est faible : niveau C. Regarder la scène avec du recul, comme un témoin, calme l’émotion un peu, ou moyennement : une méta-analyse de laboratoire, niveau A. Retenir l’expression de sa colère la calme un peu. Chasser le ressenti ou les pensées ne marche pas. Même méta-analyse, niveau A.',
   },
   {
     id: 'calmer',
@@ -109,7 +109,7 @@ const diapos: Diapo[] = [
     puces: ['Mesuré tout de suite, en laboratoire.'],
     media: { type: 'illustration', ref: 'calmer-emotion' },
     notes:
-      'Une méta-analyse réunit 306 comparaisons, en laboratoire. Adopter un autre point de vue sur la situation a l’effet le plus net, petit à moyen. Relire la situation a un effet petit à moyen. Retenir l’expression sur le visage a un petit effet. Chasser le ressenti ou les pensées n’a aucun effet. Ces effets sont mesurés tout de suite, sur des émotions provoquées par des images ou des films.',
+      'Une méta-analyse réunit 306 comparaisons, en laboratoire. Prendre du recul, comme un témoin extérieur, a l’effet le plus net, petit à moyen. Relire la situation a un effet petit à moyen. Retenir l’expression sur le visage a un petit effet. Chasser le ressenti ou les pensées n’a aucun effet. Ces effets sont mesurés tout de suite, sur des émotions provoquées par des images ou des films.',
   },
   {
     id: 'gestes-autre',
@@ -118,7 +118,7 @@ const diapos: Diapo[] = [
     puces: [puce('colere-autre'), puce('pas-jouer')],
     etapes: 2,
     notes:
-      'Dans des simulations, les personnes concèdent plus à un adversaire en colère qu’à un adversaire content. Elles en déduisent sa limite. Une méta-analyse de 64 études le confirme. Elle montre aussi que la confiance baisse. Demander à l’autre sa vraie limite découle de ce mécanisme : c’est un avis, niveau D. Jouer la colère est écarté : la confiance baisse, et l’effet s’inverse dans certaines cultures.',
+      'Dans des simulations, les personnes concèdent plus à un adversaire en colère qu’à un adversaire content. Elles en déduisent sa limite. Une méta-analyse de 64 études, sur les émotions négatives, va dans le même sens. Elle montre aussi que la confiance baisse. Demander à l’autre sa vraie limite découle de ce mécanisme : c’est un avis, niveau D. Jouer la colère est écarté : c’est tromper. La colère affichée abîme la confiance, et l’effet s’inverse chez certains négociateurs.',
   },
   {
     id: 'conditions',
@@ -127,11 +127,11 @@ const diapos: Diapo[] = [
     puces: [
       'Gros efforts déjà faits : plus d’effet.',
       'Pressé ou en position de force : pas d’effet.',
-      'Négociateurs asiatiques : effet plus faible.',
+      'Négociateurs asiatiques : effet inverse.',
     ],
     etapes: 3,
     notes:
-      'L’effet de la colère a des limites. Il disparaît si l’autre a déjà fait de grosses concessions. Une personne pressée, ou en position de force, est moins influencée par la colère de l’autre. Dans trois études, des négociateurs asiatiques et américains d’origine asiatique cèdent moins à la colère que des Américains d’origine européenne. Une étude montre que la norme de ce qui est convenable explique l’écart.',
+      'L’effet de la colère a des limites. Il disparaît si l’autre a déjà fait de grosses concessions. Une personne pressée, ou en position de force, est moins influencée par la colère de l’autre. Dans trois études, la colère fait céder les Américains d’origine européenne. Des négociateurs asiatiques et américains d’origine asiatique cèdent alors moins que sans colère. Une étude montre que la norme de ce qui est convenable explique l’écart.',
   },
   {
     id: 'cas-patient',
@@ -196,7 +196,7 @@ export const ficheEmotions: Fiche = {
     {
       id: 'calmer-emotion',
       src: 'art/calmer-emotion.svg',
-      alt: 'Graphique en barres, 306 comparaisons de laboratoire. Adopter un autre point de vue sur la situation : petit à moyen. Relire la situation : petit à moyen. Retenir l’expression : petit. Chasser le ressenti ou les pensées : aucun effet.',
+      alt: 'Graphique en barres, 306 comparaisons de laboratoire. Prendre du recul sur la situation : petit à moyen. Relire la situation : petit à moyen. Retenir l’expression : petit. Chasser le ressenti ou les pensées : aucun effet.',
       legende: 'Webb, Miles et Sheeran, 2012.',
       conclusion: 'Chasser une émotion ne la calme pas.',
     },
@@ -252,8 +252,8 @@ export const ficheEmotions: Fiche = {
         title: 'Après : le patient repart rassuré',
         lines: [
           'Le résultat est arrivé, il est normal. Le médecin le confirme par écrit dans la journée. Le patient repart rassuré.',
-          'Mettre un mot sur son émotion : des expériences, niveau C. Changer de point de vue : une méta-analyse, en laboratoire, niveau A.',
-          'Ne pas céder à l’intensité, chercher le besoin : avis de praticiens, niveau D.',
+          'Mettre un mot sur son émotion : des expériences, niveau C.',
+          'Voir son côté, ne pas céder, chercher le besoin : avis de praticiens, niveau D.',
           'Cas fictif.',
         ],
       },
@@ -263,7 +263,7 @@ export const ficheEmotions: Fiche = {
     quand: 'La prochaine fois qu’une émotion forte monte pendant une discussion.',
     etapes: [
       'Mettre un mot précis sur son émotion, pour soi.',
-      'Se demander comment l’autre voit la situation.',
+      'Regarder la scène avec du recul, comme un témoin extérieur.',
       'Si l’autre est en colère, lui demander où est sa vraie limite.',
     ],
     bilan: 'Le mot posé a-t-il changé votre façon de répondre ?',
@@ -277,17 +277,20 @@ export const ficheEmotions: Fiche = {
       lines: [
         '**Nommer**',
         'Dire pour vous : « Je sens de la colère. » « Je suis vexé. »',
-        'Dans une étude d’imagerie, des personnes voient des images pénibles.',
-        'Nommer leur émotion calme une région du cerveau liée à la peur.',
-        'Dans d’autres expériences, nommer calme à peu près autant que relire la situation.',
+        'Deux expériences font nommer sa propre émotion.',
+        'Devant des images très pénibles, la détresse baisse.',
+        'Devant des images peu pénibles, elle augmente.',
+        'D’autres études font nommer l’émotion montrée sur des images.',
+        'Une région du cerveau liée à la peur réagit alors moins.',
+        'Nommer calme à peu près autant que relire l’image.',
         'Les personnes pensent à tort que cela ne les aidera pas.',
         'Nommer diminue aussi le plaisir, devant des images agréables.',
         'Ces expériences utilisent des photos, pas de vrais conflits.',
         '**Relire la situation**',
-        '« Comment l’autre voit-il ce moment ? »',
+        '« Comment un témoin extérieur verrait-il ce moment ? »',
         '« Quelle autre explication est possible ? »',
         'Une [[meta-analyse]] réunit 306 comparaisons, en laboratoire.',
-        'Adopter un autre point de vue sur la situation la calme un peu, ou moyennement.',
+        'Prendre ce recul calme l’émotion un peu, ou moyennement.',
         'Ces expériences portent sur des émotions variées. Aucune ne porte sur un vrai conflit.',
         'Relire la situation la calme de façon petite à moyenne.',
         '**Retenir l’expression**',
@@ -298,7 +301,7 @@ export const ficheEmotions: Fiche = {
         'Aucun geste ne convient à toutes les situations.',
         'Garder plusieurs gestes en réserve permet de choisir.',
       ],
-      sources: ['lieberman-2007', 'lieberman-2011', 'torre-lieberman-2018', 'webb-2012', 'bonanno-burton-2013'],
+      sources: ['levy-gigi-2022', 'lieberman-2007', 'lieberman-2011', 'torre-lieberman-2018', 'webb-2012', 'bonanno-burton-2013'],
     },
     {
       id: 'colere-autre',
@@ -310,13 +313,14 @@ export const ficheEmotions: Fiche = {
         'Ses émotions sont annoncées par écrit.',
         'Les personnes concèdent plus à un adversaire en colère qu’à un adversaire content.',
         'Elles en déduisent sa limite, et baissent leurs demandes.',
-        'Une méta-analyse de 64 études confirme cet effet en moyenne.',
+        'Une méta-analyse de 64 études, sur les émotions négatives, concorde.',
         'Elle montre aussi que la confiance baisse.',
         '**Les conditions**',
         'L’effet disparaît si l’autre a déjà fait de gros efforts.',
         'Une personne pressée par le temps est moins influencée par la colère de l’autre.',
         'Chez une personne en position de force, l’effet n’apparaît pas.',
-        'Dans trois études, des négociateurs asiatiques et américains d’origine asiatique cèdent moins à la colère.',
+        'Dans trois études, des négociateurs asiatiques ou d’origine asiatique font l’inverse.',
+        'Face à la colère, ils cèdent moins que face à un adversaire sans colère.',
         'Une étude montre que la norme de ce qui est convenable explique l’écart.',
         '**Ce que la fiche en tire**',
         'La colère de l’autre vous renseigne sur ce qui compte pour lui.',
@@ -348,9 +352,9 @@ export const ficheEmotions: Fiche = {
       resume: 'Jouer la colère, et deviner l’émotion de l’autre sur son corps.',
       lines: [
         '**Jouer la colère**',
-        'En simulation, une colère jouée obtient parfois plus.',
+        'En simulation, la colère affichée fait souvent céder, sous conditions.',
         'La confiance baisse.',
-        'Dans des études, l’effet s’inverse chez des négociateurs asiatiques et américains d’origine asiatique.',
+        'Chez des négociateurs asiatiques et américains d’origine asiatique, elle fait moins céder.',
         'Feindre la colère est une manipulation : elle est écartée.',
         '**Lire l’émotion sur le corps**',
         'Un geste n’a pas de sens fixe.',
@@ -358,7 +362,7 @@ export const ficheEmotions: Fiche = {
         'Pour connaître l’émotion de l’autre, une question vaut mieux qu’une supposition.',
         '« Vous avez l’air contrarié. Je me trompe ? »',
         'Même chose pour le mensonge.',
-        'En regardant quelqu’un parler, une personne repère le vrai du faux 54 fois sur 100.',
+        'En regardant ou en écoutant quelqu’un, une personne repère le vrai du faux 54 fois sur 100.',
         'Le hasard donne 50.',
       ],
       sources: ['sharma-2020', 'adam-2010', 'bond-depaulo-2006'],
@@ -467,7 +471,7 @@ export const ficheEmotions: Fiche = {
     lignes: [
       {
         situation: 'Quand votre colère monte',
-        faire: ['Nommer l’émotion, pour vous.', 'Vous demander comment l’autre voit la situation.'],
+        faire: ['Nommer l’émotion, pour vous.', 'Regarder la scène comme un témoin extérieur.'],
         eviter: ['Agir sur le coup.', 'Croire qu’il suffit de chasser vos pensées.'],
       },
       {

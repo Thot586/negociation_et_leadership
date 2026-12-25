@@ -191,7 +191,7 @@ def affiche(t, fmt):
 
 
 PREUVES_FIN = ["Débriefer : une méta-analyse, sur des tâches de travail, niveau C ici.",
-               "Reconnaître le tort précis : une méta-analyse sur le pardon, niveau A.",
+               "S'excuser va de pair avec le pardon : une méta-analyse, niveau A.",
                "Dire ce qui change, puis le faire : une étude, niveau C.",
                "En équipe, un retour guidé : niveau B."]
 

@@ -239,7 +239,7 @@ export const glossaire: Terme[] = [
     mot: 'Tirage au sort',
     definition: [
       'Dans une étude, le hasard décide qui reçoit la méthode testée et qui ne la reçoit pas.',
-      'Les deux groupes se ressemblent au départ : la différence à la fin vient de la méthode.',
+      'Les deux groupes se ressemblent au départ, en moyenne : une différence nette à la fin vient de la méthode.',
     ],
   },
   {

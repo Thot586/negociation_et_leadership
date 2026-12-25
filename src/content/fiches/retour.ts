@@ -20,7 +20,7 @@ const gestes: Geste[] = [
   {
     id: 'exigence',
     texte:
-      'Dire l’exigence et la confiance : « J’attends beaucoup de ce travail, et je sais que tu peux y arriver. » Chez des collégiens, ce message a fait réviser plus de textes. Les textes étaient meilleurs. À dire seulement si c’est vrai.',
+      'Dire l’exigence et la confiance : « J’attends beaucoup de ce travail, et je sais que tu peux y arriver. » Chez des collégiens, ce message a fait réviser plus de textes, qui étaient meilleurs. L’effet était surtout net chez des élèves d’une minorité. À dire seulement si c’est vrai.',
     court: '« J’attends beaucoup, et tu peux y arriver. »',
     preuve: 'C',
     sources: ['yeager-2014'],
@@ -74,7 +74,7 @@ const diapos: Diapo[] = [
     puces: [puce('fait'), puce('exigence'), puce('recevoir')],
     etapes: 3,
     notes:
-      'Premier geste : décrire un fait et son effet sur le travail. Deuxième : dire l’exigence et la confiance, si c’est vrai. Chez des collégiens, ce message a fait réviser plus de textes. Pour des adultes, c’est une extension. Troisième, pour recevoir : repérer ce qui bloque l’écoute, le fond, la relation ou l’identité. C’est un avis de praticiens.',
+      'Premier geste : décrire un fait et son effet sur le travail. Deuxième : dire l’exigence et la confiance, si c’est vrai. Chez des collégiens, surtout d’une minorité, ce message a fait réviser plus de textes. Pour des adultes, c’est une extension. Troisième, pour recevoir : repérer ce qui bloque l’écoute, le fond, la relation ou l’identité. C’est un avis de praticiens.',
   },
   {
     id: 'deux-retours',
@@ -235,13 +235,15 @@ export const ficheRetour: Fiche = {
       titre: 'Exigence et confiance',
       resume: 'Plus de révisions, de meilleurs textes.',
       lines: [
-        'Trois expériences ont été menées auprès de collégiens et de lycéens.',
+        'Deux expériences ont été menées auprès de collégiens, aux États-Unis.',
         'Les élèves étaient répartis par tirage au sort.',
         'Un professeur rendait un texte avec des critiques.',
         'Pour certains élèves, il ajoutait deux choses.',
         'Ses exigences étaient élevées. Et il savait que l’élève pouvait les atteindre.',
         'Avec ce message, plus d’élèves ont révisé leur texte, et les textes se sont améliorés.',
-        'L’effet était plus fort chez les élèves qui se méfiaient de l’école.',
+        'L’effet était surtout net chez les élèves noirs, souvent méfiants envers l’école.',
+        'Il était plus faible chez les autres élèves.',
+        'Une autre expérience, au lycée, a appris aux élèves à lire ainsi les critiques.',
         'Ces études portent sur des adolescents. Pour des adultes, c’est une piste.',
       ],
       sources: ['yeager-2014'],

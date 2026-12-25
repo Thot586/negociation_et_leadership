@@ -75,7 +75,7 @@ const diapos: Diapo[] = [
     titre: 'Cinq questions, le premier mois',
     media: { type: 'illustration', ref: 'questions-associes' },
     notes:
-      'Les parts, les rôles, le temps, l’argent, le départ. Chaque question a une réponse écrite, signée par tous. Les parts égales vont avec moins de levées de fonds. Mais d’autres différences entre équipes semblent l’expliquer : aucune cause n’est démontrée.',
+      'Les parts, les rôles, le temps, l’argent, le départ. Chaque question a une réponse écrite, signée par tous. Avec des parts égales, l’entreprise est estimée moins cher à sa première levée de fonds. Mais d’autres différences entre équipes semblent l’expliquer : aucune cause n’est démontrée.',
   },
   {
     id: 'cas',
@@ -130,7 +130,7 @@ export const ficheJeuneEntreprise: Fiche = {
   illustration: {
     id: 'questions-associes',
     src: 'art/questions-associes.svg',
-    alt: 'Cinq questions à régler par écrit entre associés, le premier mois. Les parts : qui a combien, acquises sur combien de temps ? Les rôles : qui décide quoi, qui tranche un désaccord ? Le temps : combien de jours par semaine pour chacun ? L’argent : qui est payé, combien, à partir de quand ? Le départ : si quelqu’un part, que deviennent ses parts, ses tâches, et dans quel délai ? En bas : dans une base d’environ 4 000 jeunes entreprises, 73 équipes sur 100 partagent les parts dès le premier mois, 33 sur 100 à parts égales. Les parts égales vont avec moins de levées de fonds, sans cause démontrée.',
+    alt: 'Cinq questions à régler par écrit entre associés, le premier mois. Les parts : qui a combien, acquises sur combien de temps ? Les rôles : qui décide quoi, qui tranche un désaccord ? Le temps : combien de jours par semaine pour chacun ? L’argent : qui est payé, combien, à partir de quand ? Le départ : si quelqu’un part, que deviennent ses parts, ses tâches, et dans quel délai ? En bas : dans une base d’environ 4 000 jeunes entreprises, 73 équipes sur 100 partagent les parts dès le premier mois, 33 sur 100 à parts égales. Avec des parts égales, l’entreprise est estimée moins cher à sa première levée de fonds, sans cause démontrée.',
     legende: 'Questions : avis de praticiens. Données : Wasserman, 2012. Hellmann et Wasserman, 2017.',
     conclusion: 'Cinq réponses écrites, le premier mois : un avis de praticiens, sans essai.',
   },
@@ -214,7 +214,8 @@ export const ficheJeuneEntreprise: Fiche = {
         'Un chercheur a réuni les données d’environ 10 000 fondateurs, dans près de 4 000 jeunes entreprises.',
         '73 équipes sur 100 partagent les parts dès le premier mois.',
         '33 sur 100 les partagent à égalité.',
-        'Une autre étude trouve que les parts égales vont avec moins de [[levee-de-fonds|levées de fonds]].',
+        'Une autre étude regarde la première [[levee-de-fonds|levée de fonds]].',
+        'Avec des parts égales, l’entreprise y est estimée moins cher.',
         'Mais les équipes qui partagent à égalité sont différentes des autres : l’égalité n’est pas la cause démontrée.',
         'Ce sont des observations : elles ne disent pas quel partage marche le mieux.',
       ],
@@ -231,6 +232,7 @@ export const ficheJeuneEntreprise: Fiche = {
         'Le temps et l’argent : combien de jours par semaine, qui est payé, à partir de quand.',
         'Le départ : ce que deviennent les parts et les tâches.',
         'Ces conseils viennent de [[praticien|praticiens]], sans essai pour les comparer.',
+        'Un écrit sur les parts engage en droit : le faire relire par un juriste.',
       ],
       sources: [],
     },

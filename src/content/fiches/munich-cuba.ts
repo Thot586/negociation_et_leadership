@@ -10,6 +10,7 @@ import type { Diapo, Fiche, Geste } from '../types';
  * Cuba : mémorandum de Robert Kennedy (FRUS, document 96), lu le 18 décembre 2026 ; Welch et Blight (1987),
  * Hershberg (1995), Sherwin (2012), White (2007), lus pendant la recherche (recherche/05).
  * Un cas historique illustre, il ne prouve pas : c'est écrit sur la page. Ton sobre, aucune cause jugée.
+ * Relecture scientifique du 25 décembre 2026 : réponse à la seconde lettre (FRUS, document 95), débat du 27 octobre.
  */
 
 const gestes: Geste[] = [
@@ -32,7 +33,7 @@ const gestes: Geste[] = [
   {
     id: 'groupe',
     texte:
-      'Faire délibérer un groupe, avec plusieurs options. À Cuba, le 16 octobre, le comité réuni par Kennedy parlait surtout d’une frappe. Le 27, presque personne dans ce comité ne la défendait.',
+      'Faire délibérer un groupe, avec plusieurs options. À Cuba, le 16 octobre, le comité réuni par Kennedy parlait surtout d’une frappe. Le 27, d’après deux chercheurs, la frappe y trouvait peu de soutien.',
     court: 'Un groupe, plusieurs options.',
     preuve: 'D',
     sources: ['welch-blight-1987'],
@@ -48,7 +49,7 @@ const gestes: Geste[] = [
   {
     id: 'apres',
     texte:
-      'Après un drame, ouvrir les dossiers sans attendre. Pour Munich, en 2022, la ministre de l’Intérieur reconnaît des enquêtes trop lentes. Le président demande pardon.',
+      'Après un drame, ouvrir les dossiers sans attendre. Pour Munich, en 2022, la ministre de l’Intérieur reconnaît des questions restées trop longtemps sans réponse. Le président demande pardon.',
     court: 'Après : ouvrir les dossiers, réparer.',
     preuve: 'D',
     sources: ['bundesregierung-2022'],
@@ -93,7 +94,7 @@ const diapos: Diapo[] = [
     titre: 'Point par point',
     media: { type: 'illustration', ref: 'munich-cuba' },
     notes:
-      'Les mêmes cinq questions, posées aux deux crises. À Munich, les mêmes responsables parlent et décident. Le commando veut des prisonniers, et ses chefs un succès de propagande. Il n’y a ni plan de crise ni négociateur formé. Le départ promis est une ruse, sans les moyens de la mener. Les enquêtes ont été jugées trop lentes. À Cuba, un comité délibère, un messager porte un message discret. La réponse porte sur la lettre la plus acceptable. Le mot quarantaine remplace le mot blocus. Une ligne directe suit la crise.',
+      'Les mêmes cinq questions, posées aux deux crises. À Munich, les mêmes responsables parlent et décident. Le commando veut des prisonniers, et ses chefs un succès de propagande. Il n’y a ni plan de crise ni négociateur formé. Le départ promis est une ruse, sans les moyens de la mener. Des questions sont restées trop longtemps sans réponse. À Cuba, un comité délibère, un messager porte un message discret. La réponse porte surtout sur la lettre la plus acceptable. Le mot quarantaine remplace le mot blocus. Une ligne directe suit la crise.',
   },
   {
     id: 'reserves',
@@ -115,10 +116,10 @@ const diapos: Diapo[] = [
       'Une issue acceptable pour l’autre.',
       'Les mêmes personnes parlent et décident.',
       'Ni plan de crise, ni négociateur formé.',
-      'Des enquêtes jugées trop lentes.',
+      'Des questions restées trop longtemps sans réponse.',
     ],
     notes:
-      'À Cuba, des historiens relèvent un comité qui délibère, avec plusieurs options. Un messager porte un message par un canal discret. L’issue est acceptable pour l’autre. À Munich, ils relèvent que les mêmes personnes parlent et décident. Il n’y a ni plan de crise, ni négociateur formé. En 2022, les enquêtes sont jugées trop lentes.',
+      'À Cuba, des historiens relèvent un comité qui délibère, avec plusieurs options. Un messager porte un message par un canal discret. L’issue est acceptable pour l’autre. À Munich, ils relèvent que les mêmes personnes parlent et décident. Il n’y a ni plan de crise, ni négociateur formé. En 2022, la ministre reconnaît des questions restées trop longtemps sans réponse.',
   },
 ];
 
@@ -135,7 +136,7 @@ export const ficheMunichCuba: Fiche = {
   illustration: {
     id: 'munich-cuba',
     src: 'art/munich-cuba.svg',
-    alt: 'Tableau, Munich en septembre 1972 et Cuba en octobre 1962, les mêmes cinq questions. Qui parle, qui décide ? À Munich, les mêmes responsables parlent et décident, certains s’offrent en otages. À Cuba, un comité délibère et Robert Kennedy, frère du président, porte un message discret. Que veut l’autre ? À Munich, des prisonniers et un avion, et pour ses chefs un succès de propagande. À Cuba, deux lettres de Khrouchtchev : la réponse porte sur la première, la seconde ajoutait la Turquie. Sans accord, quel plan ? À Munich, ni plan de crise, ni négociateur formé, des forces mal préparées. À Cuba, une quarantaine navale : le mot blocus supposait la guerre. Quelle issue ? À Munich, un départ promis, une ruse sans les moyens de la mener. À Cuba, le retrait des missiles contre la promesse de ne pas envahir l’île, et une assurance orale sur la Turquie, tenue secrète. Et après ? À Munich, des enquêtes jugées trop lentes, et en 2022 le président allemand demande pardon. À Cuba, une ligne directe entre Washington et Moscou. En bas : Cuba a aussi eu de la chance, et un secret gardé des années.',
+    alt: 'Tableau, Munich en septembre 1972 et Cuba en octobre 1962, les mêmes cinq questions. Qui parle, qui décide ? À Munich, les mêmes responsables parlent et décident, certains s’offrent en otages. À Cuba, un comité délibère et Robert Kennedy, frère du président, porte un message discret. Que veut l’autre ? À Munich, des prisonniers et un avion, et pour ses chefs un succès de propagande. À Cuba, deux lettres de Khrouchtchev : la réponse porte surtout sur la première, la seconde ajoutait la Turquie. Sans accord, quel plan ? À Munich, ni plan de crise, ni négociateur formé, des forces mal préparées. À Cuba, une quarantaine navale : le mot blocus supposait la guerre. Quelle issue ? À Munich, un départ promis, une ruse sans les moyens de la mener. À Cuba, le retrait des missiles contre la promesse de ne pas envahir l’île, et une assurance orale sur la Turquie, tenue secrète. Et après ? À Munich, des questions restées trop longtemps sans réponse, et en 2022 le président allemand demande pardon. À Cuba, une ligne directe entre Washington et Moscou. En bas : Cuba a aussi eu de la chance, et un secret gardé des années.',
     legende: 'Oberloskamp, Riegler, 2022. Gouvernement fédéral allemand, 2022. Welch et Blight, 1987. Kennedy, 1962. Hershberg, 1995. Département d’État.',
     conclusion: 'Ces deux cas posent les questions du cycle. Ils illustrent, sans prouver.',
   },
@@ -163,11 +164,11 @@ export const ficheMunichCuba: Fiche = {
         '**Avant** : ni plan de crise, ni unité spéciale, ni négociateur formé.',
         '**Ceux qui comptent** : la police relevait de la Bavière. L’armée, qui avait des tireurs entraînés, ne pouvait pas intervenir.',
         '**L’autre** : Septembre noir servait de façade à un autre groupe, le [[fatah|Fatah]].',
-        'Ses chefs attendaient un succès de [[propagande]]. Ces Jeux étaient les premiers retransmis en direct, devant des centaines de millions de téléspectateurs.',
+        'Ses chefs attendaient un succès de [[propagande]]. Ces Jeux étaient retransmis en direct, devant des centaines de millions de téléspectateurs.',
         '**Pendant** : les mêmes responsables parlaient au chef du commando et décidaient. Certains se sont offerts comme otages.',
         '**Conclure** : un départ vers Le Caire est promis. C’est une ruse, menée sans les moyens nécessaires.',
         'Une ruse face à des preneurs d’otages n’est pas un modèle pour une négociation ordinaire.',
-        '**Après** : en 2022, la ministre de l’Intérieur reconnaît des enquêtes trop lentes.',
+        '**Après** : en 2022, la ministre de l’Intérieur reconnaît des questions restées trop longtemps sans réponse.',
         'Le président allemand demande pardon pour le manque de protection et de clarification. Un accord de 28 millions d’euros est conclu avec les familles.',
         'L’Allemagne crée ensuite une unité spéciale de police, le GSG 9.',
       ],
@@ -179,11 +180,14 @@ export const ficheMunichCuba: Fiche = {
       resume: 'Un comité, un mot choisi, un canal discret.',
       lines: [
         '**Un groupe** : Kennedy réunit un comité restreint, et s’absente de certaines séances.',
-        'Le 16 octobre, la discussion porte surtout sur une frappe. Le 27, presque personne dans ce comité ne la défend.',
+        'Le 16 octobre, la discussion porte surtout sur une frappe.',
+        'Le 27, d’après deux chercheurs, la frappe y trouve peu de soutien.',
         'Les chefs d’état-major, eux, voulaient bombarder. Les enregistrements de ces séances sont incomplets.',
         '**Un mot choisi** : le 22 octobre, Kennedy annonce une [[quarantaine|quarantaine navale]] autour de Cuba.',
         'Le mot [[blocus]] aurait supposé un état de guerre.',
-        '**Répondre à l’offre acceptable** : deux lettres de Khrouchtchev arrivent. Kennedy répond à la première. Il ignore la seconde, qui ajoutait les missiles américains de Turquie.',
+        '**Répondre à l’offre acceptable** : deux lettres de Khrouchtchev arrivent. Kennedy répond surtout à la première.',
+        'La seconde ajoutait les missiles américains de Turquie.',
+        'Sa réponse dit seulement qu’un accord plus large pourra être discuté ensuite.',
         'L’idée vient de plusieurs conseillers, pas d’un seul.',
         '**Un canal discret** : le 27 octobre, Robert Kennedy, frère du président, reçoit l’ambassadeur soviétique.',
         'Il demande un engagement pour le lendemain. Il écrit que ce n’est pas un ultimatum, mais un constat.',

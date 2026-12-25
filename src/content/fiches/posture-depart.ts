@@ -113,7 +113,7 @@ const diapos: Diapo[] = [
     id: 'silence',
     gabarit: 'liste',
     titre: 'Le silence de 3 secondes',
-    puces: ['Plus de valeur créée, pour les deux.', 'Pas vécu comme une pression.', 'Statut bas : pas d’effet.'],
+    puces: ['Plus de valeur créée, pour les deux.', 'Aucun signe d’intimidation.', 'Statut bas : pas d’effet.'],
     etapes: 3,
     notes:
       'Dans des négociations simulées, les pauses d’au moins 3 secondes vont avec des accords meilleurs pour les deux parties. Quand les chercheurs demandent de faire des silences, le résultat s’améliore. Les données ne montrent pas que l’autre se sent intimidé. Une limite : quand les écarts de statut sont visibles, seul le silence de la personne au statut le plus haut aide. Ces 4 études viennent d’une même équipe, en laboratoire.',

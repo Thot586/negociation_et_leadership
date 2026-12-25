@@ -45,7 +45,7 @@ const gestes: Geste[] = [
   {
     id: 'mandat',
     texte:
-      'Si quelqu’un négocie pour vous, fixer ensemble limites, seuil et point d’étape. En [[simulation]], les personnes représentées se sentent moins maîtres de l’accord. Elles en sont moins satisfaites.',
+      'Si quelqu’un négocie pour vous, fixer ensemble limites, seuil et point d’étape. En [[simulation]], les personnes représentées se sentent moins maîtres de l’accord. Ce sentiment va avec moins de satisfaction.',
     court: 'Représenté : limites, seuil, point d’étape.',
     preuve: 'C',
     sources: ['amit-2020'],
@@ -100,7 +100,7 @@ const diapos: Diapo[] = [
     puces: [puce('consequences'), puce('mandat')],
     etapes: 2,
     notes:
-      'Vérifier que l’autre voit ce que sa demande change pour lui. Et si quelqu’un négocie pour vous, fixer ensemble les limites, le seuil et un point d’étape. Dans quatre études en simulation, les personnes représentées se sentent moins maîtres de l’accord. Elles en sont moins satisfaites. Renforcer leur sentiment de contrôle relève leur satisfaction.',
+      'Vérifier que l’autre voit ce que sa demande change pour lui. Et si quelqu’un négocie pour vous, fixer ensemble les limites, le seuil et un point d’étape. Dans deux études en simulation, les personnes représentées se sentent moins maîtres de l’accord. Ce sentiment va avec moins de satisfaction. Deux autres études agissent sur ce sentiment : la satisfaction change.',
   },
   {
     id: 'cas',
@@ -161,7 +161,7 @@ export const ficheLAutre: Fiche = {
   },
   histoire: {
     munich: 'Ceux qui comptent : la police relevait de la Bavière. L’armée ne pouvait pas intervenir.',
-    cuba: 'Deux lettres de Khrouchtchev, deux offres. La réponse porte sur la première.',
+    cuba: 'Deux lettres de Khrouchtchev. La réponse publique porte sur la première. En privé, les États-Unis annoncent aussi retirer leurs missiles de Turquie.',
     sources: ['oberloskamp-2022', 'welch-blight-1987', 'state-historian-cuba'],
   },
   video: {
@@ -297,10 +297,10 @@ export const ficheLAutre: Fiche = {
       vitesse: 'complet',
       lines: [
         'Un associé négocie pour l’entreprise. Un collègue représente l’équipe.',
-        'Quatre études en simulation ont comparé les deux rôles.',
+        'Quatre études en simulation portent sur ces deux rôles.',
         'Les représentants se sentent plus maîtres de l’accord que les personnes représentées.',
         'Ce sentiment va avec plus de satisfaction.',
-        'En expérience, renforcer leur sentiment de contrôle relève leur satisfaction.',
+        'En expérience, agir sur ce sentiment change la satisfaction des personnes représentées.',
         '**En pratique**',
         'Avant : fixer ensemble les limites et le seuil.',
         'Dire aussi ce qui ne se décide pas sans en reparler.',
@@ -398,6 +398,8 @@ export const ficheLAutre: Fiche = {
           'La sœur : « Notre oncle, l’aîné. »',
           'Le psychiatre : « Qu’est-ce qui compte pour lui ? »',
           'La sœur : « Que sa nièce guérisse, dans le respect de la tradition. »',
+          'Le psychiatre demande à la patiente : « Puis-je parler à votre oncle ? »',
+          'La patiente accepte, et dit ce qui peut être partagé.',
           'Le psychiatre propose un appel avec l’oncle.',
           'Ensemble, ils gardent le traitement pendant la visite au guérisseur.',
         ],
@@ -407,6 +409,7 @@ export const ficheLAutre: Fiche = {
         'La sœur portait le message, l’oncle décidait.',
         'Son besoin était compatible avec le traitement : voir sa nièce guérir, dans le respect de la tradition.',
         'La patiente, consultée d’abord, voulait les deux.',
+        'Aucune information ne part vers l’oncle sans son accord.',
         'Dans certaines familles, une décision de santé se prend à plusieurs.',
       ],
     },

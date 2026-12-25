@@ -10,13 +10,14 @@ import type { Diapo, Fiche, Geste } from '../types';
  * aucun chiffre « à 90 % », ni « 5 pour 1 », ni « quatre cavaliers » comme loi.
  * Relu après la relecture du 18 décembre : réserve sur les violences conjugales (3919), niveaux et extensions signalés.
  * Une fiche de contexte renvoie aux gestes du cycle sans les réexpliquer.
+ * Relecture scientifique du 25 décembre 2026 : peur et violence sortent de la négociation ; 3919, 119, 17, 112, 114, 116 006.
  */
 
 const gestes: Geste[] = [
   {
     id: 'entree',
     texte:
-      'Commencer un désaccord par un fait, un ressenti et une demande : « Je suis épuisé ce soir. J’aimerais partager le rangement avec toi. » Le début d’une dispute va avec la suite.',
+      'Commencer un désaccord par un fait, un ressenti et une demande : « Je suis épuisé ce soir. J’aimerais partager le rangement avec toi. » Le début d’une dispute va avec la suite. Si vous avez peur de l’autre, ne négociez pas : demandez de l’aide.',
     court: 'Un fait, un ressenti, une demande.',
     preuve: 'C',
     sources: ['carrere-gottman-1999'],
@@ -40,7 +41,7 @@ const gestes: Geste[] = [
   {
     id: 'jamais-frapper',
     texte:
-      'Ne jamais frapper. La fessée va avec plus de risques pour l’enfant. D’après des praticiens, trop en colère, faire une pause annoncée : « Je suis trop en colère pour parler. Je reviens dans cinq minutes. »',
+      'Ne jamais frapper. La fessée va avec plus de risques pour l’enfant. D’après des praticiens, trop en colère, mettre l’enfant en sécurité, puis faire une pause annoncée : « Je suis trop en colère pour parler. Je reviens dans cinq minutes. »',
     court: 'Jamais de tape : une pause annoncée.',
     preuve: 'A',
     sources: ['gershoff-2016'],
@@ -95,7 +96,7 @@ const diapos: Diapo[] = [
     puces: [puce('entree'), puce('regle'), puce('compliment'), puce('jamais-frapper')],
     etapes: 4,
     notes:
-      'Premier geste : commencer un désaccord par un fait, un ressenti et une demande. Deuxième : avec un enfant, écouter et garder la règle. Troisième : un compliment précis, et une conséquence logique annoncée puis appliquée. Dans 154 essais de programmes pour parents, ces techniques vont avec de meilleurs effets. Quatrième : ne jamais frapper. Trop en colère, des praticiens conseillent une pause annoncée.',
+      'Premier geste : commencer un désaccord par un fait, un ressenti et une demande. Deuxième : avec un enfant, écouter et garder la règle. Troisième : un compliment précis, et une conséquence logique annoncée puis appliquée. Dans 154 essais de programmes pour parents, ces techniques vont avec de meilleurs effets. Quatrième : ne jamais frapper. Trop en colère, des praticiens conseillent une pause annoncée. En France, pour un enfant en danger : le 119.',
   },
   {
     id: 'entree',
@@ -103,7 +104,7 @@ const diapos: Diapo[] = [
     titre: 'Le même désaccord, deux façons de commencer',
     media: { type: 'illustration', ref: 'deux-entrees' },
     notes:
-      'Cas fictif. Jo rentre épuisé, la maison est en désordre. À gauche, Jo attaque : « Tu ne fais jamais rien. » Alix contre-attaque, et la dispute monte. À droite, Jo dit un fait, un ressenti et une demande. Le partage est fait en cinq minutes. Chez 124 jeunes couples, le début d’une dispute allait avec le devenir du couple. Mais ces prédictions de divorce n’avaient pas été vérifiées sur d’autres couples. C’est un repère. Ce n’est pas un verdict. Ce conseil ne vaut pas si une personne a peur de l’autre : en France, le 3919 écoute les femmes victimes de violences.',
+      'Cas fictif. Jo rentre épuisé, la maison est en désordre. À gauche, Jo attaque : « Tu ne fais jamais rien. » Alix contre-attaque, et la dispute monte. À droite, Jo dit un fait, un ressenti et une demande. Le partage est fait en cinq minutes. Chez 124 jeunes couples, le début d’une dispute allait avec le devenir du couple. Mais ces prédictions de divorce n’avaient pas été vérifiées sur d’autres couples. C’est un repère. Ce n’est pas un verdict. Ce conseil ne vaut pas si une personne a peur de l’autre : en France, le 3919 écoute les femmes victimes de violences. En danger immédiat : le 17 ou le 112.',
   },
   {
     id: 'complet',
@@ -161,7 +162,7 @@ export const ficheFamille: Fiche = {
   volet: 'pratique',
   phase: 'contextes',
   essentiel: {
-    idee: ['Avec le conjoint : commencer sans attaque.', 'Avec l’enfant : de la chaleur, et une règle qui tient.'],
+    idee: ['Avec le conjoint : commencer sans attaque.', 'Avec l’enfant : de la chaleur, et une règle qui tient.', 'Peur ou violence : ne pas négocier. Demander de l’aide : 3919, 119 ou 17.'],
     gestes,
   },
   illustration: {
@@ -252,10 +253,15 @@ export const ficheFamille: Fiche = {
         'En pratique : un début sans attaque est un repère utile. Ce n’est pas un verdict.',
         '**Si vous avez peur**',
         'Ces conseils supposent deux personnes en sécurité. Ils ne conviennent pas si vous avez peur de votre conjoint.',
-        'En France, le 3919 écoute et oriente les femmes victimes de violences, et leur entourage. C’est gratuit, anonyme, à toute heure.',
-        'En danger immédiat : le 17.',
+        'La violence ne se négocie pas.',
+        'En danger immédiat : le 17 ou le 112.',
+        'Difficulté à entendre ou à parler au téléphone : le 114.',
+        'En France, le 3919 écoute et oriente les femmes victimes de violences, et leur entourage.',
+        'C’est gratuit, anonyme, à toute heure. Ce n’est pas un numéro d’urgence.',
+        'Pour toute victime, femme ou homme : le 116 006, l’aide aux victimes. C’est gratuit, 7 jours sur 7.',
+        'Dans un autre pays : chercher les numéros d’aide locaux.',
       ],
-      sources: ['carrere-gottman-1999', 'heyman-slep-2001', 'info-gouv-3919'],
+      sources: ['carrere-gottman-1999', 'heyman-slep-2001', 'info-gouv-3919', 'justice-116006', 'solidarites-contacts'],
     },
     {
       id: 'enfants',
@@ -297,8 +303,14 @@ export const ficheFamille: Fiche = {
         'Ces effets ressemblent à ceux de la maltraitance physique.',
         'Ce sont des corrélations. Elles se retrouvent quel que soit le type d’étude.',
         'D’après des praticiens : trop en colère, faire une pause annoncée, puis revenir.',
+        'Avant la pause, l’enfant doit être en sécurité.',
+        '**Un enfant en danger**',
+        'La sécurité d’un enfant ne se négocie pas.',
+        'En France, le 119 répond pour un enfant victime de violence ou de négligence, ou pour un témoin.',
+        'C’est gratuit, à toute heure. L’appel peut rester anonyme.',
+        'En danger immédiat : le 17 ou le 112.',
       ],
-      sources: ['gershoff-2016'],
+      sources: ['gershoff-2016', 'solidarites-contacts'],
     },
     {
       id: 'trois-temps',

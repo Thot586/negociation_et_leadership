@@ -9,7 +9,7 @@ Après : la réunion suivante commence par les chiffres, envoyés la veille, et 
 ## Ce que la vidéo ne dit pas
 
 Débriefer : méta-analyse sur des tâches de travail (Tannenbaum et Cerasoli), niveau C pour une négociation.
-Reconnaître le tort précis : méta-analyse sur le pardon (Fehr et coll.), niveau A.
+S'excuser va de pair avec le pardon : une méta-analyse (Fehr et coll.), niveau A.
 Dire ce qui change, puis le faire : une étude sur le retour de la confiance (Schweitzer et coll.), niveau C.
 En équipe, un retour guidé : niveau B. La dernière image le redit.
 

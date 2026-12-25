@@ -8,8 +8,8 @@ Après : la clinique signe un mois plus tard ; le directeur a gardé sa place de
 
 ## Ce que la vidéo ne dit pas
 
-Le souci de sa face, et de celle de l'autre, explique une grande part du style de conflit :
-768 étudiants, dans quatre pays (Oetzel et Ting-Toomey, 2003), niveau C. En tirer une sortie honorable est une extension.
+Le souci de sa face, et de celle de l'autre, compte dans le style de conflit, mais en explique peu :
+768 personnes, dans quatre pays (Oetzel et Ting-Toomey, 2003), niveau C. En tirer une sortie honorable est une extension.
 Chercher le vrai frein par une question ouverte : avis de praticiens, niveau D.
 
 ## Choix

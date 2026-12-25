@@ -9,7 +9,7 @@ Après : accord à 28 000 euros, toutes les analyses prévues sont faites.
 ## Ce que la vidéo ne dit pas
 
 Le premier chiffre tire le résultat : une méta-analyse (Petrowsky et coll., 2025), niveau A.
-Penser à son but annule cet avantage : trois expériences (Galinsky et Mussweiler, 2001), niveau B.
+Penser à un autre repère annule cet avantage : trois expériences (Galinsky et Mussweiler, 2001), niveau B.
 Demander ce qui est compris dans le prix : avis de praticiens (Fisher, Ury et Patton), niveau D.
 Le détail du devis (22 000, 9 000, 9 000, puis 6 000 pour le rapport allégé) est un choix du cas fictif.
 

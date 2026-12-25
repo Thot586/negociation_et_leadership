@@ -393,7 +393,7 @@ def affiche(t, fmt):
 
 
 PREUVES_FIN = ["Respiration lente : une méta-analyse de 12 essais, effet modeste, niveau A.",
-               "Expiration longue, soupir cyclique : un essai exploratoire, niveau C.",
+               "Soupir cyclique : un essai exploratoire, niveau C. L'avantage d'une expiration longue n'est pas prouvé.",
                "Juste avant une conversation : effet non mesuré."]
 
 
