@@ -20,7 +20,7 @@ const gestes: Geste[] = [
   {
     id: 'qui-quoi-quand',
     texte:
-      'Pour chaque point, écrire qui fait quoi, et pour quand. Un plan qui dit quand et comment agir aide à passer à l’acte. Cela a été montré pour des buts personnels, pas pour un accord négocié.',
+      'Pour chaque point, écrire qui fait quoi, et pour quand. Un plan qui dit quand et comment agir aide à passer à l’acte. Cela a été montré surtout pour des buts personnels. Pour tenir un accord, c’est une extension.',
     court: 'Qui fait quoi, pour quand, par écrit.',
     preuve: 'C',
     sources: ['gollwitzer-sheeran-2006'],
@@ -28,7 +28,7 @@ const gestes: Geste[] = [
   {
     id: 'ressenti',
     texte:
-      'Demander : « Qu’est-ce qui vous convient dans cet accord ? Qu’est-ce qui vous gêne encore ? » Dans une étude sur des embauches, le ressenti sur l’accord prédit la satisfaction un an plus tard. Le salaire obtenu, non.',
+      'Demander : « Qu’est-ce qui vous convient dans cet accord ? Qu’est-ce qui vous gêne encore ? » Dans une étude sur des embauches, le ressenti sur l’accord prédit la satisfaction un an plus tard. Le salaire obtenu n’avait pas d’effet visible.',
     court: '« Qu’est-ce qui vous gêne encore ? »',
     preuve: 'C',
     sources: ['curhan-2009', 'curhan-2006'],
@@ -36,7 +36,7 @@ const gestes: Geste[] = [
   {
     id: 'promettre-tenir',
     texte:
-      'Ne promettre que ce que vous pouvez tenir. Une promesse tenue accélère le retour de la confiance.',
+      'Ne promettre que ce que vous pouvez tenir. Dans une expérience, une promesse suivie d’actes fiables a fait revenir la confiance plus vite.',
     court: 'Promettre seulement ce que je tiens.',
     preuve: 'C',
     sources: ['schweitzer-2006'],
@@ -91,7 +91,7 @@ const diapos: Diapo[] = [
     puces: [puce('faire-redire'), puce('qui-quoi-quand'), puce('ressenti'), puce('promettre-tenir')],
     etapes: 4,
     notes:
-      'Premier geste : faire redire l’accord, point par point. Avec des patients, 20 études de qualité surtout moyenne l’ont testé. C’est une extension pour un accord négocié. Deuxième : écrire qui fait quoi, pour quand. Troisième : demander ce qui convient et ce qui gêne encore. Une enquête suivie sur un an montre que le ressenti prédit la satisfaction, et pas les chiffres. Quatrième : ne promettre que ce que vous tenez.',
+      'Premier geste : faire redire l’accord, point par point. Avec des patients, 20 études de qualité surtout moyenne ou faible l’ont testé. C’est une extension pour un accord négocié. Deuxième : écrire qui fait quoi, pour quand. Troisième : demander ce qui convient et ce qui gêne encore. Une enquête suivie sur un an montre que le ressenti prédit la satisfaction. Les chiffres obtenus n’ont pas d’effet visible. Quatrième : ne promettre que ce que vous tenez.',
   },
   {
     id: 'liste',
@@ -258,11 +258,13 @@ export const ficheEngagement: Fiche = {
         '**Faire redire**',
         'Demandez à l’autre de redire l’accord avec ses mots.',
         '« Pour vérifier que j’ai été clair, vous pouvez me redire ce qui est décidé ? »',
-        'Avec des patients, faire redire les consignes aide dans 19 études sur 20, de qualité surtout moyenne.',
+        'Avec des patients, faire redire les consignes aide dans 19 études sur 20.',
+        'La qualité de ces études est surtout moyenne ou faible.',
         'Pour un accord négocié, ce geste n’a pas été testé.',
         '**Un plan précis**',
         'Des plans qui disent quand et comment agir aident à passer à l’acte.',
-        'Une méta-analyse le montre pour des buts personnels. En négociation, ce n’est pas testé.',
+        'Une méta-analyse le montre pour l’atteinte de buts.',
+        'Pour tenir un accord négocié, c’est une extension.',
       ],
       sources: ['talevski-2020', 'gollwitzer-sheeran-2006', 'combalbert-mery-2019'],
     },
@@ -284,10 +286,11 @@ export const ficheEngagement: Fiche = {
     {
       id: 'promesse',
       titre: 'Promettre ce que vous tenez',
-      resume: 'Une promesse tenue construit la confiance.',
+      resume: 'Une promesse suivie d’actes aide la confiance à revenir.',
       lines: [
         'Une promesse de changer accélère le retour de la confiance.',
         'Ce résultat vient d’une expérience de 262 personnes.',
+        'La promesse y était suivie d’actes fiables.',
         'Ne promettez que ce que vous pouvez tenir, à la date dite.',
       ],
       sources: ['schweitzer-2006'],
@@ -336,7 +339,6 @@ export const ficheEngagement: Fiche = {
       debrief: [
         'Un « oui » de groupe cachait des compréhensions différentes.',
         'Faire redire et demander ce qui gêne a fait apparaître le doute sur le 26, à temps.',
-        'La question « ce qui vous gêne encore » a fait apparaître le doute à temps.',
       ],
     },
     {

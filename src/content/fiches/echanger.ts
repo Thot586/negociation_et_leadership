@@ -269,7 +269,7 @@ export const ficheEchanger: Fiche = {
         'Son choix montre ce qui compte pour lui.',
         '**Ce que montrent les études**',
         'Six expériences ont testé ces offres multiples, en laboratoire.',
-        'Elles fixent un repère aussi fort qu’une offre seule.',
+        'Elles fixent un repère plus fort qu’une offre seule.',
         'L’autre les trouve plus sincères.',
         'Il y trouve plus souvent une option qui lui plaît.',
         'Celui qui les propose passe pour plus coopératif.',

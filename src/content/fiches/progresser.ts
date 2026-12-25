@@ -6,6 +6,8 @@ import type { Diapo, Fiche, Geste } from '../types';
  * Saunders et coll. (1996), Loewenstein et coll. (1999), Tannenbaum et Cerasoli (2013), Nadler et coll. (2003),
  * lus pendant la recherche ; Macnamara et coll. (2014) et Kahneman et Klein (2009), résumés PubMed lus le 18 décembre 2026.
  * « Mon profil » et le carnet restent sur l'appareil du lecteur : aucun envoi, aucun nom, aucun score, export possible.
+ * Relecture scientifique du 25 décembre 2026 : Macnamara mesure la pratique faite pour progresser, pas la répétition seule.
+ * Correctif de 2018 non lu : les pourcentages par domaine ne sont plus donnés.
  */
 
 const gestes: Geste[] = [
@@ -43,8 +45,8 @@ const gestes: Geste[] = [
   {
     id: 'pratique',
     texte:
-      'La pratique seule aide moins que prévu. Dans les professions, elle explique moins de 1 % des différences de performance. Il faut aussi un retour sur chaque essai.',
-    court: 'Répéter ne suffit pas : un retour, aussi.',
+      'L’entraînement n’explique pas tout. Même fait exprès pour progresser, il explique très peu des écarts entre professionnels. Il reste utile avec un retour sur chaque essai.',
+    court: 'S’entraîner, avec un retour sur chaque essai.',
     preuve: 'A',
     sources: ['macnamara-2014', 'kahneman-klein-2009'],
     vitesse: 'complet',
@@ -72,7 +74,7 @@ const diapos: Diapo[] = [
     puces: ['Un jeu de rôle gradué.', 'Un retour après chaque essai.'],
     etapes: 2,
     notes:
-      'Une méta-analyse de 37 études montre que s’entraîner au stress réduit l’anxiété et améliore la performance sous pression. Et la répétition seule aide moins que prévu : dans les professions, elle explique moins de 1 % des différences de performance.',
+      'Une méta-analyse de 37 études montre que s’entraîner au stress réduit l’anxiété et améliore la performance sous pression. Une autre méta-analyse montre que l’entraînement n’explique pas tout : dans les métiers, il explique très peu des écarts entre personnes. Un retour sur chaque essai aide à apprendre.',
   },
   {
     id: 'gestes',
@@ -98,7 +100,7 @@ const diapos: Diapo[] = [
     puces: [puce('pratique'), '« Mon profil » : dix questions, deux ou trois fiches.'],
     etapes: 2,
     notes:
-      'La répétition seule aide peu : il faut un retour, après chaque essai. Et pour choisir par où commencer, « Mon profil » pose dix questions sur le stress, l’écoute et les émotions. Il propose deux ou trois fiches, sans score. Les réponses restent sur l’appareil.',
+      'Répéter ne suffit pas toujours : un retour après chaque essai aide à apprendre. Et pour choisir par où commencer, « Mon profil » pose dix questions sur le stress, l’écoute et les émotions. Il propose deux ou trois fiches, sans score. Les réponses restent sur l’appareil.',
   },
   {
     id: 'cas',
@@ -236,7 +238,8 @@ export const ficheProgresser: Fiche = {
       titre: 'Comparer, observer',
       resume: 'Deux cas apprennent plus qu’un.',
       lines: [
-        'Dans deux expériences, comparer deux cas a fait appliquer la bonne stratégie environ trois fois plus souvent.',
+        'Dans deux expériences, comparer deux cas a aidé à trouver une bonne stratégie.',
+        'Dans l’une, des étudiants en gestion l’ont reprise près de trois fois plus souvent.',
         'En négociation, l’analogie et l’observation apprennent plus que l’expérience seule.',
         'En pratique : prendre deux négociations, une réussie et une ratée. Chercher ce qui les sépare.',
       ],
@@ -245,12 +248,13 @@ export const ficheProgresser: Fiche = {
     {
       id: 'pratique',
       titre: 'L’expérience ne suffit pas',
-      resume: 'Répéter aide moins que prévu.',
+      resume: 'S’entraîner n’explique pas tout.',
       vitesse: 'complet',
       lines: [
-        'Une méta-analyse mesure le poids de la pratique dans la performance.',
-        'Elle explique 26 % des différences dans les jeux, 18 % dans le sport.',
-        'Dans les professions, moins de 1 %.',
+        'Une méta-analyse mesure le poids de l’entraînement fait exprès pour progresser.',
+        'Il explique une part des écarts dans les jeux, la musique et le sport.',
+        'Il en explique très peu dans les métiers.',
+        'Cela ne veut pas dire que s’entraîner est inutile.',
         'Se sentir sûr de soi ne prouve pas que l’intuition est juste.',
         'L’intuition fiable demande un retour sur ce qui s’est passé, essai après essai.',
       ],

@@ -10,7 +10,7 @@ Après : Rose arrive en quinze minutes, avec ce qu'il faut.
 ## Ce que la vidéo ne dit pas
 
 La page dit : une revue de 11 études sur la version anglaise (SBAR) ; preuve modérée, surtout pour les appels
-d'infirmier à médecin ; aucune étude lue en psychiatrie, donc une extension. La dernière image le redit.
+d'infirmier à médecin ; très peu d'études en psychiatrie, donc une extension. La dernière image le redit.
 
 ## Choix
 

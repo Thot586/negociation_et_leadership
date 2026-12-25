@@ -29,7 +29,7 @@ const gestes: Geste[] = [
   {
     id: 'relire',
     texte:
-      '[[reevaluer|Relire la situation]] autrement : « Quelle autre explication est possible ? » Changer de lecture calme un peu l’émotion. Se mettre à la place de l’autre aussi.',
+      '[[reevaluer|Relire la situation]] autrement : « Quelle autre explication est possible ? » Changer de lecture calme un peu l’émotion. Prendre du recul, comme un témoin extérieur, aide aussi.',
     court: 'Chercher une autre lecture de la situation.',
     preuve: 'A',
     sources: ['webb-2012'],
@@ -45,10 +45,10 @@ const gestes: Geste[] = [
   {
     id: 'respirer',
     texte:
-      'Respirer lentement, en allongeant l’expiration. Sur plusieurs séances, la respiration lente réduit un peu le stress ressenti. L’expiration longue repose sur un seul essai.',
+      'Respirer lentement, en allongeant l’expiration. Sur plusieurs séances, la respiration lente réduit un peu le stress ressenti. L’avantage d’une expiration longue n’est pas prouvé.',
     court: 'Respirer lentement, expiration longue.',
     preuve: 'A',
-    sources: ['fincham-2023', 'balban-2023'],
+    sources: ['fincham-2023', 'balban-2023', 'birdee-2023'],
   },
   {
     id: 'nommer',
@@ -62,7 +62,7 @@ const gestes: Geste[] = [
   {
     id: 'excite',
     texte:
-      'Avant de prendre la parole, vous dire : « Je suis excité » ou « Mon corps se prépare ». Chercher à se calmer aide moins. Le gain reste petit et incertain.',
+      'Avant de prendre la parole, vous dire : « Mon corps se prépare » ou « Je suis excité ». Le gain mesuré reste petit et incertain.',
     court: 'Avant de parler : « Mon corps se prépare. »',
     preuve: 'A',
     sources: ['bosshard-gomez-2024', 'brooks-2014'],
@@ -71,7 +71,7 @@ const gestes: Geste[] = [
   {
     id: 'repeter',
     texte:
-      'S’entraîner plusieurs fois à voix haute, avant une rencontre difficile. Un entraînement complet réduit le trac. Une seule répétition n’a pas été testée.',
+      'S’entraîner plusieurs fois à voix haute, avant une rencontre difficile. Un entraînement complet réduit le trac. L’effet d’une seule répétition reste incertain.',
     court: 'S’entraîner à voix haute, plusieurs fois.',
     preuve: 'C',
     sources: ['saunders-1996'],
@@ -143,7 +143,7 @@ const diapos: Diapo[] = [
     puces: [puce('excite'), puce('repeter')],
     etapes: 2,
     notes:
-      'Avant une prise de parole, se dire que le corps se prépare. Chercher à se calmer aide moins. Une méta-analyse trouve un petit gain. Corrigé des études non publiées, il devient très petit. S’entraîner plusieurs fois à voix haute réduit le trac quand l’entraînement est complet. Une seule répétition avec un collègue n’a pas été testée.',
+      'Avant une prise de parole, se dire que le corps se prépare. Une méta-analyse trouve un petit gain. Corrigé des études non publiées, il devient très petit. S’entraîner plusieurs fois à voix haute réduit le trac quand l’entraînement est complet. L’effet d’une seule répétition avec un collègue reste incertain.',
   },
   {
     id: 'cas-garde',
@@ -166,7 +166,7 @@ const diapos: Diapo[] = [
     puces: ['Théorie polyvagale : experts en désaccord.', '« Cerveau reptilien » : image dépassée.', 'Juger quelqu’un « hors fenêtre ».'],
     etapes: 3,
     notes:
-      'La théorie polyvagale est très citée dans les formations. En 2026, 39 spécialistes du nerf vague jugent ses principes non soutenus. Son auteur conteste cette évaluation. Le débat reste ouvert. Aucun geste de cette fiche n’en a besoin. L’image du cerveau reptilien est dépassée. Enfin, la fenêtre de tolérance ne sert pas à étiqueter une personne.',
+      'La théorie polyvagale est très citée dans les formations. En 2026, 39 spécialistes jugent ses principes non soutenus. Son auteur conteste cette évaluation. Le débat reste ouvert. Aucun geste de cette fiche n’en a besoin. L’image du cerveau reptilien est dépassée. Enfin, la fenêtre de tolérance ne sert pas à étiqueter une personne.',
   },
   {
     id: 'faire-eviter',
@@ -303,7 +303,6 @@ export const ficheStress: Fiche = {
         'Le fond attend aussi : d’abord se relancer.',
         '**Les limites de cette image**',
         'Peu d’études testent cette fenêtre. Elle sert à se repérer. Elle ne mesure rien.',
-        'Elle aide à se repérer.',
         'Elle ne sert jamais à juger une personne.',
       ],
       sources: ['nordanger-braarud-2014'],
@@ -316,12 +315,11 @@ export const ficheStress: Fiche = {
         '**La réflexion**',
         'Une région à l’avant du cerveau sert à réfléchir et à s’adapter : le [[cortex-prefrontal|cortex préfrontal]].',
         'C’est la région la plus sensible au stress.',
-        'Même un stress modéré, sans prise sur la situation, peut la gêner vite.',
-        'L’effet est plus fort quand la personne n’a pas de prise sur la situation.',
-        'Les mécanismes viennent surtout d’études sur des rats et des singes.',
+        'Même un stress modéré peut la gêner vite.',
+        'Surtout quand la personne n’a pas de prise sur la situation.',
         'Ces mécanismes viennent surtout d’études chez l’animal.',
         '**La négociation**',
-        'Dans 4 expériences, des étudiants sont rendus anxieux par des extraits de films.',
+        'Dans 4 expériences, des étudiants sont rendus anxieux par de la musique ou des films.',
         'Leurs premières offres sont plus basses.',
         'Ils quittent la négociation plus tôt.',
         'Ils gagnent moins.',
@@ -340,7 +338,7 @@ export const ficheStress: Fiche = {
         '« Comment le verrait un collègue que j’estime ? »',
         'Une [[meta-analyse]] réunit 306 comparaisons, en laboratoire.',
         'Changer de lecture calme l’émotion de façon petite à moyenne.',
-        'Se mettre à la place de l’autre donne l’effet le plus net.',
+        'Prendre du recul, comme un témoin extérieur, donne l’effet le plus net.',
         'Cacher son émotion sur le visage calme un peu.',
         'Chasser ses pensées ne calme pas.',
         '**Se parler par son prénom**',
@@ -357,11 +355,12 @@ export const ficheStress: Fiche = {
         'Les essais auprès de personnes avec un trouble sont trop peu nombreux pour conclure.',
         'Un essai teste le [[soupir-cyclique|soupir cyclique]] : deux inspirations, puis une longue expiration.',
         'Chez 108 personnes, 5 minutes par jour pendant un mois améliorent l’humeur plus que la méditation, surtout avec le soupir cyclique.',
+        'L’anxiété, elle, ne baisse pas plus qu’avec la méditation.',
         'Cet essai est exploratoire, déclaré après coup : niveau C.',
         'L’effet juste avant une conversation n’a pas été mesuré.',
         'En cas de crise de panique, ne forcez pas la respiration.',
       ],
-      sources: ['webb-2012', 'kross-2014', 'fincham-2023', 'balban-2023'],
+      sources: ['webb-2012', 'kross-2014', 'fincham-2023', 'balban-2023', 'birdee-2023'],
     },
     {
       id: 'nommer',
@@ -369,7 +368,7 @@ export const ficheStress: Fiche = {
       resume: 'Une étude d’imagerie et deux expériences : l’effet dépend de l’intensité.',
       lines: [
         'Dire pour soi : « Je suis en colère. » « J’ai peur de rater. »',
-        'Dans une étude d’imagerie, des personnes nomment l’émotion d’images pénibles.',
+        'Dans une étude d’imagerie, des personnes nomment l’émotion de visages sur des images.',
         'Une région du cerveau liée à la peur réagit moins.',
         'Cette étude ne mesure pas ce que ressentent les personnes.',
         'Deux expériences plus récentes réunissent 142 personnes.',
@@ -393,14 +392,16 @@ export const ficheStress: Fiche = {
         'Elle trouve un petit gain de performance.',
         'Corrigé des études restées dans les tiroirs, le gain devient très petit.',
         'Une étude future pourrait ne trouver aucun effet.',
-        'Une étude refaite en 2025 retrouve un meilleur ressenti, sans meilleur discours.',
+        'En 2025, une équipe refait une expérience sur le discours.',
+        'Dire « je suis excité » fait se sentir plus excité.',
+        'Le discours n’est pas mieux jugé qu’avec « je suis calme ».',
         '**S’entraîner à l’avance**',
         'L’[[inoculation-du-stress|entraînement au stress]] combine trois étapes.',
         'Comprendre ce qui va arriver.',
         'Apprendre des gestes pour faire face.',
         'S’exercer peu à peu, dans des conditions de plus en plus proches du réel.',
         'Une méta-analyse de 37 études trouve moins d’anxiété et une meilleure performance.',
-        'Une seule répétition avec un collègue n’a pas été testée.',
+        'L’effet d’une seule répétition avec un collègue reste incertain.',
       ],
       sources: ['bosshard-gomez-2024', 'brooks-2014', 'poynter-2025', 'saunders-1996'],
       vitesse: 'complet',
@@ -422,7 +423,7 @@ export const ficheStress: Fiche = {
         '« Tu es hors de ta fenêtre » blesse et ne règle rien.',
         'Parler de soi aide davantage : « Je suis trop agité pour bien discuter. »',
       ],
-      sources: ['grossman-2026', 'porges-2026'],
+      sources: ['grossman-2026', 'porges-2026', 'cesario-2020'],
       vitesse: 'complet',
     },
   ],
@@ -550,7 +551,7 @@ export const ficheStress: Fiche = {
       {
         situation: 'Avant une prise de parole',
         faire: ['S’entraîner à voix haute, plusieurs fois.', 'Se dire : « Mon corps se prépare. »'],
-        eviter: ['Se répéter « calme-toi ».', 'Promettre aux autres un effet garanti.'],
+        eviter: ['Compter sur une phrase pour effacer le trac.', 'Promettre aux autres un effet garanti.'],
       },
       {
         situation: 'Quand vous êtes éteint',

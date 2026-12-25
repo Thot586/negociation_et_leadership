@@ -9,7 +9,7 @@ Après : relire le seuil ; l'accord, 46 000 euros, est 2 000 euros au-dessus ; e
 ## Ce que la vidéo ne dit pas
 
 Un but ambitieux, écrit : méta-analyses (Zetik et Stuhlmacher ; Hossiep et coll.), niveau A.
-Garder le but en tête, relire le seuil après : expériences (Galinsky et coll.), niveau B.
+Garder le but en tête : expériences (Galinsky et coll.), niveau B. Relire le seuil après : une expérience, niveau C.
 Le seuil et le plan sans accord : avis de praticiens (Fisher, Ury et Patton), niveau D.
 
 ## Choix

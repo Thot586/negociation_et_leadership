@@ -8,13 +8,14 @@ import type { Diapo, Fiche, Geste } from '../types';
  * Aslani et coll. (2016), Gunia et coll. (2011), Oetzel et Ting-Toomey (2003).
  * Public neutre : aucun pays mis en avant, aucun lieu réel dans les cas fictifs. Aucun score de pays, aucun « les gens de ce pays sont... ».
  * Une fiche de contexte renvoie aux gestes du cycle sans les réexpliquer.
+ * Relecture scientifique du 25 décembre 2026 : Taras mesure les valeurs de chaque personne ; Oetzel : la face explique peu.
  */
 
 const gestes: Geste[] = [
   {
     id: 'hypothese',
     texte:
-      'Traiter un cadre culturel comme une hypothèse : je suppose, je vérifie par une question, j’ajuste. La culture d’un pays prédit faiblement ce que fait une personne. Elle prédit un peu mieux ses attitudes et ses émotions.',
+      'Traiter un cadre culturel comme une hypothèse : je suppose, je vérifie par une question, j’ajuste. Même les valeurs d’une personne prédisent faiblement ce qu’elle fait. Elles prédisent un peu mieux ses attitudes et ses émotions.',
     court: 'Supposer, vérifier, ajuster.',
     preuve: 'A',
     sources: ['taras-2010', 'oyserman-2002'],
@@ -38,7 +39,7 @@ const gestes: Geste[] = [
   {
     id: 'sortie',
     texte:
-      'Laisser à l’autre une sortie honorable : un refus en privé, une formule qui préserve sa place. Le souci de la face explique une grande part du style de conflit.',
+      'Laisser à l’autre une sortie honorable : un refus en privé, une formule qui préserve sa place. Le souci de la face compte dans le style de conflit, mais n’explique qu’une petite partie des différences.',
     court: 'Une sortie honorable.',
     preuve: 'C',
     sources: ['oetzel-2003'],
@@ -71,10 +72,10 @@ const diapos: Diapo[] = [
     id: 'idee',
     gabarit: 'idee',
     titre: 'Une hypothèse, jamais une étiquette',
-    puces: ['La culture d’un pays prédit faiblement une personne.', 'Supposer, vérifier, ajuster.'],
+    puces: ['Les valeurs culturelles disent peu de ce qu’une personne fait.', 'Supposer, vérifier, ajuster.'],
     etapes: 2,
     notes:
-      'Une méta-analyse de 598 études trouve que les valeurs culturelles d’un pays prédisent faiblement ce que fait une personne, un peu mieux ses attitudes et ses émotions. Une autre méta-analyse trouve que les modèles de stratégie prédisent les gains communs en Occident, pas en Asie de l’Est, du Sud, ni au Moyen-Orient. Elle n’a aucun échantillon africain.',
+      'Une méta-analyse de 598 études mesure les valeurs culturelles de chaque personne. Ces valeurs prédisent faiblement ce qu’elle fait, un peu mieux ses attitudes et ses émotions. Une autre méta-analyse trouve que les modèles de stratégie prédisent les gains communs en Occident, pas en Asie de l’Est, du Sud, ni au Moyen-Orient. Elle n’a aucun échantillon africain.',
   },
   {
     id: 'gestes',
@@ -146,7 +147,7 @@ export const ficheInterculturel: Fiche = {
   illustration: {
     id: 'moyennes-personnes',
     src: 'art/moyennes-personnes.svg',
-    alt: 'Schéma sans mesure : deux courbes en cloche sur une valeur comme dire les choses directement. Une courbe bleu clair pour le groupe A, dont les personnes sont des ronds. Une courbe orangé clair pour le groupe B, dont les personnes sont des carrés. Les moyennes sont différentes, mais les courbes se chevauchent largement, et les ronds et les carrés se mélangent. En bas : dans 598 études, la culture d’un pays prédit faiblement ce que fait une personne. Les modèles de stratégie prédisent les gains communs en Occident, pas en Asie de l’Est, du Sud, ni au Moyen-Orient. Cette méta-analyse n’a aucun échantillon africain.',
+    alt: 'Schéma sans mesure : deux courbes en cloche sur une valeur comme dire les choses directement. Une courbe bleu clair pour le groupe A, dont les personnes sont des ronds. Une courbe orangé clair pour le groupe B, dont les personnes sont des carrés. Les moyennes sont différentes, mais les courbes se chevauchent largement, et les ronds et les carrés se mélangent. En bas : dans 598 études, les valeurs culturelles d’une personne prédisent faiblement ce qu’elle fait. Les modèles de stratégie prédisent les gains communs en Occident, pas en Asie de l’Est, du Sud, ni au Moyen-Orient. Cette méta-analyse n’a aucun échantillon africain.',
     legende: 'Schéma, sans mesure. Taras et coll., 2010. Brett et coll., 2021.',
     conclusion: 'Deux groupes peuvent différer en moyenne, et deux personnes se ressembler d’un groupe à l’autre.',
   },
@@ -219,13 +220,15 @@ export const ficheInterculturel: Fiche = {
     {
       id: 'cadres',
       titre: 'Les cadres culturels, et leurs limites',
-      resume: 'Des moyennes de pays, qui prédisent mal une personne.',
+      resume: 'Des moyennes, qui ne disent pas qui est en face.',
       lines: [
         'Des chercheurs classent les pays selon des valeurs, par exemple la hiérarchie ou la place du groupe.',
-        'Une [[meta-analyse]] de 598 études trouve un lien faible entre ces valeurs et ce que fait une personne.',
+        'Une [[meta-analyse]] de 598 études mesure ces valeurs chez chaque personne.',
+        'Le lien entre ses valeurs et ses actes est faible.',
         'Le lien est un peu plus net avec ses attitudes et ses émotions.',
-        'Une autre méta-analyse corrige des idées reçues.',
-        'Les Américains d’origine européenne ne sont pas plus individualistes que les Afro-Américains ou les Latinos.',
+        'Une autre méta-analyse nuance des idées reçues.',
+        'En moyenne, les Américains d’origine européenne sont plus individualistes que les autres.',
+        'Mais ils ne le sont pas plus que les Afro-Américains ou les Latinos.',
         'Ils ne sont pas moins attachés au groupe que les Japonais ou les Coréens.',
         'Parmi les groupes asiatiques étudiés, seuls les Chinois montrent de grands écarts.',
         'En pratique : un cadre sert à poser une question. « La hiérarchie compte-t-elle beaucoup pour vous ? »',
@@ -241,9 +244,8 @@ export const ficheInterculturel: Fiche = {
         'Les modèles de stratégie prédisent les gains communs en Occident.',
         'Pas en Asie de l’Est, du Sud, ni au Moyen-Orient. Aucun échantillon ne vient d’Afrique.',
         'Ces modèles ne sont donc pas vérifiés partout.',
-        'Une étude a filmé 236 duos : le rythme des échanges change selon la façon de communiquer.',
-        'Les duos mixtes ont plus de mal à créer des gains communs.',
-        'Dans des [[simulation|simulations]] aux États-Unis, en Chine et au Qatar, une relation nouvelle commence parfois par des stratégies plus dures. Ce n’est pas une rupture.',
+        'Une étude a analysé 236 duos : le rythme des échanges change selon la façon de communiquer.',
+        'Dans des [[simulation|simulations]] aux États-Unis, en Chine et au Qatar, une relation nouvelle commence parfois par des stratégies plus dures.',
         'Une autre étude compare des négociateurs indiens et américains. La méfiance envers la personne va avec des résultats plus faibles.',
       ],
       sources: ['brett-2021', 'adair-brett-2005', 'aslani-2016', 'gunia-2011'],
@@ -254,8 +256,9 @@ export const ficheInterculturel: Fiche = {
       resume: 'Préserver sa place et celle de l’autre.',
       vitesse: 'complet',
       lines: [
-        'Une étude a interrogé 768 étudiants, en Chine, en Allemagne, au Japon et aux États-Unis.',
-        'Le souci de sa face, et de celle de l’autre, explique une grande part du style de conflit.',
+        'Une étude a interrogé 768 personnes, en Chine, en Allemagne, au Japon et aux États-Unis.',
+        'Le souci de sa face, et de celle de l’autre, compte dans la façon de vivre un conflit.',
+        'Il n’en explique qu’une petite partie.',
         'En pratique : refuser en privé. Laisser à l’autre une formule pour reculer sans perdre sa place.',
         '« Je vous propose d’en reparler demain, tous les deux. »',
       ],
@@ -264,7 +267,7 @@ export const ficheInterculturel: Fiche = {
     {
       id: 'interprete',
       titre: 'Avec un interprète',
-      resume: 'Un professionnel, plutôt qu’un proche.',
+      resume: 'Un interprète formé change la qualité des soins.',
       lines: [
         'Deux [[revue-systematique|revues systématiques]] concordent. Elles réunissent des études d’observation.',
         'Avec un interprète professionnel, les soins sont meilleurs qu’avec un interprète improvisé.',

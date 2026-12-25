@@ -462,7 +462,7 @@ def courbes_confiance(t, x0, y0, larg, haut, taille):
         u += 0.04
     texte(t, X(0.02), Y(0.82) - 12, "niveau de départ", taille * 0.8, 600)
     # moments
-    for u, nom in ((0.2, "l'erreur"), (0.36, "la promesse"), (0.36, "")):
+    for u, nom in ((0.2, "l'écart"), (0.36, "la promesse"), (0.36, "")):
         if nom:
             t.trait([(X(u), Y(0.02)), (X(u), Y(0.95))], w=1.6, lisse=False)
             texte(t, X(u) + 6, Y(0.98), nom, taille * 0.8, 600)
@@ -481,13 +481,13 @@ def courbes_confiance(t, x0, y0, larg, haut, taille):
 def confiance_large():
     W, H = 1100, 660
     t = Toile(W, H, seed=101)
-    texte(t, 30, 50, "La confiance après une erreur, et après un mensonge", 30, 800)
+    texte(t, 30, 50, "La confiance après un écart, et après un mensonge", 30, 800)
     texte(t, 30, 84, "Schéma : le sens de l'effet, pas des mesures. Une expérience, 262 personnes.", 19, 500)
     X, Y = courbes_confiance(t, 80, 140, 700, 340, 20)
     boite(t, 820, 170, 1070, 270, "ciel", w=2.4)
-    lignes(t, 840, 206, ["Une erreur seule :", "la confiance revient."], 19, 700)
+    lignes(t, 840, 206, ["Des actes peu fiables :", "la confiance revient."], 19, 700)
     boite(t, 820, 300, 1070, 420, "peche", w=2.4)
-    lignes(t, 840, 336, ["Une erreur cachée", "par un mensonge :", "elle reste plus basse."], 19, 700)
+    lignes(t, 840, 336, ["Un mensonge en plus :", "elle reste", "plus basse."], 19, 700)
     bande(t, 30, 530, 1070, 640, "gris")
     texte(t, 50, 568, "Même avec une promesse, des excuses et des actes fiables, la confiance trompée ne revient pas en entier.", 19, 700)
     texte(t, 50, 612, "Schweitzer, Hershey et Bradlow, 2006. Preuve C : une seule expérience, en laboratoire.", 17, 500)
@@ -497,21 +497,21 @@ def confiance_large():
 def confiance_haute():
     W, H = 600, 1180
     t = Toile(W, H, seed=102)
-    lignes(t, 24, 50, ["La confiance après une erreur,", "et après un mensonge"], 30, 800)
+    lignes(t, 24, 50, ["La confiance après un écart,", "et après un mensonge"], 30, 800)
     lignes(t, 24, 136, ["Schéma : le sens de l'effet,", "pas des mesures."], 21, 500)
     courbes_confiance(t, 60, 240, 480, 380, 21)
     boite(t, 24, 700, 576, 790, "ciel", w=2.4)
-    lignes(t, 44, 736, ["Une erreur seule :", "la confiance revient."], 21, 700)
+    lignes(t, 44, 736, ["Des actes peu fiables :", "la confiance revient."], 21, 700)
     boite(t, 24, 810, 576, 930, "peche", w=2.4)
-    lignes(t, 44, 846, ["Une erreur cachée par un mensonge :", "elle reste plus basse."], 21, 700)
+    lignes(t, 44, 846, ["Un mensonge en plus :", "elle reste plus basse."], 21, 700)
     bande(t, 24, 960, 576, 1156, "gris")
     lignes(t, 44, 998, ["Même avec une promesse et des", "actes fiables, la confiance trompée", "ne revient pas en entier."], 21, 700)
     lignes(t, 44, 1104, ["Schweitzer et coll., 2006.", "Une expérience. Preuve C."], 20, 500)
     return t
 
 
-DESC_CONFIANCE = ("Schéma de deux courbes de confiance dans le temps, sans mesures. Après une erreur, la confiance baisse puis "
-                  "remonte avec des actes fiables jusqu'au niveau de départ. Après une erreur cachée par un mensonge, elle baisse "
+DESC_CONFIANCE = ("Schéma de deux courbes de confiance dans le temps, sans mesures. Après des actes peu fiables, la confiance baisse puis "
+                  "remonte avec des actes fiables jusqu'au niveau de départ. Avec un mensonge en plus, elle baisse "
                   "plus et remonte sans revenir au niveau de départ, même après une promesse. Une expérience, 262 personnes.")
 
 
@@ -1019,14 +1019,14 @@ def _refus(large):
     if large:
         def bas(t, x, x1, y):
             texte(t, x + 20, y + 38, "En médecine, 48 essais : un avantage modeste de l'entretien motivationnel.", 21, 700)
-            texte(t, x + 20, y + 74, "Les gestes contraires à cette approche vont avec plus de paroles qui défendent l'habitude.", 19, 600)
+            texte(t, x + 20, y + 74, "Les gestes contraires vont avec plus de paroles qui défendent l'habitude : un lien faible.", 19, 600)
             texte(t, x + 20, y + 112, "Lundahl et coll., 2013 : 48 essais randomisés. Magill et coll., 2018 : 36 études.", 17, 500)
         return _deux(True, 171, "Un refus de traitement, deux réponses",
                      "Cas fictif : un patient veut arrêter un traitement qui le fait grossir.", scenes, 136, bas)
 
     def bas(t, x, x1, y):
         lignes(t, x + 20, y + 40, ["En médecine, 48 essais :", "un avantage modeste."], 22, 700)
-        lignes(t, x + 20, y + 138, ["Les gestes contraires vont avec", "plus de paroles qui défendent", "l'habitude."], 21, 600)
+        lignes(t, x + 20, y + 138, ["Les gestes contraires vont avec", "plus de paroles qui défendent", "l'habitude : un lien faible."], 21, 600)
         lignes(t, x + 20, y + 270, ["Lundahl et coll., 2013.", "Magill et coll., 2018."], 20, 500)
     return _deux(False, 172, ["Un refus de traitement,", "deux réponses"],
                  ["Cas fictif : un patient veut arrêter", "un traitement qui le fait grossir."], scenes, 326, bas)
@@ -1045,7 +1045,7 @@ DESC_REFUS = ("Cas fictif : un patient veut arrêter un traitement qui le fait g
               "ses raisons à lui : « Qu'est-ce qui vous gêne dans ce traitement ? » « J'ai pris dix kilos. » « Et qu'est-ce qui compte pour "
               "vous, en ce moment ? » « Garder mon travail. » Ils comparent trois options, et le patient choisit. En bas : en médecine, "
               "48 essais montrent un avantage modeste de l'entretien motivationnel. Les gestes contraires à cette approche vont avec "
-              "plus de paroles qui défendent l'habitude.")
+              "plus de paroles qui défendent l'habitude : un lien faible.")
 
 
 # ------------------------------------------------------------------ fiche 20 : le même désaccord, deux entrées
@@ -1123,7 +1123,7 @@ def associes_large():
     bande(t, 30, 590, 1070, 800, "gris")
     lignes(t, 50, 628, ["Dans une base d'environ 4 000 jeunes entreprises, 73 équipes sur 100",
                         "partagent les parts dès le premier mois. 33 sur 100, à parts égales."], 21, 700)
-    lignes(t, 50, 714, ["Les parts égales vont avec moins de levées de fonds.",
+    lignes(t, 50, 714, ["Avec des parts égales, l'entreprise est estimée moins cher à sa première levée de fonds.",
                         "D'autres différences entre équipes semblent l'expliquer : pas de cause démontrée."], 19, 600)
     texte(t, 50, 784, "Wasserman, 2012 : données de la Harvard Business School. Hellmann et Wasserman, 2017.", 17, 500)
     return t
@@ -1146,8 +1146,8 @@ def associes_haute():
     bande(t, 24, 890, 576, 1306, "gris")
     lignes(t, 44, 930, ["Environ 4 000 jeunes entreprises :", "73 équipes sur 100 partagent", "les parts dès le premier mois.",
                         "33 sur 100, à parts égales."], 22, 700)
-    lignes(t, 44, 1110, ["Les parts égales vont avec moins", "de levées de fonds. D'autres", "différences entre équipes",
-                         "semblent l'expliquer."], 21, 600)
+    lignes(t, 44, 1110, ["À parts égales, l'entreprise est", "estimée moins cher à sa première", "levée de fonds. D'autres écarts",
+                         "entre équipes semblent l'expliquer."], 21, 600)
     lignes(t, 44, 1236, ["Wasserman, 2012.", "Hellmann et Wasserman, 2017."], 20, 500)
     return t
 
@@ -1156,7 +1156,7 @@ DESC_ASSOCIES = ("Cinq questions à régler par écrit entre associés, le premi
                  "temps ? Les rôles : qui décide quoi, qui tranche un désaccord ? Le temps : combien de jours par semaine pour chacun ? "
                  "L'argent : qui est payé, combien, à partir de quand ? Le départ : si quelqu'un part, que deviennent ses parts, ses "
                  "tâches, et dans quel délai ? En bas : dans une base d'environ 4 000 jeunes entreprises, 73 équipes sur 100 partagent "
-                 "les parts dès le premier mois, 33 sur 100 à parts égales. Les parts égales vont avec moins de levées de fonds, sans cause démontrée.")
+                 "les parts dès le premier mois, 33 sur 100 à parts égales. À parts égales, l'entreprise est estimée moins cher à sa première levée de fonds, sans cause démontrée.")
 
 
 # ------------------------------------------------------------------ fiche 22 : les moyennes diffèrent, les personnes se recoupent
@@ -1217,8 +1217,8 @@ def cultures_large():
     lignes(t, 820, 200, ["Les deux groupes", "ont des moyennes", "différentes."], 20, 700)
     lignes(t, 820, 310, ["Mais beaucoup", "de personnes", "se ressemblent."], 20, 700)
     bande(t, 30, 580, 1070, 780, "gris")
-    lignes(t, 50, 618, ["Dans 598 études, la culture d'un pays prédit faiblement",
-                        "ce que fait une personne. Un cadre culturel est une hypothèse à vérifier."], 21, 700)
+    lignes(t, 50, 618, ["Dans 598 études, les valeurs d'une personne prédisent faiblement",
+                        "ce qu'elle fait. Un cadre culturel est une hypothèse à vérifier."], 21, 700)
     lignes(t, 50, 704, ["Les modèles de stratégie prédisent les gains communs en Occident, pas en Asie",
                         "de l'Est, du Sud, ni au Moyen-Orient. Cette méta-analyse n'a aucun échantillon africain."], 19, 600)
     texte(t, 50, 762, "Schéma, sans mesure. Taras et coll., 2010. Brett et coll., 2021.", 17, 500)
@@ -1234,7 +1234,7 @@ def cultures_haute():
     boite(t, 24, 650, 576, 790, "sable", w=2.2)
     lignes(t, 44, 698, ["Les moyennes sont différentes.", "Mais beaucoup de personnes se ressemblent."], 21, 700)
     bande(t, 24, 820, 576, 1356, "gris")
-    lignes(t, 44, 860, ["Dans 598 études, la culture", "d'un pays prédit faiblement ce que", "fait une personne : une hypothèse",
+    lignes(t, 44, 860, ["Dans 598 études, les valeurs d'une", "personne prédisent faiblement ce", "qu'elle fait : une hypothèse",
                         "à vérifier."], 22, 700)
     lignes(t, 44, 1030, ["Les modèles de stratégie vérifiés", "en Occident ne le sont pas en Asie,", "ni au Moyen-Orient.",
                          "Aucun échantillon africain."], 21, 600)
@@ -1245,7 +1245,7 @@ def cultures_haute():
 DESC_CULTURES = ("Schéma sans mesure : deux courbes en cloche sur une valeur comme dire les choses directement. Une courbe bleu "
                  "clair pour le groupe A, dont les personnes sont des ronds. Une courbe orangé clair pour le groupe B, dont les personnes "
                  "sont des carrés. Les moyennes des deux groupes sont différentes, mais les courbes se chevauchent largement, et les ronds "
-                 "et les carrés se mélangent. En bas : dans 598 études, la culture d'un pays prédit faiblement ce que fait une personne. "
+                 "et les carrés se mélangent. En bas : dans 598 études, les valeurs culturelles d'une personne prédisent faiblement ce qu'elle fait. "
                  "Les modèles de stratégie prédisent les gains communs en Occident, pas en Asie de l'Est, du Sud, ni au Moyen-Orient. "
                  "Cette méta-analyse n'a aucun échantillon africain.")
 
@@ -1253,10 +1253,10 @@ DESC_CULTURES = ("Schéma sans mesure : deux courbes en cloche sur une valeur co
 # ------------------------------------------------------------------ fiche 23 : Munich 1972 et Cuba 1962, point par point
 
 LIGNES_CAS = [("Qui parle, qui décide ?", ["Les mêmes responsables parlent", "et décident."], ["Un comité délibère. Robert Kennedy,", "frère du président, porte un message."]),
-              ("Que veut l'autre ?", ["Des prisonniers, un avion. Et ses", "chefs : un succès de propagande."], ["Deux lettres. Réponse à la première,", "la seconde ajoutait la Turquie."]),
+              ("Que veut l'autre ?", ["Des prisonniers, un avion. Et ses", "chefs : un succès de propagande."], ["Deux lettres. Réponse surtout à la", "première, sans la Turquie."]),
               ("Sans accord, quel plan ?", ["Ni plan de crise, ni négociateur", "formé. Des forces mal préparées."], ["Une « quarantaine » navale :", "le mot blocus supposait la guerre."]),
               ("Quelle issue ?", ["Un départ promis : une ruse,", "sans les moyens de la mener."], ["Retrait contre non-invasion. Et une", "assurance orale sur la Turquie."]),
-              ("Et après ?", ["Enquêtes jugées trop lentes. En 2022,", "le président demande pardon."], ["Une ligne directe entre", "Washington et Moscou."])]
+              ("Et après ?", ["Questions sans réponse. En 2022,", "le président demande pardon."], ["Une ligne directe entre", "Washington et Moscou."])]
 
 
 def cas_large():
@@ -1304,11 +1304,11 @@ def cas_haute():
 
 DESC_CAS = ("Tableau, Munich en septembre 1972 et Cuba en octobre 1962, les mêmes cinq questions. Qui parle, qui décide ? Munich : "
             "les mêmes responsables parlent et décident. Cuba : un comité délibère, Robert Kennedy, frère du président, porte un message. "
-            "Que veut l'autre ? Munich : des prisonniers, un avion, et pour ses chefs un succès de propagande. Cuba : deux lettres, réponse "
+            "Que veut l'autre ? Munich : des prisonniers, un avion, et pour ses chefs un succès de propagande. Cuba : deux lettres, réponse surtout "
             "à la première, la seconde ajoutait la Turquie. Sans accord, quel plan ? Munich : ni plan de crise, ni négociateur formé, des "
             "forces mal préparées. Cuba : une quarantaine navale, le mot blocus supposait la guerre. Quelle issue ? Munich : un départ "
             "promis, une ruse sans les moyens de la mener. Cuba : retrait contre non-invasion, et une assurance orale sur la Turquie. "
-            "Et après ? Munich : enquêtes jugées trop lentes, en 2022 le président demande pardon. Cuba : une ligne directe entre "
+            "Et après ? Munich : des questions restées longtemps sans réponse, en 2022 le président demande pardon. Cuba : une ligne directe entre "
             "Washington et Moscou. En bas : Cuba a aussi eu de la chance, et un secret gardé des années. Ces cas illustrent, sans prouver.")
 
 
@@ -1323,7 +1323,7 @@ FRISE = [("5 sept., vers 4 h", ["Huit membres", "de Septembre noir", "entrent da
          ("Fürstenfeldbruck", ["Les neuf otages", "sont tués, avec", "un policier et cinq", "ravisseurs."],
           "Conclure", ["Un départ promis :", "une ruse, sans les", "moyens de la mener."]),
          ("En 2022", ["Pardon du président", "allemand. Une", "commission", "d'historiens."],
-          "Après", ["Des enquêtes", "jugées trop lentes."])]
+          "Après", ["Des questions", "restées longtemps", "sans réponse."])]
 
 
 def frise_large():
@@ -1353,7 +1353,7 @@ def frise_large():
 
 
 def frise_haute():
-    W, H = 600, 1900
+    W, H = 600, 1960
     t = Toile(W, H, seed=232)
     lignes(t, 24, 50, ["Munich, septembre 1972 :", "une prise d'otages"], 32, 800)
     lignes(t, 24, 140, ["Cinq moments, et ce que les historiens", "relèvent à chaque étape."], 21, 500)
@@ -1384,7 +1384,7 @@ DESC_FRISE = ("Frise, Munich, septembre 1972, une prise d'otages, en cinq moment
               "demande pardon, et une commission d'historiens est annoncée. Sous chaque moment, ce que les historiens relèvent. Avant : "
               "ni plan de crise, ni négociateur formé. Ceux qui comptent : la police relevait de la Bavière, l'armée ne pouvait pas "
               "intervenir. Pendant : les mêmes responsables parlent et décident. Conclure : un départ promis, une ruse sans les moyens "
-              "de la mener. Après : des enquêtes jugées trop lentes. En bas : en mémoire des onze membres de l'équipe olympique "
+              "de la mener. Après : des questions restées longtemps sans réponse. En bas : en mémoire des onze membres de l'équipe olympique "
               "d'Israël, et du policier tué. Un cas historique illustre : il ne prouve pas.")
 
 
@@ -1457,8 +1457,8 @@ if __name__ == "__main__":
     exporter(devis_haute(), "face-au-premier-chiffre.haut", "Face au premier chiffre : revenir à son but et à ses options", DESC_DEVIS)
     exporter(roles_large(), "qui-parle-qui-decide", "Une personne parle, une autre décide", DESC_ROLES)
     exporter(roles_haute(), "qui-parle-qui-decide.haut", "Une personne parle, une autre décide", DESC_ROLES)
-    exporter(confiance_large(), "confiance-mensonge", "La confiance après une erreur, et après un mensonge", DESC_CONFIANCE)
-    exporter(confiance_haute(), "confiance-mensonge.haut", "La confiance après une erreur, et après un mensonge", DESC_CONFIANCE)
+    exporter(confiance_large(), "confiance-mensonge", "La confiance après un écart, et après un mensonge", DESC_CONFIANCE)
+    exporter(confiance_haute(), "confiance-mensonge.haut", "La confiance après un écart, et après un mensonge", DESC_CONFIANCE)
     exporter(accord_large(), "accord-coche", "L'accord, redit et coché avant de partir", DESC_ACCORD)
     exporter(accord_haute(), "accord-coche.haut", "L'accord, redit et coché avant de partir", DESC_ACCORD)
     exporter(debrief_large(), "debriefing", "Trois questions pour débriefer, juste après", DESC_DEBRIEF)

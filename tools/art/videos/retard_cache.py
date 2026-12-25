@@ -257,7 +257,7 @@ def affiche(t, fmt):
 
 
 PREUVES_FIN = ["Après un mensonge découvert, la confiance ne revient pas en entier : une expérience, niveau C.",
-               "Après une erreur, une promesse et des actes fiables la font revenir : même expérience.",
+               "Après des actes peu fiables, des actes fiables la font revenir : même expérience.",
                "Prévenir tôt, avec la cause et un plan : avis de praticiens, niveau D."]
 
 

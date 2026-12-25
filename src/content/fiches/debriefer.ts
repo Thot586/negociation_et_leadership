@@ -24,13 +24,13 @@ const gestes: Geste[] = [
     texte:
       'Juger l’accord face à votre seuil, puis face à votre but. Centré sur le but seul, un bon accord peut décevoir.',
     court: 'Juger l’accord face au seuil, puis au but.',
-    preuve: 'B',
+    preuve: 'C',
     sources: ['galinsky-mussweiler-medvec-2002'],
   },
   {
     id: 'reparer',
     texte:
-      'Si la relation est abîmée, revenir vers l’autre et reconnaître le tort précis. Après une excuse, le pardon vient plus souvent.',
+      'Si la relation est abîmée, revenir vers l’autre et reconnaître le tort précis. L’excuse va de pair avec le pardon.',
     court: 'Revenir, reconnaître le tort précis.',
     preuve: 'A',
     sources: ['fehr-2010'],
@@ -171,7 +171,7 @@ export const ficheDebriefer: Fiche = {
     conclusion: 'Trois questions, quelques minutes, après chaque négociation importante.',
   },
   histoire: {
-    munich: 'En 2022 : des enquêtes jugées trop lentes, un pardon du président, une commission d’historiens.',
+    munich: 'En 2022 : un manque d’éclaircissement reconnu, une demande de pardon du président, une commission d’historiens.',
     cuba: 'Après la crise, une ligne directe relie la Maison-Blanche et le Kremlin.',
     sources: ['bundesregierung-2022', 'state-historian-cuba'],
   },
@@ -226,7 +226,7 @@ export const ficheDebriefer: Fiche = {
         title: 'Après : une réunion plus courte',
         lines: [
           'La réunion suivante commence par les chiffres, envoyés la veille. Elle dure moitié moins.',
-          'Débriefer : une méta-analyse sur des tâches de travail, niveau C pour une négociation. Reconnaître le tort précis : une méta-analyse sur le pardon, niveau A.',
+          'Débriefer : une méta-analyse sur des tâches de travail, niveau C pour une négociation. S’excuser va de pair avec le pardon : une méta-analyse, niveau A.',
           'Dire ce qui change, puis le faire : une étude, niveau C. En équipe, un retour guidé : niveau B.',
           'Cas fictif.',
         ],
@@ -269,9 +269,11 @@ export const ficheDebriefer: Fiche = {
       lines: [
         'Comparé à votre but, un bon accord peut décevoir.',
         'Comparez-le d’abord à votre seuil : il est peut-être bien au-dessus.',
-        'Trois expériences montrent que relire son seuil après l’accord rend la satisfaction.',
+        'Des expériences montrent que viser son but rapporte plus, mais satisfait moins.',
+        'Dans l’une d’elles, se rappeler son seuil après l’accord a remonté la satisfaction.',
         'Regardez aussi votre propre ressenti sur l’accord.',
-        'Dans une étude sur des embauches, il prédit la satisfaction un an plus tard. Les chiffres obtenus, non.',
+        'Dans une étude sur des embauches, il prédit la satisfaction un an plus tard.',
+        'Les chiffres obtenus n’ont pas d’effet visible.',
       ],
       sources: ['galinsky-mussweiler-medvec-2002', 'curhan-2009'],
     },
@@ -288,6 +290,7 @@ export const ficheDebriefer: Fiche = {
         'Plus le tort semble voulu, moins le pardon vient.',
         'Ces liens sont des corrélations : ils ne prouvent pas qu’une excuse cause le pardon.',
         'Une promesse de changer accélère le retour de la confiance, dans une expérience.',
+        'Dans cette même expérience, l’excuse n’a pas eu d’effet visible.',
         '**En pratique**',
         'Revenir tôt. Nommer le tort précis : « J’ai haussé le ton. »',
         'Sans « mais » : l’explication viendra plus tard, si l’autre la demande.',

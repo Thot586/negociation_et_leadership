@@ -9,7 +9,7 @@ Après : le résultat est arrivé, normal ; le médecin le confirme par écrit ;
 ## Ce que la vidéo ne dit pas
 
 Mettre un mot sur son émotion : des expériences, niveau C.
-Changer de point de vue pour calmer sa colère : une méta-analyse, en laboratoire, niveau A.
+Voir la situation de son côté : avis de praticiens, niveau D.
 Ne pas céder à l'intensité, chercher le vrai besoin : avis de praticiens, niveau D. La dernière image le redit.
 
 ## Choix

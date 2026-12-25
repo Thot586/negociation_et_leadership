@@ -98,7 +98,7 @@ const diapos: Diapo[] = [
     id: 'complet',
     gabarit: 'liste',
     titre: 'Pour aller plus loin',
-    puces: [puce('assurance'), 'Effet net sur l’apprentissage, faible sur la performance mesurée.'],
+    puces: [puce('assurance'), 'Lien net avec l’apprentissage, faible avec la performance mesurée.'],
     etapes: 2,
     notes:
       'Ne confondez pas assurance et compétence : les personnes dominantes sont jugées plus compétentes, même sans l’être. Et restez prudents sur les promesses : la sécurité psychologique va avec l’apprentissage. Son lien avec la performance mesurée objectivement est faible.',
@@ -158,7 +158,7 @@ export const ficheSecuritePsychologique: Fiche = {
     src: 'art/deux-reunions.svg',
     alt: 'Cas fictif, deux réunions côte à côte. À gauche, le médecin demande « Des questions ? Non ? » en rangeant ses papiers. Personne ne répond, et le doute d’une infirmière sur une dose reste tu. À droite, il demande : « Inès, qu’est-ce que je ne vois pas ? » Inès répond : « La dose du lit 4 m’inquiète. » Il répond : « Merci de le dire. Vérifions. »',
     legende: 'Cas fictif. Nembhard et Edmondson, 2006. Frazier et coll., 2017.',
-    conclusion: 'Demander à quelqu’un par son prénom, puis le remercier, l’aide à dire son doute.',
+    conclusion: 'Demander à quelqu’un par son prénom, puis le remercier, peut l’aider à dire son doute.',
   },
   video: {
     id: 'dose-inquiete',
@@ -247,7 +247,8 @@ export const ficheSecuritePsychologique: Fiche = {
       lines: [
         'Une [[meta-analyse]] réunit 136 échantillons et plus de 22 000 personnes.',
         'La sécurité psychologique va de pair avec l’apprentissage et le partage d’information.',
-        'Ce qui l’accompagne le plus : des rôles clairs, l’entraide entre collègues.',
+        'Elle va fortement avec des rôles clairs et l’entraide entre collègues.',
+        'Elle va aussi avec un travail qui oblige à agir ensemble.',
         '**Les limites**',
         'Ce sont des corrélations : la cause n’est pas démontrée.',
         'Le lien avec la performance est moyen quand les personnes la jugent elles-mêmes.',
@@ -276,8 +277,10 @@ export const ficheSecuritePsychologique: Fiche = {
       lines: [
         'Un responsable humble montre qu’il apprend encore.',
         'Il dit ce qu’il ignore, et reconnaît les forces des autres.',
-        'Dans huit échantillons, cette humilité va avec plus de performance, de satisfaction, d’engagement, et des salariés qui restent.',
-        'Ce sont des corrélations, dans quelques études : une piste à suivre, sans certitude.',
+        'En entreprise, l’humilité des responsables va avec plus de satisfaction et d’engagement.',
+        'Elle va aussi avec moins de départs.',
+        'Pour la performance, l’étude a surtout regardé l’humilité de chaque membre.',
+        'Ce sont des corrélations : une piste à suivre, sans certitude.',
         '« Je peux me tromper. Qu’est-ce que je ne vois pas ? »',
       ],
       sources: ['owens-2013'],

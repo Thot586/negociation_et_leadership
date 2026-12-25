@@ -39,7 +39,7 @@ const gestes: Geste[] = [
   {
     id: 'pas-extreme',
     texte:
-      'Éviter l’offre extrême. Une offre trop ambitieuse augmente les ruptures, et l’autre se sent moins bien traité.',
+      'Éviter l’offre extrême. Les offres ambitieuses rapportent plus, mais augmentent les ruptures. L’autre se sent aussi moins bien traité.',
     court: 'Pas d’offre extrême : plus de ruptures.',
     preuve: 'A',
     sources: ['petrowsky-2025'],
@@ -111,7 +111,7 @@ const diapos: Diapo[] = [
     puces: [puce('terrain-inconnu'), puce('sur-quoi')],
     etapes: 2,
     notes:
-      'Si vous connaissez mal le terrain, posez des questions avant d’ouvrir : l’effet du premier chiffre diminue quand l’information augmente. Et demandez sur quoi repose le chiffre de l’autre. La réponse ouvre souvent d’autres sujets à échanger.',
+      'Si vous connaissez mal le terrain, posez des questions avant d’ouvrir : l’effet du premier chiffre diminue un peu quand l’information augmente. Et demandez sur quoi repose le chiffre de l’autre. La réponse ouvre souvent d’autres sujets à échanger.',
   },
   {
     id: 'cas',
@@ -172,7 +172,7 @@ export const fichePremiereOffre: Fiche = {
   },
   histoire: {
     munich: 'Les échéances sont repoussées plusieurs fois, sans autre option préparée.',
-    cuba: 'Le 16 octobre, le comité parle surtout d’une frappe. Le 27, presque personne ne la défend.',
+    cuba: 'Le 16 octobre, le comité parle surtout d’une frappe. Le 27, cette idée a perdu du terrain.',
     sources: ['wolff-2002', 'oberloskamp-2022', 'welch-blight-1987'],
   },
   video: {
@@ -229,7 +229,7 @@ export const fichePremiereOffre: Fiche = {
         title: 'Après : toutes les analyses faites',
         lines: [
           'Le devis passe de 40 000 à 28 000 euros. Toutes les analyses prévues sont faites.',
-          'Le premier chiffre tire le résultat : une méta-analyse, niveau A. Penser à son but annule cet avantage : trois expériences, niveau B. Demander ce qui est compris dans le prix : avis de praticiens, niveau D.',
+          'Le premier chiffre tire le résultat : une méta-analyse, niveau A. Penser à un autre repère annule cet avantage : trois expériences, niveau B. Demander ce qui est compris dans le prix : avis de praticiens, niveau D.',
           'Cas fictif.',
         ],
       },
@@ -270,10 +270,11 @@ export const fichePremiereOffre: Fiche = {
         'Une [[meta-analyse]] de 2025 réunit 90 études et plus de 16 000 personnes.',
         'En moyenne, la personne qui ouvre obtient plus.',
         'Plus son offre est ambitieuse, plus le résultat l’est.',
-        'Deux coûts : plus de ruptures, et l’autre se sent moins bien traité.',
+        'Les offres ambitieuses ont deux coûts.',
+        'Plus de ruptures, et l’autre se sent moins bien traité.',
         'Ces effets diminuent quand les sujets sont nombreux.',
         'Une méta-analyse plus ancienne montre aussi un lien fort entre premier chiffre et résultat.',
-        'Ce lien diminue quand les personnes sont bien informées.',
+        'Ce lien diminue un peu quand les personnes sont bien informées.',
         'Les études portent surtout sur des [[simulation|simulations]].',
       ],
       sources: ['petrowsky-2025', 'orr-guthrie-2006'],
@@ -303,7 +304,7 @@ export const fichePremiereOffre: Fiche = {
       resume: 'Pas d’ouverture extrême quand la relation dure.',
       lines: [
         'Dans une relation qui dure, une offre extrême laisse une trace.',
-        'L’autre se sent moins bien traité, et s’en souvient.',
+        'L’autre risque de se sentir moins bien traité.',
         'En famille ou avec un patient, une proposition juste et expliquée préserve le lien.',
         'La méta-analyse ne porte pas sur ces situations. Ce conseil reste un avis.',
       ],

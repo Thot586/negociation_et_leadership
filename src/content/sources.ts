@@ -14,7 +14,7 @@ export const sources: Source[] = [
     id: 'frazier-2017',
     texte:
       'Frazier, M. L., Fainshmidt, S., Klinger, R. L., Pezeshkan, A., & Vracheva, V. (2017). Psychological safety: A meta-analytic review and extension. Personnel Psychology, 70(1), 113–165. https://doi.org/10.1111/peps.12183',
-    // Lu (recherche/03) : 136 échantillons, plus de 22 000 personnes ; apprentissage 0,62, partage d'information 0,52 ; clarté des rôles 0,63, soutien des pairs 0,62 ; performance subjective 0,40, objective 0,07.
+    // Lu (recherche/03) : 136 échantillons, plus de 22 000 personnes ; apprentissage 0,62, partage d'information 0,52 ; clarté des rôles 0,63, soutien des pairs 0,62 ; performance subjective 0,40, objective 0,07 ; au niveau individuel, l'interdépendance est le lien le plus fort (0,86).
     type: 'meta-analyse',
     niveau: 'A',
     doi: '10.1111/peps.12183',
@@ -45,6 +45,24 @@ export const sources: Source[] = [
     type: 'meta-analyse',
     niveau: 'A',
     doi: '10.1037/a0013773',
+  },
+  {
+    id: 'de-wit-2012',
+    texte:
+      'de Wit, F. R. C., Greer, L. L., & Jehn, K. A. (2012). The paradox of intragroup conflict: A meta-analysis. Journal of Applied Psychology, 97(2), 360–390. https://doi.org/10.1037/a0024844',
+    // Résumé lu par PubMed (PMID 21842974) : 116 études, 8 880 groupes ; conflit entre personnes et de fonctionnement liés à de moins bons résultats ; pas de lien négatif fort entre conflit sur la tâche et performance.
+    type: 'meta-analyse',
+    niveau: 'A',
+    doi: '10.1037/a0024844',
+  },
+  {
+    id: 'rose-2002',
+    texte:
+      'Rose, S., Bisson, J., Churchill, R., & Wessely, S. (2002). Psychological debriefing for preventing post traumatic stress disorder (PTSD). Cochrane Database of Systematic Reviews, (2), CD000560. https://doi.org/10.1002/14651858.CD000560',
+    // Résumé lu par PubMed (PMID 12076399) : une séance unique de débriefing psychologique ne prévient pas le stress post-traumatique.
+    type: 'meta-analyse',
+    niveau: 'A',
+    doi: '10.1002/14651858.CD000560',
   },
   {
     id: 'de-dreu-weingart-2003',
@@ -149,7 +167,7 @@ export const sources: Source[] = [
     id: 'taras-2010',
     texte:
       'Taras, V., Kirkman, B. L., & Steel, P. (2010). Examining the impact of Culture’s Consequences: A three-decade, multilevel, meta-analytic review of Hofstede’s cultural value dimensions. Journal of Applied Psychology, 95(3), 405–439. https://doi.org/10.1037/a0018938',
-    // Résumé lu (recherche/04) : 598 études, plus de 200 000 personnes ; les dimensions culturelles prédisent faiblement les comportements individuels (rho = 0,18) ; plus nettement les attitudes et les émotions. Un erratum existe.
+    // Résumé lu (recherche/04) : 598 études, plus de 200 000 personnes ; les valeurs mesurées chez chaque personne prédisent faiblement les comportements individuels (rho = 0,18) ; plus nettement les attitudes et les émotions. Un erratum existe.
     type: 'meta-analyse',
     niveau: 'A',
     doi: '10.1037/a0018938',
@@ -193,7 +211,7 @@ export const sources: Source[] = [
     id: 'macnamara-2014',
     texte:
       'Macnamara, B. N., Hambrick, D. Z., & Oswald, F. L. (2014). Deliberate practice and performance in music, games, sports, education, and professions: A meta-analysis. Psychological Science, 25(8), 1608–1618. https://doi.org/10.1177/0956797614535810 (correction : 2018, 29(7), 1202–1204)',
-    // Résumé lu par PubMed (PMID 24986855) : la pratique délibérée explique 26 % des différences de performance dans les jeux, 21 % en musique, 18 % dans le sport, 4 % dans les études, moins de 1 % dans les professions. Une correction a été publiée en 2018.
+    // Résumé lu par PubMed (PMID 24986855) : la pratique délibérée explique 26 % des différences de performance dans les jeux, 21 % en musique, 18 % dans le sport, 4 % dans les études, moins de 1 % dans les professions. Correction de 2018 non lue : chiffres non repris dans les fiches.
     type: 'meta-analyse',
     niveau: 'A',
     doi: '10.1177/0956797614535810',
@@ -292,7 +310,7 @@ export const sources: Source[] = [
     id: 'sharma-2020',
     texte:
       'Sharma, S., Elfenbein, H. A., Sinha, R., & Bottom, W. P. (2020). The effects of emotional expressions in negotiation: A meta-analysis and future directions for research. Human Performance, 33(4), 331–353. https://doi.org/10.1080/08959285.2020.1783667',
-    // Résumé lu : tailles d'effet et sens des modérateurs non obtenus.
+    // Résumé lu : 64 études ; les émotions négatives augmentent les concessions et baissent la confiance.
     type: 'meta-analyse',
     niveau: 'A',
     doi: '10.1080/08959285.2020.1783667',
@@ -348,7 +366,7 @@ export const sources: Source[] = [
     id: 'webb-2012',
     texte:
       'Webb, T. L., Miles, E., & Sheeran, P. (2012). Dealing with feeling: A meta-analysis of the effectiveness of strategies derived from the process model of emotion regulation. Psychological Bulletin, 138(4), 775–808. https://doi.org/10.1037/a0027600',
-    // Résumé lu par PubMed (PMID 22582737) le 18 décembre 2026 : méta-analyse de 306 comparaisons expérimentales de stratégies de régulation des émotions ; déplacer l'attention : aucun effet (d = 0,00) ; moduler la réponse : petit (0,16) ; changer la lecture : petit à moyen (0,36) ; prise de perspective 0,45 ; distraction 0,27 ; supprimer l'expression 0,32 ; supprimer le ressenti (-0,04) ou les pensées (-0,12) : aucun effet ; résultats mesurés en laboratoire.
+    // Résumé lu par PubMed (PMID 22582737) le 18 décembre 2026 : méta-analyse de 306 comparaisons expérimentales de stratégies de régulation des émotions ; déplacer l'attention : aucun effet (d = 0,00) ; moduler la réponse : petit (0,16) ; changer la lecture : petit à moyen (0,36) ; recul d'observateur (« perspective taking ») 0,45 ; distraction 0,27 ; supprimer l'expression 0,32 ; supprimer le ressenti (-0,04) ou les pensées (-0,12) : aucun effet ; résultats mesurés en laboratoire.
     type: 'meta-analyse',
     niveau: 'A',
     doi: '10.1037/a0027600',
@@ -413,7 +431,7 @@ export const sources: Source[] = [
     id: 'leonardelli-2019',
     texte:
       'Leonardelli, G. J., Gu, J., McRuer, G., Medvec, V. H., & Galinsky, A. D. (2019). Multiple equivalent simultaneous offers (MESOs) reduce the negotiator dilemma: How a choice of first offers increases economic and relational outcomes. Organizational Behavior and Human Decision Processes, 152, 64–83. https://doi.org/10.1016/j.obhdp.2019.01.007',
-    // Résumé lu (recherche/01) : six expériences en laboratoire ; repère aussi fort, offres jugées plus sincères, option attractive plus probable, réputation de coopération.
+    // Résumé lu (recherche/01) : six expériences en laboratoire ; repère plus fort, offres jugées plus sincères, option attractive plus probable, réputation de coopération.
     type: 'etude',
     niveau: 'B',
     doi: '10.1016/j.obhdp.2019.01.007',
@@ -458,7 +476,7 @@ export const sources: Source[] = [
     id: 'galinsky-mussweiler-medvec-2002',
     texte:
       'Galinsky, A. D., Mussweiler, T., & Medvec, V. H. (2002). Disconnecting outcomes and evaluations: The role of negotiator focus. Journal of Personality and Social Psychology, 83(5), 1131–1140. https://doi.org/10.1037/0022-3514.83.5.1131',
-    // Résumé lu par PubMed (PMID 12416917) : 3 expériences.
+    // Résumé lu par PubMed (PMID 12416917) : 3 expériences ; seule la dernière teste le rappel du seuil.
     type: 'etude',
     niveau: 'B',
     doi: '10.1037/0022-3514.83.5.1131',
@@ -584,8 +602,8 @@ export const sources: Source[] = [
     id: 'talevski-2020',
     texte:
       'Talevski, J., Wong Shee, A., Rasmussen, B., Kemp, G., & Beauchamp, A. (2020). Teach-back: A systematic review of implementation and impacts. PLOS ONE, 15(4), Article e0231350. https://doi.org/10.1371/journal.pone.0231350',
-    // Lu (recherche/10) : revue systématique de 20 études, sans méta-analyse ; 19 sur 20 rapportent un résultat principal positif ; qualité surtout moyenne. B pour l'éducation du patient.
-    type: 'meta-analyse',
+    // Lu (recherche/10) : revue systématique de 20 études, sans méta-analyse (d'où le type article) ; 19 sur 20 rapportent un résultat principal positif ; qualité surtout moyenne. B pour l'éducation du patient.
+    type: 'article',
     niveau: 'B',
     doi: '10.1371/journal.pone.0231350',
   },
@@ -613,7 +631,7 @@ export const sources: Source[] = [
     id: 'owens-2013',
     texte:
       'Owens, B. P., Johnson, M. D., & Mitchell, T. R. (2013). Expressed humility in organizations: Implications for performance, teams, and leadership. Organization Science, 24(5), 1517–1538. https://doi.org/10.1287/orsc.1120.0795',
-    // Lu (recherche/03) : huit échantillons, corrélationnels ; l'humilité exprimée prédit performance, satisfaction, rétention et engagement.
+    // Lu (recherche/03) : huit échantillons, corrélationnels ; la performance est liée à l'humilité de chaque membre ; l'humilité du responsable à la satisfaction, à l'engagement et à moins de départs.
     type: 'etude',
     niveau: 'C',
     doi: '10.1287/orsc.1120.0795',
@@ -631,7 +649,7 @@ export const sources: Source[] = [
     id: 'yeager-2014',
     texte:
       'Yeager, D. S., Purdie-Vaughns, V., Garcia, J., Apfel, N., Brzustoski, P., Master, A., Hessert, W. T., Williams, M. E., & Cohen, G. L. (2014). Breaking the cycle of mistrust: Wise interventions to provide critical feedback across the racial divide. Journal of Experimental Psychology: General, 143(2), 804–824. https://doi.org/10.1037/a0033906',
-    // Résumé lu par PubMed (PMID 23937186) : 3 expériences randomisées en double aveugle chez des collégiens et lycéens ; le professeur rend un texte avec des critiques ; un retour critique qui dit l'exigence haute et la conviction que l'élève peut l'atteindre augmente les révisions (étude 1) et la qualité du texte final (étude 2) ; effet plus fort chez les élèves qui se méfiaient de l'école. Rien sur l'acceptation de la critique en tant que telle.
+    // Résumé lu par PubMed (PMID 23937186) : 3 expériences randomisées en double aveugle chez des collégiens et lycéens ; le professeur rend un texte avec des critiques ; un retour critique qui dit l'exigence haute et la conviction que l'élève peut l'atteindre augmente les révisions (étude 1) et la qualité du texte final (étude 2) ; effet plus fort chez les élèves qui se méfiaient de l'école. Effet surtout chez les élèves noirs ; l'étude 3 teste un autre programme. Rien sur l'acceptation de la critique en tant que telle.
     type: 'etude',
     niveau: 'B',
     doi: '10.1037/a0033906',
@@ -666,7 +684,7 @@ export const sources: Source[] = [
     id: 'muller-2018',
     texte:
       'Müller, M., Jürgens, J., Redaèlli, M., Klingberg, K., Hautz, W. E., & Stock, S. (2018). Impact of the communication and patient hand-off tool SBAR on patient safety: A systematic review. BMJ Open, 8(8), e022202. https://doi.org/10.1136/bmjopen-2018-022202',
-    // Résumé lu par PubMed (PMID 30139905) : 11 études (8 avant-après, 3 essais contrôlés), très différentes ; 26 critères pour les patients : 8 nettement améliorés, 11 décrits comme améliorés sans test statistique, 6 sans changement net, 1 baisse décrite ; preuve modérée, surtout pour les appels téléphoniques d'infirmier à médecin.
+    // Résumé lu par PubMed (PMID 30139905) : 11 études (8 avant-après, 3 essais contrôlés), très différentes ; 26 critères pour les patients : 8 nettement améliorés, 11 décrits comme améliorés sans test statistique, 6 sans changement net, 1 baisse décrite ; preuve modérée selon le résumé, 9 études sur 11 de faible qualité ; surtout pour les appels téléphoniques d'infirmier à médecin.
     type: 'article',
     niveau: 'B',
     doi: '10.1136/bmjopen-2018-022202',
@@ -773,7 +791,7 @@ export const sources: Source[] = [
     id: 'hellmann-wasserman-2017',
     texte:
       'Hellmann, T., & Wasserman, N. (2017). The first deal: The division of founder equity in new ventures. Management Science, 63(8), 2647–2666. https://doi.org/10.1287/mnsc.2016.2474',
-    // Lu (recherche/03) : les équipes qui partagent les parts à égalité lèvent moins souvent des fonds, mais le lien semble venir de différences entre équipes, sans cause démontrée.
+    // Lu (recherche/03) : les équipes qui partagent les parts à égalité ont une valeur avant investissement plus faible à la première levée, mais le lien semble venir de différences entre équipes, sans cause démontrée.
     type: 'etude',
     niveau: 'C',
     doi: '10.1287/mnsc.2016.2474',
@@ -790,7 +808,7 @@ export const sources: Source[] = [
     id: 'adair-brett-2005',
     texte:
       'Adair, W. L., & Brett, J. M. (2005). The negotiation dance: Time, culture, and behavioral sequences in negotiation. Organization Science, 16(1), 33–51. https://doi.org/10.1287/orsc.1040.0102',
-    // Résumé lu (recherche/04) : 236 duos filmés ; le rythme des échanges diffère selon la façon de communiquer ; les duos mixtes ont plus de mal à créer des gains communs.
+    // Résumé lu (recherche/04) : 236 duos enregistrés (audio) ; le rythme des échanges diffère selon la façon de communiquer ; rien n'est repris ici sur les duos mixtes.
     type: 'etude',
     niveau: 'C',
     doi: '10.1287/orsc.1040.0102',
@@ -817,7 +835,7 @@ export const sources: Source[] = [
     id: 'oetzel-2003',
     texte:
       'Oetzel, J. G., & Ting-Toomey, S. (2003). Face concerns in interpersonal conflict: A cross-cultural empirical test of the face negotiation theory. Communication Research, 30(6), 599–624. https://doi.org/10.1177/0093650203257841',
-    // Lu (recherche/04) : 768 étudiants de Chine, d'Allemagne, du Japon et des États-Unis ; le souci de sa face et de celle de l'autre explique en grande partie le style de conflit.
+    // Lu (recherche/04) : 768 personnes de Chine, d'Allemagne, du Japon et des États-Unis ; le souci de sa face et de celle de l'autre porte une bonne partie de la variance expliquée, qui reste faible (19 à 21 %).
     type: 'etude',
     niveau: 'C',
     doi: '10.1177/0093650203257841',
@@ -831,10 +849,42 @@ export const sources: Source[] = [
     niveau: 'D',
   },
   {
+    id: 'solidarites-contacts',
+    texte:
+      'Ministère des Solidarités. (s. d.). Tous les contacts utiles. https://solidarites.gouv.fr/tous-les-contacts-utiles',
+    // Lu le 25 décembre 2026 : 119, 3919 et autres numéros d'aide.
+    type: 'article',
+    niveau: 'D',
+  },
+  {
+    id: 'justice-116006',
+    texte:
+      'Ministère de la Justice. (s. d.). 116 006, le numéro d’aide aux victimes. https://www.justice.gouv.fr/actualites/actualite/116-006',
+    // Lu le 25 décembre 2026.
+    type: 'article',
+    niveau: 'D',
+  },
+  {
+    id: 'sante-gouv-suicide',
+    texte:
+      'Ministère de la Santé. (s. d.). Que faire et à qui s’adresser face à une crise suicidaire ? https://sante.gouv.fr/que-faire-et-qui-sadresser-face-une-crise-suicidaire',
+    // Lu le 25 décembre 2026.
+    type: 'article',
+    niveau: 'D',
+  },
+  {
+    id: 'aphp-refus',
+    texte:
+      'Assistance publique, Hôpitaux de Paris. (s. d.). Le refus de soins : fiche de la direction des affaires juridiques. https://affairesjuridiques.aphp.fr/textes/le-refus-de-soins-fiche-dajdp/telecharger/636569',
+    // Lu le 25 décembre 2026.
+    type: 'article',
+    niveau: 'D',
+  },
+  {
     id: 'riegler-2022',
     texte:
       'Riegler, T. (2022). Schwarzer September. Aus Politik und Zeitgeschichte, 36/2022. Bundeszentrale für politische Bildung. https://www.bpb.de/shop/zeitschriften/apuz/muenchen-1972-2022/512569/schwarzer-september/',
-    // Lu (recherche/05) : Septembre noir, couverture du Fatah ; premiers Jeux diffusés en direct, environ 900 millions de spectateurs ; les planificateurs attendaient un succès de propagande ; demandes : prisonniers, deux militants allemands, un avion.
+    // Lu (recherche/05) : Septembre noir, couverture du Fatah ; Jeux diffusés en direct (« premiers » non repris), environ 900 millions de spectateurs ; les planificateurs attendaient un succès de propagande ; demandes : prisonniers, deux militants allemands, un avion.
     type: 'article',
     niveau: 'D',
   },
@@ -850,7 +900,7 @@ export const sources: Source[] = [
     id: 'bundesregierung-2022',
     texte:
       'Bundesregierung. (2022). Gedenken an die Opfer des Olympia-Attentats von 1972. https://www.bundesregierung.de/breg-de/service/archiv-bundesregierung/jahrestag-oympia-attentat-72-2082112',
-    // Lu le 18 décembre 2026 : onze membres de l'équipe israélienne et un policier tués ; en 2022, le président demande pardon pour le manque de protection et de clarification ; la ministre de l'Intérieur reconnaît des enquêtes trop lentes ; commission d'historiens annoncée.
+    // Lu le 18 décembre 2026 : onze membres de l'équipe israélienne et un policier tués ; en 2022, le président demande pardon pour le manque de protection et de clarification ; la ministre de l'Intérieur dit que des questions sont restées sans réponse trop longtemps (« viel zu lange offengeblieben »), sans parler d'enquêtes lentes ; page relue le 25 décembre 2026 ; commission d'historiens annoncée.
     type: 'article',
     niveau: 'D',
   },
@@ -866,7 +916,7 @@ export const sources: Source[] = [
     id: 'welch-blight-1987',
     texte:
       'Welch, D. A., & Blight, J. G. (1987). An introduction to the ExComm transcripts. International Security, 12(3), 5–29. https://www.jstor.org/stable/2538800',
-    // Lu (recherche/05) : le 16 octobre, beaucoup de discussion sur une frappe ; le 27, presque personne ne la défend ; Kennedy réunit un comité et s'absente de certaines séances ; réponse à la première lettre, la seconde ignorée ; enregistrements incomplets.
+    // Lu (recherche/05) : le 16 octobre, beaucoup de discussion sur une frappe ; le 27, presque personne ne la défend ; Kennedy réunit un comité et s'absente de certaines séances ; réponse surtout à la première lettre ; enregistrements incomplets.
     type: 'article',
     niveau: 'D',
   },
@@ -881,8 +931,8 @@ export const sources: Source[] = [
   {
     id: 'hershberg-1995',
     texte:
-      'Hershberg, J. G. (1995). Rencontre Dobrynin et Robert Kennedy, 27 octobre 1962. Cold War International History Project Bulletin, 5. Reproduit par le National Security Archive. https://nsarchive2.gwu.edu/nsa/cuba_mis_cri/moment.htm',
-    // Lu (recherche/05) : une assurance orale sur le retrait des missiles américains de Turquie, hors de l'accord public, longtemps niée ; pression et concession ont joué ensemble. Titre exact non confirmé.
+      'Hershberg, J. G. (1995). The Cuban Missile Crisis, 1962: Anatomy of a controversy. Cold War International History Project Bulletin, 5. Reproduit par le National Security Archive. https://nsarchive2.gwu.edu/nsa/cuba_mis_cri/moment.htm',
+    // Lu (recherche/05) : une assurance orale sur le retrait des missiles américains de Turquie, hors de l'accord public, longtemps niée ; pression et concession ont joué ensemble.
     type: 'article',
     niveau: 'D',
   },
@@ -890,7 +940,7 @@ export const sources: Source[] = [
     id: 'sherwin-2012',
     texte:
       'Sherwin, M. J. (2012). Essai sur la crise des missiles de Cuba. Prologue, 44(2). National Archives. https://www.archives.gov/publications/prologue/2012/fall/cuban-missiles.html',
-    // Lu (recherche/05) : la chance a joué, un sous-marin près de tirer une torpille nucléaire, un avion abattu sans ordre de Moscou ; les chefs d'état-major voulaient bombarder. Titre exact non confirmé.
+    // Lu (recherche/05) : la chance a joué, un sous-marin près de tirer une torpille nucléaire, un avion abattu sans ordre de Moscou ; les chefs d'état-major voulaient bombarder.
     type: 'article',
     niveau: 'D',
   },
@@ -958,7 +1008,7 @@ export const sources: Source[] = [
     id: 'schweitzer-2006',
     texte:
       'Schweitzer, M. E., Hershey, J. C., & Bradlow, E. T. (2006). Promises and lies: Restoring violated trust. Organizational Behavior and Human Decision Processes, 101(1), 1–19. https://doi.org/10.1016/j.obhdp.2006.05.005',
-    // Résumé lu (université de Pennsylvanie) : une expérience, 262 personnes, jeu de confiance répété.
+    // Résumé lu (université de Pennsylvanie) : une expérience, 262 étudiants, jeu de confiance répété ; la promesse n'accélère que le début ; l'excuse n'a pas d'effet visible.
     type: 'etude',
     niveau: 'C',
     doi: '10.1016/j.obhdp.2006.05.005',
@@ -1061,6 +1111,33 @@ export const sources: Source[] = [
     type: 'article',
     niveau: 'C',
     doi: '10.36131/cnfioritieditore20260110',
+  },
+  {
+    id: 'birdee-2023',
+    texte:
+      'Birdee, G., Nelson, K., Wallston, K., Nian, H., Diedrich, A., Paranjape, S., Abraham, R., & Gamboa, A. (2023). Slow breathing for reducing stress: The effect of extending exhale. Complementary Therapies in Medicine, 73, 102937. https://doi.org/10.1016/j.ctim.2023.102937',
+    // Résumé lu par PubMed (PMID 36871835) : 100 adultes, 12 semaines ; pas de différence nette entre expiration allongée et expiration égale.
+    type: 'etude',
+    niveau: 'C',
+    doi: '10.1016/j.ctim.2023.102937',
+  },
+  {
+    id: 'campagna-2016',
+    texte:
+      'Campagna, R. L., Mislin, A. A., Kong, D. T., & Bottom, W. P. (2016). Strategic consequences of emotional misrepresentation in negotiation: The blowback effect. Journal of Applied Psychology, 101(5), 605–624. https://doi.org/10.1037/apl0000072',
+    // Résumé lu par PubMed (PMID 26653531) : une colère feinte abîme la confiance et l'application de l'accord.
+    type: 'etude',
+    niveau: 'B',
+    doi: '10.1037/apl0000072',
+  },
+  {
+    id: 'cesario-2020',
+    texte:
+      'Cesario, J., Johnson, D. J., & Eisthen, H. L. (2020). Your brain is not an onion with a tiny reptile inside. Current Directions in Psychological Science, 29(3), 255–260. https://doi.org/10.1177/0963721420917687',
+    // Résumé lu : l'image du cerveau en couches, avec un « cerveau reptilien », est rejetée.
+    type: 'article',
+    niveau: 'C',
+    doi: '10.1177/0963721420917687',
   },
   {
     id: 'levy-gigi-2022',

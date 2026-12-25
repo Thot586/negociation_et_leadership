@@ -264,7 +264,7 @@ def affiche(t, fmt):
             texte(t, 60 + lw, 202, "Cas fictif", 24, 500)
 
 
-PREUVES_FIN = ["Le souci de la face explique une grande part du style de conflit : 768 étudiants, quatre pays, niveau C.",
+PREUVES_FIN = ["Le souci de la face compte dans le style de conflit, mais en explique peu : 768 personnes, niveau C.",
                "Laisser une sortie honorable, refuser en privé : niveau C.",
                "Chercher le vrai frein par une question ouverte : avis de praticiens, niveau D."]
 

@@ -10,6 +10,7 @@ import type { Diapo, Fiche, Geste } from '../types';
  * La page renvoie donc au protocole de l'établissement et au cadre légal, sans les détailler.
  * Relu après la relecture du 18 décembre : aucune cause tirée de Magill (corrélations), « avantage modeste » (Lundahl).
  * Une fiche de contexte renvoie aux gestes du cycle sans les réexpliquer.
+ * Relecture scientifique du 25 décembre 2026 : exceptions au refus, risque suicidaire, sécurité face à l’agitation.
  */
 
 const gestes: Geste[] = [
@@ -24,16 +25,16 @@ const gestes: Geste[] = [
   {
     id: 'libre',
     texte:
-      'Le patient reste libre de dire non, et de changer d’avis. C’est la loi, avec des exceptions : urgence, mineurs, majeurs protégés. Si son refus met sa vie en danger, réexpliquer et vérifier qu’il a compris, sans le forcer. Si la décision est imposée, le dire clairement, avec la raison et ses droits. Une contrainte présentée comme un choix est une manipulation.',
+      'Le patient reste libre de dire non, et de changer d’avis. C’est la loi. Il y a des exceptions : urgence vitale quand il ne peut pas s’exprimer, soins psychiatriques sans consentement, mineurs, majeurs protégés. Si son refus met sa vie en danger, réexpliquer et vérifier qu’il a compris, sans le forcer. Il doit alors redire sa décision après un délai raisonnable. Risque suicidaire : demander vite un avis psychiatrique. Danger immédiat : appeler le 15. Si la décision est imposée, le dire clairement, avec la raison et ses droits. Une contrainte présentée comme un choix est une manipulation.',
     court: 'Libre de dire non, ou contrainte dite clairement.',
     preuve: 'D',
-    sources: ['cnom-consentement', 'combalbert-furtos-mery-2020'],
+    sources: ['cnom-consentement', 'aphp-refus', 'sante-gouv-suicide', 'combalbert-furtos-mery-2020'],
   },
   {
     id: 'agitation',
     texte:
-      'Face à l’agitation : chercher d’abord une cause médicale. Puis apaiser par la parole, dans un lieu plus calme. La contention vient en dernier recours.',
-    court: 'Agitation : cause médicale, puis la parole.',
+      'Face à l’agitation : assurer d’abord la sécurité de tous, et chercher une cause médicale. Puis apaiser par la parole, dans un lieu plus calme. La contention vient en dernier recours.',
+    court: 'Agitation : sécurité, cause médicale, puis la parole.',
     preuve: 'D',
     sources: ['garriga-2016', 'richmond-2012', 'du-2017'],
   },
@@ -66,10 +67,10 @@ const diapos: Diapo[] = [
     id: 'idee',
     gabarit: 'idee',
     titre: 'Les raisons du patient',
-    puces: ['Argumenter : plus de paroles pour l’ancienne habitude.', 'Chercher ses raisons à lui ouvre des options.'],
+    puces: ['Argumenter peut nourrir le refus.', 'Chercher ses raisons à lui ouvre des options.'],
     etapes: 2,
     notes:
-      'En médecine, 48 essais montrent un avantage modeste de l’entretien motivationnel. Le soignant cherche avec le patient ses propres raisons de changer. Une autre méta-analyse trouve un lien : les gestes contraires à cette approche vont avec plus de paroles qui défendent l’ancienne habitude. Ce lien ne prouve pas une cause.',
+      'En médecine, 48 essais montrent un avantage modeste de l’entretien motivationnel. Le soignant cherche avec le patient ses propres raisons de changer. Une autre méta-analyse trouve un lien : les gestes contraires à cette approche vont avec plus de paroles qui défendent l’ancienne habitude. Ce lien est faible, et ne prouve pas une cause.',
   },
   {
     id: 'gestes',
@@ -78,7 +79,7 @@ const diapos: Diapo[] = [
     puces: [puce('raisons'), puce('libre'), puce('agitation')],
     etapes: 3,
     notes:
-      'Premier geste : chercher les raisons du patient, sans le forcer. Deuxième : il reste libre de dire non. Si la décision est imposée, dites-le, avec la raison et ses droits. Troisième, face à l’agitation : cause médicale d’abord, puis la parole, et la contention en dernier recours. Ce troisième geste vient de consensus d’experts : une revue Cochrane n’a trouvé aucun essai randomisé.',
+      'Premier geste : chercher les raisons du patient, sans le forcer. Deuxième : il reste libre de dire non, sauf exceptions prévues par la loi. En cas de risque suicidaire, demandez vite un avis psychiatrique. Si la décision est imposée, dites-le, avec la raison et ses droits. Troisième, face à l’agitation : la sécurité d’abord et une cause médicale, puis la parole, et la contention en dernier recours. Ce troisième geste vient de consensus d’experts : une revue Cochrane de 2017 n’a trouvé aucun essai randomisé.',
   },
   {
     id: 'refus',
@@ -95,7 +96,7 @@ const diapos: Diapo[] = [
     puces: [puce('modele'), 'La désescalade : une bonne pratique, sans essai.'],
     etapes: 2,
     notes:
-      'Demandez comment le patient voit son trouble : son nom, sa cause, ses craintes, ses attentes. Un entretien plus long, dans le même esprit, a été jugé faisable et utile dans six pays. Et restez honnêtes sur la désescalade : une revue Cochrane n’a trouvé aucun essai randomisé. C’est une bonne pratique, recommandée par des experts.',
+      'Demandez comment le patient voit son trouble : son nom, sa cause, ses craintes, ses attentes. Un entretien plus long, dans le même esprit, a été jugé faisable et utile dans six pays. Et restez honnêtes sur la désescalade : une revue Cochrane de 2017 n’a trouvé aucun essai randomisé. C’est une bonne pratique, recommandée par des experts.',
   },
   {
     id: 'cas',
@@ -144,13 +145,13 @@ export const fichePatients: Fiche = {
   volet: 'pratique',
   phase: 'contextes',
   essentiel: {
-    idee: ['Le patient reste libre de dire non.', 'Chercher ses raisons à lui, et dire clairement ce qui est imposé.'],
+    idee: ['Le patient reste libre de dire non, sauf exceptions prévues par la loi.', 'Chercher ses raisons à lui, et dire clairement ce qui est imposé.'],
     gestes,
   },
   illustration: {
     id: 'refus-traitement',
     src: 'art/refus-traitement.svg',
-    alt: 'Cas fictif : un patient veut arrêter un traitement qui le fait grossir. À gauche, convaincre : « Vous devez le prendre, sinon vous rechuterez. » Le patient : « Je ne le prendrai pas. » Il défend son refus, et ne revient pas. À droite, chercher ses raisons à lui : « Qu’est-ce qui vous gêne dans ce traitement ? » « J’ai pris dix kilos. » « Et qu’est-ce qui compte pour vous, en ce moment ? » « Garder mon travail. » Ils comparent trois options, et le patient choisit. En bas : en médecine, 48 essais montrent un avantage modeste de l’entretien motivationnel. Les gestes contraires à cette approche vont avec plus de paroles qui défendent l’habitude.',
+    alt: 'Cas fictif : un patient veut arrêter un traitement qui le fait grossir. À gauche, convaincre : « Vous devez le prendre, sinon vous rechuterez. » Le patient : « Je ne le prendrai pas. » Il défend son refus, et ne revient pas. À droite, chercher ses raisons à lui : « Qu’est-ce qui vous gêne dans ce traitement ? » « J’ai pris dix kilos. » « Et qu’est-ce qui compte pour vous, en ce moment ? » « Garder mon travail. » Ils comparent trois options, et le patient choisit. En bas : en médecine, 48 essais montrent un avantage modeste de l’entretien motivationnel. Les gestes contraires à cette approche vont, par un lien faible, avec plus de paroles qui défendent l’habitude.',
     legende: 'Cas fictif. Lundahl et coll., 2013. Magill et coll., 2018.',
     conclusion: 'Chercher les raisons du patient ouvre des options, et le choix lui reste.',
   },
@@ -230,8 +231,8 @@ export const fichePatients: Fiche = {
         'Il est faible pour les troubles alimentaires et certains résultats médicaux.',
         'Une autre méta-analyse regarde ce qui se dit en séance.',
         'Les gestes de l’entretien motivationnel vont avec plus de paroles en faveur du changement.',
-        'Ils vont aussi avec un peu plus de paroles qui défendent l’ancienne habitude.',
-        'Les gestes contraires à cette approche vont avec plus de paroles qui défendent l’habitude.',
+        'Ils vont aussi avec plus de paroles qui défendent l’ancienne habitude.',
+        'Les gestes contraires à cette approche vont aussi avec ces paroles, mais ce lien est faible.',
         'Ce sont des liens. Ils ne prouvent pas une cause.',
         'Des praticiens décrivent le même piège en consultation : contre-argumenter entretient le refus.',
         'Combalbert, Furtos et Mery conseillent plutôt de nommer le but que soignant et patient partagent.',
@@ -249,10 +250,14 @@ export const fichePatients: Fiche = {
         'Un des consensus la décrit en trois temps : entrer en contact, chercher ensemble, apaiser.',
         'Le but : la sécurité de tous, et aider le patient à reprendre le contrôle.',
         'La [[contention]] vient en dernier recours.',
+        '**La sécurité d’abord**',
+        'Rester à deux longueurs de bras, avec une sortie libre pour chacun.',
+        'Une seule personne parle au patient. Des collègues restent à portée.',
+        'Arme ou danger immédiat : se mettre à l’abri, appeler du renfort et le 17.',
         'D’après des praticiens : une seule voix, un ton calme, un vrai choix. « Vous préférez parler ici, ou dans le bureau ? »',
         'L’isolement et la contention suivent le protocole de l’établissement et le cadre légal. Cette fiche ne les détaille pas.',
         '**Les limites**',
-        'Une revue Cochrane a cherché des essais randomisés sur la désescalade. Elle n’en a trouvé aucun.',
+        'Une revue Cochrane de 2017 a cherché des essais randomisés sur la désescalade. Elle n’en a trouvé aucun.',
         'C’est une bonne pratique, sans preuve par essai.',
       ],
       sources: ['garriga-2016', 'richmond-2012', 'du-2017'],
@@ -269,7 +274,7 @@ export const fichePatients: Fiche = {
         'Un entretien plus long, dans le même esprit, a été testé dans six pays, avec 318 patients et 75 cliniciens.',
         'Il a été jugé faisable, acceptable et utile.',
         'Il prend moins de temps après un premier usage.',
-        'Aucun essai trouvé ne mesure encore son effet sur la santé des patients.',
+        'Son effet sur la santé des patients reste peu étudié.',
         'Des praticiens le rappellent : les croyances du patient se prennent au sérieux, même loin de celles du soignant.',
       ],
       sources: ['kleinman-1978', 'lewis-fernandez-2017', 'combalbert-furtos-mery-2020'],
