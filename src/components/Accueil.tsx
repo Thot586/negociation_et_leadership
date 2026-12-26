@@ -1,6 +1,6 @@
 import { fr } from '../lib/text';
 import type { Position } from '../lib/resume';
-import { ETAPES, VIEWS, VOLETS, viewById, type View } from '../routes';
+import { ETAPES, VIEWS, VOLETS, groupesDuVolet, viewById, type View } from '../routes';
 import type { VoletId } from '../content/types';
 import { Icon } from './Icon';
 
@@ -43,7 +43,6 @@ const SITUATIONS: { id: string; label: string }[] = [
   { id: 'en-famille', label: 'En famille' },
   { id: 'jeune-entreprise', label: 'Dans une jeune entreprise' },
   { id: 'entre-cultures', label: 'Entre cultures' },
-  { id: 'munich-et-cuba', label: 'Munich et Cuba' },
 ];
 
 function Num({ v, vu }: { v: View; vu: boolean }) {
@@ -170,27 +169,38 @@ export function Accueil({
         </h2>
         <div className="som__cols">
           {VOLETS.map((v) => {
-            const vues = VIEWS.filter((x) => x.volet === v.id);
-            if (!vues.length) return null;
+            // Négocier est déjà détaillé par étape juste au-dessus : ici, sa liste reste d'un seul tenant.
+            const groupes = v.id === 'negociation' ? [{ label: '', vues: VIEWS.filter((x) => x.volet === v.id) }] : groupesDuVolet(v.id);
             return (
               <section className="som__part" key={v.id} style={{ '--tone': `var(--tone-${v.id})` } as React.CSSProperties}>
                 <h3 className="som__h">{fr(v.label)}</h3>
                 <p className="som__d">{fr(v.desc)}</p>
-                <ul>
-                  {vues.map((x) => (
-                    <li key={x.id}>
-                      <Lien v={x} vu={visited.has(x.id)} />
-                    </li>
-                  ))}
-                </ul>
+                {groupes.map((g) => (
+                  <div key={g.label}>
+                    {g.label && <h4 className="som__g">{fr(g.label)}</h4>}
+                    <ul>
+                      {g.vues.map((x) => (
+                        <li key={x.id}>
+                          <Lien v={x} vu={visited.has(x.id)} />
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
               </section>
             );
           })}
         </div>
-        <a className="som__gloss" href="#glossaire">
-          <Icon name="book" />
-          <span>{fr('Glossaire et sources')}</span>
-        </a>
+        <p className="som__annexes">
+          <a className="som__gloss" href="#glossaire">
+            <Icon name="book" />
+            <span>Glossaire</span>
+          </a>
+          <a className="som__gloss" href="#sources">
+            <Icon name="book" />
+            <span>Sources</span>
+          </a>
+        </p>
       </section>
     </article>
   );

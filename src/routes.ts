@@ -1,19 +1,20 @@
-import { fiches, vraiFaux } from './content';
+import { fiches, sourceParId, vraiFaux } from './content';
 import type { Phase, VoletId } from './content/types';
 
 /**
- * Le guide est découpé en vues : une vue par fiche, plus l'accueil et le glossaire.
+ * Le guide est découpé en vues : une vue par fiche, plus l'accueil, le glossaire et les sources.
  * L'adresse garde une ancre simple :
  * - #ecouter-et-verifier ouvre une fiche ;
  * - #ecouter-et-verifier--exemples ouvre sa sous-partie et s'y cale ;
- * - #g-ecoute-active ouvre l'entrée du glossaire.
+ * - #g-ecoute-active ouvre l'entrée du glossaire ;
+ * - #s-frazier-2017 ouvre une référence dans les sources.
  * Lisible partout, y compris dans un aperçu où le chemin ne change pas.
  */
 export type ViewId = string;
 
 export type View = {
   id: ViewId;
-  kind: 'accueil' | 'fiche' | 'vrai-faux' | 'glossaire';
+  kind: 'accueil' | 'fiche' | 'vrai-faux' | 'glossaire' | 'sources';
   volet?: VoletId;
   /** Numéro de la fiche dans tout le guide, à partir de 1. */
   num?: number;
@@ -33,7 +34,7 @@ export const VOLETS: { id: VoletId; label: string; court: string; title: string;
   { id: 'socle', label: 'Socle', court: 'Socle', title: 'Socle', desc: 'Le stress, l’écoute, les émotions.' },
   { id: 'negociation', label: 'Négocier', court: 'Négocier', title: 'Négocier', desc: 'Avant, pendant, après une discussion qui compte.' },
   { id: 'leadership', label: 'Diriger', court: 'Diriger', title: 'Diriger', desc: 'Faire parler, faire un retour, décider, déléguer.' },
-  { id: 'pratique', label: 'En pratique', court: 'En pratique', title: 'En pratique', desc: 'Patients, famille, jeune entreprise, entre cultures.' },
+  { id: 'pratique', label: 'En pratique', court: 'En pratique', title: 'En pratique', desc: 'Des situations précises, un cas d’école, l’entraînement.' },
 ];
 
 /** Étapes du cycle de négociation : nom court pour la barre, le plan et la carte de l'accueil. */
@@ -65,24 +66,49 @@ const vuesDuVolet = (v: VoletId): View[] => {
 export const VIEWS: View[] = [
   { id: 'accueil', kind: 'accueil', title: 'Accueil', short: 'Accueil', tone: 'var(--ink)' },
   ...VOLETS.flatMap((v) => vuesDuVolet(v.id)),
-  { id: 'glossaire', kind: 'glossaire', title: 'Glossaire et sources', short: 'Glossaire', tone: 'var(--warn)' },
+  { id: 'glossaire', kind: 'glossaire', title: 'Glossaire', short: 'Glossaire', tone: 'var(--warn)' },
+  { id: 'sources', kind: 'sources', title: 'Sources', short: 'Sources', tone: 'var(--warn)' },
 ];
 
 export const viewById: Record<string, View> = Object.fromEntries(VIEWS.map((v) => [v.id, v]));
 
-/** Ordre de lecture : les fiches des volets avec leur vrai ou faux, puis le glossaire. */
+/** Glossaire et sources : on les consulte, on ne les lit pas à la suite. Ni coche, ni reprise de lecture. */
+export const estAnnexe = (view: ViewId) => view === 'glossaire' || view === 'sources';
+
+/** Les fiches d'une partie, rangées en groupes : par étape pour Négocier, par usage pour En pratique. */
+export function groupesDuVolet(v: VoletId): { label: string; vues: View[] }[] {
+  const vues = VIEWS.filter((x) => x.volet === v);
+  const fichesDe = (p: Phase) => vues.filter((x) => x.kind === 'fiche' && x.phase === p);
+  const quiz = vues.filter((x) => x.kind === 'vrai-faux');
+  const groupes =
+    v === 'negociation'
+      ? [...ETAPES.map((e) => ({ label: e.label, vues: fichesDe(e.id) })), { label: 'Pour finir', vues: quiz }]
+      : v === 'pratique'
+        ? [
+            { label: 'Situations', vues: fichesDe('contextes') },
+            { label: 'Cas d’école', vues: fichesDe('cas') },
+            { label: 'S’entraîner', vues: [...fichesDe('progresser'), ...quiz] },
+          ]
+        : [{ label: '', vues }];
+  return groupes.filter((g) => g.vues.length);
+}
+
+/** Ordre de lecture : les fiches des volets avec leur vrai ou faux, puis le glossaire et les sources. */
 export const ORDER: ViewId[] = VIEWS.filter((v) => v.kind === 'fiche' || v.kind === 'vrai-faux').map((v) => v.id);
 
 export const SEP = '--';
 
 export type Route = { view: ViewId; target: string | null };
 
+/** « s-entrainer… » est une fiche : seule une référence connue ouvre les sources. */
+const estSource = (id: string) => id.startsWith('s-') && id.slice(2) in sourceParId;
+
 export function parseHash(hash: string): Route {
   const id = decodeURIComponent(hash.replace(/^#/, ''));
   if (!id) return { view: 'accueil', target: null };
   if (id in viewById) return { view: id, target: null };
   if (id.startsWith('g-')) return { view: 'glossaire', target: id };
-  if (id === 'sources') return { view: 'glossaire', target: 'sources' };
+  if (estSource(id)) return { view: 'sources', target: id };
   const [fiche] = id.split(SEP);
   if (id.includes(SEP) && fiche in viewById) return { view: fiche, target: id };
   return { view: 'accueil', target: null };
@@ -90,7 +116,8 @@ export function parseHash(hash: string): Route {
 
 export function neighbours(view: ViewId): { prev: View | null; next: View | null } {
   const i = ORDER.indexOf(view);
-  if (view === 'glossaire') return { prev: ORDER.length ? viewById[ORDER[ORDER.length - 1]] : viewById.accueil, next: null };
+  if (view === 'glossaire') return { prev: ORDER.length ? viewById[ORDER[ORDER.length - 1]] : viewById.accueil, next: viewById.sources };
+  if (view === 'sources') return { prev: viewById.glossaire, next: null };
   if (i < 0) return { prev: null, next: viewById[ORDER[0] ?? 'glossaire'] };
   return {
     prev: i > 0 ? viewById[ORDER[i - 1]] : viewById.accueil,
@@ -101,6 +128,6 @@ export function neighbours(view: ViewId): { prev: View | null; next: View | null
 /** L'ancre mène-t-elle à une vue ? « #contenu » (lien d'évitement) reste une ancre ordinaire. */
 export function isRouteHash(hash: string): boolean {
   const id = decodeURIComponent(hash.replace(/^#/, ''));
-  if (id === '' || id in viewById || id.startsWith('g-') || id === 'sources') return true;
+  if (id === '' || id in viewById || id.startsWith('g-') || estSource(id)) return true;
   return id.includes(SEP) && id.split(SEP)[0] in viewById;
 }

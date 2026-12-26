@@ -6,7 +6,7 @@ type Kind = 'load' | 'push' | 'pop';
 
 const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-const rank = (v: ViewId) => (v === 'accueil' ? -1 : v === 'glossaire' ? 99 : ORDER.indexOf(v));
+const rank = (v: ViewId) => (v === 'accueil' ? -1 : v === 'glossaire' ? 99 : v === 'sources' ? 100 : ORDER.indexOf(v));
 
 /**
  * Navigation entre les vues, sans recharger la page.

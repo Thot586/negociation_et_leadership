@@ -38,7 +38,7 @@ Lancer d'abord le site : `npm run build && npx vite preview --port 4173`.
 
 ```bash
 # balayage continu des largeurs et des hauteurs (320 à 2560 px, 256 à 1440 px)
-python3 tools/qa/balayage.py --vues "accueil,ecouter-et-verifier,glossaire" --sortie qa/balayage
+python3 tools/qa/balayage.py --vues "accueil,ecouter-et-verifier,glossaire,sources" --sortie qa/balayage
 python3 tools/qa/balayage.py --vues "accueil,ecouter-et-verifier" --texte-200 --sortie qa/balayage-200
 python3 tools/qa/balayage.py --vues "accueil,ecouter-et-verifier" --espacement --tactile --sortie qa/balayage-tactile
 

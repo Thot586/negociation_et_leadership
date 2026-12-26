@@ -24,14 +24,14 @@ export function Preuve({ niveau, small = false }: { niveau: P; small?: boolean }
   );
 }
 
-/** Liens vers les sources d'un geste, dans le glossaire. */
+/** Liens vers les sources d'un geste : chacun ouvre sa référence. */
 export function SourceLinks({ ids }: { ids: string[] }) {
   const known = ids.filter((i) => sourceParId[i]);
   if (!known.length) return null;
   return (
     <span className="src-links">
       {known.map((i, k) => (
-        <a key={i} href="#sources" className="src-links__a" title={sourceParId[i].texte}>
+        <a key={i} href={`#s-${i}`} className="src-links__a" title={sourceParId[i].texte}>
           {k + 1}
           <span className="visually-hidden"> source {sourceParId[i].texte}</span>
         </a>

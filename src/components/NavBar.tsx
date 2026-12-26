@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useTheme, type Theme } from '../hooks/useTheme';
 import { fr } from '../lib/text';
-import { ETAPES, VIEWS, VOLETS, neighbours, viewById, voletParId, type Route, type View } from '../routes';
+import { ETAPES, groupesDuVolet, VIEWS, VOLETS, neighbours, viewById, voletParId, type Route, type View } from '../routes';
 import type { VoletId } from '../content/types';
 import { Icon, type IconName } from './Icon';
 import { PageStepper } from './PageStepper';
@@ -161,18 +161,9 @@ function Arrows({ prev, next, className }: { prev: View | null; next: View | nul
   );
 }
 
-/** Le plan du guide, groupé par partie. Négocier est rangé par étape du cycle. */
+/** Le plan du guide, groupé par partie : Négocier par étape du cycle, En pratique par usage. */
 function groupes() {
-  return VOLETS.map((v) => {
-    const vues = VIEWS.filter((x) => x.volet === v.id);
-    const etapes =
-      v.id === 'negociation'
-        ? ETAPES.map((e) => ({ label: e.label, vues: vues.filter((x) => x.kind === 'fiche' && x.phase === e.id) })).concat([
-            { label: 'Pour finir', vues: vues.filter((x) => x.kind === 'vrai-faux') },
-          ])
-        : [{ label: '', vues }];
-    return { volet: v, etapes: etapes.filter((e) => e.vues.length) };
-  }).filter((g) => g.etapes.length);
+  return VOLETS.map((v) => ({ volet: v, etapes: groupesDuVolet(v.id) })).filter((g) => g.etapes.length);
 }
 
 const etapeDe = (v: View) => ETAPES.find((e) => e.id === v.phase)?.label;
@@ -180,7 +171,7 @@ const etapeDe = (v: View) => ETAPES.find((e) => e.id === v.phase)?.label;
 /** Ce que la barre dit de la vue : la partie (et l'étape), le titre court, la place dans la partie. */
 function repere(view: View) {
   if (view.kind === 'accueil') return { kicker: 'Accueil', titre: 'Choisir une fiche', compte: '' };
-  if (view.kind === 'glossaire') return { kicker: 'Ressources', titre: 'Glossaire et sources', compte: '' };
+  if (view.kind === 'glossaire' || view.kind === 'sources') return { kicker: 'Ressources', titre: view.title, compte: '' };
   const v = voletParId[view.volet as VoletId];
   const vues = VIEWS.filter((x) => x.volet === view.volet);
   const etape = view.volet === 'negociation' && view.kind === 'fiche' ? etapeDe(view) : undefined;
@@ -335,7 +326,11 @@ export function NavBar({
               <div className="gplan__foot">
                 <a href="#glossaire" aria-current={route.view === 'glossaire' ? 'page' : undefined}>
                   <Icon name="book" />
-                  Glossaire et sources
+                  Glossaire
+                </a>
+                <a href="#sources" aria-current={route.view === 'sources' ? 'page' : undefined}>
+                  <Icon name="book" />
+                  Sources
                 </a>
                 <a href="#/presenter">
                   <Icon name="present" />

@@ -2,13 +2,14 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { fiches, vraiFaux } from './content';
 import { fr } from './lib/text';
 import { useRouter } from './hooks/useRouter';
-import { neighbours, type Route } from './routes';
+import { estAnnexe, neighbours, type Route } from './routes';
 import { NavBar } from './components/NavBar';
 import { Accueil } from './components/Accueil';
 import { FicheView } from './components/Fiche';
 import { VraiFauxView } from './components/VraiFaux';
 import type { OpenMap } from './components/Accordion';
 import { GlossaireView } from './components/Glossaire';
+import { SourcesView } from './components/Sources';
 import { pageDown, pageUp } from './lib/paging';
 import { loadPosition, openSectionId, savePosition } from './lib/resume';
 import { isPresHash } from './presentation/deck';
@@ -35,7 +36,7 @@ function Lecture() {
   const [fresh, setFresh] = useState<Set<string>>(new Set());
 
   const onEnter = useCallback((r: Route) => {
-    if (r.target && r.view !== 'glossaire') setOpen((o) => ({ ...o, [r.target as string]: true }));
+    if (r.target && !estAnnexe(r.view)) setOpen((o) => ({ ...o, [r.target as string]: true }));
   }, []);
   const { route, go } = useRouter(onEnter);
   // Position de la visite précédente : l'accueil propose de la reprendre, relue à chaque retour à l'accueil.
@@ -43,7 +44,7 @@ function Lecture() {
 
   // Dernière position gardée sur l'appareil : fiche, sous-partie ouverte, hauteur de lecture.
   useEffect(() => {
-    if (route.view === 'accueil' || route.view === 'glossaire') return;
+    if (route.view === 'accueil' || estAnnexe(route.view)) return;
     let t = 0;
     const save = () => savePosition({ view: route.view, y: Math.round(window.scrollY), section: openSectionId() });
     const on = () => {
@@ -61,7 +62,7 @@ function Lecture() {
 
   // Fiches vues pendant la visite, cochées dans la navigation et le sommaire.
   useEffect(() => {
-    if (route.view === 'accueil' || route.view === 'glossaire') return;
+    if (route.view === 'accueil' || estAnnexe(route.view)) return;
     setVisited((s) => {
       if (s.has(route.view)) return s;
       const n = new Set(s).add(route.view);
@@ -115,14 +116,20 @@ function Lecture() {
           {fiche && <FicheView key={fiche.id} fiche={fiche} open={open} setOpen={setOpen} />}
           {quiz && <VraiFauxView key={quiz.id} quiz={quiz} open={open} setOpen={setOpen} />}
           {route.view === 'glossaire' && <GlossaireView target={route.target} />}
+          {route.view === 'sources' && <SourcesView target={route.target} />}
         </main>
 
         <footer className="foot">
           <div className="wrap foot__inner">
             <p className="foot__credit">{fr('Dr FENOHASINA T.J. Felicien, Psychiatre, Développeur d’application web')}</p>
-            <a className="foot__link" href="#glossaire">
-              Glossaire et sources
-            </a>
+            <span className="foot__links">
+              <a className="foot__link" href="#glossaire">
+                Glossaire
+              </a>
+              <a className="foot__link" href="#sources">
+                Sources
+              </a>
+            </span>
           </div>
         </footer>
       </div>
