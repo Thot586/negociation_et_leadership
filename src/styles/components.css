@@ -1537,7 +1537,47 @@
 .sources__title {
   font-size: var(--fs-h3);
   font-weight: 740;
-  margin: 3rem 0 1rem;
+  margin: 2.5rem 0 0.25rem;
+}
+
+.sources__detail {
+  margin: 0 0 1rem;
+  color: var(--ink-2);
+}
+
+.src-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1rem;
+}
+
+.sources__list .is-target {
+  padding: 0.9rem 1.1rem;
+  border-radius: var(--r-m);
+  background: var(--surface);
+  outline: 3px solid var(--warn);
+  animation: flash 1.6s var(--ease) 1;
+}
+
+.sources__back {
+  display: block;
+  margin-top: 0.7rem;
+}
+
+.foot__links,
+.som__annexes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+}
+
+.som__g {
+  margin: 0.8rem 0 0.1rem;
+  padding-left: 0.5rem;
+  color: var(--ink-2);
+  font-size: 1.1875rem;
+  font-weight: 700;
 }
 
 .foot__link {
@@ -3168,8 +3208,8 @@ html[data-dir='prev']::view-transition-new(page) {
   }
 }
 
-/* Arrivée sur la bibliographie (#sources) : le titre se place juste sous les deux barres. */
-.sources {
+/* Arrivée sur un niveau ou une référence (#s-…) : elle se place juste sous les deux barres. */
+.sources__title {
   scroll-margin-top: calc(var(--nav-h) + var(--sub-h) + 1rem);
 }
 

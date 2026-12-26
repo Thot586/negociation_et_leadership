@@ -1,5 +1,4 @@
-import { tousLesTermes, toutesLesSources } from '../content';
-import { PREUVES } from '../content/types';
+import { tousLesTermes } from '../content';
 import { Lines, fr } from '../lib/text';
 import { Icon } from './Icon';
 import { RETOUR } from './Term';
@@ -15,7 +14,7 @@ function fromTerm(): string | null {
   }
 }
 
-/** Glossaire et sources. Un mot surligné du texte ouvre son entrée, mise en évidence. */
+/** Glossaire. Un mot surligné du texte ouvre son entrée, mise en évidence. */
 export function GlossaireView({ target }: { target: string | null }) {
   const from = fromTerm();
   return (
@@ -59,31 +58,6 @@ export function GlossaireView({ target }: { target: string | null }) {
           );
         })}
       </dl>
-
-      <section className="sources" id="sources" aria-labelledby="sources-title">
-        <h2 className="sources__title" id="sources-title">
-          Sources
-        </h2>
-        <ul className="sources__list">
-          {toutesLesSources.map((s) => {
-            const lien = s.url ?? (s.doi ? `https://doi.org/${s.doi}` : undefined);
-            return (
-              <li key={s.id} id={`s-${s.id}`}>
-                <span className="preuve preuve--small" data-preuve={s.niveau} title={PREUVES[s.niveau].detail}>
-                  {s.niveau}
-                </span>{' '}
-                {s.texte}{' '}
-                {lien && (
-                  <a href={lien} target="_blank" rel="noopener">
-                    {fr('Lire la source')}
-                    <span className="visually-hidden"> (nouvel onglet)</span>
-                  </a>
-                )}
-              </li>
-            );
-          })}
-        </ul>
-      </section>
     </article>
   );
 }

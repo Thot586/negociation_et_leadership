@@ -248,7 +248,7 @@ export function FicheView({ fiche, open, setOpen }: { fiche: Fiche; open: OpenMa
           <p className="fiche-src">
             <span className="fiche-src__t">Sources</span>
             {used.map((i) => (
-              <a key={i} href="#sources">
+              <a key={i} href={`#s-${i}`}>
                 {fr(citationCourte(sourceParId[i].texte))}
               </a>
             ))}

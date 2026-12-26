@@ -34,7 +34,7 @@ export function Pager({ view }: { view: ViewId }) {
             Suivant
             <Icon name="next" />
           </span>
-          <span className="pager__title">{fr(next.kind === 'glossaire' ? 'Glossaire et sources' : next.title)}</span>
+          <span className="pager__title">{fr(next.title)}</span>
         </a>
       ) : (
         <span />

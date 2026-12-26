@@ -70,7 +70,7 @@ Recherche : `recherche/01` à `08` (sources), `recherche/09-synthese.md` (tri, b
 ## Sources et droits
 
 - Toute affirmation sur la page renvoie à une source de `src/content/sources.ts`, avec DOI quand il existe.
-- Section bibliographie complète.
+- Une vue pour les sources, par niveau de preuve, séparée du glossaire. Chaque renvoi du texte ouvre sa référence (`#s-<id>`).
 - Les idées des méthodes de praticiens se citent avec leurs auteurs.
   Leurs noms déposés (PACIFICAT, HERMIONE), leurs textes, schémas et grilles ne sont jamais repris.
 - Schémas, exemples, cas et exercices sont originaux. Les cas sont fictifs.
