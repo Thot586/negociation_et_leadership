@@ -280,3 +280,63 @@
     color: inherit !important;
   }
 }
+
+/* Figures en vrai texte : entières sur la page. La scène garde ses 2 colonnes, le tableau reste un tableau. */
+@media print {
+  .fig.scene,
+  .fig.fig--texte {
+    break-inside: avoid;
+  }
+
+  .fig.scene .fig__t,
+  .fig.fig--texte .fig__t {
+    break-after: avoid;
+  }
+
+  .fig.scene.scene--deux .scene__c {
+    grid-template-columns: minmax(0, 68mm) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    gap: 3mm 5mm;
+  }
+
+  .fig.scene.scene--deux img {
+    grid-area: 1 / 1 / span 2;
+  }
+
+  .fig.scene.scene--deux .scene__f {
+    grid-column: 2;
+    padding: 2mm 3mm;
+  }
+
+  /* La façon peinte prend un trait plein, à côté du trait tireté de l'autre. */
+  .fig.scene .scene__f--peinte.fond-carte {
+    border: 2px solid var(--ink);
+  }
+
+  .fig.fig--texte .cmp__table {
+    display: table;
+  }
+
+  .fig.fig--texte .cmp__table thead {
+    display: table-header-group;
+  }
+
+  .fig.fig--texte .cmp__table tbody {
+    display: table-row-group;
+  }
+
+  .fig.fig--texte .cmp__table tr {
+    display: table-row;
+  }
+
+  .fig.fig--texte .cmp__table th,
+  .fig.fig--texte .cmp__table td {
+    display: table-cell;
+    border: 1px solid var(--line);
+    padding: 1.5mm 2.5mm;
+  }
+
+  .fig.fig--texte .cmp__label {
+    display: none;
+  }
+}

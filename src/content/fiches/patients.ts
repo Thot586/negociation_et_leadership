@@ -87,7 +87,7 @@ const diapos: Diapo[] = [
     titre: 'Un refus de traitement, deux réponses',
     media: { type: 'illustration', ref: 'refus-traitement' },
     notes:
-      'Cas fictif. Un patient veut arrêter un traitement qui le fait grossir. À gauche, la psychiatre argumente, et le patient se ferme. À droite, elle lui demande ce qui le gêne, puis ce qui compte pour lui. Il a pris dix kilos, et il veut garder son travail. Ils comparent trois options, et il choisit.',
+      'Cas fictif. Un patient veut arrêter un traitement qui le fait grossir. Première façon. La psychiatre argumente, et le patient se ferme. Seconde façon. Elle lui demande ce qui le gêne, puis ce qui compte pour lui. Il a pris dix kilos, et il veut garder son travail. Ils comparent trois options, et il choisit.',
   },
   {
     id: 'complet',
@@ -150,8 +150,27 @@ export const fichePatients: Fiche = {
   },
   illustration: {
     id: 'refus-traitement',
-    src: 'art/refus-traitement.svg',
-    alt: 'Cas fictif : un patient veut arrêter un traitement qui le fait grossir. À gauche, convaincre : « Vous devez le prendre, sinon vous rechuterez. » Le patient : « Je ne le prendrai pas. » Il défend son refus, et ne revient pas. À droite, chercher ses raisons à lui : « Qu’est-ce qui vous gêne dans ce traitement ? » « J’ai pris dix kilos. » « Et qu’est-ce qui compte pour vous, en ce moment ? » « Garder mon travail. » Ils comparent trois options, et le patient choisit. En bas : en médecine, 48 essais montrent un avantage modeste de l’entretien motivationnel. Les gestes contraires à cette approche vont, par un lien faible, avec plus de paroles qui défendent l’habitude.',
+    src: 'scenes/refus.webp',
+    titre: 'Un refus de traitement, deux réponses',
+    contexte: 'Un patient veut arrêter un traitement qui le fait grossir.',
+    alt: 'Un patient et la psychiatre, assis face à face. Le patient explique, une main ouverte. La psychiatre l’écoute, son carnet fermé sur les genoux. Sur la table, trois cartes : les options à comparer. Le message : chercher les raisons du patient.',
+    autre: {
+      titre: 'Convaincre',
+      echange: [
+        { geste: 'La psychiatre argumente', mots: '« Vous devez le prendre, sinon vous rechuterez. »' },
+        { geste: 'Le patient refuse', mots: '« Je ne le prendrai pas. »' },
+      ],
+      suite: 'Le patient défend son refus. Il ne revient pas.',
+    },
+    titreEchange: 'Chercher ses raisons à lui',
+    echange: [
+      { geste: 'La psychiatre demande ce qui gêne', mots: '« Qu’est-ce qui vous gêne dans ce traitement ? »' },
+      { geste: 'Le patient répond', mots: '« J’ai pris dix kilos. »' },
+      { geste: 'La psychiatre demande ce qui compte', mots: '« Et qu’est-ce qui compte pour vous, en ce moment ? »' },
+      { geste: 'Le patient répond', mots: '« Garder mon travail. »' },
+    ],
+    suite: 'Ils comparent trois options. Le patient choisit.',
+    repere: 'En médecine, 48 essais montrent un avantage modeste de l’[[entretien-motivationnel|entretien motivationnel]]. Les gestes contraires vont avec plus de paroles qui défendent l’habitude : le lien est faible.',
     legende: 'Cas fictif. Lundahl et coll., 2013. Magill et coll., 2018.',
     conclusion: 'Chercher les raisons du patient ouvre des options, et le choix lui reste.',
   },

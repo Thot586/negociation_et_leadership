@@ -428,6 +428,246 @@
   }
 }
 
+/* Scène peinte, tableau et liste en vrai texte : les mêmes pièces que dans la page, aux tailles de la diapositive. */
+.slide__scene,
+.slide__tf {
+  font-size: max(1.1875rem, min(4cqh, 2.15cqw));
+  line-height: 1.3;
+}
+
+/*
+ * Ces figures portent plus de texte : la taille suit la hauteur, et aussi la largeur sur les formats moins larges (A4, 4/3).
+ * Chaque forme a son réglage, selon la longueur de son texte, pour remplir la diapositive sans rien couper.
+ */
+.slide__scene.scene--deux,
+.slide__tf {
+  gap: calc(var(--s-gap) * 0.55);
+}
+
+.slide__scene.scene--deux {
+  font-size: max(1.1875rem, min(3.3cqh, 1.76cqw));
+}
+
+.slide__scene.scene--deux.scene--longue {
+  font-size: max(1.1875rem, min(3.15cqh, 1.76cqw));
+}
+
+.slide__tf {
+  font-size: max(1.1875rem, min(3.3cqh, 1.85cqw));
+}
+
+/* La légende reste petite, au bas : 12 px affichés au moins. Elle partage la ligne de la conclusion quand la place le permet. */
+.slide__scene figcaption,
+.slide__tf figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.15em 1em;
+}
+
+.slide__tf .fig__repere {
+  flex-basis: 100%;
+}
+
+.slide__scene .fig__cap,
+.slide__tf .fig__cap {
+  font-size: clamp(0.8rem, 2.2cqmin, 3rem);
+  color: var(--ink-2);
+}
+
+.slide__tf .fig__repere {
+  border-inline-start-color: var(--ton);
+}
+
+.slide__scene {
+  --part: 48%;
+}
+
+.slide__scene.scene--longue {
+  --part: 40%;
+}
+
+/* La carte ne touche pas la conclusion. */
+.slide__tf > .liste.fond-carte,
+.slide__scene.scene--deux > .scene__c {
+  margin-block-end: 0.35em;
+}
+
+.slide__scene .scene__c {
+  display: grid;
+  gap: var(--s-gap);
+  align-items: start;
+}
+
+.slide__scene .scene__c img {
+  display: block;
+  border-radius: 0.6em;
+}
+
+.slide__scene .scene__f {
+  gap: 0.35em;
+}
+
+.slide__scene.scene--deux .scene__f {
+  padding: 0.35em 0.7em 0.45em;
+}
+
+.slide__scene .scene__e {
+  gap: calc(var(--s-gap) * 0.7);
+}
+
+.slide__scene.scene--deux .scene__e {
+  gap: 0.15em;
+}
+
+.slide__scene .scene__e li {
+  grid-template-columns: 1.6em minmax(0, 1fr);
+  column-gap: 0.55em;
+}
+
+.slide__scene .scene__e li::before {
+  width: 1.6em;
+  height: 1.6em;
+  font-size: 0.85em;
+  border-color: var(--ton);
+}
+
+.slide__scene .scene__f--autre .scene__e li::before {
+  border-color: var(--ink-3);
+}
+
+.slide__scene .scene__sur {
+  font-size: 0.8em;
+  padding-block: 0.1em;
+}
+
+@container (min-aspect-ratio: 5 / 4) {
+  .slide__scene .scene__c {
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+    gap: calc(var(--s-gap) * 1.4);
+  }
+
+  /* L'image d'abord. Diapositive très large : elle cède avec sa hauteur, et les deux façons tiennent sans défiler. */
+  .slide__scene.scene--deux .scene__c {
+    grid-template-columns: minmax(0, min(var(--part), 94cqh)) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    gap: 0.4em var(--s-gap);
+  }
+
+  .slide__scene.scene--deux img {
+    grid-area: 1 / 1 / span 2;
+  }
+
+  .slide__scene.scene--deux .scene__f {
+    grid-column: 2;
+  }
+
+  .slide__scene.scene--deux .scene__r > * {
+    display: inline;
+  }
+}
+
+/* L'image et les répliques prennent la largeur : moins de marge sur les côtés. */
+.slide .slide__in:has(.slide__scene.scene--deux) {
+  padding-inline: clamp(1.1rem, 4cqw, 7rem);
+}
+
+/* Un tableau et deux façons prennent la hauteur : moins de marge en haut et en bas de la diapositive. */
+.slide .slide__in:has(.slide__tf .cmp, .slide__scene.scene--deux) {
+  padding-block: clamp(0.6rem, 3cqmin, 4rem);
+  gap: calc(var(--s-gap) * 0.6);
+}
+
+.slide__tf:has(.cmp) {
+  font-size: max(1.1875rem, min(3.1cqh, 1.75cqw));
+}
+
+/* Lignes courtes : le texte et les lignes grandissent. */
+.slide__tf:has(.cmp--court) {
+  font-size: max(1.1875rem, min(4.2cqh, 2.25cqw));
+}
+
+.slide__tf:has(.liste--def, .liste--num > li:not([data-intitule])) {
+  font-size: max(1.1875rem, min(4.45cqh, 2.55cqw));
+}
+
+/* Tableau et liste : la teinte de la partie, et des marges à la mesure du texte. */
+.slide__tf {
+  --tone: var(--ton);
+  --tone-tint: color-mix(in srgb, var(--ton) 14%, var(--surface));
+  --tone-ink: var(--ink);
+}
+
+/* Sur une diapositive, les phrases d'une case se suivent : le tableau entier tient dans l'écran. */
+.slide__tf .cmp__table {
+  border-spacing: 0 0.2em;
+  line-height: 1.22;
+}
+
+.slide__tf .cmp__table th,
+.slide__tf .cmp__table td {
+  padding: 0.14em 0.6em;
+  overflow-wrap: break-word;
+}
+
+.slide__tf .cmp__table thead th {
+  padding-block: 0;
+}
+
+.slide__tf .cmp__table thead th:first-child {
+  width: 18%;
+}
+
+/* Cases courtes : la dernière colonne est étroite, et les autres gardent leur texte sur une ligne. */
+.slide__tf .cmp--court .cmp__table thead th:first-child {
+  width: 26%;
+}
+
+.slide__tf .cmp--court .cmp__table thead th:last-child {
+  width: 15%;
+}
+
+@media (min-width: 46.01em) {
+  .slide__tf .cmp__table .line {
+    display: inline;
+  }
+
+  .slide__tf .cmp__table .line + .line::before {
+    content: ' ';
+  }
+}
+
+.slide__tf .liste {
+  padding: 0.2em 1em;
+}
+
+.slide__tf .liste > * {
+  gap: 0.1em 0.8em;
+  padding-block: 0.4em;
+}
+
+.slide__tf .liste--num > li {
+  grid-template-columns: 1.7em minmax(0, 1fr);
+}
+
+.slide__tf .liste--num > li::before {
+  width: 1.7em;
+  height: 1.7em;
+  font-size: 0.85em;
+  border-color: var(--ton);
+}
+
+@container (min-aspect-ratio: 5 / 4) {
+  .slide__tf .liste--def > div {
+    grid-template-columns: 6.5em minmax(0, 1fr);
+  }
+
+  .slide__tf .liste--num > li[data-intitule] {
+    grid-template-columns: 1.7em 6.5em minmax(0, 1fr);
+  }
+}
+
 /* Plan de la séance */
 .plan {
   display: grid;

@@ -104,7 +104,7 @@ const diapos: Diapo[] = [
     titre: 'Le même désaccord, deux façons de commencer',
     media: { type: 'illustration', ref: 'deux-entrees' },
     notes:
-      'Cas fictif. Jo rentre épuisé, la maison est en désordre. À gauche, Jo attaque : « Tu ne fais jamais rien. » Alix contre-attaque, et la dispute monte. À droite, Jo dit un fait, un ressenti et une demande. Le partage est fait en cinq minutes. Chez 124 jeunes couples, le début d’une dispute allait avec le devenir du couple. Mais ces prédictions de divorce n’avaient pas été vérifiées sur d’autres couples. C’est un repère. Ce n’est pas un verdict. Ce conseil ne vaut pas si une personne a peur de l’autre : en France, le 3919 écoute les femmes victimes de violences. En danger immédiat : le 17 ou le 112.',
+      'Cas fictif. Jo rentre épuisé, la maison est en désordre. Première façon. Jo attaque : « Tu ne fais jamais rien. » Alix contre-attaque, et la dispute monte. Seconde façon. Jo dit un fait, un ressenti et une demande. Le partage est fait en cinq minutes. Chez 124 jeunes couples, le début d’une dispute allait avec le devenir du couple. Mais ces prédictions de divorce n’avaient pas été vérifiées sur d’autres couples. C’est un repère. Ce n’est pas un verdict. Ce conseil ne vaut pas si une personne a peur de l’autre : en France, le 3919 écoute les femmes victimes de violences. En danger immédiat : le 17 ou le 112.',
   },
   {
     id: 'complet',
@@ -167,8 +167,25 @@ export const ficheFamille: Fiche = {
   },
   illustration: {
     id: 'deux-entrees',
-    src: 'art/deux-entrees.svg',
-    alt: 'Cas fictif : Jo et Alix, un soir, devant la maison en désordre. À gauche, une attaque : « Tu ne fais jamais rien dans cette maison. » Alix : « Et toi, tu crois que tu fais tout ? » La dispute monte, rien n’est rangé. À droite, un fait, un ressenti, une demande : « Je suis épuisé ce soir. J’aimerais partager le rangement avec toi. » Alix : « D’accord. Je fais la cuisine, tu fais le linge ? » Le partage est fait en cinq minutes. En bas : chez 124 jeunes couples, le climat des trois premières minutes d’une dispute allait avec le devenir du couple six ans plus tard. Une corrélation. Ces prédictions n’avaient pas été vérifiées sur d’autres couples. Un repère, jamais un verdict.',
+    src: 'scenes/soir.webp',
+    titre: 'Le même désaccord, deux façons de commencer',
+    contexte: 'Un soir, Jo et Alix rentrent. La maison est en désordre.',
+    alt: 'Jo et Alix, un soir, chez eux. La vaisselle attend, le panier de linge déborde. Jo, l’air fatigué, parle calmement, une main sur la poitrine. Alix, le visage ouvert, propose son aide d’une main. Le message : un fait, un ressenti, puis une demande.',
+    autre: {
+      titre: 'Une attaque',
+      echange: [
+        { geste: 'Jo attaque', mots: '« Tu ne fais jamais rien dans cette maison. »' },
+        { geste: 'Alix contre-attaque', mots: '« Et toi, tu crois que tu fais tout ? »' },
+      ],
+      suite: 'La dispute monte. Rien n’est rangé.',
+    },
+    titreEchange: 'Un fait, un ressenti, une demande',
+    echange: [
+      { geste: 'Jo dit sa fatigue, puis demande', mots: '« Je suis épuisé ce soir. J’aimerais partager le rangement avec toi. »' },
+      { geste: 'Alix propose un partage', mots: '« D’accord. Je fais la cuisine, tu fais le linge ? »' },
+    ],
+    suite: 'Le partage est fait en cinq minutes.',
+    repere: 'Chez 124 jeunes couples, les trois premières minutes d’une dispute allaient avec le devenir du couple, six ans plus tard. C’est une [[correlation|corrélation]]. Ces prédictions n’avaient pas été vérifiées sur d’autres couples.',
     legende: 'Cas fictif. Carrère et Gottman, 1999. Heyman et Slep, 2001.',
     conclusion: 'Le début d’une dispute va avec la suite. C’est un repère. Ce n’est pas un verdict sur le couple.',
   },

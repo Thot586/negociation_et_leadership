@@ -134,7 +134,12 @@ Recherche : `recherche/01` à `08` (sources), `recherche/09-synthese.md` (tri, b
   Graphiques compris : chiffres de la recherche, comparaisons, effets mesurés.
 - Tableaux (à faire et à éviter, comparaisons) et vidéos pas à pas pour chaque partie pratique.
 - Thèmes clair et sombre soignés, toute couleur passe par un jeton.
-- Pictogrammes, personnages et scènes au feutre noir avec aplat pastel décalé.
+- Personnes dans une image fixe : à la gouache, sans contour noir, d'après un corps posé en 3D. Une image peinte ne porte
+  aucun texte : le titre et les répliques sont dans la page (champ `echange` d'une illustration). Quand 2 façons se
+  comparent, l'image montre celle qui aide, l'autre reste en texte (champ `autre`). Voir `docs/illustrations/personnages.md`.
+- Schémas et pictogrammes sans personne : au feutre noir, avec un aplat pastel décalé.
+- Un tableau ou une liste s'écrit en vrai texte, jamais en dessin.
+- Les vidéos gardent leurs bonhommes au feutre, construits comme suit :
 - Mains : modèle 3D, ombres calculées, rendues en 2D avec le trait de feutre (`tools/art/mains.py`).
   Ni personnages ni scènes en 3D.
 - Personnages en corps entiers, avec leurs mains, dans les illustrations et les vidéos : assis à une vraie table ou sur une chaise, debout.

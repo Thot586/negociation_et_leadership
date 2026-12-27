@@ -89,16 +89,64 @@ export type FaireEviter = {
   lignes: { situation: string; faire: string[]; eviter: string[] }[];
 };
 
-/** Illustration facultative. Elle se comprend seule : titre, légende, conclusion. */
-export type Illustration = {
+/** Une réplique : ce que fait la personne, puis ses mots. Sans mots quand elle se tait. */
+export type Replique = { geste: string; mots?: string };
+
+/** La façon qui échoue, en texte seul, à côté de la façon peinte. */
+export type AutreFacon = { titre: string; echange: Replique[]; suite: string };
+
+/** Ce que porte toute illustration. Elle se comprend seule : titre, légende, conclusion. */
+type IllustrationCommune = {
   id: string;
+  legende: string;
+  conclusion?: string;
+  /** Titre posé au-dessus d'une image peinte, d'un tableau ou d'une liste. */
+  titre?: string;
+  /** Une phrase sous le titre : qui, où, quand. */
+  contexte?: string;
+  /** Le chiffre ou le rappel à garder, sous la conclusion. */
+  repere?: string;
+};
+
+/** Une image : un dessin ou une scène peinte. */
+export type IllustrationImage = IllustrationCommune & {
   /** Chemin dans `public/` ou identifiant d'un dessin de `src/art/`. */
   src: string;
   /** Description pour les lecteurs d'écran. */
   alt: string;
-  legende: string;
-  conclusion?: string;
+  /** L'échange montré sur l'image, étape par étape. L'image peinte ne porte aucun texte. */
+  echange?: Replique[];
+  /** Le nom de la façon peinte, et ce qui se passe ensuite. */
+  titreEchange?: string;
+  suite?: string;
+  autre?: AutreFacon;
+  tableau?: never;
+  liste?: never;
 };
+
+/** Un tableau en vrai texte, sans image. */
+export type IllustrationTableau = IllustrationCommune & {
+  titre: string;
+  tableau: Pick<Tableau, 'coin' | 'colonnes' | 'lignes'>;
+  liste?: never;
+  src?: never;
+  alt?: never;
+};
+
+/** Une liste en vrai texte, sans image : numérotée, ou un intitulé puis son texte. */
+export type IllustrationListe = IllustrationCommune & {
+  titre: string;
+  liste: {
+    numerotee?: boolean;
+    lignes: { intitule?: string; texte: string[]; note?: string }[];
+  };
+  tableau?: never;
+  src?: never;
+  alt?: never;
+};
+
+/** Illustration facultative : une image, un tableau ou une liste. */
+export type Illustration = IllustrationImage | IllustrationTableau | IllustrationListe;
 
 /**
  * Vidéo pas à pas facultative : version 16:9 et version recomposée en hauteur pour téléphone.
@@ -123,7 +171,8 @@ export type Tableau = {
   /** Intitulé de la colonne des lignes (par exemple « Situation »). */
   coin: string;
   colonnes: string[];
-  lignes: { intitule: string; cellules: string[][] }[];
+  /** `note` : une mention sous l'intitulé de la ligne, par exemple ce qui reste à régler. Une case vide reste vide. */
+  lignes: { intitule: string; note?: string; cellules: string[][] }[];
 };
 
 /** Section de la lecture : repliée derrière un titre qui dit ce qu'elle contient. */

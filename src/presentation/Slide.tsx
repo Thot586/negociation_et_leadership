@@ -4,6 +4,7 @@ import { Art, nomDessin } from '../components/Art';
 import { Preuve } from '../components/Preuve';
 import type { Preuve as NiveauPreuve } from '../content/types';
 import { Icon } from '../components/Icon';
+import { SceneFigure, TexteFigure } from '../components/Media';
 import { fr } from '../lib/text';
 import { ficheParId, moduleDe, type DiapoDeck } from './deck';
 
@@ -75,6 +76,10 @@ function Figure({ media, imprimer }: { media: Media; imprimer: boolean }) {
   }
   if (media.type === 'illustration') {
     const { ill } = media;
+    // Un tableau ou une liste s'écrit en vrai texte. Une scène peinte ne porte aucun texte : les répliques se lisent à côté.
+    const rendu = (t: string) => <Texte s={t} />;
+    if (ill.tableau || ill.liste) return <TexteFigure ill={ill} diapo rendu={rendu} />;
+    if (ill.echange) return <SceneFigure ill={ill} src={chemin(ill.src)} diapo rendu={rendu} />;
     const nom = nomDessin(ill.src);
     // Un dessin du guide porte déjà son titre, sa légende et sa conclusion : il prend la place, la légende reste pour les lecteurs d'écran.
     return (
