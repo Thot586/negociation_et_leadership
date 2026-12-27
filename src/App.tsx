@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { fiches, vraiFaux } from './content';
 import { fr } from './lib/text';
 import { useRouter } from './hooks/useRouter';
-import { estAnnexe, neighbours, type Route } from './routes';
+import { SEP, estAnnexe, neighbours, type Route } from './routes';
 import { NavBar } from './components/NavBar';
 import { Accueil } from './components/Accueil';
 import { FicheView } from './components/Fiche';
@@ -11,7 +11,7 @@ import type { OpenMap } from './components/Accordion';
 import { GlossaireView } from './components/Glossaire';
 import { SourcesView } from './components/Sources';
 import { pageDown, pageUp } from './lib/paging';
-import { loadPosition, openSectionId, savePosition } from './lib/resume';
+import { loadPosition, positionActuelle, savePosition, type Position } from './lib/resume';
 import { isPresHash } from './presentation/deck';
 import { PresentationApp } from './presentation/PresentationApp';
 
@@ -35,8 +35,19 @@ function Lecture() {
   // Fiches cochées pendant cette visite : leur coche apparaît avec une petite animation.
   const [fresh, setFresh] = useState<Set<string>>(new Set());
 
-  const onEnter = useCallback((r: Route) => {
-    if (r.target && !estAnnexe(r.view)) setOpen((o) => ({ ...o, [r.target as string]: true }));
+  const onEnter = useCallback((r: Route, avant: Route, position?: Position) => {
+    if (avant.view !== r.view && avant.view !== 'accueil' && !estAnnexe(avant.view)) {
+      savePosition(positionActuelle(avant.view));
+    }
+    if (position) {
+      setOpen((o) => ({
+        ...Object.fromEntries(Object.entries(o).filter(([id]) => !id.startsWith(r.view + SEP))),
+        ...Object.fromEntries(position.sections.map(id => [id, true])),
+      }));
+    } else {
+      const id = r.target;
+      if (id && !estAnnexe(r.view)) setOpen((o) => ({ ...o, [id]: true }));
+    }
   }, []);
   const { route, go } = useRouter(onEnter);
   // Position de la visite précédente : l'accueil propose de la reprendre, relue à chaque retour à l'accueil.
@@ -46,7 +57,7 @@ function Lecture() {
   useEffect(() => {
     if (route.view === 'accueil' || estAnnexe(route.view)) return;
     let t = 0;
-    const save = () => savePosition({ view: route.view, y: Math.round(window.scrollY), section: openSectionId() });
+    const save = () => savePosition(positionActuelle(route.view));
     const on = () => {
       window.clearTimeout(t);
       t = window.setTimeout(save, 400);
@@ -82,15 +93,16 @@ function Lecture() {
   // Ces touches ne servent qu'à la lecture : le mode présentation aura son propre module de touches.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.altKey || e.ctrlKey || e.metaKey || typing(e.target)) return;
+      if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || typing(e.target)) return;
       // Dans le lecteur vidéo, les touches pilotent la vidéo.
       if (e.target instanceof Element && e.target.closest('video, .vid')) return;
       if (document.fullscreenElement || document.querySelector('dialog[open]')) return;
       const t = e.target instanceof Element ? e.target : null;
       const onControl = !!t?.closest('a, button, summary, [role="button"], [role="menuitemradio"], [tabindex]:not([tabindex="-1"])');
+      if (onControl) return;
       const fwd =
-        e.key === 'ArrowRight' || e.key === 'PageDown' || ((e.key === 'Enter' || e.key === ' ') && !e.shiftKey && !onControl);
-      const back = e.key === 'ArrowLeft' || e.key === 'PageUp' || (e.key === ' ' && e.shiftKey && !onControl);
+        e.key === 'ArrowRight' || e.key === 'PageDown' || ((e.key === 'Enter' || e.key === ' ') && !e.shiftKey);
+      const back = e.key === 'ArrowLeft' || e.key === 'PageUp' || (e.key === ' ' && e.shiftKey);
       if (!fwd && !back) return;
       e.preventDefault();
       const { prev, next } = neighbours(route.view);
@@ -111,7 +123,7 @@ function Lecture() {
       </a>
       <NavBar route={route} visited={visited} fresh={fresh} go={go} />
       <div className="page">
-        <main id="contenu" className="wrap">
+          <main id="contenu" className="wrap" tabIndex={-1}>
           {route.view === 'accueil' && <Accueil visited={visited} reprise={reprise} go={go} />}
           {fiche && <FicheView key={fiche.id} fiche={fiche} open={open} setOpen={setOpen} />}
           {quiz && <VraiFauxView key={quiz.id} quiz={quiz} open={open} setOpen={setOpen} />}

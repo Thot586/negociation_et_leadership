@@ -3,7 +3,7 @@ import type { VraiFaux } from '../content/types';
 import { sourceParId } from '../content';
 import { Lines, fr } from '../lib/text';
 import { SEP, viewById } from '../routes';
-import { Accordion, reveal, type OpenMap } from './Accordion';
+import { Accordion, type OpenMap } from './Accordion';
 import { citationCourte } from './Fiche';
 import { Icon } from './Icon';
 import { SourceLinks } from './Preuve';
@@ -83,10 +83,7 @@ export function VraiFauxView({ quiz, open, setOpen }: { quiz: VraiFaux; open: Op
             title="Les réponses"
             summary="L’explication de chaque réponse, avec la fiche à relire."
             open={ouvert}
-            onToggle={() => {
-              setOpen((o) => ({ ...o, [cle]: !ouvert }));
-              reveal(cle, ouvert);
-            }}
+            onToggle={() => setOpen((o) => ({ ...o, [cle]: !o[cle] }))}
           >
             {repondues.length > 0 && (
               <p className="vf__score">

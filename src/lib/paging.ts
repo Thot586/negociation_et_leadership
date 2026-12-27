@@ -87,23 +87,6 @@ function breakAfter(root: Element, line: number, cut: number, depth = 0): Box | 
   return next ?? null;
 }
 
-/** En-tête collant d'une sous-partie ouverte, s'il est accroché sous la barre. */
-function stuckHeader(top: number): number {
-  for (const h of Array.from(document.querySelectorAll<HTMLElement>('.acc[data-open="true"] > .acc__h'))) {
-    const r = h.getBoundingClientRect();
-    if (r.height && Math.abs(r.top - top) < 2) return r.height;
-  }
-  return 0;
-}
-
-/** Hauteur de l'en-tête collant de la sous-partie ouverte qui contient `el`. */
-function stickyAbove(el: Element | null): number {
-  const acc = el?.closest('.acc[data-open="true"]');
-  if (!acc || el === acc) return 0;
-  const head = acc.querySelector<HTMLElement>('.acc__h');
-  return head && !head.contains(el) ? head.offsetHeight : 0;
-}
-
 /** Tous les débuts de blocs, à toutes les profondeurs utiles. */
 function allTops(root: Element, depth = 0, out: number[] = []): number[] {
   if (depth > 8) return out;
@@ -125,11 +108,8 @@ export function pageDown(): boolean {
   const cur = from();
   const line = cur + actuel; // haut de la zone lisible maintenant, dans la page
   const cut = cur + window.innerHeight; // bas de l'écran, dans la page
-  // Sous une sous-partie ouverte, son en-tête collant cache le haut de l'écran.
-  const hidden = stuckHeader(actuel);
-  const b = breakAfter(root(), line + hidden, cut);
-  const lift = b ? stickyAbove(b.el) : 0;
-  const next = b && b.top - top - lift - GAP > cur + MIN_STEP ? b.top - top - lift - GAP : cur + h - hidden - 64;
+  const b = breakAfter(root(), line, cut);
+  const next = b && b.top - top - GAP > cur + MIN_STEP ? b.top - top - GAP : cur + h - 64;
   scrollTo(next);
   return true;
 }
@@ -139,10 +119,9 @@ export function pageUp(): boolean {
   if (atTop()) return false;
   const { top, h, actuel } = area();
   const cur = from();
-  const hidden = stuckHeader(actuel);
-  const line = cur + actuel + hidden;
+  const line = cur + actuel;
   // Le nouvel écran se termine là où commence l'écran actuel.
-  const wanted = line - h + hidden + GAP;
+  const wanted = line - h + GAP;
   const tops = allTops(root())
     .filter((t) => t >= wanted && t < line - MIN_STEP)
     .sort((a, b) => a - b);
