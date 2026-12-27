@@ -76,7 +76,7 @@ export function Accueil({
 }: {
   visited: Set<string>;
   reprise: Position | null;
-  go: (hash: string, opts?: { y?: number }) => void;
+  go: (hash: string, opts?: { lecture?: Position }) => void;
 }) {
   const vue = reprise ? viewById[reprise.view] : undefined;
   const negocier = VIEWS.filter((x) => x.volet === 'negociation' && x.kind === 'fiche');
@@ -93,7 +93,7 @@ export function Accueil({
             href={`#${reprise.section ?? vue.id}`}
             onClick={(e) => {
               e.preventDefault();
-              go(`#${reprise.section ?? vue.id}`, { y: reprise.y });
+              go(`#${reprise.section ?? vue.id}`, { lecture: reprise });
             }}
           >
             <Icon name="next" />

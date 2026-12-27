@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { fiches, vraiFaux } from './content';
 import { fr } from './lib/text';
 import { useRouter } from './hooks/useRouter';
-import { estAnnexe, neighbours, type Route } from './routes';
+import { SEP, estAnnexe, neighbours, type Route } from './routes';
 import { NavBar } from './components/NavBar';
 import { Accueil } from './components/Accueil';
 import { FicheView } from './components/Fiche';
@@ -11,7 +11,7 @@ import type { OpenMap } from './components/Accordion';
 import { GlossaireView } from './components/Glossaire';
 import { SourcesView } from './components/Sources';
 import { pageDown, pageUp } from './lib/paging';
-import { loadPosition, openSectionId, savePosition } from './lib/resume';
+import { loadPosition, positionActuelle, savePosition, type Position } from './lib/resume';
 import { isPresHash } from './presentation/deck';
 import { PresentationApp } from './presentation/PresentationApp';
 
@@ -35,8 +35,19 @@ function Lecture() {
   // Fiches cochées pendant cette visite : leur coche apparaît avec une petite animation.
   const [fresh, setFresh] = useState<Set<string>>(new Set());
 
-  const onEnter = useCallback((r: Route) => {
-    if (r.target && !estAnnexe(r.view)) setOpen((o) => ({ ...o, [r.target as string]: true }));
+  const onEnter = useCallback((r: Route, avant: Route, position?: Position) => {
+    if (avant.view !== r.view && avant.view !== 'accueil' && !estAnnexe(avant.view)) {
+      savePosition(positionActuelle(avant.view));
+    }
+    if (position) {
+      setOpen((o) => ({
+        ...Object.fromEntries(Object.entries(o).filter(([id]) => !id.startsWith(r.view + SEP))),
+        ...Object.fromEntries(position.sections.map(id => [id, true])),
+      }));
+    } else {
+      const id = r.target;
+      if (id && !estAnnexe(r.view)) setOpen((o) => ({ ...o, [id]: true }));
+    }
   }, []);
   const { route, go } = useRouter(onEnter);
   // Position de la visite précédente : l'accueil propose de la reprendre, relue à chaque retour à l'accueil.
@@ -46,7 +57,7 @@ function Lecture() {
   useEffect(() => {
     if (route.view === 'accueil' || estAnnexe(route.view)) return;
     let t = 0;
-    const save = () => savePosition({ view: route.view, y: Math.round(window.scrollY), section: openSectionId() });
+    const save = () => savePosition(positionActuelle(route.view));
     const on = () => {
       window.clearTimeout(t);
       t = window.setTimeout(save, 400);

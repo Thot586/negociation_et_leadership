@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { ORDER, isRouteHash, parseHash, type Route, type ViewId } from '../routes';
+import { cibleReprise, type Position } from '../lib/resume';
 
 type Kind = 'load' | 'push' | 'pop';
 type LienLu = { href: string; rang: number };
-type Reprise = { y?: number; lien?: LienLu };
+type Reprise = { y?: number; lien?: LienLu; lecture?: Position };
 
 const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -19,7 +20,7 @@ const liensDuTexte = (href: string) =>
  * - Le changement de vue glisse dans le sens du parcours, sauf en mouvement réduit.
  * `onEnter` est appelé avant l'affichage : il ouvre par exemple la sous-partie visée.
  */
-export function useRouter(onEnter: (r: Route) => void) {
+export function useRouter(onEnter: (r: Route, avant: Route, lecture?: Position) => void) {
   const [route, setRoute] = useState<Route>(() => parseHash(location.hash));
   const current = useRef(route);
   const enter = useRef(onEnter);
@@ -28,9 +29,10 @@ export function useRouter(onEnter: (r: Route) => void) {
   const commit = useCallback((next: Route, kind: Kind, reprise?: Reprise) => {
     const prev = current.current;
     const sameView = prev.view === next.view;
+    const lecture = reprise?.lecture?.view === next.view ? reprise.lecture : undefined;
     const apply = () => {
       flushSync(() => {
-        enter.current(next);
+        enter.current(next, prev, lecture);
         current.current = next;
         setRoute(next);
       });
@@ -44,7 +46,9 @@ export function useRouter(onEnter: (r: Route) => void) {
       // Reprendre à l'appel exact, même si plusieurs liens mènent à la même référence.
       const appel = retour ? liensDuTexte(retour.href)[retour.rang] : null;
       const titre = el?.querySelector<HTMLElement>('.acc__btn') ?? el?.querySelector<HTMLElement>('h2, dt');
-      const cible = appel ?? titre ?? el ?? document.getElementById('view-title');
+      const cible = lecture
+        ? cibleReprise(el) ?? document.getElementById('contenu')
+        : appel ?? titre ?? el ?? document.getElementById('view-title');
       if (!cible) return;
       if (cible.tabIndex < 0) cible.tabIndex = -1;
       cible.focus({ preventScroll: true });
@@ -65,14 +69,14 @@ export function useRouter(onEnter: (r: Route) => void) {
   }, []);
 
   const go = useCallback(
-    (hash: string, opts?: { end?: boolean; y?: number; lien?: LienLu }) => {
+    (hash: string, opts?: { end?: boolean; lien?: LienLu; lecture?: Position }) => {
       const h = hash.startsWith('#') ? hash : `#${hash}`;
       // La position de lecture de la vue quittée est gardée dans l'historique.
       history.replaceState({ ...(history.state ?? {}), y: window.scrollY, lien: opts?.lien }, '');
       history.pushState({ y: 0 }, '', h);
-      // `end` : arriver en bas de la vue, pour remonter écran par écran. `y` : reprendre à une position gardée.
-      const retour = opts?.end ? Number.MAX_SAFE_INTEGER : opts?.y;
-      commit(parseHash(h), retour === undefined ? 'push' : 'pop', { y: retour });
+      // Reprendre à la hauteur mémorisée, ou arriver en bas pour remonter écran par écran.
+      const retour = opts?.end ? Number.MAX_SAFE_INTEGER : opts?.lecture?.y;
+      commit(parseHash(h), retour === undefined ? 'push' : 'pop', { y: retour, lecture: opts?.lecture });
     },
     [commit],
   );
