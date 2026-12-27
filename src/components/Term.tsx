@@ -20,9 +20,6 @@ import { fr } from '../lib/text';
 /** « Écoute active » devient « écoute active » ; un sigle en majuscules reste tel quel. */
 const defaultLabel = (t: string) => (/^\p{Lu}\p{Ll}/u.test(t) ? t[0].toLowerCase() + t.slice(1) : t);
 
-/** Clé de session : le lecteur vient d'un mot du texte et peut y revenir. */
-export const RETOUR = 'glossaire-retour';
-
 /**
  * Mot difficile : surligné, définition au survol ou au focus,
  * un clic mène à son entrée du glossaire.
@@ -55,14 +52,7 @@ export function Term({ id, label }: { id: string; label?: string }) {
         ref={refs.setReference}
         className="term"
         href={`#g-${id}`}
-        onClick={() => {
-          try {
-            sessionStorage.setItem(RETOUR, id);
-          } catch {
-            /* stockage indisponible : le bouton Retour du navigateur suffit */
-          }
-          setOpen(false);
-        }}
+        onClick={() => setOpen(false)}
         {...getReferenceProps()}
       >
         {label ?? fr(defaultLabel(entry.mot))}

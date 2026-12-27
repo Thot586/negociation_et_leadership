@@ -2,8 +2,10 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { suisLaBarre } from '../../vendor/socle/barre.js';
 import { useTheme, type Theme } from '../hooks/useTheme';
 import { fr } from '../lib/text';
-import { ETAPES, groupesDuVolet, VIEWS, VOLETS, neighbours, viewById, voletParId, type Route, type View } from '../routes';
+import { ETAPES, groupesDuVolet, VIEWS, VOLETS, neighbours, parente, viewById, voletParId, type Route, type View } from '../routes';
 import type { VoletId } from '../content/types';
+import { Fenetre } from './Fenetre';
+import { Gestes } from './Gestes';
 import { Icon, type IconName } from './Icon';
 import { PageStepper } from './PageStepper';
 
@@ -12,27 +14,6 @@ const THEMES: { id: Theme; label: string; icon: IconName }[] = [
   { id: 'sombre', label: 'Sombre', icon: 'moon' },
   { id: 'auto', label: 'Comme l\'appareil', icon: 'auto' },
 ];
-
-function useOutside(ref: React.RefObject<HTMLElement | null>, open: boolean, close: () => void) {
-  useEffect(() => {
-    if (!open) return;
-    const onDown = (e: PointerEvent) => {
-      if (ref.current && !ref.current.contains(e.target as Node)) close();
-    };
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        close();
-        ref.current?.querySelector<HTMLElement>('[aria-expanded]')?.focus();
-      }
-    };
-    document.addEventListener('pointerdown', onDown);
-    document.addEventListener('keydown', onKey);
-    return () => {
-      document.removeEventListener('pointerdown', onDown);
-      document.removeEventListener('keydown', onKey);
-    };
-  }, [ref, open, close]);
-}
 
 /** Flèches haut et bas dans un menu ouvert. */
 function menuKeys(e: React.KeyboardEvent<HTMLElement>) {
@@ -44,30 +25,37 @@ function menuKeys(e: React.KeyboardEvent<HTMLElement>) {
   e.preventDefault();
 }
 
-function ThemeMenu() {
-  const { theme, setTheme } = useTheme();
+type ReglageTheme = ReturnType<typeof useTheme>;
+
+function ThemeMenu({ theme, setTheme }: ReglageTheme) {
   const [open, setOpen] = useState(false);
-  const ref = useRef<HTMLDivElement>(null);
-  useOutside(ref, open, () => setOpen(false));
   const current = THEMES.find((t) => t.id === theme) ?? THEMES[0];
-  const changed = useRef(false);
+  const premier = useRef(theme);
   return (
-    <div className="menu" ref={ref}>
+    <div className="menu">
       <button
         type="button"
         className="lx-touche lx-touche--petite icon-btn"
-        aria-haspopup="true"
+        aria-haspopup="dialog"
         aria-expanded={open}
+        aria-controls="fenetre-theme"
         aria-label={`Thème : ${current.label}. Changer le thème`}
         title={`Thème : ${current.label}`}
-        onClick={() => setOpen((o) => !o)}
+        onClick={() => setOpen(true)}
       >
-        <span key={current.id} className={changed.current ? 'icon-swap' : undefined}>
+        <span key={current.id} className={current.id === premier.current ? undefined : 'icon-swap'}>
           <Icon name={current.icon} />
         </span>
       </button>
-      {open && (
-        <ul className="menu__pop lx-carte" role="menu" aria-label="Thème" onKeyDown={menuKeys}>
+      <Fenetre
+        id="fenetre-theme"
+        className="fenetre--theme"
+        titre="Thème"
+        dit="Le thème change les couleurs de la page. « Comme l’appareil » suit ses réglages."
+        ouverte={open}
+        fermer={() => setOpen(false)}
+      >
+        <ul className="menu__liste" role="menu" aria-label="Thème" onKeyDown={menuKeys}>
           {THEMES.map((t) => (
             <li key={t.id} role="none">
               <button
@@ -75,9 +63,7 @@ function ThemeMenu() {
                 role="menuitemradio"
                 aria-checked={theme === t.id}
                 className="menu__opt"
-                autoFocus={theme === t.id}
                 onClick={() => {
-                  changed.current = true;
                   setTheme(t.id);
                   setOpen(false);
                 }}
@@ -88,14 +74,13 @@ function ThemeMenu() {
             </li>
           ))}
         </ul>
-      )}
+      </Fenetre>
     </div>
   );
 }
 
 /** Choix du thème dans le plan, sur téléphone, où la barre n'a pas la place du bouton. */
-function ThemeChoice() {
-  const { theme, setTheme } = useTheme();
+function ThemeChoice({ theme, setTheme }: ReglageTheme) {
   return (
     <div className="gplan__theme" role="group" aria-label="Thème">
       {THEMES.map((t) => (
@@ -185,7 +170,7 @@ function repere(view: View) {
 
 /**
  * Une seule barre, fine et opaque. Elle reste en haut de l'écran quand le lecteur descend.
- * À gauche, l'accueil ; au centre, où l'on est, qui ouvre le plan complet ; à droite, avancer et les outils.
+ * À gauche, l'accueil et le retour. Au centre, où l'on est, qui ouvre le plan complet. À droite, avancer et les outils.
  */
 export function NavBar({
   route,
@@ -202,8 +187,8 @@ export function NavBar({
   const navRef = useRef<HTMLElement>(null);
   const [scrolled, setScrolled] = useState(false);
   const [plan, setPlan] = useState(false);
-  const planRef = useRef<HTMLDivElement>(null);
-  useOutside(planRef, plan, () => setPlan(false));
+  // Un seul état du thème pour les 2 endroits où il se choisit.
+  const reglage = useTheme();
 
   useEffect(() => setPlan(false), [route.view]);
 
@@ -241,23 +226,26 @@ export function NavBar({
   const plans = groupes();
 
   return (
+    <>
     <header className="nav barre-fixe" ref={navRef} data-scrolled={scrolled}>
       <div className="nav__bar">
-        <a className="nav__brand" href="#accueil" aria-label="Accueil" aria-current={route.view === 'accueil' ? 'page' : undefined}>
+        <Gestes accueil={route.view === 'accueil'} retour={parente(route)} />
+        <p className="nav__brand">
           <span className="brand-mark">
             <BrandMark />
           </span>
           <span className="nav__brand-text">Négociation et leadership</span>
-        </a>
+        </p>
 
-        <div className="where" ref={planRef}>
+        <div className="where">
           <button
             type="button"
             className="where__btn lx-touche lx-touche--petite"
+            aria-haspopup="dialog"
             aria-expanded={plan}
             aria-controls="plan"
             aria-label={`${ici.kicker}, ${ici.titre}${ici.compte ? `, fiche ${ici.compte}` : ''}. Ouvrir le plan du guide`}
-            onClick={() => setPlan((o) => !o)}
+            onClick={() => setPlan(true)}
             style={{ '--tone': view.tone } as React.CSSProperties}
           >
             {(view.kind === 'fiche' || view.kind === 'vrai-faux') && <StepNum v={view} done={false} />}
@@ -272,52 +260,6 @@ export function NavBar({
             )}
             <Icon name="chevron" />
           </button>
-          {plan && (
-            <nav className="gplan lx-carte" id="plan" aria-label="Plan du guide" onKeyDown={menuKeys}>
-              <a className="gplan__home" href="#accueil" aria-current={route.view === 'accueil' ? 'page' : undefined}>
-                <Icon name="home" />
-                Accueil
-              </a>
-              <div className="gplan__cols">
-                {plans.map((g) => (
-                  <section className="gplan__part" key={g.volet.id} style={{ '--tone': `var(--tone-${g.volet.id})` } as React.CSSProperties}>
-                    <h2 className="gplan__h">{fr(g.volet.label)}</h2>
-                    {g.etapes.map((e) => (
-                      <div className="gplan__etape" key={e.label || g.volet.id}>
-                        {e.label && <p className="gplan__etape-t">{fr(e.label)}</p>}
-                        <ul>
-                          {e.vues.map((s) => (
-                            <li key={s.id}>
-                              <a href={`#${s.id}`} aria-current={s.id === view.id ? 'page' : undefined} autoFocus={s.id === view.id}>
-                                <StepNum v={s} done={visited.has(s.id) && s.id !== view.id} fresh={fresh.has(s.id)} />
-                                <span>{fr(s.short)}</span>
-                                {visited.has(s.id) && s.id !== view.id && <span className="visually-hidden"> (déjà vue)</span>}
-                              </a>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    ))}
-                  </section>
-                ))}
-              </div>
-              <div className="gplan__foot">
-                <a href="#glossaire" aria-current={route.view === 'glossaire' ? 'page' : undefined}>
-                  <Icon name="book" />
-                  Glossaire
-                </a>
-                <a href="#sources" aria-current={route.view === 'sources' ? 'page' : undefined}>
-                  <Icon name="book" />
-                  Sources
-                </a>
-                <a href="#/presenter">
-                  <Icon name="present" />
-                  Présenter
-                </a>
-                <ThemeChoice />
-              </div>
-            </nav>
-          )}
         </div>
 
         <div className="nav__end">
@@ -335,12 +277,67 @@ export function NavBar({
           <a className="lx-touche lx-touche--petite icon-btn nav__tool" href="#/presenter" aria-label="Présenter" title="Présenter">
             <Icon name="present" />
           </a>
-          <ThemeMenu />
+          <ThemeMenu {...reglage} />
         </div>
       </div>
       <div className="nav__progress" aria-hidden="true">
         <span ref={barRef} />
       </div>
     </header>
+    <Fenetre
+      id="plan"
+      className="fenetre--plan"
+      titre="Plan du guide"
+      dit={
+        <>
+          Le plan mène à chaque fiche du guide.
+          <span className="gplan__dit-theme"> Le thème se choisit aussi ici.</span>
+        </>
+      }
+      ouverte={plan}
+      fermer={() => setPlan(false)}
+    >
+      <nav className="gplan" aria-label="Plan du guide" onKeyDown={menuKeys}>
+        <div className="gplan__cols">
+          {plans.map((g) => (
+            <section className="gplan__part" key={g.volet.id} style={{ '--tone': `var(--tone-${g.volet.id})` } as React.CSSProperties}>
+              <h3 className="gplan__h">{fr(g.volet.label)}</h3>
+              {g.etapes.map((e) => (
+                <div className="gplan__etape" key={e.label || g.volet.id}>
+                  {e.label && <p className="gplan__etape-t">{fr(e.label)}</p>}
+                  <ul>
+                    {e.vues.map((s) => (
+                      <li key={s.id}>
+                        <a href={`#${s.id}`} aria-current={s.id === view.id ? 'page' : undefined}>
+                          <StepNum v={s} done={visited.has(s.id) && s.id !== view.id} fresh={fresh.has(s.id)} />
+                          <span>{fr(s.short)}</span>
+                          {visited.has(s.id) && s.id !== view.id && <span className="visually-hidden"> (déjà vue)</span>}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </section>
+          ))}
+        </div>
+        <div className="gplan__foot">
+          <a href="#glossaire" aria-current={route.view === 'glossaire' ? 'page' : undefined}>
+            <Icon name="book" />
+            Glossaire
+          </a>
+          <a href="#sources" aria-current={route.view === 'sources' ? 'page' : undefined}>
+            <Icon name="book" />
+            Sources
+          </a>
+          <a href="#/presenter">
+            <Icon name="present" />
+            Présenter
+          </a>
+          <ThemeChoice {...reglage} />
+        </div>
+      </nav>
+    </Fenetre>
+    </>
   );
 }

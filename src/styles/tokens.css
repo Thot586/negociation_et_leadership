@@ -24,6 +24,8 @@
   --ink-3: var(--encre-3);
   --line: color-mix(in srgb, var(--encre) 12%, transparent);
   --line-strong: color-mix(in srgb, var(--encre) 24%, transparent);
+  /* Derrière une fenêtre ouverte : la page s'assombrit un peu. */
+  --voile-fenetre: rgb(20 24 24 / 0.35);
 
   /* Teintes des parties, propres au guide */
   --oc: #2457a6;

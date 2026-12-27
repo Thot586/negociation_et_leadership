@@ -1,4 +1,6 @@
-import { useEffect, useMemo } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef } from 'react';
+import { suisLaBarre } from '../../vendor/socle/barre.js';
+import { Gestes } from '../components/Gestes';
 import { Icon } from '../components/Icon';
 import { HASH_COMPOSITION, buildDeck, chargerSeance, fichesPresentables } from './deck';
 import { SlideView } from './Slide';
@@ -9,6 +11,8 @@ export function PrintDeck() {
     const s = chargerSeance();
     return buildDeck(s.length ? s : fichesPresentables.map((f) => f.id));
   }, []);
+  const barre = useRef<HTMLElement>(null);
+  useLayoutEffect(() => (barre.current ? suisLaBarre(barre.current) : undefined), []);
   useEffect(() => {
     const avant = document.title;
     document.title = 'Diapositives à imprimer';
@@ -18,11 +22,8 @@ export function PrintDeck() {
   }, []);
   return (
     <div className="print-deck">
-      <header className="print-deck__bar">
-        <a className="comp__back" href={HASH_COMPOSITION}>
-          <Icon name="back" />
-          <span>Retour</span>
-        </a>
+      <header className="print-deck__bar barre-fixe" ref={barre}>
+        <Gestes retour={HASH_COMPOSITION} />
         <button type="button" className="lx-touche lx-touche--pleine" onClick={() => window.print()}>
           <Icon name="print" />
           Imprimer

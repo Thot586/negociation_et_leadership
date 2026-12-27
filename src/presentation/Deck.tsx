@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Icon } from '../components/Icon';
 import { fr } from '../lib/text';
+import { Fenetre } from '../components/Fenetre';
+import { Gestes } from '../components/Gestes';
 import { HASH_COMPOSITION, HASH_ORATEUR, departDe, type PresRoute } from './deck';
 import { nomGabarit, notesDe, SlideView, Texte, titreDe } from './Slide';
 import { usePresentation } from './usePresentation';
@@ -38,29 +40,12 @@ const NOMS_TOUCHES: Record<string, string> = {
   End: 'Fin',
 };
 
-/** Fenêtre de dialogue native : focus piégé, fond inerte, Échap pour fermer. */
-function Panneau({ ouvert, fermer, titre, children, className = '' }: { ouvert: boolean; fermer: () => void; titre: string; children: React.ReactNode; className?: string }) {
-  const ref = useRef<HTMLDialogElement>(null);
-  useEffect(() => {
-    const d = ref.current;
-    if (!d) return;
-    if (ouvert && !d.open) d.showModal();
-    if (!ouvert && d.open) d.close();
-  }, [ouvert]);
+/** Vue d'ensemble et aide : la fenêtre du guide. Son contenu n'existe que quand elle est ouverte. */
+function Panneau({ id, ouvert, fermer, titre, dit, children, className = '' }: { id: string; ouvert: boolean; fermer: () => void; titre: string; dit?: string; children: React.ReactNode; className?: string }) {
   return (
-    <dialog ref={ref} className={`panneau lx-carte ${className}`} aria-label={titre} onClose={fermer} onClick={(e) => e.target === ref.current && fermer()}>
-      {ouvert && (
-        <div className="panneau__in">
-          <div className="panneau__head">
-            <h2>{fr(titre)}</h2>
-            <button type="button" className="lx-touche lx-touche--petite icon-btn" aria-label="Fermer" onClick={fermer}>
-              <Icon name="x" />
-            </button>
-          </div>
-          {children}
-        </div>
-      )}
-    </dialog>
+    <Fenetre id={id} titre={titre} dit={dit} ouverte={ouvert} fermer={fermer} className={`panneau ${className}`}>
+      {ouvert && children}
+    </Fenetre>
   );
 }
 
@@ -263,6 +248,9 @@ export function Deck({ route }: { route: Extract<PresRoute, { kind: 'deck' }> })
   if (!slide) {
     return (
       <main className="pres pres--vide">
+        <div className="pres__gestes pres__gestes--coin">
+          <Gestes retour={HASH_COMPOSITION} />
+        </div>
         <h1>Aucune diapositive</h1>
         <p>Cette fiche n’a pas encore de diapositives.</p>
         <a className="lx-touche lx-touche--pleine" href={HASH_COMPOSITION}>
@@ -283,10 +271,9 @@ export function Deck({ route }: { route: Extract<PresRoute, { kind: 'deck' }> })
       <h1 className="visually-hidden">Présentation : {slide.fiche.titre}</h1>
 
       <div className="pres__info">
-        <a className="lx-touche lx-touche--petite pres__quit" href={HASH_COMPOSITION} aria-label="Quitter la présentation" title="Quitter la présentation">
-          <Icon name="back" />
-          <span>Quitter</span>
-        </a>
+        <div className="pres__gestes">
+          <Gestes retour={HASH_COMPOSITION} />
+        </div>
         <p className="pres__where">
           <span className="pres__part">{fr(slide.module.titre)}</span>
           <span className="pres__sep" aria-hidden="true">
@@ -356,10 +343,17 @@ export function Deck({ route }: { route: Extract<PresRoute, { kind: 'deck' }> })
       </p>
       {voile && <div className={`pres__voile pres__voile--${voile}`} onClick={p.leverVoile} />}
 
-      <Panneau ouvert={vue} fermer={() => setVue(false)} titre="Vue d’ensemble" className="panneau--large">
+      <Panneau
+        id="fenetre-ensemble"
+        ouvert={vue}
+        fermer={() => setVue(false)}
+        titre="Vue d’ensemble"
+        dit="Toutes les diapositives de la séance, par fiche. En choisir une l’affiche."
+        className="panneau--large"
+      >
         <Ensemble p={p} fermer={() => setVue(false)} />
       </Panneau>
-      <Panneau ouvert={aide} fermer={() => setAide(false)} titre="Aide des touches">
+      <Panneau id="fenetre-aide" ouvert={aide} fermer={() => setAide(false)} titre="Aide des touches">
         <dl className="aide">
           {AIDE.map((l) => (
             <div key={l.action}>

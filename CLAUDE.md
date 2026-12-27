@@ -109,7 +109,10 @@ Recherche : `recherche/01` à `08` (sources), `recherche/09-synthese.md` (tri, b
 - Un seul nom par partie, partout : Socle, Négocier, Diriger, En pratique. La couleur désigne la partie.
 - Une seule barre, fine et opaque : elle reste en haut quand le lecteur descend (règle du propriétaire, 27 décembre 2026).
   Elle vient du socle (`vendor/socle/barre.css`), jamais modifié ici.
+  À gauche, la maison puis le retour, à toutes les tailles (même règle) ; le retour manque seulement sur l'accueil.
   Au centre, où l'on est (partie, étape du cycle, fiche, rang), qui ouvre le plan complet.
+  Sous 560 px, le thème est au bas du plan.
+- Une fenêtre (`src/components/Fenetre.tsx`) a une tête qui reste : titre, « i » (1 ou 2 phrases), « Fermer ».
 - Accueil : quatre entrées par besoin, les situations précises, la carte du cycle Avant, Pendant, Conclure, Après,
   puis toutes les fiches en colonnes, sans cartes.
 - Une fiche, toujours dans le même ordre : l'idée, les gestes numérotés, la vidéo juste après,

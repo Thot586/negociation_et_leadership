@@ -1,4 +1,6 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { suisLaBarre } from '../../vendor/socle/barre.js';
+import { Gestes } from '../components/Gestes';
 import { Icon, type IconName } from '../components/Icon';
 import { useTheme, type Theme } from '../hooks/useTheme';
 import { fr } from '../lib/text';
@@ -43,6 +45,9 @@ export function Composition() {
   const { theme, setTheme } = useTheme();
   const modules = useMemo(modulesAvecFiches, []);
   const deck = useMemo(() => buildDeck(seance), [seance]);
+  const barre = useRef<HTMLElement>(null);
+  // Le socle mesure la barre : elle reste en haut tant qu'elle prend peu de hauteur.
+  useLayoutEffect(() => (barre.current ? suisLaBarre(barre.current) : undefined), []);
 
   useEffect(() => {
     garderSeance(seance);
@@ -79,11 +84,8 @@ export function Composition() {
 
   return (
     <div className="comp">
-      <header className="comp__top">
-        <a className="comp__back" href="#accueil">
-          <Icon name="back" />
-          <span>Retour au guide</span>
-        </a>
+      <header className="comp__top barre-fixe" ref={barre}>
+        <Gestes retour="#accueil" />
         <button
           type="button"
           className="lx-touche lx-touche--petite icon-btn"

@@ -1,8 +1,9 @@
 import { useEffect, useRef } from 'react';
+import { Gestes } from '../components/Gestes';
 import { Icon } from '../components/Icon';
 import { fr } from '../lib/text';
 import { SlideView, Texte, nomGabarit, notesDe, titreDe } from './Slide';
-import { etapesDe } from './deck';
+import { HASH_COMPOSITION, etapesDe } from './deck';
 import { departOrateur, usePresentation } from './usePresentation';
 
 const saisie = (el: EventTarget | null) =>
@@ -49,6 +50,9 @@ export function Speaker() {
   if (!slide) {
     return (
       <main className="orateur orateur--attente">
+        <div className="pres__gestes pres__gestes--coin">
+          <Gestes retour={HASH_COMPOSITION} />
+        </div>
         <h1>Vue orateur</h1>
         <p>La présentation n’est pas encore ouverte.</p>
         <p>Ouvrez-la dans l’autre fenêtre.</p>
@@ -60,6 +64,9 @@ export function Speaker() {
   return (
     <div className="orateur">
       <header className="orateur__head">
+        <div className="pres__gestes">
+          <Gestes retour={HASH_COMPOSITION} />
+        </div>
         <h1 className="orateur__where">
           <span>{fr(slide.module.titre)}</span>
           <span aria-hidden="true"> · </span>

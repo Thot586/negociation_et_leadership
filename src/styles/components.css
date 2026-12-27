@@ -71,6 +71,7 @@
 }
 
 /* Dans la barre, les touches ont un relief court : il tient dans la hauteur de la barre. */
+:is(#lx, .luxe) .nav__bar > .lx-touche,
 :is(#lx, .luxe) .nav__bar > * > .lx-touche,
 :is(#lx, .luxe) .nav__bar .nav__arrows .lx-touche,
 :is(#lx, .luxe) .nav__bar .menu > .lx-touche {
@@ -78,7 +79,9 @@
 }
 
 :is(#lx, .luxe) .nav__bar .lx-touche:active:not(:disabled),
-:is(#lx, .luxe) .nav__bar .lx-touche[aria-expanded='true'] {
+:is(#lx, .luxe) .nav__bar .lx-touche[aria-expanded='true'],
+/* Sur l'accueil, la maison est enfoncée. */
+:is(#lx, .luxe) .nav__bar .lx-touche.barre-accueil[aria-current='page'] {
   transform: translateY(var(--lx-course-petite));
   box-shadow: var(--lx-enfonce);
 }
@@ -95,22 +98,18 @@
   padding: 0 var(--gutter);
 }
 
+/* Le nom du guide, en texte : la maison, devant lui, mène à l'accueil. */
 .nav__brand {
   display: inline-flex;
   flex: none;
   align-items: center;
   min-height: 2.75rem;
-  min-width: 2.75rem;
+  margin: 0;
   gap: 0.65rem;
   color: var(--ink);
-  text-decoration: none;
   font-family: var(--font-head);
   font-weight: 700;
   font-size: var(--fs-body);
-}
-
-.nav__brand:visited {
-  color: var(--ink);
 }
 
 .nav__brand-text {
@@ -121,9 +120,6 @@
   flex: none;
   width: 2.75rem;
   height: 2.75rem;
-  border-radius: 12px;
-  background: var(--surface);
-  box-shadow: var(--edge), var(--sh-1);
   display: grid;
   place-items: center;
 }
@@ -188,22 +184,17 @@
   font-weight: 700;
   font-size: var(--fs-small);
   letter-spacing: 0.01em;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 .where__btn:not(:has(.step-num)) .where__kicker {
   color: var(--ink-2);
 }
 
+/* Un titre trop long pour la place passe à la ligne : rien n'est coupé. */
 .where__title {
   font-family: var(--font-head);
   font-weight: 700;
   font-size: var(--fs-body);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 .where__count {
@@ -220,33 +211,7 @@
   margin-left: 0;
 }
 
-/* Le plan du guide : toutes les fiches, par partie ; Négocier par étape du cycle. */
-.gplan {
-  position: absolute;
-  top: calc(100% + 8px);
-  left: 50%;
-  translate: -50% 0;
-  width: min(56rem, calc(100vw - 2 * var(--gutter)));
-  max-height: calc(100svh - var(--barre-haut) - 1.5rem);
-  overflow: auto;
-  overscroll-behavior: contain;
-  padding: 0.75rem;
-  animation: menu-in var(--t-med) var(--ease);
-}
-
-@keyframes menu-in {
-  from {
-    opacity: 0;
-    transform: translateY(-6px);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .gplan {
-    animation: none;
-  }
-}
-
+/* Le plan du guide : toutes les fiches, par partie ; Négocier par étape du cycle. Il s'ouvre dans sa fenêtre. */
 .gplan a {
   display: flex;
   align-items: center;
@@ -279,22 +244,17 @@
   height: 1.25rem;
 }
 
-.gplan__home {
-  width: fit-content;
-}
-
 .gplan__cols {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(12.5rem, 1fr));
   gap: 0.25rem 1rem;
-  margin-top: 0.25rem;
 }
 
 .gplan__part {
   padding: 0.5rem 0;
 }
 
-h2.gplan__h {
+h3.gplan__h {
   margin: 0 0 0.25rem;
   padding: 0 0.6rem 0.35rem;
   border-bottom: 3px solid var(--tone);
@@ -326,21 +286,27 @@ h2.gplan__h {
   border-top: 1px solid var(--line);
 }
 
+/* 3 touches de même largeur : le dessin au-dessus du mot. */
 .gplan__theme {
   display: none;
-  flex-wrap: wrap;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.35rem;
   width: 100%;
 }
 
 .gplan__theme button {
-  display: inline-flex;
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 0.45rem;
+  justify-content: center;
+  gap: 0.125rem;
 }
 
 :is(#lx, .luxe) .gplan__theme button {
-  padding: 0 0.8rem;
+  min-height: 3.5rem;
+  padding: 0.125rem;
+  line-height: 1.15;
+  text-align: center;
 }
 
 .gplan__theme svg {
@@ -444,9 +410,24 @@ h2.gplan__h {
   margin-left: 0;
 }
 
-/* Le nom du guide n'apparaît que sur grand écran : ailleurs, la marque seule mène à l'accueil. */
-@media (max-width: 1240px) {
-  .nav__brand-text {
+/* Le nom du guide n'apparaît que sur grand écran, quand il laisse entier le titre de la fiche. Ailleurs, il est en
+   tête de l'accueil. */
+@media (max-width: 1500px) {
+  .nav__brand {
+    display: none;
+  }
+}
+
+/* Au téléphone, « Précédent » se lirait comme un 2e retour : il reste en bas de la fiche. */
+@media (max-width: 45rem), (hover: none) and (pointer: coarse) {
+  :is(#lx, .luxe) .nav__end .nav__arrows > :first-child {
+    display: none;
+  }
+}
+
+/* Fenêtre aussi étroite qu'un téléphone : « Suivant » suffit, et la barre reste sur un rang. */
+@media (max-width: 30rem) {
+  :is(#lx, .luxe) .nav__end .stepper {
     display: none;
   }
 }
@@ -464,14 +445,20 @@ h2.gplan__h {
   }
 }
 
-/* Téléphone : la barre garde où l'on est et les flèches ; l'accueil et le thème passent dans le plan. */
+/* Téléphone : la barre garde l'accueil, le retour, où l'on est et « Suivant » ; le thème passe dans le plan. */
+.gplan__dit-theme {
+  display: none;
+}
+
 @media (max-width: 560px) {
-  .nav__brand,
   .nav__end .menu {
     display: none;
   }
   .gplan__theme {
-    display: flex;
+    display: grid;
+  }
+  .gplan__dit-theme {
+    display: inline;
   }
 }
 
@@ -491,15 +478,77 @@ h2.gplan__h {
   }
 }
 
-/* Plan sur téléphone : une feuille de toute la largeur sous la barre. */
-@media (max-width: 720px) {
-  .gplan {
-    position: fixed;
-    top: calc(var(--barre-place) + 4px);
-    left: 0.5rem;
-    right: 0.5rem;
-    width: auto;
-    translate: none;
+/* Au téléphone, l'accueil et le retour prennent leur place : la pastille, déjà en tête de la fiche, laisse la sienne
+   au titre, et le texte passe à 16 px. */
+@media (max-width: 30rem) {
+  .where__btn .step-num {
+    display: none;
+  }
+  .where__kicker,
+  .where__title {
+    font-size: 1rem;
+  }
+}
+
+/* 320 à 343 px : le titre seul, sur 1 ou 2 lignes. La partie se lit en tête de la fiche. */
+@media (max-width: 21.49rem) {
+  .where__btn:has(.where__title) .where__kicker {
+    display: none;
+  }
+}
+
+/* La fenêtre du plan, du thème et des panneaux (Fenetre.tsx) : une carte sous la barre. */
+.fenetre {
+  --fenetre-haut: calc(var(--barre-haut) + 4px);
+  --fenetre-fond: var(--surface);
+  box-sizing: border-box;
+  width: min(56rem, calc(100% - 1rem));
+  max-width: none;
+  max-height: calc(100vh - var(--fenetre-haut) - 0.5rem);
+  max-height: calc(100dvh - var(--fenetre-haut) - 0.5rem);
+  margin: var(--fenetre-haut) auto auto;
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  color: var(--ink);
+}
+
+/* Un fond uni, le même sous la tête qui reste en haut, en clair comme en sombre. */
+:is(#lx, .luxe) .fenetre.lx-carte {
+  background: var(--fenetre-fond);
+}
+
+.fenetre::backdrop {
+  background: var(--voile-fenetre);
+}
+
+/* Le thème s'ouvre sous sa touche, au bout de la barre. */
+.fenetre--theme {
+  width: min(20rem, calc(100% - 1rem));
+  margin-inline-end: max(0.5rem, calc((100% - var(--w-wide)) / 2 + var(--gutter)));
+}
+
+.fenetre__in {
+  padding: 0 0.75rem 0.75rem;
+}
+
+.fenetre-tete {
+  padding-block: 0.6rem;
+}
+
+.fenetre-tete h2 {
+  padding-inline-start: 0.4rem;
+  font-size: var(--fs-lead);
+}
+
+.fenetre-dit {
+  margin-top: 0;
+}
+
+/* Fenêtre très basse, comme un téléphone couché : la carte prend toute la hauteur. */
+@media (max-height: 30rem) {
+  .fenetre {
+    --fenetre-haut: 0.5rem;
   }
 }
 
@@ -508,14 +557,12 @@ h2.gplan__h {
   position: relative;
 }
 
-.menu__pop {
-  position: absolute;
-  right: 0;
-  top: calc(100% + 8px);
-  min-width: 13rem;
-  padding: 0.4rem;
+.menu__liste {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
   list-style: none;
-  z-index: 60;
 }
 
 .menu__opt {
@@ -1424,10 +1471,6 @@ h2.acc__h {
   margin: 0;
 }
 
-.gloss__back {
-  margin: 0.6rem 0 0;
-}
-
 h2.sources__title {
   font-size: var(--fs-h3);
   margin: 2.5rem 0 0.25rem;
@@ -1451,11 +1494,6 @@ h2.sources__title {
   background: var(--surface);
   outline: 3px solid var(--warn);
   animation: flash 1.6s var(--ease) 1;
-}
-
-.sources__back {
-  display: block;
-  margin-top: 0.7rem;
 }
 
 .foot__links,
@@ -1502,10 +1540,6 @@ h2.sources__title {
 .gloss__def {
   margin: 0.4rem 0 0;
   color: var(--ink-2);
-}
-
-.gloss__back {
-  margin-top: 0.6rem;
 }
 
 .sources {
