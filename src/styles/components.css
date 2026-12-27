@@ -176,6 +176,7 @@
   flex-direction: column;
   min-width: 0;
   line-height: 1.15;
+  overflow-wrap: anywhere;
 }
 
 .where__kicker {
@@ -492,7 +493,7 @@ h3.gplan__h {
 
 /* 320 à 343 px : le titre seul, sur 1 ou 2 lignes. La partie se lit en tête de la fiche. */
 @media (max-width: 21.49rem) {
-  .where__btn:has(.where__title) .where__kicker {
+  .where__part {
     display: none;
   }
 }
@@ -926,6 +927,7 @@ h2.home__h2 {
   border-radius: var(--r-s);
   color: var(--ink);
   text-decoration: none;
+  overflow-wrap: anywhere;
 }
 
 .som__a:visited {
@@ -941,7 +943,7 @@ h2.home__h2 {
 /* Sur téléphone, le cycle se lit de haut en bas : une ligne de temps à gauche. */
 @media (max-width: 760px) {
   .cycle__steps {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 0.75rem;
   }
   .cycle__steps::before {
@@ -961,7 +963,7 @@ h2.home__h2 {
     content: none;
   }
   .cycle__fiches {
-    padding-left: 3.1rem;
+    padding-inline-start: min(3.1rem, 14%);
   }
 }
 
@@ -1119,6 +1121,7 @@ h2.fiche-h {
   --tone: var(--nt);
   --tone-ink: var(--nt);
   --tone-tint: var(--nt-tint);
+  overflow-wrap: anywhere;
 }
 
 .part--oc {
@@ -1135,7 +1138,7 @@ h2.fiche-h {
 
 .part__head {
   display: grid;
-  grid-template-columns: auto 1fr auto;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   gap: 1.25rem;
   align-items: start;
 }
@@ -1181,12 +1184,13 @@ h1.part__title {
 .part__body {
   margin-top: clamp(1rem, 2.5vh, 1.5rem);
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.25rem;
 }
 
 @media (max-width: 640px) {
   .part__head {
-    grid-template-columns: auto 1fr;
+    grid-template-columns: auto minmax(0, 1fr);
     gap: 0.9rem;
   }
   .part__head .part__art {
@@ -1231,7 +1235,7 @@ h2.acc__h {
 
 .acc__btn {
   display: grid;
-  grid-template-columns: auto 1fr auto;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   gap: 1rem;
   width: 100%;
@@ -1337,24 +1341,17 @@ h2.acc__h {
 
 .acc__inner {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.75rem;
   padding: 0.5rem clamp(1rem, 2.5vw, 1.75rem) 2rem calc(clamp(1rem, 2.5vw, 1.75rem) + 4.1rem);
 }
 
-/* La sous-partie ouverte : un trait de couleur, et son titre reste visible pendant la lecture. */
+/* La sous-partie ouverte garde son trait de couleur. */
 .acc__btn {
   box-shadow: inset 0 0 0 transparent;
   transition:
     background var(--t-fast) var(--ease),
     box-shadow var(--t-med) var(--ease);
-}
-
-.acc[data-open='true'] > .acc__h {
-  position: sticky;
-  top: var(--barre-haut);
-  z-index: 4;
-  background: var(--surface);
-  box-shadow: 0 1px 0 var(--line), 0 8px 16px -14px rgb(16 26 38 / 0.35);
 }
 
 .acc[data-open='true'] .acc__btn {
@@ -1378,7 +1375,7 @@ h2.acc__h {
 
 @media (max-width: 640px) {
   .acc__btn {
-    grid-template-columns: 1fr auto;
+    grid-template-columns: minmax(0, 1fr) auto;
   }
   .acc__icon {
     display: none;
@@ -1743,7 +1740,7 @@ html[data-dir='prev']::view-transition-new(page) {
 
 /* Téléphone à l'horizontale : la barre ne garde que le titre de la fiche. */
 @media (max-height: 520px) {
-  .where__kicker {
+  .where__part {
     display: none;
   }
 }
@@ -1862,7 +1859,7 @@ h1.view__title {
 .geste {
   counter-increment: geste;
   display: grid;
-  grid-template-columns: auto 1fr auto;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   grid-template-areas:
     'n t p'
     'n s p';
@@ -1957,26 +1954,19 @@ h1.view__title {
 
 .src-links {
   display: inline-flex;
+  flex-wrap: wrap;
   gap: 0.25rem;
 }
 
 .src-links__a {
   display: inline-grid;
   place-items: center;
-  position: relative;
-  min-width: 2rem;
-  height: 2rem;
+  min-width: var(--hauteur-touche);
+  min-height: var(--hauteur-touche);
   border-radius: 50%;
   border: 1px solid var(--line-strong);
   font-weight: 700;
   text-decoration: none;
-}
-
-/* Cible tactile de 44 px, plus grande que le rond dessiné. */
-.src-links__a::after {
-  content: '';
-  position: absolute;
-  inset: -0.35rem;
 }
 
 .fiche-src {
@@ -1999,10 +1989,14 @@ h1.view__title {
 
 @media (max-width: 520px) {
   .geste {
-    grid-template-columns: auto 1fr;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      'n t'
+      'n p'
+      'n s';
   }
-  .geste .src-links {
-    grid-column: 2;
+  .geste > .preuve {
+    justify-self: start;
   }
 }
 
@@ -2864,9 +2858,12 @@ h4.ex__h {
 /* Reprendre la lecture là où elle s'était arrêtée */
 :is(#lx, .luxe) .resume {
   min-height: var(--lx-hauteur-touche);
+  max-inline-size: 100%;
   padding: 0.6rem 1.1rem;
   margin-bottom: 8px;
   text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
   gap: 0.75rem;
   margin-top: clamp(1.25rem, 3vh, 2rem);
   text-decoration: none;
@@ -2887,13 +2884,8 @@ h4.ex__h {
   }
 }
 
-/* Écran bas : le titre de la sous-partie ouverte reste dans le texte, le fil d'Ariane laisse sa place.
-   La barre dit déjà où l'on est. */
+/* Écran bas : la barre dit déjà où l'on est, le fil d'Ariane laisse sa place. */
 @media (max-height: 700px) {
-  .acc[data-open='true'] > .acc__h {
-    position: static;
-    box-shadow: none;
-  }
   .crumbs {
     display: none;
   }
@@ -2903,10 +2895,6 @@ h4.ex__h {
   .acc__panel {
     display: block !important;
     animation: none !important;
-  }
-  .acc[data-open='true'] > .acc__h {
-    position: static;
-    box-shadow: none;
   }
   .nav__progress,
   .part__present,
@@ -2957,6 +2945,9 @@ h4.ex__h {
   align-items: flex-start;
   padding: 0.35rem 1.1rem;
   text-align: start;
+  min-inline-size: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 .vitesse__aide { font-family: var(--font-body); font-weight: 500; font-size: var(--fs-small); line-height: 1.25; color: var(--ink-3); }
 @media (max-width: 26em) {

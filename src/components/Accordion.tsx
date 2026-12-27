@@ -1,25 +1,8 @@
 import type { ReactNode } from 'react';
-import { barreHaut } from '../lib/paging';
 import { fr } from '../lib/text';
 import { Icon } from './Icon';
 
 export type OpenMap = Record<string, boolean>;
-
-const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-/** Place l'en-tête de la sous-partie juste sous la barre, une fois la page redessinée. */
-export function reveal(id: string, onlyIfAbove = false) {
-  requestAnimationFrame(() =>
-    requestAnimationFrame(() => {
-      const el = document.getElementById(id);
-      if (!el) return;
-      const nav = barreHaut();
-      const top = el.getBoundingClientRect().top;
-      if (onlyIfAbove && top >= nav) return;
-      window.scrollTo({ top: top + window.scrollY - nav - 12, behavior: reduced() ? 'instant' : 'smooth' });
-    }),
-  );
-}
 
 /** Sous-partie repliable : un titre qui dit ce qu'elle contient, un résumé d'une ligne, puis le détail. */
 export function Accordion({

@@ -3,7 +3,7 @@ import { useVitesse } from '../hooks/useVitesse';
 import { sourceParId } from '../content';
 import { Lines, fr, rich } from '../lib/text';
 import { SEP, viewById } from '../routes';
-import { Accordion, reveal, type OpenMap } from './Accordion';
+import { Accordion, type OpenMap } from './Accordion';
 import { Exemples } from './Exemples';
 import { FaireEviter } from './FaireEviter';
 import { Icon } from './Icon';
@@ -227,17 +227,7 @@ export function FicheView({ fiche, open, setOpen }: { fiche: Fiche; open: OpenMa
               title={s.titre}
               summary={s.resume}
               open={!!open[key(s.id)]}
-              onToggle={() => {
-                const opening = !open[key(s.id)];
-                // Une seule sous-partie ouverte à la fois : les autres se ferment.
-                setOpen((o) => ({
-                  ...o,
-                  ...Object.fromEntries(sections.map((x) => [key(x.id), false])),
-                  [key(s.id)]: opening,
-                }));
-                // L'écran se cale sur la sous-partie ouverte. À la fermeture, son titre reste visible.
-                reveal(key(s.id), !opening);
-              }}
+              onToggle={() => setOpen((o) => ({ ...o, [key(s.id)]: !o[key(s.id)] }))}
             >
               {s.corps}
             </Accordion>

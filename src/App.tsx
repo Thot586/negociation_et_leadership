@@ -82,15 +82,16 @@ function Lecture() {
   // Ces touches ne servent qu'à la lecture : le mode présentation aura son propre module de touches.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.altKey || e.ctrlKey || e.metaKey || typing(e.target)) return;
+      if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || typing(e.target)) return;
       // Dans le lecteur vidéo, les touches pilotent la vidéo.
       if (e.target instanceof Element && e.target.closest('video, .vid')) return;
       if (document.fullscreenElement || document.querySelector('dialog[open]')) return;
       const t = e.target instanceof Element ? e.target : null;
       const onControl = !!t?.closest('a, button, summary, [role="button"], [role="menuitemradio"], [tabindex]:not([tabindex="-1"])');
+      if (onControl) return;
       const fwd =
-        e.key === 'ArrowRight' || e.key === 'PageDown' || ((e.key === 'Enter' || e.key === ' ') && !e.shiftKey && !onControl);
-      const back = e.key === 'ArrowLeft' || e.key === 'PageUp' || (e.key === ' ' && e.shiftKey && !onControl);
+        e.key === 'ArrowRight' || e.key === 'PageDown' || ((e.key === 'Enter' || e.key === ' ') && !e.shiftKey);
+      const back = e.key === 'ArrowLeft' || e.key === 'PageUp' || (e.key === ' ' && e.shiftKey);
       if (!fwd && !back) return;
       e.preventDefault();
       const { prev, next } = neighbours(route.view);
@@ -111,7 +112,7 @@ function Lecture() {
       </a>
       <NavBar route={route} visited={visited} fresh={fresh} go={go} />
       <div className="page">
-        <main id="contenu" className="wrap">
+          <main id="contenu" className="wrap" tabIndex={-1}>
           {route.view === 'accueil' && <Accueil visited={visited} reprise={reprise} go={go} />}
           {fiche && <FicheView key={fiche.id} fiche={fiche} open={open} setOpen={setOpen} />}
           {quiz && <VraiFauxView key={quiz.id} quiz={quiz} open={open} setOpen={setOpen} />}

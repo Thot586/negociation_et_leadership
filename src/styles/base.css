@@ -14,12 +14,6 @@ html {
   background: var(--paper);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  html {
-    scroll-behavior: smooth;
-  }
-}
-
 /* Le socle donne 18 px et l'encre secondaire à body.luxe : le guide garde son texte de 19 px, à l'encre pleine. */
 body.luxe {
   margin: 0;
@@ -147,6 +141,9 @@ strong {
   position: fixed;
   left: 1rem;
   top: 1rem;
+  max-inline-size: calc(100% - 2rem);
+  white-space: normal;
+  overflow-wrap: anywhere;
   z-index: 100;
 }
 

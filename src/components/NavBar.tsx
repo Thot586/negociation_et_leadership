@@ -244,17 +244,16 @@ export function NavBar({
             aria-haspopup="dialog"
             aria-expanded={plan}
             aria-controls="plan"
-            aria-label={`${ici.kicker}, ${ici.titre}${ici.compte ? `, fiche ${ici.compte}` : ''}. Ouvrir le plan du guide`}
             onClick={() => setPlan(true)}
             style={{ '--tone': view.tone } as React.CSSProperties}
           >
             {(view.kind === 'fiche' || view.kind === 'vrai-faux') && <StepNum v={view} done={false} />}
-            <span className="where__txt" aria-hidden="true">
-              <span className="where__kicker">{fr(ici.kicker)}</span>
+            <span className="where__txt">
+              <span className="where__kicker">Plan<span className="where__part"> · {fr(ici.kicker)}</span></span>
               <span className="where__title">{fr(ici.titre)}</span>
             </span>
             {ici.compte && (
-              <span className="where__count" aria-hidden="true">
+              <span className="where__count">
                 {ici.compte}
               </span>
             )}
