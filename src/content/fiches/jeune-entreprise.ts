@@ -129,8 +129,19 @@ export const ficheJeuneEntreprise: Fiche = {
   },
   illustration: {
     id: 'questions-associes',
-    src: 'art/questions-associes.svg',
-    alt: 'Cinq questions à régler par écrit entre associés, le premier mois. Les parts : qui a combien, acquises sur combien de temps ? Les rôles : qui décide quoi, qui tranche un désaccord ? Le temps : combien de jours par semaine pour chacun ? L’argent : qui est payé, combien, à partir de quand ? Le départ : si quelqu’un part, que deviennent ses parts, ses tâches, et dans quel délai ? En bas : dans une base d’environ 4 000 jeunes entreprises, 73 équipes sur 100 partagent les parts dès le premier mois, 33 sur 100 à parts égales. Avec des parts égales, l’entreprise est estimée moins cher à sa première levée de fonds, sans cause démontrée.',
+    titre: 'Cinq questions à régler par écrit, le premier mois',
+    contexte: 'Entre associés, avant le premier client ou la première [[levee-de-fonds|levée de fonds]].',
+    liste: {
+      numerotee: true,
+      lignes: [
+        { intitule: 'Les parts', texte: ['Qui a combien ?', 'Acquises sur combien de temps ?'] },
+        { intitule: 'Les rôles', texte: ['Qui décide quoi ?', 'Qui tranche un désaccord ?'] },
+        { intitule: 'Le temps', texte: ['Combien de jours par semaine, pour chacun ?'] },
+        { intitule: 'L’argent', texte: ['Qui est payé, combien, à partir de quand ?'] },
+        { intitule: 'Le départ', texte: ['Si quelqu’un part, que deviennent ses parts, ses tâches ?', 'Dans quel délai ?'] },
+      ],
+    },
+    repere: 'Dans une base d’environ 4\u00a0000 jeunes entreprises, 73 équipes sur 100 partagent les parts dès le premier mois. 33 sur 100, à parts égales. Avec des parts égales, l’entreprise est estimée moins cher à sa première levée de fonds. D’autres différences entre équipes semblent l’expliquer : pas de cause démontrée.',
     legende: 'Questions : avis de praticiens. Données : Wasserman, 2012. Hellmann et Wasserman, 2017.',
     conclusion: 'Cinq réponses écrites, le premier mois : un avis de praticiens, sans essai.',
   },

@@ -2394,6 +2394,344 @@ html[data-dir='prev']::view-transition-new(page) {
   color: var(--ink-2);
 }
 
+/* Titre, contexte et repère d'une figure en vrai texte : scène peinte, tableau, liste. */
+.fig__t {
+  margin: 0;
+  font-family: var(--font-head);
+  font-size: var(--fs-lead);
+  font-weight: 650;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.fig__ctx {
+  margin: 0;
+  color: var(--ink-2);
+}
+
+.fig__repere {
+  padding-inline-start: 0.75rem;
+  border-inline-start: 3px solid var(--tone, var(--link));
+  color: var(--ink-2);
+}
+
+/* Scène peinte : le titre, l'image, puis l'échange en vrai texte, à côté quand la place le permet. */
+.scene {
+  container-type: inline-size;
+  /* Part de la largeur donnée à l'image, quand 2 façons se comparent. */
+  --part: 45%;
+}
+
+.scene--longue {
+  --part: 38%;
+}
+
+.scene__c {
+  display: grid;
+  gap: 1rem 1.75rem;
+  align-items: start;
+}
+
+.scene__c img {
+  inline-size: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+}
+
+.scene__f {
+  display: grid;
+  gap: 0.6rem;
+  align-content: start;
+  min-width: 0;
+}
+
+/* Deux façons : celle qui échoue reste à plat, dans un trait tireté ; la façon peinte est sur une carte, avec son étiquette. */
+.scene--deux .scene__f {
+  padding: 0.75rem 1rem;
+}
+
+.scene--deux .scene__f--autre {
+  border: 2px dashed var(--ink-3);
+  border-radius: var(--r-m);
+  color: var(--ink-2);
+}
+
+.scene__ft {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.6rem;
+  margin: 0;
+  font-family: var(--font-head);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.scene__ft > svg {
+  flex: none;
+  width: 1.2em;
+  height: 1.2em;
+}
+
+/* Le nom passe à la ligne à côté de son signe, sans le laisser seul. */
+.scene__ft > span:not(.scene__sur) {
+  max-width: calc(100% - 2.2em);
+}
+
+.scene__sur {
+  margin: 0;
+  padding: 0.05em 0.6em;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  font-size: 0.85em;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+/* Même fond que les lignes d'un tableau : la carte se lit sans relief. */
+.fond-carte {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-m);
+  box-shadow: var(--edge);
+}
+
+.scene__e {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: scene;
+}
+
+.scene--deux .scene__e,
+.slide__scene.scene--deux .scene__e {
+  gap: 0.5em;
+}
+
+.scene__e li {
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr);
+  column-gap: 0.75rem;
+  counter-increment: scene;
+}
+
+.scene__e li::before {
+  content: counter(scene);
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 2px solid var(--tone, var(--link));
+  border-radius: 50%;
+  font-weight: 700;
+}
+
+.scene__f--autre .scene__e li::before {
+  border-color: var(--ink-3);
+}
+
+.scene__r > * {
+  display: block;
+}
+
+.scene__suite {
+  margin: 0;
+  font-weight: 700;
+}
+
+@container (min-width: 50rem) {
+  .scene__c {
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  }
+
+  /* L'image est ce qu'on voit d'abord. Fenêtre basse : elle cède la première, avec sa hauteur, et le texte gagne la largeur. */
+  .scene--deux .scene__c {
+    grid-template-columns: minmax(0, min(var(--part), max(14rem, (100vh - 17rem) * 1.5))) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    row-gap: 0.6rem;
+    line-height: 1.4;
+  }
+
+  .scene--deux img {
+    grid-area: 1 / 1 / span 2;
+  }
+
+  .scene--deux .scene__f {
+    grid-column: 2;
+    gap: 0.35rem;
+    padding-block: 0.5rem;
+  }
+
+  .scene--deux .scene__e {
+    gap: 0.25rem;
+  }
+
+  .scene--deux .scene__e li {
+    grid-template-columns: 1.7rem minmax(0, 1fr);
+    column-gap: 0.6rem;
+  }
+
+  .scene--deux .scene__e li::before {
+    width: 1.7rem;
+    height: 1.7rem;
+  }
+
+  .scene--deux .scene__r > * {
+    display: inline;
+  }
+}
+
+/* Tableau et liste en vrai texte, à la place d'un dessin. */
+.fig--texte .cmp__table {
+  border-spacing: 0 0.35rem;
+}
+
+.fig--texte .cmp__table th,
+.fig--texte .cmp__table td {
+  padding-block: 0.55rem;
+  overflow-wrap: break-word;
+}
+
+.fig--texte .cmp__table thead th:first-child {
+  width: 20%;
+}
+
+/* La colonne des lignes s'élargit quand une ligne porte une mention. */
+.fig--texte .cmp__table:has(.cmp__note) thead th:first-child,
+.slide__tf .cmp__table:has(.cmp__note) thead th:first-child {
+  width: 26%;
+}
+
+/* Ce qui reste à régler : un signe et des mots, dans un cadre tireté. */
+.cmp__note {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.35em;
+  margin-top: 0.3rem;
+  padding: 0.15em 0.4em;
+  border: 2px dashed var(--ink-3);
+  border-radius: var(--r-s);
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.cmp__note > svg {
+  flex: none;
+  width: 1.1em;
+  height: 1.1em;
+  margin-top: 0.15em;
+}
+
+/* Grand écran : les phrases d'une case se suivent, et le tableau reste court. */
+@media print, (min-width: 46.01em) {
+  .fig--texte .cmp__table {
+    line-height: 1.4;
+    border-spacing: 0 0.2rem;
+  }
+
+  .fig--texte .cmp__table th,
+  .fig--texte .cmp__table td {
+    padding-block: 0.28rem;
+  }
+
+  .fig--texte .cmp__table .line {
+    display: inline;
+  }
+
+  .fig--texte .cmp__table .line + .line::before {
+    content: ' ';
+  }
+}
+
+/* La carte ne touche pas la conclusion. */
+.fig--texte > .liste.fond-carte,
+.fig.scene--deux > .scene__c {
+  margin-block-end: 0.6rem;
+}
+
+.liste {
+  display: grid;
+  margin: 0;
+  padding: 0.35rem 1.25rem;
+  list-style: none;
+  counter-reset: liste;
+}
+
+.liste > * {
+  display: grid;
+  gap: 0.15rem 1rem;
+  padding-block: 0.65rem;
+}
+
+.liste > * + * {
+  border-top: 1px solid var(--line);
+}
+
+.liste__k {
+  font-family: var(--font-head);
+  font-weight: 700;
+}
+
+.liste__v {
+  margin: 0;
+  min-width: 0;
+}
+
+.liste__note {
+  display: block;
+  color: var(--ink-2);
+}
+
+.liste--num > li {
+  grid-template-columns: 2.25rem minmax(0, 1fr);
+  align-items: baseline;
+  counter-increment: liste;
+}
+
+.liste--num > li::before {
+  content: counter(liste);
+  grid-row: 1 / span 2;
+  align-self: start;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 2px solid var(--tone, var(--link));
+  border-radius: 50%;
+  font-weight: 700;
+}
+
+.liste--num .liste__k,
+.liste--num .liste__v {
+  grid-column: 2;
+}
+
+/* Une question seule se centre en face de son numéro. */
+.liste--num > li:not([data-intitule]) .liste__v {
+  align-self: center;
+}
+
+@media (min-width: 46em) {
+  .liste--def > div {
+    grid-template-columns: 9rem minmax(0, 1fr);
+    align-items: baseline;
+  }
+
+  .liste--num > li[data-intitule] {
+    grid-template-columns: 2.25rem 9rem minmax(0, 1fr);
+  }
+
+  .liste--num > li[data-intitule] .liste__v {
+    grid-column: 3;
+  }
+
+  .liste--num > li[data-intitule]::before {
+    grid-row: 1;
+  }
+}
+
 /* Vidéo pas à pas : l'image, la barre d'étapes, l'étape en cours, puis le texte complet. */
 .vid {
   display: grid;
@@ -2625,11 +2963,32 @@ html[data-dir='prev']::view-transition-new(page) {
   .cmp__table tbody td + td {
     border-top: 1px solid var(--line);
   }
+  /* Dans la carte, la dernière case n'a pas le bord arrondi du tableau large. */
+  .cmp__table tbody td:last-child {
+    border-inline-end: 0;
+    border-radius: 0;
+  }
   .cmp__label {
     display: block;
     font-weight: 700;
     color: var(--ink-2);
     margin-bottom: 0.15rem;
+  }
+}
+
+/* Téléphone, cases courtes : le nom de la colonne et la valeur sur une même ligne. Sur papier, le tableau reste un tableau. */
+@media screen and (max-width: 46em) {
+  .cmp--court .cmp__table tbody td {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 0.75rem;
+    padding-block: 0.4rem;
+  }
+
+  .cmp--court .cmp__label {
+    min-width: 4em;
+    margin-bottom: 0;
   }
 }
 

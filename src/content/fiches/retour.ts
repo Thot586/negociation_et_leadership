@@ -82,7 +82,7 @@ const diapos: Diapo[] = [
     titre: 'Deux retours sur le même oubli',
     media: { type: 'illustration', ref: 'deux-retours' },
     notes:
-      'Cas fictif. Dans trois dossiers de Rose, interne, la date du suivi manque. À gauche, la cheffe juge la personne : « Tu es vraiment désorganisée. » Rose se défend, et l’oubli continue. À droite, la cheffe décrit le fait, dit sa confiance, et demande ce qui bloque. Rose explique : elle ne trouve pas les créneaux. Les dossiers suivants sont complets.',
+      'Cas fictif. Dans trois dossiers de Rose, interne, la date du suivi manque. Première façon. La cheffe juge la personne : « Tu es vraiment désorganisée. » Rose se défend, et l’oubli continue. Seconde façon. La cheffe décrit le fait, dit sa confiance, et demande ce qui bloque. Rose explique : elle ne trouve pas les créneaux. Les dossiers suivants sont complets.',
   },
   {
     id: 'complet',
@@ -145,8 +145,26 @@ export const ficheRetour: Fiche = {
   },
   illustration: {
     id: 'deux-retours',
-    src: 'art/deux-retours.svg',
-    alt: 'Cas fictif, deux retours sur le même oubli : la date du suivi manque dans trois dossiers de Rose, interne. À gauche, sur la personne : « Tu es vraiment désorganisée. » Rose se défend : « J’ai trop de patients ! » L’oubli continue. À droite, sur le travail, avec confiance : « La date du suivi manque dans trois dossiers. Je sais que tu peux y arriver. Qu’est-ce qui t’en empêche ? » Rose : « Je ne trouve pas les créneaux. » La cheffe lui montre l’agenda partagé. Les dossiers suivants sont complets. En bas, une barre : sur 607 résultats étudiés, plus d’un tiers des retours font baisser la performance.',
+    src: 'scenes/dossiers.webp',
+    titre: 'Deux retours sur le même oubli',
+    contexte: 'La date du suivi manque dans trois dossiers de Rose, interne.',
+    alt: 'Rose, interne, est assise à un bureau, devant un agenda affiché à l’écran. La cheffe, assise près d’elle, tend la main vers l’agenda et lui parle calmement. Le message : parler du travail, et dire sa confiance.',
+    autre: {
+      titre: 'Sur la personne',
+      echange: [
+        { geste: 'La cheffe juge', mots: '« Tu es vraiment désorganisée. »' },
+        { geste: 'Rose se défend', mots: '« J’ai trop de patients ! »' },
+      ],
+      suite: 'L’oubli continue.',
+    },
+    titreEchange: 'Sur le travail, avec confiance',
+    echange: [
+      { geste: 'La cheffe décrit le fait, puis demande', mots: '« La date du suivi manque dans trois dossiers. Je sais que tu peux y arriver. Qu’est-ce qui t’en empêche ? »' },
+      { geste: 'Rose explique', mots: '« Je ne trouve pas les créneaux. »' },
+      { geste: 'La cheffe aide', mots: '« Je te montre l’agenda partagé. »' },
+    ],
+    suite: 'Les dossiers suivants sont complets.',
+    repere: 'Sur 607 résultats étudiés, plus d’un tiers des retours font baisser la performance. Selon les auteurs, un retour qui vise la personne aide le moins.',
     legende: 'Cas fictif. Kluger et DeNisi, 1996. Yeager et coll., 2014.',
     conclusion: 'Rose a pu corriger l’oubli : la remarque visait les dossiers.',
   },

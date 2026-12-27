@@ -165,9 +165,18 @@ export const ficheDebriefer: Fiche = {
   },
   illustration: {
     id: 'debriefing',
-    src: 'art/debriefing.svg',
-    alt: 'Une fiche de débriefing en trois questions. Un : qu’est-ce qui a marché ? Deux : qu’est-ce que je change la prochaine fois ? Trois : quelle règle je garde ? En moyenne, un débriefing améliore la performance d’environ 20 à 25 %, d’après une méta-analyse de 46 échantillons de tâches de travail.',
-    legende: 'Tannenbaum et Cerasoli, 2013 : 46 échantillons, 2 136 personnes.',
+    titre: 'Trois questions pour débriefer, juste après',
+    contexte: 'Quelques minutes, seul ou en équipe, après chaque négociation importante.',
+    liste: {
+      numerotee: true,
+      lignes: [
+        { texte: ['Qu’est-ce qui a marché ?'] },
+        { texte: ['Qu’est-ce que je change la prochaine fois ?'] },
+        { texte: ['Quelle règle je garde ?'], note: 'La troisième question garde la leçon pour la prochaine fois.' },
+      ],
+    },
+    repere: 'En moyenne, environ 20 à 25\u00a0% de mieux après un débriefing. Seul ou en équipe, en médecine et ailleurs. Tâches de travail, hors négociation.',
+    legende: 'Tannenbaum et Cerasoli, 2013 : 46 échantillons, 2\u00a0136 personnes.',
     conclusion: 'Trois questions, quelques minutes, après chaque négociation importante.',
   },
   histoire: {

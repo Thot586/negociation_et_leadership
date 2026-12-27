@@ -92,7 +92,7 @@ const diapos: Diapo[] = [
     titre: 'Deux réunions, la même erreur possible',
     media: { type: 'illustration', ref: 'deux-reunions' },
     notes:
-      'Cas fictif. Dans les deux réunions, une infirmière a un doute sur une dose. À gauche, le médecin demande « Des questions ? Non ? » en rangeant ses papiers. Personne ne parle. À droite, il demande à Inès ce qu’elle en pense, et ce qu’il ne voit pas. Elle signale la dose. Il la remercie, puis vérifie.',
+      'Cas fictif. Dans les deux réunions, une infirmière a un doute sur une dose. Première façon. Le médecin demande « Des questions ? Non ? » en rangeant ses papiers. Personne ne parle. Seconde façon. Il demande à Inès ce qu’elle en pense, et ce qu’il ne voit pas. Elle signale la dose. Il la remercie, puis vérifie.',
   },
   {
     id: 'complet',
@@ -155,8 +155,26 @@ export const ficheSecuritePsychologique: Fiche = {
   },
   illustration: {
     id: 'deux-reunions',
-    src: 'art/deux-reunions.svg',
-    alt: 'Cas fictif, deux réunions côte à côte. À gauche, le médecin demande « Des questions ? Non ? » en rangeant ses papiers. Personne ne répond, et le doute d’une infirmière sur une dose reste tu. À droite, il demande : « Inès, qu’est-ce que je ne vois pas ? » Inès répond : « La dose du lit 4 m’inquiète. » Il répond : « Merci de le dire. Vérifions. »',
+    src: 'scenes/visite.webp',
+    titre: 'Deux réunions, la même erreur possible',
+    contexte: 'À la visite du matin, Inès, infirmière, a un doute sur une dose.',
+    alt: 'La visite du matin, devant une chambre. Le médecin, un dossier à la main, s’est arrêté et écoute Inès, infirmière. Inès lui parle, l’air inquiet, une main posée sur le chariot de soins. Le message : poser une question à une personne par son prénom, puis la remercier.',
+    autre: {
+      titre: '« Des questions ? » en partant',
+      echange: [
+        { geste: 'Le médecin range ses papiers', mots: '« Des questions ? Non ? »' },
+        { geste: 'Inès se tait' },
+      ],
+      suite: 'Le doute reste tu. La dose est donnée.',
+    },
+    titreEchange: 'Une question par le prénom, un merci',
+    echange: [
+      { geste: 'Le médecin demande', mots: '« Inès, qu’est-ce que je ne vois pas ? »' },
+      { geste: 'Inès ose le dire', mots: '« La dose du lit\u00a04 m’inquiète. »' },
+      { geste: 'Le médecin remercie, puis vérifie', mots: '« Merci de le dire. Vérifions. »' },
+    ],
+    suite: 'La dose est corrigée.',
+    repere: 'Inviter et remercier : c’est ce que fait un responsable inclusif. L’étude porte sur 23 services de réanimation néonatale. Elle montre des [[correlation|corrélations]].',
     legende: 'Cas fictif. Nembhard et Edmondson, 2006. Frazier et coll., 2017.',
     conclusion: 'Demander à quelqu’un par son prénom, puis le remercier, peut l’aider à dire son doute.',
   },

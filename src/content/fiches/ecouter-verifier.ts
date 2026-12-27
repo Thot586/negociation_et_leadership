@@ -216,9 +216,16 @@ export const ficheEcouterVerifier: Fiche = {
   },
   illustration: {
     id: 'boucle-ecoute',
-    src: 'art/boucle-ecoute.svg',
-    alt: 'Trois vignettes. L’autre dit que les plannings changent tout le temps. Je redis avec mes mots et je demande si c’est juste. L’autre confirme et précise.',
-    legende: 'Ici, la phrase redite nomme aussi un ressenti, sous forme de question.',
+    src: 'scenes/redire.webp',
+    titre: 'Écouter, redire avec ses mots, vérifier',
+    alt: 'Deux collègues parlent, assis à une petite table. Sacha, l’air fatigué, vient de parler. Camille se penche un peu, tend une main ouverte et demande si c’est bien ça. Leurs regards se croisent.',
+    echange: [
+      { geste: 'Sacha raconte', mots: '« Les plannings changent tout le temps. »' },
+      { geste: 'Camille redit avec ses mots, puis demande', mots: '« Si je comprends bien, les changements de dernière minute vous épuisent ? »' },
+      { geste: 'Sacha confirme et précise', mots: '« Oui. Surtout le dimanche. »' },
+    ],
+    legende: 'Ce qui a été mal compris se corrige tout de suite. La phrase nomme aussi un ressenti, sous forme de question. Cas fictif.',
+    conclusion: 'Redire avec ses mots, puis demander si c’est juste.',
   },
   illustrations: [
     {

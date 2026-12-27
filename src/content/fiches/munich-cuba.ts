@@ -135,8 +135,35 @@ export const ficheMunichCuba: Fiche = {
   },
   illustration: {
     id: 'munich-cuba',
-    src: 'art/munich-cuba.svg',
-    alt: 'Tableau, Munich en septembre 1972 et Cuba en octobre 1962, les mêmes cinq questions. Qui parle, qui décide ? À Munich, les mêmes responsables parlent et décident, certains s’offrent en otages. À Cuba, un comité délibère et Robert Kennedy, frère du président, porte un message discret. Que veut l’autre ? À Munich, des prisonniers et un avion, et pour ses chefs un succès de propagande. À Cuba, deux lettres de Khrouchtchev : la réponse porte surtout sur la première, la seconde ajoutait la Turquie. Sans accord, quel plan ? À Munich, ni plan de crise, ni négociateur formé, des forces mal préparées. À Cuba, une quarantaine navale : le mot blocus supposait la guerre. Quelle issue ? À Munich, un départ promis, une ruse sans les moyens de la mener. À Cuba, le retrait des missiles contre la promesse de ne pas envahir l’île, et une assurance orale sur la Turquie, tenue secrète. Et après ? À Munich, des questions restées trop longtemps sans réponse, et en 2022 le président allemand demande pardon. À Cuba, une ligne directe entre Washington et Moscou. En bas : Cuba a aussi eu de la chance, et un secret gardé des années.',
+    titre: 'Munich 1972 et Cuba 1962, point par point',
+    contexte: 'Deux crises, les mêmes questions. Un cas historique illustre : il ne prouve pas.',
+    tableau: {
+      coin: 'Question',
+      colonnes: ['Munich, septembre 1972', 'Cuba, octobre 1962'],
+      lignes: [
+        {
+          intitule: 'Qui parle, qui décide ?',
+          cellules: [['Les mêmes responsables parlent et décident.', 'Certains s’offrent en otages.'], ['Un comité délibère.', 'Robert Kennedy, frère du président, porte un message discret.']],
+        },
+        {
+          intitule: 'Que veut l’autre ?',
+          cellules: [['Des prisonniers, un avion.', 'Et pour ses chefs, un succès de propagande.'], ['Deux lettres de Khrouchtchev.', 'La réponse porte surtout sur la première.', 'La seconde ajoutait la Turquie.']],
+        },
+        {
+          intitule: 'Sans accord, quel plan ?',
+          cellules: [['Ni plan de crise, ni négociateur formé.', 'Des forces mal préparées.'], ['Une « quarantaine » navale.', 'Le mot blocus supposait la guerre.']],
+        },
+        {
+          intitule: 'Quelle issue ?',
+          cellules: [['Un départ promis : une ruse, sans les moyens de la mener.'], ['Le retrait des missiles, contre la promesse de ne pas envahir l’île.', 'Et une assurance orale sur la Turquie, tenue secrète.']],
+        },
+        {
+          intitule: 'Et après ?',
+          cellules: [['Des questions restées trop longtemps sans réponse.', 'En 2022, le président allemand demande pardon.'], ['Une ligne directe entre Washington et Moscou.']],
+        },
+      ],
+    },
+    repere: 'Cuba a aussi eu de la chance, et un secret gardé des années.',
     legende: 'Oberloskamp, Riegler, 2022. Gouvernement fédéral allemand, 2022. Welch et Blight, 1987. Kennedy, 1962. Hershberg, 1995. Département d’État.',
     conclusion: 'Ces deux cas posent les questions du cycle. Ils illustrent, sans prouver.',
   },

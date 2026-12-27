@@ -155,9 +155,18 @@ export const ficheProgresser: Fiche = {
   outils: ['profil', 'carnet'],
   illustration: {
     id: 'carte-cinq-lignes',
-    src: 'art/carte-cinq-lignes.svg',
-    alt: 'La carte de cinq lignes, à garder sur soi. Avant : mon état. Mon but, mon seuil, mon plan sans accord. Pendant : écouter, faire redire. Agrandir avant de partager. Conclure : qui fait quoi, pour quand, redit par l’autre. Après : ce qui a marché, ce que je change. Réparer. Toujours : l’accepterais-je contre moi ? Sinon, je renonce. Un aide-mémoire, sans mesure de son effet.',
-    legende: 'Un aide-mémoire du guide.',
+    titre: 'La carte de cinq lignes',
+    contexte: 'À garder sur soi, et à relire avant une négociation importante.',
+    liste: {
+      lignes: [
+        { intitule: 'Avant', texte: ['Mon état.', 'Mon but, mon seuil, mon plan sans accord.'] },
+        { intitule: 'Pendant', texte: ['Écouter, faire redire.', 'Agrandir avant de partager.'] },
+        { intitule: 'Conclure', texte: ['Qui fait quoi, pour quand.', 'Redit par l’autre.'] },
+        { intitule: 'Après', texte: ['Ce qui a marché, ce que je change.', 'Réparer.'] },
+        { intitule: 'Toujours', texte: ['L’accepterais-je contre moi ?', 'Sinon, je renonce.'] },
+      ],
+    },
+    legende: 'Un aide-mémoire du guide. Son effet n’a pas été mesuré.',
     conclusion: 'Cinq lignes, une par étape du cycle, et le filtre éthique.',
   },
   video: {

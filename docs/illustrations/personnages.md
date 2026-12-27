@@ -1,5 +1,26 @@
 # Personnages et teintes du guide
 
+## Les personnes peintes, dans les images fixes
+
+Depuis le 27 décembre 2026, une personne se peint à la gouache, sans contour noir. Le kit, les mains et la marche à suivre
+sont dans le dépôt privé `fenohasina-village`, dossier `illustrations/`. Une même personne garde sa tête et son habit
+d'une image à l'autre. Tous les cas sont fictifs.
+
+| Image | Qui | Signes qui restent |
+| --- | --- | --- |
+| `redire.webp` | Camille, encadre l'équipe, 48 ans | cheveux crépus courts, pull vert forêt |
+| | Sacha, en soins, 28 ans | cheveux châtain clair attachés bas, pull prune |
+| `soir.webp` | Jo, 38 ans | cheveux noirs courts, barbe courte, pull rouille |
+| | Alix, 36 ans | cheveux auburn courts et ondulés, pull bleu canard |
+| `dossiers.webp` | La cheffe, 50 ans | chignon haut gris et noir, haut bleu pétrole |
+| | Rose, interne, 26 ans | queue haute blond foncé, tenue framboise, stéthoscope |
+| `visite.webp` | Le médecin, 55 ans | cheveux blancs courts, lunettes, blouse blanche, chemise bleue |
+| | Inès, infirmière, 40 ans | chignon bas noir, tunique vert profond |
+| `refus.webp` | Le patient, 35 ans | cheveux châtains, barbe courte, chemise bleu jean |
+| | La psychiatre, 45 ans | carré noir lisse, pull bordeaux |
+
+La suite de ce fichier décrit les bonhommes au feutre. Elle vaut pour les vidéos.
+
 Style : trait de feutre presque noir, épaisseur variable, un aplat pastel décalé, personnages ronds et neutres,
 sans cheveux, sans vêtements, sans couleur de peau. Code : `tools/art/personnage.py`.
 

@@ -162,8 +162,32 @@ export const ficheEngagement: Fiche = {
   },
   illustration: {
     id: 'accord-coche',
-    src: 'art/accord-coche.svg',
-    alt: 'Cas fictif. Le tableau d’accord du planning des fêtes, en colonnes : qui, quoi, quand, redit. Inès, les nuits du 24 et du 25 décembre, redit. Malo, le 31 au soir, redit. La cadre affiche le planning demain à 9 h, redit. La garde du 26 : personne n’est noté, point flou, à régler avant de partir.',
+    titre: 'L’accord, redit et coché avant de partir',
+    contexte: 'Une équipe de soins se répartit les fêtes.',
+    tableau: {
+      coin: 'Qui',
+      colonnes: ['Quoi', 'Quand', 'Redit'],
+      lignes: [
+        {
+          intitule: 'Inès',
+          cellules: [['la garde de nuit'], ['les 24 et 25 décembre'], ['oui']],
+        },
+        {
+          intitule: 'Malo',
+          cellules: [['la garde du soir'], ['le 31 décembre'], ['oui']],
+        },
+        {
+          intitule: 'La cadre',
+          cellules: [['l’affichage du planning'], ['demain à 9 h'], ['oui']],
+        },
+        {
+          intitule: 'Personne encore',
+          note: 'À régler avant de partir',
+          cellules: [['la garde de nuit'], ['le 26 décembre'], ['pas encore']],
+        },
+      ],
+    },
+    repere: 'Chaque point dit qui fait quoi, et pour quand. Chacun redit le sien.',
     legende: 'Cas fictif. Faire redire : Talevski et coll., 2020. Plans précis : Gollwitzer et Sheeran, 2006.',
     conclusion: 'Un point flou se précise avant de partir.',
   },
