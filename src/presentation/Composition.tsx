@@ -86,7 +86,7 @@ export function Composition() {
         </a>
         <button
           type="button"
-          className="icon-btn"
+          className="lx-touche lx-touche--petite icon-btn"
           aria-label={`Thème : ${present.label}. Changer le thème`}
           title={`Thème : ${present.label}`}
           onClick={() => setTheme(THEMES[(THEMES.findIndex((t) => t.id === theme) + 1) % THEMES.length].id)}
@@ -102,14 +102,14 @@ export function Composition() {
         </div>
 
         {reprise && ficheRepr && (
-          <section className="comp__reprise" aria-label="Reprendre">
+          <section className="comp__reprise lx-carte" aria-label="Reprendre">
             <div>
               <p className="comp__reprise-t">Reprendre la dernière présentation</p>
               <p className="comp__reprise-d">
                 {fr(ficheRepr.court)}, diapositive {Math.max(1, nbReprise.findIndex((s) => s.key === reprise.key) + 1)} sur {nbReprise.length}
               </p>
             </div>
-            <button type="button" className="btn btn--primary" onClick={reprendre}>
+            <button type="button" className="lx-touche lx-touche--petite" onClick={reprendre}>
               <Icon name="play" />
               Reprendre
             </button>
@@ -120,7 +120,7 @@ export function Composition() {
           {modules.map(({ module, fiches }) => {
             const ids = fiches.filter((f) => f.diapos.length > 0).map((f) => f.id);
             return (
-              <section key={module.id} className="comp__module" style={{ '--ton': module.ton } as React.CSSProperties} aria-labelledby={`m-${module.id}`}>
+              <section key={module.id} className="comp__module lx-carte" style={{ '--ton': module.ton } as React.CSSProperties} aria-labelledby={`m-${module.id}`}>
                 <div className="comp__module-head">
                   <h2 id={`m-${module.id}`}>{fr(module.titre)}</h2>
                   {ids.length > 1 && <CaseModule ids={ids} seance={seance} basculer={basculer} />}
@@ -158,7 +158,7 @@ export function Composition() {
         </div>
 
         {seance.length > 1 && (
-          <section className="comp__ordre" aria-labelledby="ordre-t">
+          <section className="comp__ordre lx-carte" aria-labelledby="ordre-t">
             <h2 id="ordre-t">Ordre de la séance</h2>
             <ol>
               {seance.map((id, i) => {
@@ -167,10 +167,10 @@ export function Composition() {
                   <li key={id}>
                     <span className="comp__rang">{i + 1}</span>
                     <span className="comp__ordre-t">{fr(f?.court ?? id)}</span>
-                    <button type="button" className="icon-btn" onClick={() => deplacer(i, -1)} disabled={i === 0} aria-label={`Monter : ${f?.court ?? id}`}>
+                    <button type="button" className="lx-touche lx-touche--petite icon-btn" onClick={() => deplacer(i, -1)} disabled={i === 0} aria-label={`Monter : ${f?.court ?? id}`}>
                       <Icon name="up" />
                     </button>
-                    <button type="button" className="icon-btn" onClick={() => deplacer(i, 1)} disabled={i === seance.length - 1} aria-label={`Descendre : ${f?.court ?? id}`}>
+                    <button type="button" className="lx-touche lx-touche--petite icon-btn" onClick={() => deplacer(i, 1)} disabled={i === seance.length - 1} aria-label={`Descendre : ${f?.court ?? id}`}>
                       <span className="comp__down">
                         <Icon name="up" />
                       </span>
@@ -183,22 +183,22 @@ export function Composition() {
         )}
       </main>
 
-      <div className="comp__bar">
+      <div className="comp__bar lx-socle">
         <p className="comp__sum" role="status">
           {seance.length === 0
             ? 'Aucune fiche choisie'
             : `${pluriel(seance.length, 'fiche', 'fiches')}, ${pluriel(deck.length, 'diapositive', 'diapositives')}`}
         </p>
         {seance.length > 0 && (
-          <button type="button" className="btn btn--quiet" onClick={() => setSeance([])}>
+          <button type="button" className="lx-touche lx-touche--petite" onClick={() => setSeance([])}>
             Tout décocher
           </button>
         )}
-        <a className={`btn btn--quiet${seance.length === 0 ? ' is-off' : ''}`} href={HASH_IMPRIMER} aria-disabled={seance.length === 0} onClick={(e) => seance.length === 0 && e.preventDefault()}>
+        <a className={`lx-touche lx-touche--petite${seance.length === 0 ? ' is-off' : ''}`} href={HASH_IMPRIMER} aria-disabled={seance.length === 0} onClick={(e) => seance.length === 0 && e.preventDefault()}>
           <Icon name="print" />
           Imprimer
         </a>
-        <button type="button" className="btn btn--primary" onClick={lancer} disabled={deck.length === 0}>
+        <button type="button" className="lx-touche lx-touche--pleine comp__lancer" onClick={lancer} disabled={deck.length === 0}>
           <Icon name="present" />
           Lancer
         </button>

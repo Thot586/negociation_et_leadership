@@ -70,13 +70,14 @@ export function Carnet() {
           <label key={c.k} className="carnet__champ">
             <span className="carnet__label">{fr(c.label)}</span>
             <textarea
+              className="lx-champ"
               rows={2}
               value={brouillon[c.k]}
               onChange={(e) => setBrouillon((b) => ({ ...b, [c.k]: e.target.value }))}
             />
           </label>
         ))}
-        <button type="submit" className="btn btn--primary" disabled={vide}>
+        <button type="submit" className="lx-touche lx-touche--pleine" disabled={vide}>
           Garder cette note
         </button>
       </form>
@@ -85,7 +86,7 @@ export function Carnet() {
         <>
           <ol className="carnet__notes">
             {notes.map((n) => (
-              <li key={n.id} className="carnet__note">
+              <li key={n.id} className="carnet__note lx-carte">
                 <p className="carnet__date">{n.date}</p>
                 <dl>
                   {CHAMPS.filter((c) => n[c.k]).map((c) => (
@@ -95,20 +96,20 @@ export function Carnet() {
                     </div>
                   ))}
                 </dl>
-                <button type="button" className="btn btn--quiet" onClick={() => setNotes((all) => all.filter((x) => x.id !== n.id))}>
+                <button type="button" className="lx-touche lx-touche--petite" onClick={() => setNotes((all) => all.filter((x) => x.id !== n.id))}>
                   Supprimer cette note
                 </button>
               </li>
             ))}
           </ol>
           <div className="profil__actions">
-            <button type="button" className="btn btn--quiet" onClick={exporter}>
+            <button type="button" className="lx-touche lx-touche--petite" onClick={exporter}>
               Télécharger le carnet
             </button>
             {confirmer ? (
               <button
                 type="button"
-                className="btn btn--danger"
+                className="lx-touche lx-touche--petite carnet__effacer"
                 onClick={() => {
                   setNotes([]);
                   setConfirmer(false);
@@ -117,7 +118,7 @@ export function Carnet() {
                 Confirmer : tout effacer
               </button>
             ) : (
-              <button type="button" className="btn btn--quiet" onClick={() => setConfirmer(true)}>
+              <button type="button" className="lx-touche lx-touche--petite" onClick={() => setConfirmer(true)}>
                 Tout effacer
               </button>
             )}

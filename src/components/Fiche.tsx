@@ -119,7 +119,7 @@ export function FicheView({ fiche, open, setOpen }: { fiche: Fiche; open: OpenMa
           <Lines lines={fiche.essentiel.idee} className="part__lead" />
         </div>
         {fiche.diapos.length > 0 && (
-          <a className="btn btn--quiet part__present" href={`#/presenter/${fiche.id}`}>
+          <a className="lx-touche lx-touche--petite part__present" href={`#/presenter/${fiche.id}`}>
             <Icon name="present" />
             Présenter
           </a>
@@ -133,9 +133,9 @@ export function FicheView({ fiche, open, setOpen }: { fiche: Fiche; open: OpenMa
           </div>
         )}
         {fiche.essentiel.gestes.some((g) => g.vitesse) || fiche.lecture.some((x) => x.vitesse) ? (
-          <div className="vitesse" role="group" aria-label="Version de la fiche">
+          <div className="vitesse lx-plateau" role="group" aria-label="Version de la fiche">
             {(['court', 'complet'] as const).map((v) => (
-              <button key={v} type="button" className="vitesse__btn" aria-pressed={vitesse === v} onClick={() => setVitesse(v)}>
+              <button key={v} type="button" className="lx-touche lx-touche--petite vitesse__btn" aria-pressed={vitesse === v} onClick={() => setVitesse(v)}>
                 {v === 'court' ? 'Court' : 'Complet'}
                 <span className="vitesse__aide">{v === 'court' ? 'pour le quotidien' : 'pour un enjeu important'}</span>
               </button>
@@ -143,7 +143,7 @@ export function FicheView({ fiche, open, setOpen }: { fiche: Fiche; open: OpenMa
           </div>
         ) : null}
         <section className="gestes" aria-label="Les gestes">
-          <ul className="gestes__list">
+          <ul className="gestes__list lx-carte lx-carte--grande">
             {gestes.map((g) => (
               <li className="geste" key={g.id}>
                 <Preuve niveau={g.preuve} />
@@ -175,7 +175,7 @@ export function FicheView({ fiche, open, setOpen }: { fiche: Fiche; open: OpenMa
                 <li key={i}>{rich(e)}</li>
               ))}
             </ol>
-            <p className="essai__bilan">
+            <p className="essai__bilan lx-creux">
               <span className="essai__k">Après</span>
               <span>{fr(fiche.essai.bilan)}</span>
               <a href="#debriefer-et-reparer--carnet">
@@ -189,7 +189,7 @@ export function FicheView({ fiche, open, setOpen }: { fiche: Fiche; open: OpenMa
         {fiche.illustration && <IllustrationFigure ill={fiche.illustration} />}
 
         {fiche.histoire && (
-          <aside className="histoire" aria-labelledby={`histoire-${fiche.id}`}>
+          <aside className="histoire lx-creux" aria-labelledby={`histoire-${fiche.id}`}>
             <p className="histoire__t" id={`histoire-${fiche.id}`}>
               {fr('Munich 1972, Cuba 1962 : la même étape')}
             </p>
@@ -211,14 +211,14 @@ export function FicheView({ fiche, open, setOpen }: { fiche: Fiche; open: OpenMa
         <div className="part__tools">
           <button
             type="button"
-            className="btn btn--quiet"
+            className="lx-touche lx-touche--petite"
             onClick={() => setOpen((o) => ({ ...o, ...Object.fromEntries(sections.map((s) => [key(s.id), !allOpen])) }))}
           >
             <Icon name={allOpen ? 'collapse' : 'expand'} />
             {allOpen ? 'Tout fermer' : 'Tout ouvrir'}
           </button>
         </div>
-        <div className="acc-list">
+        <div className="acc-list lx-carte">
           {sections.map((s, i) => (
             <Accordion
               key={s.id}

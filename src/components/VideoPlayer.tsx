@@ -61,7 +61,7 @@ export function VideoPlayer({ video }: { video: Video }) {
 
   return (
     <figure className={`vid${narrow ? ' vid--portrait' : ''}`}>
-      <div className="vid__screen">
+      <div className="vid__screen lx-niche">
         <video ref={ref} src={file.src} poster={file.poster} controls playsInline preload="metadata" title={video.title} />
       </div>
       <ol className="vid__steps" aria-label="Étapes de la vidéo">
@@ -69,7 +69,7 @@ export function VideoPlayer({ video }: { video: Video }) {
           <li key={s.t}>
             <button
               type="button"
-              className={`vid__step${i === step ? ' is-on' : ''}${i < step ? ' is-done' : ''}`}
+              className={`lx-touche lx-touche--petite vid__step${i === step ? ' is-on' : ''}${i < step ? ' is-done' : ''}`}
               aria-current={i === step ? 'step' : undefined}
               onClick={() => goTo(s.t)}
             >
@@ -84,7 +84,7 @@ export function VideoPlayer({ video }: { video: Video }) {
       </figcaption>
       <div className="vid__actions">
         {ended && (
-          <button type="button" className="btn btn--primary" onClick={() => goTo(0)}>
+          <button type="button" className="lx-touche lx-touche--pleine" onClick={() => goTo(0)}>
             <Icon name="replay" />
             Revoir la vidéo
           </button>

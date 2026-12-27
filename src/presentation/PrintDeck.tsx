@@ -23,7 +23,7 @@ export function PrintDeck() {
           <Icon name="back" />
           <span>Retour</span>
         </a>
-        <button type="button" className="btn btn--primary" onClick={() => window.print()}>
+        <button type="button" className="lx-touche lx-touche--pleine" onClick={() => window.print()}>
           <Icon name="print" />
           Imprimer
         </button>

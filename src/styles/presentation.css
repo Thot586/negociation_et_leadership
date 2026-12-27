@@ -89,10 +89,9 @@
   background: var(--ton);
 }
 
-.slide__title {
+h2.slide__title {
   max-width: 24em;
   font-size: var(--s-titre);
-  font-weight: 750;
   line-height: 1.07;
   letter-spacing: -0.015em;
   text-wrap: balance;
@@ -837,16 +836,11 @@
   opacity: 0.55;
 }
 
-.pres__quit {
-  grid-area: quit;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  min-height: 2.75rem;
-  padding: 0 0.6rem 0 0.3rem;
-  border-radius: 12px;
+:is(#lx, .luxe) .pres__quit {
+  padding: 0 0.8rem 0 0.55rem;
   color: var(--ink-2);
-  font-weight: 650;
+  grid-area: quit;
+  gap: 0.4rem;
   text-decoration: none;
 }
 
@@ -854,15 +848,9 @@
   color: var(--ink-2);
 }
 
-.pres__quit svg {
+:is(#lx, .luxe) .pres__quit > svg {
   width: 1.4rem;
   height: 1.4rem;
-}
-
-@media (hover: hover) {
-  .pres__quit:hover {
-    background: var(--surface-3);
-  }
 }
 
 .pres__where {
@@ -915,14 +903,11 @@
 }
 
 .pres__stage {
+  background: var(--surface);
   position: relative;
   min-height: 0;
   min-width: 0;
   overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: clamp(12px, 1.6vmin, 28px);
-  background: var(--surface);
-  box-shadow: var(--edge), var(--sh-2);
   touch-action: pan-y;
 }
 
@@ -930,9 +915,6 @@
   min-height: 0;
   overflow: auto;
   padding: 0.9rem 1.2rem;
-  border: 1px solid var(--line);
-  border-radius: var(--r-m);
-  background: var(--surface-2);
   font-size: clamp(1.1875rem, 1rem + 0.7vmin, 2rem);
   line-height: 1.45;
 }
@@ -963,66 +945,28 @@
   flex: 0 0 0.75rem;
 }
 
-.pbtn {
-  display: inline-grid;
-  place-items: center;
+/* Commandes : des touches du socle, à la taille d'avant pour garder la hauteur de la diapositive. */
+:is(#lx, .luxe) .pbtn {
   min-width: 2.75rem;
   min-height: 2.75rem;
   padding: 0 0.6rem;
-  border: 1px solid var(--line-strong);
-  border-radius: 12px;
-  background: linear-gradient(180deg, var(--surface), var(--surface-2));
-  color: var(--ink);
-  box-shadow: var(--edge), var(--sh-1);
-  font-weight: 750;
-  font-size: 1.1875rem;
-  cursor: pointer;
-  transition:
-    transform var(--t-fast) var(--ease),
-    box-shadow var(--t-fast) var(--ease);
 }
 
-.pbtn svg {
+:is(#lx, .luxe) .pbtn > svg {
   width: 1.4rem;
   height: 1.4rem;
 }
 
-.pbtn--txt {
+:is(#lx, .luxe) .pbtn--txt {
   padding: 0 0.9rem;
 }
 
-@media (hover: hover) {
-  .pbtn:hover:not(:disabled) {
-    transform: translateY(-1px);
-    box-shadow: var(--edge), var(--sh-2);
-  }
-}
-
-.pbtn:active:not(:disabled) {
-  transform: scale(0.96);
-  box-shadow: var(--sh-in);
-  transition-duration: 100ms;
-}
-
-.pbtn[aria-pressed='true'] {
-  background: var(--surface-3);
-  box-shadow: var(--sh-in);
-}
-
-.pbtn:disabled {
-  opacity: 0.4;
-  cursor: not-allowed;
-}
-
-.pbtn--main {
+:is(#lx, .luxe) .pbtn--main {
   min-width: 4.5rem;
-  border-color: transparent;
-  background: linear-gradient(180deg, var(--btn-top), var(--btn-bottom));
-  color: var(--btn-ink);
 }
 
 @media (max-width: 44rem) {
-  .pbtn--large {
+  :is(#lx, .luxe) .pbtn--large {
     display: none;
   }
 }
@@ -1032,6 +976,12 @@
   .pres__info {
     grid-template-columns: minmax(0, 1fr) auto;
     grid-template-areas: 'quit count' 'where where';
+    justify-items: start;
+    row-gap: 0.45rem;
+    padding-top: 0.45rem;
+  }
+  .pres__count {
+    justify-self: end;
   }
 }
 
@@ -1105,11 +1055,7 @@
   width: min(46rem, calc(100vw - 1.5rem));
   max-height: min(90dvh, 56rem);
   padding: 0;
-  border: 1px solid var(--line-strong);
-  border-radius: var(--r-l);
-  background: var(--surface);
   color: var(--ink);
-  box-shadow: var(--sh-3);
   overflow: hidden;
 }
 
@@ -1180,29 +1126,15 @@
   width: 100%;
   min-height: 4.5rem;
   padding: 0.6rem 0.8rem;
-  border: 1px solid var(--line-strong);
-  border-left: 5px solid var(--ton);
-  border-radius: 12px;
-  background: var(--surface-2);
   text-align: left;
-  cursor: pointer;
-  transition:
-    transform var(--t-fast) var(--ease),
-    background var(--t-fast) var(--ease);
 }
 
-@media (hover: hover) {
-  .ens__carte:hover {
-    background: var(--surface-3);
-    transform: translateY(-1px);
-  }
+:is(#lx, .luxe) .ens__carte {
+  border: 0;
+  border-left: 5px solid var(--ton);
 }
 
-.ens__carte:active {
-  transform: scale(0.97);
-}
-
-.ens__carte[aria-current='true'] {
+:is(#lx, .luxe) .ens__carte[aria-current='true'] {
   background: color-mix(in srgb, var(--ton) 14%, var(--surface));
   box-shadow: inset 0 0 0 2px var(--ton);
 }
@@ -1263,9 +1195,10 @@
 }
 
 .aide__test {
+  border-radius: var(--lx-rayon-creux);
+  background: var(--lx-fond-encart);
+  box-shadow: var(--lx-enfonce);
   padding: 0.6rem 0.9rem;
-  border-radius: var(--r-s);
-  background: var(--surface-3);
 }
 
 /* ---------------------------------------------------------------- vue orateur */
@@ -1338,10 +1271,6 @@
   min-height: 0;
   overflow: auto;
   padding: 0.9rem 1.1rem;
-  border: 1px solid var(--line);
-  border-radius: var(--r-m);
-  background: var(--surface);
-  box-shadow: var(--edge), var(--sh-1);
 }
 
 .orateur__notes {
@@ -1352,7 +1281,6 @@
 
 .orateur__suite {
   grid-area: suite;
-  background: var(--surface-2);
 }
 
 .orateur__notes h2,
@@ -1404,13 +1332,7 @@
   display: flex;
   flex-direction: column;
   background-color: var(--paper);
-  background-image: url('../assets/grain.png');
-  background-size: 140px 140px;
   color: var(--ink);
-}
-
-:root[data-theme='sombre'] .comp {
-  background-image: none;
 }
 
 .comp__top {
@@ -1461,11 +1383,10 @@
   justify-content: space-between;
   gap: 0.75rem 1.5rem;
   padding: 1rem 1.25rem;
-  border: 1px solid var(--line);
+}
+
+:is(#lx, .luxe) .comp__reprise {
   border-left: 6px solid var(--oc);
-  border-radius: var(--r-m);
-  background: var(--surface);
-  box-shadow: var(--edge), var(--sh-1);
 }
 
 .comp__reprise-t {
@@ -1489,11 +1410,10 @@
   break-inside: avoid;
   min-width: 0;
   padding: 1rem 0.75rem 0.75rem;
-  border: 1px solid var(--line);
+}
+
+:is(#lx, .luxe) .comp__module {
   border-top: 5px solid var(--ton);
-  border-radius: var(--r-m);
-  background: var(--surface);
-  box-shadow: var(--edge), var(--sh-1);
 }
 
 .comp__module ul {
@@ -1642,10 +1562,6 @@
 
 .comp__ordre {
   padding: 1rem 1.25rem;
-  border: 1px solid var(--line);
-  border-radius: var(--r-m);
-  background: var(--surface);
-  box-shadow: var(--edge), var(--sh-1);
 }
 
 .comp__ordre h2 {
@@ -1666,6 +1582,7 @@
   display: flex;
   align-items: center;
   gap: 0.6rem;
+  padding-bottom: 0.15rem;
 }
 
 .comp__ordre .comp__rang {
@@ -1692,9 +1609,6 @@
   justify-content: flex-end;
   gap: 0.5rem 0.75rem;
   padding: 0.7rem var(--gutter) max(0.7rem, env(safe-area-inset-bottom));
-  border-top: 1px solid var(--line-strong);
-  background: var(--surface);
-  box-shadow: 0 -8px 24px -12px rgb(16 26 38 / 0.25);
 }
 
 .comp__sum {
@@ -1702,8 +1616,17 @@
   font-weight: 700;
 }
 
-.btn.is-off {
-  opacity: 0.45;
+/* « Lancer » est la touche pleine de l'écran, à la hauteur des autres touches. */
+:is(#lx, .luxe) .comp__lancer {
+  min-height: 2.875rem;
+  padding: 0.55rem 1.4rem;
+}
+
+/* « Imprimer » sans fiche choisie : posée à plat, comme une touche inactive. */
+:is(#lx, .luxe) .lx-touche.is-off {
+  background: var(--lx-creux);
+  box-shadow: var(--lx-enfonce);
+  color: var(--lx-encre-inactive);
   pointer-events: none;
 }
 

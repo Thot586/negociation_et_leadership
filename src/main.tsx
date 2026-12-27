@@ -1,7 +1,12 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import '@fontsource-variable/atkinson-hyperlegible-next/wght.css';
-import '@fontsource-variable/bricolage-grotesque/wght.css';
+// Le socle d'abord : polices, jetons, base, relief, thème sombre. La feuille du guide vient ensuite.
+import '../vendor/socle/polices/polices.css';
+import '../vendor/socle/jetons.css';
+import '../vendor/socle/base.css';
+import '../vendor/socle/luxe.css';
+import '../vendor/socle/luxe-nuit.css';
+import '../vendor/socle/barre.css';
 import './styles/tokens.css';
 import './styles/base.css';
 import './styles/components.css';

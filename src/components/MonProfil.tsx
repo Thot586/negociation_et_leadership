@@ -84,7 +84,7 @@ export function MonProfil() {
       <p className="profil__note">{fr('Ni test, ni diagnostic, ni score. Les réponses restent sur cet appareil.')}</p>
       <ol className="profil__list">
         {QUESTIONS.map((q, i) => (
-          <li key={q.id} className="profil__q">
+          <li key={q.id} className="profil__q lx-carte">
             <fieldset className="profil__set">
               <legend className="profil__aff">
                 <span className="profil__n" aria-hidden="true">
@@ -92,7 +92,7 @@ export function MonProfil() {
                 </span>
                 {fr(q.texte)}
               </legend>
-              <div className="profil__choix">
+              <div className="profil__choix lx-plateau">
                 {CHOIX.map((c) => (
                   <label key={c.v} className="profil__opt">
                     <input
@@ -101,7 +101,7 @@ export function MonProfil() {
                       checked={reps[q.id] === c.v}
                       onChange={() => setReps((r) => ({ ...r, [q.id]: c.v }))}
                     />
-                    <span>{c.mot}</span>
+                    <span className="lx-choix">{c.mot}</span>
                   </label>
                 ))}
               </div>
@@ -132,10 +132,10 @@ export function MonProfil() {
 
       {Object.keys(reps).length > 0 && (
         <div className="profil__actions">
-          <button type="button" className="btn btn--quiet" onClick={exporter}>
+          <button type="button" className="lx-touche lx-touche--petite" onClick={exporter}>
             Télécharger mes réponses
           </button>
-          <button type="button" className="btn btn--quiet" onClick={() => setReps({})}>
+          <button type="button" className="lx-touche lx-touche--petite" onClick={() => setReps({})}>
             Effacer mes réponses
           </button>
         </div>

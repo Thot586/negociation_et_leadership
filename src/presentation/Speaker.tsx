@@ -78,14 +78,14 @@ export function Speaker() {
           </div>
         </section>
 
-        <section className="orateur__notes" aria-label="Notes">
+        <section className="orateur__notes lx-carte" aria-label="Notes">
           <h2>Notes</h2>
           <p>
             <Texte s={notesDe(slide)} />
           </p>
         </section>
 
-        <section className="orateur__suite" aria-label="Diapositive suivante">
+        <section className="orateur__suite lx-creux" aria-label="Diapositive suivante">
           <h2>Suivante</h2>
           {suivante ? (
             <>
@@ -110,16 +110,16 @@ export function Speaker() {
       </div>
 
       <div className="orateur__ctl" role="toolbar" aria-label="Commandes">
-        <button type="button" className="pbtn" onClick={p.precedent} aria-label="Précédent" disabled={idx === 0 && etape === 0}>
+        <button type="button" className="lx-touche lx-touche--petite pbtn" onClick={p.precedent} aria-label="Précédent" disabled={idx === 0 && etape === 0}>
           <Icon name="left" />
         </button>
-        <button type="button" className="pbtn pbtn--main" onClick={p.suivant} aria-label="Suivant" disabled={idx === deck.length - 1 && etape >= max}>
+        <button type="button" className="lx-touche lx-touche--pleine pbtn pbtn--main" onClick={p.suivant} aria-label="Suivant" disabled={idx === deck.length - 1 && etape >= max}>
           <Icon name="right" />
         </button>
-        <button type="button" className="pbtn pbtn--txt" aria-pressed={p.voile === 'noir'} onClick={() => p.basculerVoile('noir')}>
+        <button type="button" className="lx-touche lx-touche--petite pbtn pbtn--txt" aria-pressed={p.voile === 'noir'} onClick={() => p.basculerVoile('noir')}>
           Écran noir
         </button>
-        <button type="button" className="pbtn pbtn--txt" aria-pressed={p.voile === 'blanc'} onClick={() => p.basculerVoile('blanc')}>
+        <button type="button" className="lx-touche lx-touche--petite pbtn pbtn--txt" aria-pressed={p.voile === 'blanc'} onClick={() => p.basculerVoile('blanc')}>
           Écran blanc
         </button>
       </div>

@@ -106,7 +106,7 @@ function Lecture() {
 
   return (
     <>
-      <a className="skip" href="#contenu">
+      <a className="skip lx-touche lx-touche--petite" href="#contenu">
         Aller au contenu
       </a>
       <NavBar route={route} visited={visited} fresh={fresh} go={go} />
@@ -119,7 +119,7 @@ function Lecture() {
           {route.view === 'sources' && <SourcesView target={route.target} />}
         </main>
 
-        <footer className="foot">
+        <footer className="foot lx-bande lx-bande--bas">
           <div className="wrap foot__inner">
             <p className="foot__credit">{fr('Dr FENOHASINA T.J. Felicien, Psychiatre, Développeur d’application web')}</p>
             <span className="foot__links">

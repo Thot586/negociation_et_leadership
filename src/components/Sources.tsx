@@ -22,7 +22,7 @@ export function SourcesView({ target }: { target: string | null }) {
         {NIVEAUX.map(({ n, liste }) => (
           <button
             type="button"
-            className="chip"
+            className="lx-touche lx-touche--petite chip"
             key={n}
             onClick={() => {
               const h = document.getElementById(`niveau-${n}`);
@@ -55,7 +55,7 @@ export function SourcesView({ target }: { target: string | null }) {
                   )}
                   {hit && retour && (
                     <span className="sources__back">
-                      <button type="button" className="btn" onClick={() => history.back()}>
+                      <button type="button" className="lx-touche lx-touche--petite" onClick={() => history.back()}>
                         <Icon name="back" />
                         Revenir au texte
                       </button>
