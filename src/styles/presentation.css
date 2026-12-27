@@ -836,21 +836,17 @@ h2.slide__title {
   opacity: 0.55;
 }
 
-:is(#lx, .luxe) .pres__quit {
-  padding: 0 0.8rem 0 0.55rem;
-  color: var(--ink-2);
+/* La maison et le retour, en tête de chaque écran du mode présentation. */
+.pres__gestes {
   grid-area: quit;
-  gap: 0.4rem;
-  text-decoration: none;
+  display: flex;
+  gap: 0.5rem;
 }
 
-.pres__quit:visited {
-  color: var(--ink-2);
-}
-
-:is(#lx, .luxe) .pres__quit > svg {
-  width: 1.4rem;
-  height: 1.4rem;
+.pres__gestes--coin {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
 }
 
 .pres__where {
@@ -997,8 +993,17 @@ h2.slide__title {
     grid-template-areas: 'quit where count';
     padding: 0.3rem 0 0.4rem clamp(0.5rem, 2.4vw, 2.5rem);
   }
-  .pres__quit span {
-    display: none;
+  /* La maison et la flèche seules : la place va au nom de la fiche. */
+  .pres__gestes .lx-touche > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  :is(#lx, .luxe) .pres__gestes .lx-touche {
+    padding: 0;
   }
   .pres__ctl {
     flex-wrap: nowrap;
@@ -1012,13 +1017,6 @@ h2.slide__title {
 @media (max-height: 420px) {
   .comp__bar {
     position: static;
-  }
-}
-
-/* Même ligne quand l'écran est très large et peu haut */
-@media (min-aspect-ratio: 2/1) and (min-width: 56rem) {
-  .pres__quit span {
-    display: inline;
   }
 }
 
@@ -1054,47 +1052,11 @@ h2.slide__title {
 .panneau {
   width: min(46rem, calc(100vw - 1.5rem));
   max-height: min(90dvh, 56rem);
-  padding: 0;
-  color: var(--ink);
-  overflow: hidden;
+  margin: auto;
 }
 
 .panneau--large {
   width: min(84rem, calc(100vw - 1.5rem));
-}
-
-.panneau[open] {
-  display: flex;
-  flex-direction: column;
-}
-
-.panneau::backdrop {
-  background: color-mix(in srgb, var(--ink) 50%, transparent);
-}
-
-.panneau__in {
-  display: flex;
-  flex-direction: column;
-  min-height: 0;
-  padding: 1rem clamp(1rem, 3vw, 1.75rem) 1.25rem;
-  overflow: auto;
-}
-
-.panneau__head {
-  position: sticky;
-  top: -1rem;
-  z-index: 1;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  margin: -1rem calc(-1 * clamp(1rem, 3vw, 1.75rem)) 0.75rem;
-  padding: 0.75rem clamp(1rem, 3vw, 1.75rem);
-  background: var(--surface);
-}
-
-.panneau__head h2 {
-  font-size: 1.5rem;
 }
 
 .ens {
@@ -1222,7 +1184,7 @@ h2.slide__title {
 .orateur__head {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: 0.25rem 1rem;
 }
@@ -1338,22 +1300,19 @@ h2.slide__title {
 .comp__top {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 0.75rem var(--gutter);
-}
-
-.comp__back {
-  display: inline-flex;
-  align-items: center;
   gap: 0.5rem;
-  min-height: 2.75rem;
-  font-weight: 650;
+  padding: 0.35rem var(--gutter);
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
 }
 
-.comp__back svg {
-  width: 1.3rem;
-  height: 1.3rem;
+.comp__top > button {
+  margin-left: auto;
+}
+
+/* Dans ces barres, l'ombre des touches est courte, comme dans la barre du guide. */
+:is(#lx, .luxe) :is(.comp__top, .print-deck__bar) > .lx-touche {
+  box-shadow: var(--lx-ombre-onglet);
 }
 
 .comp__main {
@@ -1639,16 +1598,16 @@ h2.slide__title {
 }
 
 .print-deck__bar {
-  position: sticky;
-  top: 0;
-  z-index: 5;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 0.6rem var(--gutter);
+  gap: 0.5rem;
+  padding: 0.35rem var(--gutter);
   background: var(--surface);
   border-bottom: 1px solid var(--line-strong);
+}
+
+.print-deck__bar > button {
+  margin-left: auto;
 }
 
 .print-deck__pages {

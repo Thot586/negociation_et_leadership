@@ -1,7 +1,6 @@
 import { toutesLesSources } from '../content';
 import { PREUVES, type Preuve as Niveau } from '../content/types';
 import { fr } from '../lib/text';
-import { Icon } from './Icon';
 import { ViewTitle } from './ViewParts';
 
 const NIVEAUX = (Object.keys(PREUVES) as Niveau[]).map((n) => ({
@@ -9,12 +8,8 @@ const NIVEAUX = (Object.keys(PREUVES) as Niveau[]).map((n) => ({
   liste: toutesLesSources.filter((s) => s.niveau === n).sort((a, b) => a.texte.localeCompare(b.texte, 'fr', { sensitivity: 'base' })),
 }));
 
-/** Le lecteur vient-il d'une autre vue du guide ? Une adresse ouverte directement n'a pas d'état d'historique. */
-const vientDuGuide = () => typeof (history.state as { y?: number } | null)?.y === 'number';
-
 /** Sources, par niveau de preuve puis par auteur. Un renvoi du texte ouvre sa référence, mise en évidence. */
 export function SourcesView({ target }: { target: string | null }) {
-  const retour = vientDuGuide();
   return (
     <article className="view" aria-labelledby="view-title">
       <ViewTitle className="view__title">Sources</ViewTitle>
@@ -52,14 +47,6 @@ export function SourcesView({ target }: { target: string | null }) {
                       {fr('Lire la source')}
                       <span className="visually-hidden"> (nouvel onglet)</span>
                     </a>
-                  )}
-                  {hit && retour && (
-                    <span className="sources__back">
-                      <button type="button" className="lx-touche lx-touche--petite" onClick={() => history.back()}>
-                        <Icon name="back" />
-                        Revenir au texte
-                      </button>
-                    </span>
                   )}
                 </li>
               );

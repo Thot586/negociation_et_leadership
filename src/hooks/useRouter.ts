@@ -34,7 +34,7 @@ export function useRouter(onEnter: (r: Route) => void) {
       const el = next.target ? document.getElementById(next.target) : null;
       if (kind === 'pop' && typeof y === 'number') window.scrollTo({ top: y, behavior: 'instant' });
       else if (el) el.scrollIntoView({ behavior: sameView && !reduced() ? 'smooth' : 'instant', block: 'start' });
-      else if (!sameView) window.scrollTo({ top: 0, behavior: 'instant' });
+      else if (kind !== 'load' || !sameView) window.scrollTo({ top: 0, behavior: 'instant' });
       // Le lecteur d'écran annonce le titre de la nouvelle vue.
       if (!sameView && kind !== 'load') {
         document.getElementById('view-title')?.focus({ preventScroll: true });
@@ -44,11 +44,15 @@ export function useRouter(onEnter: (r: Route) => void) {
     const doc = document as Document & { startViewTransition?: (cb: () => void) => Transition };
     if (!sameView && kind !== 'load' && doc.startViewTransition && !reduced()) {
       document.documentElement.dataset.dir = rank(next.view) >= rank(prev.view) ? 'next' : 'prev';
+      // Avec le défilement doux, Chrome fait glisser la page pendant la transition : la position reprise au retour
+      // serait perdue.
+      const racine = document.documentElement;
+      racine.style.scrollBehavior = 'auto';
       const t = doc.startViewTransition(apply);
       // Une transition interrompue (fenêtre redimensionnée, onglet masqué) n'est pas une erreur : la vue change quand même.
       const ignorer = () => undefined;
       t.ready.catch(ignorer);
-      t.finished.catch(ignorer);
+      t.finished.catch(ignorer).finally(() => (racine.style.scrollBehavior = ''));
       t.updateCallbackDone.catch(ignorer);
     } else {
       apply();
@@ -70,13 +74,16 @@ export function useRouter(onEnter: (r: Route) => void) {
 
   useEffect(() => {
     // Premier affichage : ouvrir et rejoindre la cible de l'adresse, une fois les polices prêtes.
-    document.fonts.ready.then(() => requestAnimationFrame(() => commit(parseHash(location.hash), 'load')));
+    // Au retour du mode présentation, l'historique garde la position de lecture : elle est reprise.
+    const garde = (history.state as { y?: number } | null)?.y;
+    document.fonts.ready.then(() => requestAnimationFrame(() => commit(parseHash(location.hash), garde === undefined ? 'load' : 'pop', garde)));
 
     const onClick = (e: MouseEvent) => {
       if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       const a = (e.target as Element | null)?.closest?.('a');
       const href = a?.getAttribute('href');
       if (!a || !href || !href.startsWith('#') || a.target) return;
+      if (href.startsWith('#/')) history.replaceState({ ...(history.state ?? {}), y: window.scrollY }, '');
       if (!isRouteHash(href)) return;
       e.preventDefault();
       go(href);

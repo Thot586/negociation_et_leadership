@@ -441,3 +441,8 @@
   --qr-grand: 26rem; /* le côté du code agrandi, au plus */
   --qr-autour: 14rem; /* la hauteur prise autour du code agrandi : titre, lien, « Fermer » et blancs */
 }
+
+/* Retour, accueil, fermer et « i », naviguer.css. */
+:root {
+  --geste-cote: 1.5rem; /* le côté du dessin, dans une cible de 44 px */
+}

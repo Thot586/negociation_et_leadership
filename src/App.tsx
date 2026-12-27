@@ -85,7 +85,7 @@ function Lecture() {
       if (e.altKey || e.ctrlKey || e.metaKey || typing(e.target)) return;
       // Dans le lecteur vidéo, les touches pilotent la vidéo.
       if (e.target instanceof Element && e.target.closest('video, .vid')) return;
-      if (document.fullscreenElement || document.querySelector('.menu__pop, .pick__menu')) return;
+      if (document.fullscreenElement || document.querySelector('dialog[open]')) return;
       const t = e.target instanceof Element ? e.target : null;
       const onControl = !!t?.closest('a, button, summary, [role="button"], [role="menuitemradio"], [tabindex]:not([tabindex="-1"])');
       const fwd =
@@ -148,6 +148,17 @@ export function App() {
       window.removeEventListener('hashchange', on);
       window.removeEventListener('popstate', on);
     };
+  }, []);
+  // « Retour » d'un écran de présentation sans vue d'avant : la page parente prend sa place, comme en lecture.
+  useEffect(() => {
+    const on = (e: MouseEvent) => {
+      const a = (e.target as Element | null)?.closest?.('a.barre-retour');
+      if (!a || e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || !isPresHash(location.hash)) return;
+      e.preventDefault();
+      location.replace(a.getAttribute('href') as string);
+    };
+    document.addEventListener('click', on);
+    return () => document.removeEventListener('click', on);
   }, []);
   return isPresHash(hash) ? <PresentationApp hash={hash} /> : <Lecture />;
 }
