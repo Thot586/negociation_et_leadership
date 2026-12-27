@@ -16,16 +16,14 @@ const MIN_STEP = 48; // un saut plus petit ne vaut pas la peine
 
 let pending: { target: number; at: number } | null = null;
 
-/**
- * Zone lisible après le saut. La barre se retire quand la page descend et revient quand elle remonte :
- * en descendant, le haut lisible est le trait de progression (3 px), sauf si le focus est dans la barre ;
- * en remontant, c'est le bas de la barre. `actuel` : bas de la barre maintenant, pour l'en-tête collant.
- */
-function area(sens: 'bas' | 'haut') {
+/** Ce que la barre fixe cache en haut de l'écran, mesuré par le socle : 0 quand elle défile avec la page. */
+export const barreHaut = () => parseFloat(document.documentElement.style.getPropertyValue('--barre-haut')) || 0;
+
+/** Zone lisible après le saut : sous la barre. `actuel` : bas de la barre maintenant, pour l'en-tête collant. */
+function area() {
   const nav = document.querySelector<HTMLElement>('.nav');
   const actuel = nav ? Math.max(0, nav.getBoundingClientRect().bottom) : 0;
-  const reste = !nav || sens === 'haut' || nav.contains(document.activeElement);
-  const top = reste ? (nav?.offsetHeight ?? 0) : 3;
+  const top = barreHaut();
   return { top, h: window.innerHeight - top, actuel };
 }
 
@@ -123,7 +121,7 @@ function root(): Element {
 /** Descend d'un écran. Renvoie false si la vue est déjà en bas. */
 export function pageDown(): boolean {
   if (atBottom()) return false;
-  const { top, h, actuel } = area('bas');
+  const { top, h, actuel } = area();
   const cur = from();
   const line = cur + actuel; // haut de la zone lisible maintenant, dans la page
   const cut = cur + window.innerHeight; // bas de l'écran, dans la page
@@ -139,7 +137,7 @@ export function pageDown(): boolean {
 /** Remonte d'un écran. Renvoie false si la vue est déjà en haut. */
 export function pageUp(): boolean {
   if (atTop()) return false;
-  const { top, h, actuel } = area('haut');
+  const { top, h, actuel } = area();
   const cur = from();
   const hidden = stuckHeader(actuel);
   const line = cur + actuel + hidden;

@@ -1,4 +1,4 @@
-/* Base : polices, rythme, liens, focus. */
+/* Base du guide, chargée après le socle (vendor/socle) : rythme, liens, focus. */
 
 *,
 *::before,
@@ -11,7 +11,6 @@ html {
   font-size: clamp(16px, calc(16px + (100vw - 1600px) * 0.004), 24px);
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  scroll-padding-top: calc(var(--nav-h) + var(--sub-h) + 1rem);
   background: var(--paper);
 }
 
@@ -21,7 +20,8 @@ html {
   }
 }
 
-body {
+/* Le socle donne 18 px et l'encre secondaire à body.luxe : le guide garde son texte de 19 px, à l'encre pleine. */
+body.luxe {
   margin: 0;
   min-height: 100vh;
   font-family: var(--font-body);
@@ -29,30 +29,11 @@ body {
   line-height: var(--lh);
   color: var(--ink);
   background-color: var(--paper);
-  background-image: url('../assets/grain.png');
-  background-size: 140px 140px;
-  background-blend-mode: normal;
   font-optical-sizing: auto;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
   overflow-x: clip;
-}
-
-:root[data-theme='sombre'] body {
-  background-image: none;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root[data-theme='auto'] body {
-    background-image: none;
-  }
-}
-
-@media (prefers-contrast: more) {
-  body {
-    background-image: none;
-  }
 }
 
 h1,
@@ -65,6 +46,12 @@ h5 {
   line-height: 1.12;
   margin: 0;
   text-wrap: balance;
+  letter-spacing: -0.012em;
+}
+
+/* Le socle met 1,2 d'interligne aux titres de la page en relief : le guide garde son interligne, qui tient dans l'écran. */
+.luxe :is(h1, h2, h3, h4) {
+  line-height: 1.12;
   letter-spacing: -0.012em;
 }
 
@@ -155,25 +142,16 @@ strong {
   font-weight: 700;
 }
 
-.skip {
+/* Le lien d'évitement est une touche : il reste hors de l'écran tant qu'il n'a pas le curseur. */
+:is(#lx, .luxe) .skip {
   position: fixed;
   left: 1rem;
   top: 1rem;
-  transform: translateY(-200%);
   z-index: 100;
-  padding: 0.75rem 1rem;
-  border-radius: var(--r-s);
-  background: var(--surface);
-  box-shadow: var(--sh-3);
-  font-weight: 700;
 }
 
-.skip:not(:focus) {
-  box-shadow: none;
-}
-
-.skip:focus {
-  transform: none;
+:is(#lx, .luxe) .skip:not(:focus) {
+  transform: translateY(-300%);
 }
 
 @media (prefers-reduced-motion: reduce) {

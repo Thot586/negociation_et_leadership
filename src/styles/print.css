@@ -93,10 +93,6 @@
     display: none !important;
   }
 
-  .page {
-    padding-top: 0;
-  }
-
   .wrap {
     max-width: none;
     padding: 0;
@@ -143,6 +139,72 @@
 
   .question {
     box-shadow: none;
+  }
+
+  /* Le relief du socle n'est dessiné qu'à l'écran : sur papier, chaque boîte garde un trait et sa teinte. */
+  .lx-touche {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    padding: 0.25rem 0.75rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    background: none;
+    color: var(--ink);
+    font: inherit;
+    text-decoration: none;
+  }
+
+  .lx-touche.vitesse__btn {
+    border-radius: 8px;
+  }
+
+  .lx-touche[aria-pressed='true'],
+  input:checked + .lx-choix {
+    border: 2px solid var(--ink);
+    font-weight: 700;
+  }
+
+  .lx-choix {
+    display: flex;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+  }
+
+  .lx-champ {
+    inline-size: 100%;
+    padding: 0.65rem 0.8rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 8px;
+    font: inherit;
+  }
+
+  .lx-carte {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+
+  .acc-list.lx-carte {
+    border: 0;
+  }
+
+  .porte.lx-carte {
+    border-top: 5px solid var(--tone);
+  }
+
+  .lx-creux {
+    border-radius: 14px;
+    background: var(--surface-2);
+  }
+
+  .lx-creux.lx-creux--garde {
+    background: var(--bad-tint);
+  }
+
+  .essai__bilan.lx-creux {
+    border-radius: 0 14px 14px 0;
+    background: color-mix(in srgb, var(--tone) 8%, var(--surface));
   }
 
   .term {

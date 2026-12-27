@@ -48,12 +48,12 @@ function Panneau({ ouvert, fermer, titre, children, className = '' }: { ouvert: 
     if (!ouvert && d.open) d.close();
   }, [ouvert]);
   return (
-    <dialog ref={ref} className={`panneau ${className}`} aria-label={titre} onClose={fermer} onClick={(e) => e.target === ref.current && fermer()}>
+    <dialog ref={ref} className={`panneau lx-carte ${className}`} aria-label={titre} onClose={fermer} onClick={(e) => e.target === ref.current && fermer()}>
       {ouvert && (
         <div className="panneau__in">
           <div className="panneau__head">
             <h2>{fr(titre)}</h2>
-            <button type="button" className="icon-btn" aria-label="Fermer" onClick={fermer}>
+            <button type="button" className="lx-touche lx-touche--petite icon-btn" aria-label="Fermer" onClick={fermer}>
               <Icon name="x" />
             </button>
           </div>
@@ -265,7 +265,7 @@ export function Deck({ route }: { route: Extract<PresRoute, { kind: 'deck' }> })
       <main className="pres pres--vide">
         <h1>Aucune diapositive</h1>
         <p>Cette fiche n’a pas encore de diapositives.</p>
-        <a className="btn btn--primary" href={HASH_COMPOSITION}>
+        <a className="lx-touche lx-touche--pleine" href={HASH_COMPOSITION}>
           Choisir des fiches
         </a>
       </main>
@@ -283,7 +283,7 @@ export function Deck({ route }: { route: Extract<PresRoute, { kind: 'deck' }> })
       <h1 className="visually-hidden">Présentation : {slide.fiche.titre}</h1>
 
       <div className="pres__info">
-        <a className="pres__quit" href={HASH_COMPOSITION} aria-label="Quitter la présentation" title="Quitter la présentation">
+        <a className="lx-touche lx-touche--petite pres__quit" href={HASH_COMPOSITION} aria-label="Quitter la présentation" title="Quitter la présentation">
           <Icon name="back" />
           <span>Quitter</span>
         </a>
@@ -301,11 +301,11 @@ export function Deck({ route }: { route: Extract<PresRoute, { kind: 'deck' }> })
       </div>
 
       <div className="pres__main">
-        <div className="pres__stage" ref={scene} aria-hidden={voile ? true : undefined}>
+        <div className="pres__stage lx-carte lx-carte--grande" ref={scene} aria-hidden={voile ? true : undefined}>
           <SlideView key={slide.key} slide={slide} etape={etape} sens={sens} numero={idx + 1} total={total} animer />
         </div>
         {notes && (
-          <aside className="pres__notes" aria-label="Notes de l’orateur">
+          <aside className="pres__notes lx-creux" aria-label="Notes de l’orateur">
             <p>
               <Texte s={touche} />
             </p>
@@ -314,30 +314,30 @@ export function Deck({ route }: { route: Extract<PresRoute, { kind: 'deck' }> })
       </div>
 
       <div className="pres__ctl" role="toolbar" aria-label="Commandes de la présentation">
-        <button type="button" className="pbtn" onClick={clic(p.precedent)} disabled={premiere} aria-label="Précédent" title="Précédent">
+        <button type="button" className="lx-touche lx-touche--petite pbtn" onClick={clic(p.precedent)} disabled={premiere} aria-label="Précédent" title="Précédent">
           <Icon name="left" />
         </button>
-        <button type="button" className="pbtn pbtn--main" onClick={clic(p.suivant)} disabled={derniereDiapo} aria-label="Suivant" title="Suivant">
+        <button type="button" className="lx-touche lx-touche--pleine pbtn pbtn--main" onClick={clic(p.suivant)} disabled={derniereDiapo} aria-label="Suivant" title="Suivant">
           <Icon name="right" />
         </button>
         <span className="pres__gap" aria-hidden="true" />
-        <button type="button" className="pbtn" onClick={clic(() => setVue(true))} aria-label="Vue d’ensemble" title="Vue d’ensemble">
+        <button type="button" className="lx-touche lx-touche--petite pbtn" onClick={clic(() => setVue(true))} aria-label="Vue d’ensemble" title="Vue d’ensemble">
           <Icon name="grid" />
         </button>
-        <button type="button" className="pbtn" aria-pressed={notes} onClick={clic(() => setNotes(!notes))} aria-label="Notes" title="Notes">
+        <button type="button" className="lx-touche lx-touche--petite pbtn" aria-pressed={notes} onClick={clic(() => setNotes(!notes))} aria-label="Notes" title="Notes">
           <Icon name="speech" />
         </button>
         {fine && (
-          <button type="button" className="pbtn pbtn--large" onClick={clic(ouvrirOrateur)} aria-label="Vue orateur dans une autre fenêtre" title="Vue orateur">
+          <button type="button" className="lx-touche lx-touche--petite pbtn pbtn--large" onClick={clic(ouvrirOrateur)} aria-label="Vue orateur dans une autre fenêtre" title="Vue orateur">
             <Icon name="present" />
           </button>
         )}
         {pe.possible && (
-          <button type="button" className="pbtn" aria-pressed={pe.actif} onClick={clic(pe.basculer)} aria-label="Plein écran" title="Plein écran">
+          <button type="button" className="lx-touche lx-touche--petite pbtn" aria-pressed={pe.actif} onClick={clic(pe.basculer)} aria-label="Plein écran" title="Plein écran">
             <Icon name={pe.actif ? 'collapse' : 'expand'} />
           </button>
         )}
-        <button type="button" className="pbtn pbtn--txt" onClick={clic(() => setAide(true))} aria-label="Aide des touches" title="Aide des touches">
+        <button type="button" className="lx-touche lx-touche--petite pbtn pbtn--txt" onClick={clic(() => setAide(true))} aria-label="Aide des touches" title="Aide des touches">
           ?
         </button>
       </div>
@@ -406,7 +406,7 @@ export function Ensemble({ p, fermer }: { p: ReturnType<typeof usePresentation>;
                   <button
                     type="button"
                     ref={ici ? cour : undefined}
-                    className="ens__carte"
+                    className="ens__carte lx-carte lx-carte--touche"
                     aria-current={ici ? 'true' : undefined}
                     style={{ '--ton': s.module.ton } as React.CSSProperties}
                     onClick={() => {

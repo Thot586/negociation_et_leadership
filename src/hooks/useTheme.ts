@@ -4,6 +4,9 @@ export type Theme = 'auto' | 'clair' | 'sombre';
 
 const KEY = 'theme';
 
+/** Valeur écrite sur <html> : celle que lisent le socle et la feuille du guide. */
+const ATTRIBUT: Record<Theme, string> = { clair: 'light', sombre: 'dark', auto: 'auto' };
+
 /** Clair par défaut ; sombre ou automatique seulement si le lecteur l'a choisi. */
 function read(): Theme {
   try {
@@ -20,7 +23,7 @@ export function useTheme() {
 
   useEffect(() => {
     const root = document.documentElement;
-    root.dataset.theme = theme;
+    root.dataset.theme = ATTRIBUT[theme];
   }, [theme]);
 
   const setTheme = useCallback((t: Theme) => {

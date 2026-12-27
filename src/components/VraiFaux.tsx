@@ -37,7 +37,7 @@ export function VraiFauxView({ quiz, open, setOpen }: { quiz: VraiFaux; open: Op
             {fr(`${quiz.questions.length} affirmations sur les fiches ${Math.min(...nums)} à ${Math.max(...nums)}.`)}
           </p>
         </div>
-        <a className="btn btn--quiet part__present" href={`#/presenter/${quiz.id}`}>
+        <a className="lx-touche lx-touche--petite part__present" href={`#/presenter/${quiz.id}`}>
           <Icon name="present" />
           Présenter
         </a>
@@ -46,17 +46,17 @@ export function VraiFauxView({ quiz, open, setOpen }: { quiz: VraiFaux; open: Op
       <div className="part__body">
         <ol className="vf__list">
           {quiz.questions.map((q, i) => (
-            <li className="vf__q" key={q.id}>
+            <li className="vf__q lx-carte" key={q.id}>
               <span className="vf__n" aria-hidden="true">
                 {i + 1}
               </span>
               <p className="vf__aff">{fr(q.affirmation)}</p>
-              <div className="vf__choix" role="group" aria-label={`Votre réponse à l’affirmation ${i + 1}`}>
+              <div className="vf__choix lx-plateau" role="group" aria-label={`Votre réponse à l’affirmation ${i + 1}`}>
                 {[true, false].map((b) => (
                   <button
                     key={String(b)}
                     type="button"
-                    className="vf__btn"
+                    className="lx-touche lx-touche--petite vf__btn"
                     data-v={b ? 'vrai' : 'faux'}
                     aria-pressed={choix[q.id] === b}
                     onClick={() =>
@@ -76,7 +76,7 @@ export function VraiFauxView({ quiz, open, setOpen }: { quiz: VraiFaux; open: Op
           ))}
         </ol>
 
-        <div className="acc-list">
+        <div className="acc-list lx-carte">
           <Accordion
             id={cle}
             index={0}

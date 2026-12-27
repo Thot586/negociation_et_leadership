@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { barreHaut } from '../lib/paging';
 import { fr } from '../lib/text';
 import { Icon } from './Icon';
 
@@ -12,7 +13,7 @@ export function reveal(id: string, onlyIfAbove = false) {
     requestAnimationFrame(() => {
       const el = document.getElementById(id);
       if (!el) return;
-      const nav = document.querySelector('.nav')?.getBoundingClientRect().bottom ?? 0;
+      const nav = barreHaut();
       const top = el.getBoundingClientRect().top;
       if (onlyIfAbove && top >= nav) return;
       window.scrollTo({ top: top + window.scrollY - nav - 12, behavior: reduced() ? 'instant' : 'smooth' });

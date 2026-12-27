@@ -166,7 +166,7 @@ def main():
         cases.nth(n - 1).check()
         cases.nth(0).check()
         verifie("l'ordre du guide est gardé", pg.locator(".comp__fiche input:checked").count() == 2)
-        pg.click(".comp__bar .btn--primary")
+        pg.click(".comp__bar .lx-touche--pleine")
         pg.wait_for_selector(".pres")
         verifie("Lancer ouvre le diaporama", compteur(pg) == "1")
 

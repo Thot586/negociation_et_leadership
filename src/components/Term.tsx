@@ -70,7 +70,7 @@ export function Term({ id, label }: { id: string; label?: string }) {
       {isMounted && (
         <FloatingPortal>
           <div ref={refs.setFloating} style={{ ...floatingStyles, zIndex: 80 }} {...getFloatingProps()}>
-          <div className="tip" style={styles}>
+          <div className="tip lx-carte" style={styles}>
             <div className="tip__term">{fr(entry.mot)}</div>
             {entry.full && <div className="tip__full">{fr(entry.full)}</div>}
             <div className="lines">

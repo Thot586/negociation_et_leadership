@@ -18,9 +18,9 @@ export function FaireEviter({ data }: { data: T }) {
       </div>
       <ul className="fe__rows">
         {data.lignes.map((l, i) => (
-          <li className="fe__row" key={i}>
+          <li className="fe__row lx-carte" key={i}>
             <p className="fe__sit">{rich(l.situation)}</p>
-            <div className="fe__cell fe__cell--do">
+            <div className="fe__cell fe__cell--do lx-creux">
               <span className="fe__label">
                 <Icon name="check" />À faire
               </span>
@@ -30,7 +30,7 @@ export function FaireEviter({ data }: { data: T }) {
                 ))}
               </ul>
             </div>
-            <div className="fe__cell fe__cell--dont">
+            <div className="fe__cell fe__cell--dont lx-creux lx-creux--garde">
               <span className="fe__label">
                 <Icon name="x" />À éviter
               </span>

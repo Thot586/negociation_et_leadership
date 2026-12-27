@@ -71,7 +71,7 @@ export function SceneFigure({ ill, src = ill.src, diapo, rendu }: { ill: Illustr
           </div>
         )}
         <img src={src} alt={ill.alt} width={1500} height={1000} loading={diapo ? undefined : 'lazy'} />
-        <div className={`scene__f scene__f--peinte${autre ? ' fond-carte' : ''}`}>
+        <div className={`scene__f scene__f--peinte${autre ? ` fond-carte${diapo ? '' : ' lx-carte'}` : ''}`}>
           {ill.titreEchange && (
             <p className="scene__ft" id={`${id}peinte`}>
               <Icon name="check" />
@@ -95,7 +95,7 @@ export function TexteFigure({ ill, diapo, rendu = rich }: { ill: IllustrationTab
     corps = <Tableau data={{ id: ill.id, titre: ill.titre, ...ill.tableau }} />;
   } else if (ill.liste.numerotee) {
     corps = (
-      <ol className="liste liste--num fond-carte" aria-label={fr(ill.titre)}>
+      <ol className={`liste liste--num fond-carte${diapo ? '' : ' lx-carte'}`} aria-label={fr(ill.titre)}>
         {ill.liste.lignes.map((l, i) => (
           <li key={i} data-intitule={l.intitule ? '' : undefined}>
             {l.intitule && <strong className="liste__k">{fr(l.intitule)}</strong>}
@@ -111,7 +111,7 @@ export function TexteFigure({ ill, diapo, rendu = rich }: { ill: IllustrationTab
     );
   } else {
     corps = (
-      <dl className="liste liste--def fond-carte">
+      <dl className={`liste liste--def fond-carte${diapo ? '' : ' lx-carte'}`}>
         {ill.liste.lignes.map((l, i) => (
           <div key={i}>
             <dt className="liste__k">{fr(l.intitule ?? '')}</dt>

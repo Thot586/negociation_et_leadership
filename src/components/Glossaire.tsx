@@ -27,7 +27,7 @@ export function GlossaireView({ target }: { target: string | null }) {
         {termes.map((t) => {
           const hit = target === `g-${t.id}`;
           return (
-            <div className={`gloss__item${hit ? ' is-target' : ''}`} id={`g-${t.id}`} key={t.id}>
+            <div className={`gloss__item lx-carte${hit ? ' is-target' : ''}`} id={`g-${t.id}`} key={t.id}>
               <dt className="gloss__term" lang={t.full === 'mot anglais' ? 'en' : undefined}>
                 {fr(t.mot)}
               </dt>
@@ -39,7 +39,7 @@ export function GlossaireView({ target }: { target: string | null }) {
                 <dd className="gloss__back">
                   <button
                     type="button"
-                    className="btn"
+                    className="lx-touche lx-touche--petite"
                     onClick={() => {
                       try {
                         sessionStorage.removeItem(RETOUR);

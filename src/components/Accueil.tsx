@@ -89,7 +89,7 @@ export function Accueil({
         <p className="home__sub">{fr('Des gestes simples pour négocier et diriger au quotidien. Chacun dit sur quelles études il s’appuie.')}</p>
         {reprise && (vue?.kind === 'fiche' || vue?.kind === 'vrai-faux') && (
           <a
-            className="resume"
+            className="resume lx-touche lx-touche--pleine"
             href={`#${reprise.section ?? vue.id}`}
             onClick={(e) => {
               e.preventDefault();
@@ -109,7 +109,7 @@ export function Accueil({
         <ul className="portes__list">
           {PORTES.map((p) => (
             <li key={p.href}>
-              <a className="porte" href={p.href} style={{ '--tone': `var(--tone-${p.volet})` } as React.CSSProperties}>
+              <a className="porte lx-carte lx-carte--touche" href={p.href} style={{ '--tone': `var(--tone-${p.volet})` } as React.CSSProperties}>
                 <span className="porte__k">{fr(p.kicker)}</span>
                 <span className="porte__t">{fr(p.titre)}</span>
                 <span className="porte__x">{fr(p.texte)}</span>
@@ -125,7 +125,7 @@ export function Accueil({
           <ul className="situations__list">
             {SITUATIONS.filter((s) => viewById[s.id]).map((s) => (
               <li key={s.id}>
-                <a className="chip" href={`#${s.id}`}>
+                <a className="lx-touche lx-touche--petite chip" href={`#${s.id}`}>
                   {fr(s.label)}
                 </a>
               </li>

@@ -51,7 +51,7 @@ export function PageStepper({ view, go }: { view: ViewId; go: (hash: string) => 
   return (
     <button
       type="button"
-      className={`stepper${end ? ' stepper--next' : ''}${nudge ? ' is-nudge' : ''}`}
+      className={`lx-touche lx-touche--petite stepper${end ? ' stepper--next' : ''}${nudge ? ' is-nudge' : ''}`}
       onClick={() => {
         if (!pageDown() && next) go(`#${next.id}`);
       }}

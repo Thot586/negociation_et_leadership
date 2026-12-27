@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { suisLaBarre } from '../../vendor/socle/barre.js';
 import { useTheme, type Theme } from '../hooks/useTheme';
 import { fr } from '../lib/text';
 import { ETAPES, groupesDuVolet, VIEWS, VOLETS, neighbours, viewById, voletParId, type Route, type View } from '../routes';
@@ -54,7 +55,7 @@ function ThemeMenu() {
     <div className="menu" ref={ref}>
       <button
         type="button"
-        className="icon-btn"
+        className="lx-touche lx-touche--petite icon-btn"
         aria-haspopup="true"
         aria-expanded={open}
         aria-label={`Thème : ${current.label}. Changer le thème`}
@@ -66,7 +67,7 @@ function ThemeMenu() {
         </span>
       </button>
       {open && (
-        <ul className="menu__pop" role="menu" aria-label="Thème" onKeyDown={menuKeys}>
+        <ul className="menu__pop lx-carte" role="menu" aria-label="Thème" onKeyDown={menuKeys}>
           {THEMES.map((t) => (
             <li key={t.id} role="none">
               <button
@@ -98,7 +99,7 @@ function ThemeChoice() {
   return (
     <div className="gplan__theme" role="group" aria-label="Thème">
       {THEMES.map((t) => (
-        <button key={t.id} type="button" aria-pressed={theme === t.id} onClick={() => setTheme(t.id)}>
+        <button key={t.id} type="button" className="lx-touche lx-touche--petite" aria-pressed={theme === t.id} onClick={() => setTheme(t.id)}>
           <Icon name={t.icon} />
           {t.label}
         </button>
@@ -140,20 +141,20 @@ function Arrows({ prev, next, className }: { prev: View | null; next: View | nul
   return (
     <div className={`nav__arrows${className ? ` ${className}` : ''}`}>
       {prev ? (
-        <a className="icon-btn icon-btn--framed" href={`#${prev.id}`} aria-label={`Précédent : ${prev.short}`} title={`Précédent : ${prev.short}`}>
+        <a className="lx-touche lx-touche--petite icon-btn icon-btn--framed" href={`#${prev.id}`} aria-label={`Précédent : ${prev.short}`} title={`Précédent : ${prev.short}`}>
           <Icon name="left" />
         </a>
       ) : (
-        <span className="icon-btn icon-btn--framed is-off" aria-hidden="true">
+        <span className="lx-touche lx-touche--petite icon-btn icon-btn--framed is-off" aria-hidden="true">
           <Icon name="left" />
         </span>
       )}
       {next ? (
-        <a className="icon-btn icon-btn--framed" href={`#${next.id}`} aria-label={`Suivant : ${next.short}`} title={`Suivant : ${next.short}`}>
+        <a className="lx-touche lx-touche--petite icon-btn icon-btn--framed" href={`#${next.id}`} aria-label={`Suivant : ${next.short}`} title={`Suivant : ${next.short}`}>
           <Icon name="right" />
         </a>
       ) : (
-        <span className="icon-btn icon-btn--framed is-off" aria-hidden="true">
+        <span className="lx-touche lx-touche--petite icon-btn icon-btn--framed is-off" aria-hidden="true">
           <Icon name="right" />
         </span>
       )}
@@ -183,7 +184,7 @@ function repere(view: View) {
 }
 
 /**
- * Une seule barre, fine et opaque. Elle se retire quand le lecteur descend et revient dès qu'il remonte.
+ * Une seule barre, fine et opaque. Elle reste en haut de l'écran quand le lecteur descend.
  * À gauche, l'accueil ; au centre, où l'on est, qui ouvre le plan complet ; à droite, avancer et les outils.
  */
 export function NavBar({
@@ -200,41 +201,24 @@ export function NavBar({
   const barRef = useRef<HTMLSpanElement>(null);
   const navRef = useRef<HTMLElement>(null);
   const [scrolled, setScrolled] = useState(false);
-  const [hidden, setHidden] = useState(false);
   const [plan, setPlan] = useState(false);
   const planRef = useRef<HTMLDivElement>(null);
   useOutside(planRef, plan, () => setPlan(false));
 
-  useEffect(() => {
-    setPlan(false);
-    setHidden(false);
-  }, [route.view]);
+  useEffect(() => setPlan(false), [route.view]);
 
-  // Barre partiellement persistante : cachée en descendant, de retour dès quelques pixels de remontée.
+  // Le socle mesure la barre : --barre-haut, ou la laisse défiler dans une fenêtre très basse.
+  useLayoutEffect(() => (navRef.current ? suisLaBarre(navRef.current) : undefined), []);
+
+  // Une ombre sous la barre dès que la page a défilé.
   useEffect(() => {
-    let last = window.scrollY;
-    const on = () => {
-      const y = window.scrollY;
-      setScrolled(y > 4);
-      const d = y - last;
-      if (Math.abs(d) < 6) return;
-      last = y;
-      const focusDedans = !!navRef.current?.contains(document.activeElement);
-      if (d > 0 && y > 120 && !focusDedans) setHidden(true);
-      else if (d < 0) setHidden(false);
-    };
+    const on = () => setScrolled(window.scrollY > 4);
     on();
     window.addEventListener('scroll', on, { passive: true });
     return () => window.removeEventListener('scroll', on);
   }, []);
 
-  // Le plan ouvert ou le focus clavier dans la barre la gardent visible.
-  const visible = !hidden || plan;
-  useEffect(() => {
-    document.documentElement.dataset.nav = visible ? 'visible' : 'cachee';
-  }, [visible]);
-
-  // Progression de la lecture dans la vue : un trait sous la barre, qui reste visible quand la barre se retire.
+  // Progression de la lecture dans la vue : un trait sous la barre.
   useEffect(() => {
     const on = () => {
       const max = document.documentElement.scrollHeight - window.innerHeight;
@@ -257,13 +241,7 @@ export function NavBar({
   const plans = groupes();
 
   return (
-    <header
-      className="nav"
-      ref={navRef}
-      data-scrolled={scrolled}
-      data-hidden={!visible}
-      onFocus={() => setHidden(false)}
-    >
+    <header className="nav barre-fixe" ref={navRef} data-scrolled={scrolled}>
       <div className="nav__bar">
         <a className="nav__brand" href="#accueil" aria-label="Accueil" aria-current={route.view === 'accueil' ? 'page' : undefined}>
           <span className="brand-mark">
@@ -275,7 +253,7 @@ export function NavBar({
         <div className="where" ref={planRef}>
           <button
             type="button"
-            className="where__btn"
+            className="where__btn lx-touche lx-touche--petite"
             aria-expanded={plan}
             aria-controls="plan"
             aria-label={`${ici.kicker}, ${ici.titre}${ici.compte ? `, fiche ${ici.compte}` : ''}. Ouvrir le plan du guide`}
@@ -295,7 +273,7 @@ export function NavBar({
             <Icon name="chevron" />
           </button>
           {plan && (
-            <nav className="gplan" id="plan" aria-label="Plan du guide" onKeyDown={menuKeys}>
+            <nav className="gplan lx-carte" id="plan" aria-label="Plan du guide" onKeyDown={menuKeys}>
               <a className="gplan__home" href="#accueil" aria-current={route.view === 'accueil' ? 'page' : undefined}>
                 <Icon name="home" />
                 Accueil
@@ -346,7 +324,7 @@ export function NavBar({
           <PageStepper view={route.view} go={go} />
           <Arrows prev={prev} next={next} />
           <a
-            className="icon-btn nav__tool"
+            className="lx-touche lx-touche--petite icon-btn nav__tool"
             href="#glossaire"
             aria-label="Glossaire"
             title="Glossaire"
@@ -354,7 +332,7 @@ export function NavBar({
           >
             <Icon name="book" />
           </a>
-          <a className="icon-btn nav__tool" href="#/presenter" aria-label="Présenter" title="Présenter">
+          <a className="lx-touche lx-touche--petite icon-btn nav__tool" href="#/presenter" aria-label="Présenter" title="Présenter">
             <Icon name="present" />
           </a>
           <ThemeMenu />
