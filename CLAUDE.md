@@ -107,7 +107,8 @@ Recherche : `recherche/01` à `08` (sources), `recherche/09-synthese.md` (tri, b
 ## Navigation et accueil
 
 - Un seul nom par partie, partout : Socle, Négocier, Diriger, En pratique. La couleur désigne la partie.
-- Une seule barre, fine et opaque : elle se retire quand le lecteur descend et revient dès qu'il remonte.
+- Une seule barre, fine et opaque : elle reste en haut quand le lecteur descend (règle du propriétaire, 27 décembre 2026).
+  Elle vient du socle (`vendor/socle/barre.css`), jamais modifié ici.
   Au centre, où l'on est (partie, étape du cycle, fiche, rang), qui ouvre le plan complet.
 - Accueil : quatre entrées par besoin, les situations précises, la carte du cycle Avant, Pendant, Conclure, Après,
   puis toutes les fiches en colonnes, sans cartes.
