@@ -1317,12 +1317,14 @@ h2.slide__title {
 
 .comp__main {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: calc(var(--space-v) * 1.2);
   width: 100%;
   max-width: var(--w-wide);
   margin: 0 auto;
-  padding: 0 var(--gutter) 2rem;
+  padding: var(--space-v) var(--gutter) 2rem;
   flex: 1;
+  overflow-wrap: anywhere;
 }
 
 .comp__head h1 {
