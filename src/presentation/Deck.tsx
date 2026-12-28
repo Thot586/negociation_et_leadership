@@ -110,10 +110,10 @@ export function Deck({ route }: { route: Extract<PresRoute, { kind: 'deck' }> })
     const onKey = (e: KeyboardEvent) => {
       const r = refs.current;
       if (r.aide) setDerniere(`${NOMS_TOUCHES[e.key] ?? e.key} (${e.key === ' ' ? 'Espace' : e.key})`);
-      if (e.ctrlKey || e.altKey || e.metaKey || saisie(e.target)) return;
+      if (e.defaultPrevented || e.ctrlKey || e.altKey || e.metaKey || saisie(e.target)) return;
       const t = e.target instanceof Element ? e.target : null;
       // Dans la vidéo, ses propres touches ; sur un bouton ou un lien, Entrée et Espace font leur travail natif.
-      if (t?.closest('video')) return;
+      if (t?.closest('video') || document.fullscreenElement?.matches('video')) return;
       const surContrôle = !!t?.closest('a, button, summary, [role="button"]');
       const k = e.key;
       const bas = k.length === 1 ? k.toLowerCase() : k;

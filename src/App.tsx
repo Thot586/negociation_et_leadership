@@ -99,10 +99,9 @@ function Lecture() {
       if (document.fullscreenElement || document.querySelector('dialog[open]')) return;
       const t = e.target instanceof Element ? e.target : null;
       const onControl = !!t?.closest('a, button, summary, [role="button"], [role="menuitemradio"], [tabindex]:not([tabindex="-1"])');
-      if (onControl) return;
       const fwd =
-        e.key === 'ArrowRight' || e.key === 'PageDown' || ((e.key === 'Enter' || e.key === ' ') && !e.shiftKey);
-      const back = e.key === 'ArrowLeft' || e.key === 'PageUp' || (e.key === ' ' && e.shiftKey);
+        e.key === 'ArrowRight' || e.key === 'PageDown' || ((e.key === 'Enter' || e.key === ' ') && !e.shiftKey && !onControl);
+      const back = e.key === 'ArrowLeft' || e.key === 'PageUp' || (e.key === ' ' && e.shiftKey && !onControl);
       if (!fwd && !back) return;
       e.preventDefault();
       const { prev, next } = neighbours(route.view);
