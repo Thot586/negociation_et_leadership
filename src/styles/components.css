@@ -3484,3 +3484,36 @@ h4.ex__h {
     background-image: none;
   }
 }
+
+.situation-fiche,
+.application-fiche {
+  padding: clamp(0.75rem, 3vw, 1.4rem);
+}
+
+.situation-fiche > h2,
+.application-fiche > h2 {
+  overflow-wrap: anywhere;
+  margin-block: 0 0.6rem;
+}
+
+.situation-fiche nav,
+.application-fiche details p:last-child {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1rem;
+}
+
+.situation-fiche nav a,
+.application-retour,
+.application-fiche summary {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+}
+
+.application-fiche summary {
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}

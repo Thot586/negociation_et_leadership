@@ -141,11 +141,12 @@ const GABARITS: Record<string, string> = {
 export const nomGabarit = (s: DiapoDeck) => GABARITS[s.kind === 'plan' ? 'plan' : s.diapo.gabarit];
 
 /** Titre affiché et lu d'une diapositive. */
-export const titreDe = (s: DiapoDeck) => (s.kind === 'plan' ? 'Plan de la séance' : s.diapo.titre);
+export const titreDe = (s: DiapoDeck) => (s.kind === 'plan' ? (s.fin ? 'Parcours terminé' : 'Plan du parcours') : s.diapo.titre);
 
 /** Phrases pour l'orateur : celles de la fiche, ou celles du plan général. */
 export function notesDe(s: DiapoDeck): string {
   if (s.kind === 'diapo') return s.diapo.notes;
+  if (s.fin) return `Dernière fiche du parcours : « ${s.fiche.titre} ».`;
   return `La fiche suivante est « ${s.fiche.titre} ». Elle fait partie de la partie « ${s.module.titre} ».`;
 }
 
@@ -156,14 +157,14 @@ function Plan({ slide }: { slide: Extract<DiapoDeck, { kind: 'plan' }> }) {
     const m = moduleDe(f);
     if (!parties.some((p) => p.id === m.id)) parties.push({ id: m.id, titre: m.titre });
   }
-  const iCour = parties.findIndex((p) => p.id === slide.module.id);
-  const iFiche = fiches.findIndex((f) => f.id === slide.fiche.id);
+  const iCour = slide.fin ? parties.length : parties.findIndex((p) => p.id === slide.module.id);
+  const iFiche = slide.fin ? fiches.length : fiches.findIndex((f) => f.id === slide.fiche.id);
   const dePartie = fiches.map((f, i) => ({ f, i })).filter((x) => moduleDe(x.f).id === slide.module.id);
   return (
     <div className="plan">
       <div>
-      <p className="plan__label plan__label--gris">La séance</p>
-      <ol className="plan__parties" aria-label="Les parties de la séance">
+      <p className="plan__label plan__label--gris">Les parties</p>
+      <ol className="plan__parties" aria-label="Les parties du parcours">
         {parties.map((p, i) => (
           <li key={p.id} data-etat={i < iCour ? 'fait' : i === iCour ? 'cours' : 'venir'} aria-current={i === iCour ? 'step' : undefined}>
             <span className="plan__dot" aria-hidden="true">
@@ -221,7 +222,7 @@ export function SlideView({
       <section className="slide slide--plan" style={style} role="group" aria-roledescription="diapositive" aria-label={label} data-sens={sens} data-anime={animer}>
         <div className="slide__in">
           <h2 className="slide__title" tabIndex={-1}>
-            {fr('Plan de la séance')}
+            {fr(titreDe(slide))}
           </h2>
           <Plan slide={slide} />
         </div>

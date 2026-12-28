@@ -402,3 +402,10 @@
     display: none;
   }
 }
+
+@media print {
+  .application-fiche details::details-content { content-visibility: visible; }
+  .situation-fiche nav,
+  .application-fiche summary,
+  .application-retour { display: none; }
+}
