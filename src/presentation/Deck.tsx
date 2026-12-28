@@ -3,7 +3,7 @@ import { Icon } from '../components/Icon';
 import { fr } from '../lib/text';
 import { Fenetre } from '../components/Fenetre';
 import { Gestes } from '../components/Gestes';
-import { HASH_COMPOSITION, HASH_ORATEUR, departDe, type PresRoute } from './deck';
+import { HASH_COMPOSITION, HASH_ORATEUR, departDe, etapesDe, type PresRoute } from './deck';
 import { nomGabarit, notesDe, SlideView, Texte, titreDe } from './Slide';
 import { usePresentation } from './usePresentation';
 import { useInactif, usePleinEcran, useWakeLock } from './useAppareil';
@@ -165,21 +165,37 @@ export function Deck({ route }: { route: Extract<PresRoute, { kind: 'deck' }> })
         fn();
       };
 
+      const parcourir = (sens: 1 | -1) => {
+        const cadre = scene.current?.querySelector<HTMLElement>('.slide__in');
+        const diapo = r.p.slide;
+        if (!r.p.voile && cadre && diapo && (sens < 0 || r.p.etape >= etapesDe(diapo))) {
+          const pas = Math.max(32, cadre.clientHeight - 40);
+          const bas = cadre.scrollHeight - cadre.clientHeight;
+          const cible = Math.max(0, Math.min(bas, cadre.scrollTop + sens * pas));
+          if (Math.abs(cible - cadre.scrollTop) > 1) {
+            cadre.scrollTop = cible;
+            return;
+          }
+        }
+        if (sens > 0) r.p.suivant();
+        else r.p.precedent();
+      };
+
       switch (bas) {
         case 'ArrowRight':
         case 'ArrowDown':
         case 'PageDown':
-          return nav(r.p.suivant);
+          return nav(() => parcourir(1));
         case 'ArrowLeft':
         case 'ArrowUp':
         case 'PageUp':
-          return nav(r.p.precedent);
+          return nav(() => parcourir(-1));
         case ' ':
           if (surContrôle) return;
-          return nav(e.shiftKey ? r.p.precedent : r.p.suivant);
+          return nav(() => parcourir(e.shiftKey ? -1 : 1));
         case 'Enter':
           if (surContrôle) return;
-          return nav(r.p.suivant);
+          return nav(() => parcourir(1));
         case 'Home':
           e.preventDefault();
           return r.p.premier();

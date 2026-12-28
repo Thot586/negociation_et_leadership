@@ -1,3 +1,4 @@
+import { applicationDe } from '../content/applications';
 import type { Fiche, Phase, Vitesse } from '../content/types';
 import { useVitesse } from '../hooks/useVitesse';
 import { sourceParId } from '../content';
@@ -67,6 +68,7 @@ export function FicheView({ fiche, open, setOpen }: { fiche: Fiche; open: OpenMa
   const [vitesse, setVitesse] = useVitesse();
   const garde = (x: { vitesse?: Vitesse }) => !x.vitesse || vitesse === 'complet' || x.vitesse === vitesse;
   const dessins = Object.fromEntries((fiche.illustrations ?? []).map((d) => [d.id, d]));
+  const application = applicationDe(fiche);
   const gestes = fiche.essentiel.gestes.filter(garde);
   const lecture = fiche.lecture.filter(garde);
 
@@ -127,6 +129,18 @@ export function FicheView({ fiche, open, setOpen }: { fiche: Fiche; open: OpenMa
       </header>
 
       <div className="part__body">
+        {application && (
+          <section className="situation-fiche lx-creux" id={key('situation')} aria-labelledby={key('question')}>
+            <h2 className="fiche-h" id={key('question')}>{fr(application.question)}</h2>
+            <p>{fr(application.situation)}</p>
+            <p><strong>{fr(application.objectif)}</strong></p>
+            <nav aria-label="Dans cette fiche">
+              <a href={`#${key('gestes')}`}>Les gestes</a>
+              <a href={`#${key('reponse')}`}>La réponse</a>
+              {used.length > 0 && <a href={`#${key('sources')}`}>Les sources</a>}
+            </nav>
+          </section>
+        )}
         {fiche.ouverture && (
           <div className="ouverture">
             <IllustrationFigure ill={fiche.ouverture} />
@@ -142,7 +156,7 @@ export function FicheView({ fiche, open, setOpen }: { fiche: Fiche; open: OpenMa
             ))}
           </div>
         ) : null}
-        <section className="gestes" aria-label="Les gestes">
+        <section className="gestes" id={key('gestes')} aria-label="Les gestes">
           <ul className="gestes__list lx-carte lx-carte--grande">
             {gestes.map((g) => (
               <li className="geste" key={g.id}>
@@ -234,8 +248,22 @@ export function FicheView({ fiche, open, setOpen }: { fiche: Fiche; open: OpenMa
           ))}
         </div>
 
+        {application && (
+          <section className="application-fiche lx-carte" id={key('reponse')} aria-labelledby={key('titre-reponse')}>
+            <h2 className="fiche-h" id={key('titre-reponse')}>{fr('Réponse à la situation')}</h2>
+            <details>
+              <summary className="lx-touche lx-touche--petite">{fr('Voir la réponse')}</summary>
+              <Lines lines={application.reponse} />
+              <p>{application.sources.map((id) => sourceParId[id] && (
+                <a key={id} href={`#s-${id}`}>{fr(citationCourte(sourceParId[id].texte))}</a>
+              ))}</p>
+            </details>
+            <a href={`#${key('situation')}`} className="application-retour">Revoir la situation et le plan</a>
+          </section>
+        )}
+
         {used.length > 0 && (
-          <p className="fiche-src">
+          <p className="fiche-src" id={key('sources')}>
             <span className="fiche-src__t">Sources</span>
             {used.map((i) => (
               <a key={i} href={`#s-${i}`}>

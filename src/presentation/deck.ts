@@ -2,7 +2,8 @@
  * Données du mode présentation : modules, séance, diapositives, adresses, mémoire sur l'appareil.
  * Tout se calcule à partir des fiches : rien n'est écrit deux fois.
  */
-import { fiches as fichesGuide, vraiFaux } from '../content';
+import { applicationDe } from '../content/applications';
+import { fiches as fichesGuide, sourceParId, vraiFaux } from '../content';
 import type { Diapo, Essai, Fiche, VraiFaux } from '../content/types';
 import { demoFiches } from './demo';
 
@@ -35,7 +36,7 @@ export function ficheDeVraiFaux(q: VraiFaux): Fiche {
       id: 'titre',
       gabarit: 'titre',
       titre: q.titre,
-      puces: [`${q.questions.length} affirmations, puis les réponses.`],
+      puces: [],
       notes: 'Chacun note vrai ou faux pour chaque affirmation. Les réponses viennent après toutes les affirmations.',
     },
     ...lots.map(
@@ -85,10 +86,33 @@ function diapoEssai(e: Essai): Diapo {
   };
 }
 
-const avecEssai = (f: Fiche): Fiche => (f.essai ? { ...f, diapos: [...f.diapos, diapoEssai(f.essai)] } : f);
+function avecApplication(f: Fiche): Fiche {
+  const app = applicationDe(f);
+  if (!app || f.diapos.length === 0) return f;
+  const [titre, ...contenu] = f.diapos;
+  const situation: Diapo = {
+    id: 'situation-a-resoudre',
+    gabarit: 'idee',
+    titre: app.question,
+    puces: [app.situation, app.objectif],
+    notes: `${app.situation} ${app.question} ${app.objectif}`,
+  };
+  const references = app.sources.map((id) => sourceParId[id]?.texte).filter(Boolean);
+  const reponse: Diapo = {
+    id: 'reponse-a-la-situation',
+    gabarit: 'idee',
+    titre: 'Réponse à la situation',
+    puces: app.reponse,
+    notes: [...app.reponse, ...references].join(' '),
+  };
+  return {
+    ...f,
+    diapos: [titre, situation, ...contenu, reponse, ...(f.essai ? [diapoEssai(f.essai)] : [])],
+  };
+}
 
 /** Les fiches du guide, chaque partie suivie de son vrai ou faux. */
-const guide: Fiche[] = [...fichesGuide.map(avecEssai), ...vraiFaux.map(ficheDeVraiFaux)];
+const guide: Fiche[] = [...fichesGuide.map(avecApplication), ...vraiFaux.map(ficheDeVraiFaux)];
 
 /** En développement, des fiches d'essai complètent les fiches du guide pour vérifier tous les gabarits. */
 export const fichesPresentables: Fiche[] = import.meta.env.DEV ? [...guide, ...demoFiches] : guide;
@@ -178,10 +202,11 @@ export type DiapoDeck =
   | {
       kind: 'plan';
       key: string;
-      /** La fiche qui commence après cette diapositive. */
+      /** La fiche qui commence ou celle qui termine le parcours. */
       fiche: Fiche;
       module: Module;
       seance: string[];
+      fin?: true;
     };
 
 export const PLAN = 'plan';
@@ -189,16 +214,22 @@ export const PLAN = 'plan';
 /** Nombre de révélations d'une diapositive. */
 export const etapesDe = (d: DiapoDeck) => (d.kind === 'diapo' ? (d.diapo.etapes ?? 0) : 0);
 
-/** Les diapositives de la séance. Entre deux fiches, un plan général est inséré. */
+/** Le plan situe chaque nouvelle fiche et clôt le parcours. */
 export function buildDeck(ids: string[]): DiapoDeck[] {
   const liste = ids.map(ficheParId).filter((f): f is Fiche => !!f && f.diapos.length > 0);
   const seance = liste.map((f) => f.id);
   const out: DiapoDeck[] = [];
-  liste.forEach((f, i) => {
+  liste.forEach((f) => {
     const module = moduleDe(f);
-    if (i > 0) out.push({ kind: 'plan', key: `${f.id}/${PLAN}`, fiche: f, module, seance });
+    out.push({ kind: 'plan', key: `${f.id}/${PLAN}`, fiche: f, module, seance });
     f.diapos.forEach((d, j) => out.push({ kind: 'diapo', key: `${f.id}/${d.id}`, fiche: f, diapo: d, module, rang: j + 1, total: f.diapos.length }));
   });
+  const derniere = liste.at(-1);
+  if (derniere) {
+    out.push({
+      kind: 'plan', key: `${derniere.id}/plan-fin`, fiche: derniere, module: moduleDe(derniere), seance, fin: true,
+    });
+  }
   return out;
 }
 
