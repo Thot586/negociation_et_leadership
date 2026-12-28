@@ -21,7 +21,7 @@ const applications: Record<string, Application> = {
     situation: 'Votre voix monte pendant une discussion de travail.',
     objectif: 'Proposer une pause et préciser la reprise.',
     question: 'Comment demander une pause sans laisser la suite en suspens ?',
-    reponse: ['« J’ai besoin d’une pause. Reprenons après le déjeuner. »', 'Une heure de reprise rend la suite prévisible.'],
+    reponse: ['« J’ai besoin d’une pause. Reprenons après le déjeuner. »', 'Un moment de reprise rend la suite prévisible.'],
     geste: 'pause',
   },
   'ecouter-et-verifier': {
