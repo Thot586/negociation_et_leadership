@@ -95,7 +95,7 @@
   min-height: var(--nav-h);
   max-width: var(--w-wide);
   margin: 0 auto;
-  padding: 0 var(--gutter);
+  padding: var(--pas-2) var(--gutter);
 }
 
 /* Le nom du guide, en texte : la maison, devant lui, mène à l'accueil. */
@@ -442,7 +442,7 @@ h3.gplan__h {
     display: none;
   }
   .nav__bar {
-    gap: 0.5rem;
+    column-gap: 0.5rem;
   }
 }
 
@@ -465,7 +465,7 @@ h3.gplan__h {
 
 @media (max-width: 420px) {
   .nav__bar {
-    gap: 0.35rem;
+    column-gap: 0.35rem;
   }
   .nav__end {
     gap: 0.25rem;
@@ -666,6 +666,7 @@ h2.home__h2 {
 
 .portes__list > li {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .porte {
@@ -678,6 +679,7 @@ h2.home__h2 {
   border-top: 5px solid var(--tone);
   color: var(--ink);
   text-decoration: none;
+  overflow-wrap: anywhere;
 }
 
 :is(#lx, .luxe) .porte {
