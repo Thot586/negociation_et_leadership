@@ -98,7 +98,7 @@ function Figure({ media, imprimer }: { media: Media; imprimer: boolean }) {
       {imprimer ? (
         <img className="slide__img" src={chemin(video.poster)} alt={video.title} />
       ) : (
-        <video className="slide__video" controls preload="metadata" poster={chemin(video.poster)} src={chemin(video.src)} aria-label={video.title} />
+        <video className="slide__video" controls playsInline preload="metadata" poster={chemin(video.poster)} src={chemin(video.src)} aria-label={video.title} />
       )}
       <figcaption className="slide__cap">
         <span>{fr(video.title)}</span>
