@@ -14,7 +14,7 @@ const gestes: Geste[] = [
   {
     id: 'jeu-de-role',
     texte:
-      'S’entraîner en jeu de rôle, du plus facile au plus difficile, avec les gestes appris avant. Un entraînement au stress en plusieurs étapes réduit l’anxiété et améliore la performance sous pression. Un jeu de rôle avec un collègue en est une version proche, non testée seule.',
+      'Répéter les gestes appris en jeu de rôle. Augmenter progressivement la difficulté. Un entraînement progressif au stress réduit l’anxiété. Il améliore aussi la performance sous pression. Un jeu de rôle entre collègues s’en rapproche. Cette variante reste à tester séparément.',
     court: 'Un jeu de rôle, du facile au difficile.',
     preuve: 'C',
     sources: ['saunders-1996'],
@@ -30,14 +30,14 @@ const gestes: Geste[] = [
   {
     id: 'carnet',
     texte:
-      'Après une négociation importante, trois lignes dans le carnet : ce qui a marché, ce que je change, la règle que je garde.',
+      'Après une négociation importante, écrire 3 lignes dans le carnet. Qu’est-ce qui a marché ? Que changer ? Quelle règle garder ?',
     court: 'Trois lignes dans le carnet, après.',
     preuve: 'C',
     sources: ['tannenbaum-2013'],
   },
   {
     id: 'carte',
-    texte: 'Garder sur soi la carte de cinq lignes, et la relire avant une négociation importante.',
+    texte: 'Garder la carte de 5 lignes à portée de main. La relire avant une négociation importante.',
     court: 'La carte de cinq lignes, relue avant.',
     preuve: 'D',
     sources: [],
@@ -45,7 +45,7 @@ const gestes: Geste[] = [
   {
     id: 'pratique',
     texte:
-      'L’entraînement n’explique pas tout. Même fait exprès pour progresser, il explique très peu des écarts entre professionnels. Il reste utile avec un retour sur chaque essai.',
+      'L’entraînement n’explique pas tout. Même ciblé, il explique très peu les écarts entre professionnels. Il reste utile avec un retour sur chaque essai.',
     court: 'S’entraîner, avec un retour sur chaque essai.',
     preuve: 'A',
     sources: ['macnamara-2014', 'kahneman-klein-2009'],
@@ -65,7 +65,7 @@ const diapos: Diapo[] = [
     titre: 'S’entraîner et progresser',
     puces: ['Jeu de rôle, carte, carnet.'],
     notes:
-      'Lire un guide ne suffit pas. Les gestes s’apprennent en s’entraînant, en comparant, et en revenant sur ce qui s’est passé.',
+      'Lire un guide ne suffit pas. Pour apprendre ces gestes, pratiquer, comparer et analyser chaque expérience.',
   },
   {
     id: 'idee',
@@ -74,7 +74,7 @@ const diapos: Diapo[] = [
     puces: ['Un jeu de rôle gradué.', 'Un retour après chaque essai.'],
     etapes: 2,
     notes:
-      'Une méta-analyse de 37 études montre que s’entraîner au stress réduit l’anxiété et améliore la performance sous pression. Une autre méta-analyse montre que l’entraînement n’explique pas tout : dans les métiers, il explique très peu des écarts entre personnes. Un retour sur chaque essai aide à apprendre.',
+      'Une méta-analyse de 37 études évalue l’entraînement au stress. Il réduit l’anxiété et améliore les performances sous pression. Une autre méta-analyse compare les performances professionnelles. L’entraînement explique très peu les écarts entre personnes. Un retour sur chaque essai aide à apprendre.',
   },
   {
     id: 'gestes',
@@ -100,7 +100,7 @@ const diapos: Diapo[] = [
     puces: [puce('pratique'), '« Mon profil » : dix questions, deux ou trois fiches.'],
     etapes: 2,
     notes:
-      'Répéter ne suffit pas toujours : un retour après chaque essai aide à apprendre. Et pour choisir par où commencer, « Mon profil » pose dix questions sur le stress, l’écoute et les émotions. Il propose deux ou trois fiches, sans score. Les réponses restent sur l’appareil.',
+      'La répétition a ses limites. Un retour après chaque essai facilite l’apprentissage. Et pour choisir par où commencer, « Mon profil » pose dix questions sur le stress, l’écoute et les émotions. Il propose deux ou trois fiches, sans score. Les réponses restent sur l’appareil.',
   },
   {
     id: 'cas',
@@ -114,7 +114,7 @@ const diapos: Diapo[] = [
     ],
     etapes: 4,
     notes:
-      'Cas fictif. Inès doit annoncer à un patient que sa permission de sortie est refusée par le médecin. Première version : sans préparation, elle cède à la première colère, et promet ce qui ne dépend pas d’elle. Seconde version : elle s’entraîne avec Malo, trois fois, de plus en plus difficile. Le jour venu, elle explique la décision, écoute le patient, et propose de revoir le médecin avec lui.',
+      'Cas fictif. Le médecin refuse une permission de sortie. Inès doit l’annoncer au patient. Sans préparation, elle cède dès la première colère. Elle promet quelque chose qui ne dépend pas d’elle. Elle s’entraîne ensuite 3 fois avec Malo. La difficulté augmente à chaque essai. Le jour venu, elle explique la décision et écoute le patient. Elle propose de revoir le médecin avec lui.',
   },
   {
     id: 'video-jeu-de-role',
@@ -182,7 +182,7 @@ export const ficheProgresser: Fiche = {
         label: 'Avant',
         title: 'Avant : sans préparation',
         lines: [
-          'Inès doit annoncer à un patient que sa permission de sortie est refusée. Elle n’a rien préparé.',
+          'Inès doit annoncer au patient le refus de sa permission de sortie. Elle n’a rien préparé.',
           'Le patient : « Une semaine que j’attends cette sortie ! » Inès cède : « Bon, je vais voir ce que je peux faire. »',
           'Le patient croit la sortie accordée. Le soir, la déception est pire.',
         ],
@@ -208,7 +208,7 @@ export const ficheProgresser: Fiche = {
         title: 'Étape 3 : un retour après chaque essai',
         lines: [
           'Malo sort du rôle : « Ton explication est claire. Propose une suite. »',
-          'Inès retient la suite à proposer : revoir le médecin avec le patient, le lendemain.',
+          'Inès retient une proposition pour demain. Elle accompagnera le patient chez le médecin.',
         ],
       },
       {
@@ -235,10 +235,10 @@ export const ficheProgresser: Fiche = {
       resume: 'Moins d’anxiété, plus de performance sous pression.',
       lines: [
         'Une [[meta-analyse]] réunit 37 études sur l’entraînement au stress.',
-        'Apprendre des gestes, puis les essayer dans des situations de plus en plus difficiles.',
+        'Apprendre les gestes, puis augmenter la difficulté des situations d’entraînement.',
         'Cet entraînement réduit l’anxiété, et améliore la performance sous pression.',
         'En pratique : un collègue joue l’autre. D’abord calme, puis en colère, puis pressé.',
-        'Après chaque essai, une minute de retour : ce qui a marché, ce qui change.',
+        'Après chaque essai, prendre 1 minute pour faire le point. Qu’est-ce qui a marché ? Que changer ?',
       ],
       sources: ['saunders-1996'],
     },
@@ -247,8 +247,8 @@ export const ficheProgresser: Fiche = {
       titre: 'Comparer, observer',
       resume: 'Deux cas apprennent plus qu’un.',
       lines: [
-        'Dans deux expériences, comparer deux cas a aidé à trouver une bonne stratégie.',
-        'Dans l’une, des étudiants en gestion l’ont reprise près de trois fois plus souvent.',
+        'Dans 2 expériences, comparer 2 cas aide à trouver une bonne stratégie.',
+        'Une expérience concerne des étudiants en gestion. Ils réutilisent cette stratégie presque 3 fois plus souvent.',
         'En négociation, l’analogie et l’observation apprennent plus que l’expérience seule.',
         'En pratique : prendre deux négociations, une réussie et une ratée. Chercher ce qui les sépare.',
       ],
@@ -261,11 +261,11 @@ export const ficheProgresser: Fiche = {
       vitesse: 'complet',
       lines: [
         'Une méta-analyse mesure le poids de l’entraînement fait exprès pour progresser.',
-        'Il explique une part des écarts dans les jeux, la musique et le sport.',
+        'Il explique certains écarts dans les jeux, la musique et le sport.',
         'Il en explique très peu dans les métiers.',
         'Cela ne veut pas dire que s’entraîner est inutile.',
         'Se sentir sûr de soi ne prouve pas que l’intuition est juste.',
-        'L’intuition fiable demande un retour sur ce qui s’est passé, essai après essai.',
+        'Une intuition fiable demande un retour sur chaque essai.',
       ],
       sources: ['macnamara-2014', 'kahneman-klein-2009'],
     },
@@ -276,7 +276,7 @@ export const ficheProgresser: Fiche = {
       contexte: 'equipe-soignante',
       titre: 'Le refus de permission',
       situation: [
-        'Inès, infirmière, doit annoncer à un patient que sa permission de sortie est refusée.',
+        'Inès, infirmière, doit annoncer le refus d’une permission au patient.',
         'La décision vient du médecin. Le patient attendait cette sortie depuis une semaine.',
       ],
       maladroit: {
@@ -285,7 +285,7 @@ export const ficheProgresser: Fiche = {
       },
       reussi: {
         lines: [
-          'La veille, Inès s’entraîne avec Malo, trois fois : un patient déçu, puis en colère, puis qui menace de partir.',
+          'La veille, Inès s’entraîne 3 fois avec Malo. Il joue un patient déçu, puis en colère. Enfin, il menace de partir.',
           'Le jour venu, elle explique la décision et sa raison.',
           'Elle écoute la colère du patient. Elle propose de revoir le médecin avec lui, le lendemain.',
         ],
@@ -309,8 +309,8 @@ export const ficheProgresser: Fiche = {
       reussi: {
         lines: [
           'Sam compare les deux contrats perdus avec un contrat gagné.',
-          'Dans les deux échecs, le prix a été donné avant de connaître le besoin du client.',
-          'Sam note la règle dans le carnet : « D’abord le besoin, ensuite le prix. »',
+          'Dans les 2 échecs, le prix précède l’exploration du besoin du client.',
+          'Sam écrit dans son carnet « D’abord le besoin, ensuite le prix. »',
         ],
         suite: ['Le contrat suivant commence par trois questions sur le besoin.'],
       },

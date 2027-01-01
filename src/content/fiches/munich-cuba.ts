@@ -25,7 +25,7 @@ const gestes: Geste[] = [
   {
     id: 'but',
     texte:
-      'Chercher ce que l’autre veut au-delà de sa demande. Le commando réclamait des prisonniers et un avion. Ses chefs attendaient aussi un succès de propagande : les Jeux étaient retransmis en direct.',
+      'Chercher ce que l’autre veut au-delà de sa demande. Le commando réclamait des prisonniers et un avion. Ses chefs espéraient aussi profiter de la diffusion des Jeux en direct. Ils visaient un succès de propagande.',
     court: 'Au-delà de la demande, le but.',
     preuve: 'D',
     sources: ['riegler-2022'],
@@ -33,7 +33,7 @@ const gestes: Geste[] = [
   {
     id: 'groupe',
     texte:
-      'Faire délibérer un groupe, avec plusieurs options. À Cuba, le 16 octobre, le comité réuni par Kennedy parlait surtout d’une frappe. Le 27, d’après deux chercheurs, la frappe y trouvait peu de soutien.',
+      'Faire délibérer un groupe, avec plusieurs options. Le 16 octobre, Kennedy réunit son comité. Les discussions portent surtout sur une frappe contre Cuba. Le 27, d’après deux chercheurs, la frappe y trouvait peu de soutien.',
     court: 'Un groupe, plusieurs options.',
     preuve: 'D',
     sources: ['welch-blight-1987'],
@@ -41,7 +41,7 @@ const gestes: Geste[] = [
   {
     id: 'sortie',
     texte:
-      'Laisser à l’autre une issue qu’il peut accepter. À Cuba : le retrait des missiles, contre la promesse de ne pas envahir l’île.',
+      'Laisser à l’autre une issue qu’il peut accepter. À Cuba, le retrait des missiles a une contrepartie. Les États-Unis promettent de ne pas envahir l’île.',
     court: 'Une issue que l’autre peut accepter.',
     preuve: 'D',
     sources: ['frus-1962-d96', 'state-historian-cuba'],
@@ -49,7 +49,7 @@ const gestes: Geste[] = [
   {
     id: 'apres',
     texte:
-      'Après un drame, ouvrir les dossiers sans attendre. Pour Munich, en 2022, la ministre de l’Intérieur reconnaît des questions restées trop longtemps sans réponse. Le président demande pardon.',
+      'Après un drame, ouvrir les dossiers sans attendre. En 2022, la ministre de l’Intérieur reconnaît les retards concernant Munich. Des questions sont restées trop longtemps sans réponse. Le président demande pardon.',
     court: 'Après : ouvrir les dossiers, réparer.',
     preuve: 'D',
     sources: ['bundesregierung-2022'],
@@ -68,7 +68,7 @@ const diapos: Diapo[] = [
     titre: 'Munich 1972 et Cuba 1962',
     puces: ['Deux crises, côte à côte.'],
     notes:
-      'Deux crises. L’une finit par la mort de onze membres de l’équipe d’Israël et d’un policier. L’autre s’arrête au bord de la guerre. Elles posent les questions du cycle. Un cas historique illustre : il ne prouve pas.',
+      'Deux crises. Dans une crise, 11 membres de l’équipe d’Israël et un policier meurent. L’autre s’arrête au bord de la guerre. Elles posent les questions du cycle. Un cas historique illustre : il ne prouve pas.',
   },
   {
     id: 'idee',
@@ -77,7 +77,7 @@ const diapos: Diapo[] = [
     puces: ['Munich : un manque relevé à chaque étape.', 'Cuba : une issue, avec de la chance et un secret.'],
     etapes: 2,
     notes:
-      'À Munich, en septembre 1972, onze membres de l’équipe olympique d’Israël et un policier sont tués. Les historiens relèvent un manque à chaque étape : préparation, rôles, plan, suites. À Cuba, du 16 au 28 octobre 1962, les États-Unis et l’Union soviétique trouvent une issue. La chance a joué, et une partie de l’accord est restée secrète. Ces histoires sont documentées. Elles ne prouvent aucune méthode.',
+      'À Munich, en septembre 1972, 11 membres de l’équipe olympique d’Israël meurent. Un policier est aussi tué. Les historiens relèvent un manque à chaque étape : préparation, rôles, plan, suites. La crise de Cuba dure du 16 au 28 octobre 1962. Les États-Unis et l’Union soviétique trouvent une issue. La chance a joué, et une partie de l’accord est restée secrète. Ces histoires sont documentées. Elles ne prouvent aucune méthode.',
   },
   {
     id: 'gestes',
@@ -103,7 +103,7 @@ const diapos: Diapo[] = [
     puces: ['Cuba : de la chance.', 'Cuba : une assurance secrète, niée des années.', 'Munich : une commission d’historiens, en 2022.'],
     etapes: 3,
     notes:
-      'À Cuba, la chance a joué : un sous-marin soviétique a été près de tirer une torpille nucléaire. L’assurance sur la Turquie a été tenue secrète, puis niée pendant des années : ce n’est pas un modèle. Pour Munich, une commission d’historiens a été annoncée en 2022. Les leçons tirées de ces cas sont des avis, pas des preuves.',
+      'La chance a aussi joué à Cuba. Un sous-marin soviétique a failli tirer une torpille nucléaire. La promesse concernant la Turquie est longtemps restée secrète. Les responsables ont nié son existence pendant des années. Cet exemple ne constitue pas un modèle. Pour Munich, une commission d’historiens a été annoncée en 2022. Les leçons tirées de ces cas sont des avis, pas des preuves.',
   },
   {
     id: 'faire-eviter',
@@ -130,7 +130,7 @@ export const ficheMunichCuba: Fiche = {
   volet: 'pratique',
   phase: 'cas',
   essentiel: {
-    idee: ['Deux crises, les mêmes questions : qui décide, que veut l’autre, quelle issue lui laisser.', 'Un cas historique illustre. Il ne prouve pas.'],
+    idee: ['Deux crises soulèvent les mêmes questions. Qui décide ? Que veut l’autre ? Quelle issue lui laisser ?', 'Un cas historique illustre. Il ne prouve pas.'],
     gestes,
   },
   illustration: {
@@ -163,7 +163,7 @@ export const ficheMunichCuba: Fiche = {
         },
       ],
     },
-    repere: 'Cuba a aussi eu de la chance, et un secret gardé des années.',
+    repere: 'À Cuba, la chance compte aussi. Un secret demeure pendant des années.',
     legende: 'Oberloskamp, Riegler, 2022. Gouvernement fédéral allemand, 2022. Welch et Blight, 1987. Kennedy, 1962. Hershberg, 1995. Département d’État.',
     conclusion: 'Ces deux cas posent les questions du cycle. Ils illustrent, sans prouver.',
   },
@@ -173,13 +173,13 @@ export const ficheMunichCuba: Fiche = {
       titre: 'Munich, 5 et 6 septembre 1972',
       resume: 'Une prise d’otages, un jour et une nuit.',
       lines: [
-        'Le 5 septembre, vers 4 h du matin, huit membres de [[septembre-noir|Septembre noir]] entrent dans le village olympique.',
+        'Le 5 septembre, vers 4 h, 8 membres de [[septembre-noir|Septembre noir]] arrivent. Ils entrent dans le village olympique.',
         'Deux membres de l’équipe d’Israël sont tués. Neuf sont pris en otages.',
-        'Les ravisseurs réclament la libération de plus de 200 prisonniers, puis un avion pour Le Caire.',
+        'Les ravisseurs exigent la libération de plus de 200 prisonniers. Ils réclament ensuite un avion pour Le Caire.',
         'Les échéances sont repoussées plusieurs fois.',
-        'À la base aérienne de Fürstenfeldbruck, les neuf otages sont tués, avec un policier et cinq ravisseurs.',
+        'Les 9 otages sont tués à la base aérienne de Fürstenfeldbruck. Un policier et 5 ravisseurs y sont aussi tués.',
         'Trois ravisseurs sont arrêtés. Ils sont libérés plus tard, après le détournement d’un avion.',
-        'En mémoire des onze membres de l’équipe olympique d’Israël, et du policier tué.',
+        'Hommage aux 11 membres de l’équipe olympique d’Israël et au policier tués.',
       ],
       sources: ['wolff-2002', 'bpb-2022', 'bundesregierung-2022'],
     },
@@ -191,12 +191,12 @@ export const ficheMunichCuba: Fiche = {
         '**Avant** : ni plan de crise, ni unité spéciale, ni négociateur formé.',
         '**Ceux qui comptent** : la police relevait de la Bavière. L’armée, qui avait des tireurs entraînés, ne pouvait pas intervenir.',
         '**L’autre** : Septembre noir servait de façade à un autre groupe, le [[fatah|Fatah]].',
-        'Ses chefs attendaient un succès de [[propagande]]. Ces Jeux étaient retransmis en direct, devant des centaines de millions de téléspectateurs.',
+        'Ses chefs attendaient un succès de [[propagande]]. Des centaines de millions de téléspectateurs suivaient ces Jeux en direct.',
         '**Pendant** : les mêmes responsables parlaient au chef du commando et décidaient. Certains se sont offerts comme otages.',
         '**Conclure** : un départ vers Le Caire est promis. C’est une ruse, menée sans les moyens nécessaires.',
-        'Une ruse face à des preneurs d’otages n’est pas un modèle pour une négociation ordinaire.',
-        '**Après** : en 2022, la ministre de l’Intérieur reconnaît des questions restées trop longtemps sans réponse.',
-        'Le président allemand demande pardon pour le manque de protection et de clarification. Un accord de 28 millions d’euros est conclu avec les familles.',
+        'Une ruse contre des ravisseurs ne sert pas de modèle ici.',
+        '**Après la crise**, la ministre de l’Intérieur reconnaît les retards en 2022. Des questions sont restées trop longtemps sans réponse.',
+        'Le président allemand demande pardon pour les défauts de protection et d’explication. Un accord de 28 millions d’euros est conclu avec les familles.',
         'L’Allemagne crée ensuite une unité spéciale de police, le GSG 9.',
       ],
       sources: ['oberloskamp-2022', 'riegler-2022', 'wolff-2002', 'bundesregierung-2022', 'bpb-2022'],
@@ -210,16 +210,16 @@ export const ficheMunichCuba: Fiche = {
         'Le 16 octobre, la discussion porte surtout sur une frappe.',
         'Le 27, d’après deux chercheurs, la frappe y trouve peu de soutien.',
         'Les chefs d’état-major, eux, voulaient bombarder. Les enregistrements de ces séances sont incomplets.',
-        '**Un mot choisi** : le 22 octobre, Kennedy annonce une [[quarantaine|quarantaine navale]] autour de Cuba.',
+        'Le 22 octobre, Kennedy annonce une [[quarantaine|quarantaine navale]] autour de Cuba. **Le mot est choisi.**',
         'Le mot [[blocus]] aurait supposé un état de guerre.',
         '**Répondre à l’offre acceptable** : deux lettres de Khrouchtchev arrivent. Kennedy répond surtout à la première.',
         'La seconde ajoutait les missiles américains de Turquie.',
         'Sa réponse dit seulement qu’un accord plus large pourra être discuté ensuite.',
         'L’idée vient de plusieurs conseillers, pas d’un seul.',
-        '**Un canal discret** : le 27 octobre, Robert Kennedy, frère du président, reçoit l’ambassadeur soviétique.',
+        'Le 27 octobre, Robert Kennedy reçoit l’ambassadeur soviétique. Le frère du président assure un **contact discret**.',
         'Il demande un engagement pour le lendemain. Il écrit que ce n’est pas un ultimatum, mais un constat.',
-        '**Une issue** : retrait des missiles, contre la promesse de ne pas envahir Cuba. Le retrait est annoncé le 28 octobre.',
-        'Sur les missiles américains en Turquie, il dit à l’ambassadeur qu’il n’y aura « aucun marché ». Une assurance orale est pourtant donnée, hors de l’accord public.',
+        '**L’issue** associe le retrait des missiles à une promesse américaine. Les États-Unis s’engagent à ne pas envahir Cuba. Le retrait est annoncé le 28 octobre.',
+        'Il évoque les missiles américains en Turquie avec l’ambassadeur. Il affirme qu’il n’y aura « aucun marché ». Une assurance orale est pourtant donnée, hors de l’accord public.',
         '**Après** : une ligne directe relie ensuite la Maison-Blanche et le Kremlin.',
       ],
       sources: ['welch-blight-1987', 'sherwin-2012', 'state-historian-cuba', 'white-2007', 'frus-1962-d96', 'hershberg-1995'],
@@ -229,14 +229,14 @@ export const ficheMunichCuba: Fiche = {
       titre: 'Les réserves',
       resume: 'De la chance, un secret, une commission d’historiens.',
       lines: [
-        'À Cuba, la chance a joué : un sous-marin soviétique a été près de tirer une torpille nucléaire.',
+        'La chance a aussi joué à Cuba. Un sous-marin soviétique a failli tirer une torpille nucléaire.',
         'Un avion américain a été abattu sans ordre de Moscou.',
-        'L’assurance sur la Turquie a été tenue secrète, puis niée pendant des années.',
+        'La promesse concernant la Turquie reste secrète. Les responsables nient son existence pendant des années.',
         'Ce secret n’est pas un modèle. Voir la fiche « Honnêteté, confiance et filtre éthique ».',
         'Des historiens discutent aussi la version héroïque de la crise.',
-        'Pour Munich, une commission d’historiens a été annoncée en 2022, pour revoir toutes les sources.',
+        'Une commission d’historiens est annoncée en 2022 pour Munich. Elle doit réexaminer toutes les sources.',
         'Un cas historique illustre. Il ne prouve pas qu’une méthode marche.',
-        'Les gestes de ces leçons s’appuient sur la recherche présentée dans les autres fiches.',
+        'Les autres fiches présentent les recherches qui soutiennent ces pratiques.',
       ],
       sources: ['sherwin-2012', 'hershberg-1995', 'white-2007', 'bundesregierung-2022'],
     },
@@ -246,9 +246,9 @@ export const ficheMunichCuba: Fiche = {
       resume: 'Où retrouver chaque leçon.',
       lines: [
         'Séparer qui parle et qui décide : voir la fiche « Tenir sous pression ».',
-        'Chercher le but derrière la demande : voir la fiche « L’autre et ceux qui comptent ».',
+        'La fiche sur l’autre aide à identifier le but de sa demande.',
         'Faire délibérer un groupe : voir la fiche « Décider et déléguer ».',
-        'Laisser une issue acceptable : voir la fiche « Ce qui peut s’échanger, et le terrain commun ».',
+        'La fiche sur les échanges explique comment laisser une issue acceptable.',
         'Après un drame, réparer : voir la fiche « Débriefer et réparer ».',
       ],
       sources: [],

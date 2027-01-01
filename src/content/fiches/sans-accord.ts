@@ -55,7 +55,7 @@ const gestes: Geste[] = [
   {
     id: 'oser-ouvrir',
     texte:
-      'Avec un bon plan sans accord, oser ouvrir et faire la première offre. En expérience, les personnes en position de force ouvrent plus. Elles en tirent un avantage.',
+      'Avec une bonne solution de rechange, oser faire la première offre. En expérience, les personnes en position de force ouvrent plus. Elles en tirent un avantage.',
     court: 'Bon plan sans accord : oser ouvrir.',
     preuve: 'B',
     sources: ['magee-2007'],
@@ -84,7 +84,7 @@ const diapos: Diapo[] = [
     puces: ['Un bon plan sans accord permet de dire non.', 'Il se prépare avant la rencontre.'],
     etapes: 2,
     notes:
-      'En négociation, le pouvoir dépend de ce que vous pouvez faire sans accord. Plus votre plan est bon, moins vous avez besoin de cet accord. Vous pouvez alors dire non à une mauvaise offre.',
+      'Votre pouvoir de négociation dépend de vos possibilités sans accord. Plus votre plan est bon, moins vous avez besoin de cet accord. Vous pouvez alors dire non à une mauvaise offre.',
   },
   {
     id: 'gestes',
@@ -93,7 +93,7 @@ const diapos: Diapo[] = [
     puces: [puce('ameliorer'), puce('plan-faible'), puce('plan-autre'), puce('perdre')],
     etapes: 4,
     notes:
-      'Premier geste : améliorer votre plan sans accord avant de négocier. Deuxième : si ce plan est faible, partir de votre but pour votre premier chiffre. Une série d’expériences montre qu’un plan faible fait demander moins qu’aucun plan. Troisième : estimer ce que l’autre fera sans vous. Quatrième : vous demander honnêtement si vous pouvez perdre cet accord.',
+      'Premier geste : améliorer votre plan sans accord avant de négocier. Deuxièmement, si ce plan est faible, partir de votre objectif. Il guidera votre premier chiffre. Une série d’expériences montre qu’un plan faible fait demander moins qu’aucun plan. Troisième : estimer ce que l’autre fera sans vous. Quatrième : vous demander honnêtement si vous pouvez perdre cet accord.',
   },
   {
     id: 'avant-apres',
@@ -101,7 +101,7 @@ const diapos: Diapo[] = [
     titre: 'Un seul investisseur, puis trois pistes',
     media: { type: 'illustration', ref: 'plan-sans-accord' },
     notes:
-      'Un cas fictif. Sam dirige une jeune entreprise. Au départ, un seul fonds est intéressé. Sans accord, l’entreprise ferme dans 4 mois : Sam ne peut rien refuser. Un mois avant la rencontre, Sam obtient un prêt d’honneur et contacte deux autres fonds. Sans accord, l’entreprise tient 7 mois. Sam peut refuser une clause injuste.',
+      'Un cas fictif. Sam dirige une jeune entreprise. Au départ, un seul fonds est intéressé. Sans accord, l’entreprise ferme dans 4 mois : Sam ne peut rien refuser. Un mois avant la rencontre, Sam obtient un prêt d’honneur. Sam contacte aussi 2 autres fonds. Sans accord, l’entreprise tient 7 mois. Sam peut refuser une clause injuste.',
   },
   {
     id: 'complet',
@@ -110,7 +110,7 @@ const diapos: Diapo[] = [
     puces: [puce('faisable'), puce('oser-ouvrir')],
     etapes: 2,
     notes:
-      'Vérifier que votre plan sans accord tient vraiment : qui le fait, quand, pour combien. Un plan imaginaire donne une fausse assurance. Avec un bon plan, osez ouvrir : dans des expériences, les personnes en position de force ouvrent plus, et en tirent un avantage.',
+      'Vérifier la faisabilité de votre plan sans accord. Qui agira, quand et pour quel montant ? Un plan imaginaire donne une fausse assurance. Avec un bon plan, envisager de faire la première offre. En expérience, les personnes en position de force commencent plus souvent. Elles en tirent un avantage.',
   },
   {
     id: 'cas',
@@ -124,7 +124,7 @@ const diapos: Diapo[] = [
     ],
     etapes: 4,
     notes:
-      'Cas fictif. Alix veut que Lou, 16 ans, pose son téléphone à 22 h. Première version : Alix menace de confisquer le téléphone un mois, puis ne le fait pas. La menace perd tout poids. Seconde version : Alix rappelle la règle de la maison, qui s’applique sans accord. Puis Alix demande ce qui compte pour Lou. Ils trouvent un arrangement pour le vendredi.',
+      'Cas fictif. Alix veut que Lou, 16 ans, pose son téléphone à 22 h. Alix menace de confisquer le téléphone pendant 1 mois. La menace reste sans suite. La menace perd tout poids. Cette fois, Alix rappelle la règle qui s’applique même sans accord. Puis Alix demande ce qui compte pour Lou. Ils trouvent un arrangement pour le vendredi.',
   },
   {
     id: 'video-investisseur',
@@ -132,7 +132,7 @@ const diapos: Diapo[] = [
     titre: 'Préparer ce que je ferai sans accord, pas à pas',
     media: { type: 'video', ref: 'seul-investisseur' },
     notes:
-      'La vidéo dure une minute, sans son. D’abord, Sam n’a qu’une seule piste, et signe une clause qui lui coûte la direction. Puis quatre étapes. Lister ce que je ferai sans accord. Améliorer la meilleure option. Dire sa limite, sans menacer. Expliquer, sans brandir son plan. Cas fictif.',
+      'La vidéo dure une minute, sans son. Sam n’a qu’une piste. Une clause signée lui coûte la direction. Puis quatre étapes. Lister ce que je ferai sans accord. Améliorer la meilleure option. Dire sa limite, sans menacer. Expliquer, sans brandir son plan. Cas fictif.',
   },
   {
     id: 'faire-eviter',
@@ -165,7 +165,7 @@ export const ficheSansAccord: Fiche = {
   illustration: {
     id: 'plan-sans-accord',
     src: 'art/plan-sans-accord.svg',
-    alt: 'Cas fictif d’une jeune entreprise, avant et après. Avant : un seul fonds intéressé. Sans accord, l’entreprise ferme dans 4 mois. Sam ne peut rien refuser. Après un mois de préparation : un prêt d’honneur de 50 000 euros et deux autres fonds contactés. Sans accord, l’entreprise tient 7 mois. Sam peut refuser une clause injuste.',
+    alt: 'Cas fictif d’une jeune entreprise, avant et après. Avant : un seul fonds intéressé. Sans accord, l’entreprise ferme dans 4 mois. Sam ne peut rien refuser. En 1 mois, Sam obtient un prêt d’honneur de 50 000 euros. Sam contacte aussi 2 autres fonds. Sans accord, l’entreprise tient 7 mois. Sam peut refuser une clause injuste.',
     legende: 'Cas fictif. Brett, Pinkley et Jackofsky, 1996. Magee et coll., 2007.',
     conclusion: 'Un meilleur plan sans accord permet de dire non.',
   },
@@ -187,7 +187,7 @@ export const ficheSansAccord: Fiche = {
         label: 'Avant',
         title: 'Avant : une seule piste',
         lines: [
-          'Un seul fonds veut investir dans l’entreprise de Sam. Sa proposition contient une clause : le fonds pourra remplacer Sam à la direction.',
+          'Un seul fonds veut investir dans l’entreprise de Sam. Une clause permet au fonds de remplacer Sam à la direction.',
           'Sam : « J’aimerais retirer cette clause. » Le fonds : « C’est notre condition. »',
           'Sans autre piste, Sam signe. Un an plus tard, Sam perd la direction.',
         ],
@@ -253,7 +253,7 @@ export const ficheSansAccord: Fiche = {
         'Un autre poste. Un autre partenaire. Une autre date. Ou la règle qui s’applique déjà.',
         'Listez ces options, puis gardez la meilleure.',
         'C’est votre [[solution-de-rechange|solution de rechange]].',
-        'Elle sert de repère : un accord moins bon qu’elle ne vaut pas la peine.',
+        'Elle sert de repère pour écarter un accord moins avantageux.',
         'Améliorez-la avant la rencontre.',
         '**Ce que montrent les études**',
         'Avec une solution de rechange, les négociateurs obtiennent plus.',
@@ -274,7 +274,7 @@ export const ficheSansAccord: Fiche = {
         'Les personnes avec un plan faible se sentent plus fortes.',
         'Pourtant, elles font des premières offres plus basses.',
         'Elles obtiennent moins que les personnes sans aucun plan.',
-        'Le plan faible devient leur point de départ, et ce point de départ est bas.',
+        'Ils partent de leur plan peu avantageux et visent trop bas.',
         'L’effet disparaît quand elles pensent à un point de départ plus haut.',
         'En pratique : fixez votre premier chiffre à partir de votre but.',
         'Votre plan faible sert seulement à savoir quand refuser.',
@@ -301,13 +301,13 @@ export const ficheSansAccord: Fiche = {
       titre: 'Le pouvoir, sans domination',
       resume: 'Un repère pour dire non, jamais une menace.',
       lines: [
-        'Ici, le pouvoir veut dire : avoir moins besoin de cet accord que l’autre.',
-        'Cinq expériences le montrent : en position de force, les personnes ouvrent plus volontiers.',
-        'Elles font plus souvent la première offre, et cela leur donne un avantage.',
+        'Ici, avoir du pouvoir signifie dépendre moins de l’accord que l’autre.',
+        'Dans 5 expériences, les personnes en position de force commencent plus volontiers.',
+        'Elles font plus souvent la première offre et en tirent avantage.',
         'Deux usages du pouvoir sont écartés.',
-        'Bluffer sur un plan qui n’existe pas : c’est un mensonge, et il se découvre.',
+        'Inventer un plan de rechange, c’est mentir. L’autre peut le découvrir.',
         'Brandir son plan comme une menace, pour faire céder.',
-        'En famille ou avec un patient, la solution de rechange n’est pas de partir.',
+        'En famille ou avec un patient, chercher une autre solution que partir.',
         'C’est souvent la règle qui s’applique déjà, ou « reparlons-en demain ».',
       ],
       sources: ['magee-2007', 'fisher-ury-patton-2011'],
@@ -346,7 +346,7 @@ export const ficheSansAccord: Fiche = {
       debrief: [
         'Sans autre piste, Sam ne pouvait pas refuser.',
         'Le prêt et les deux contacts ont changé ce qu’Sam pouvait dire.',
-        'Sam n’a pas menacé : le plan a servi de repère, sans être brandi.',
+        'Sam utilise son plan comme repère sans menacer l’autre.',
       ],
     },
     {
@@ -400,7 +400,7 @@ export const ficheSansAccord: Fiche = {
       },
       reussi: {
         lines: [
-          'Alix rappelle calmement la règle de la maison : téléphones au salon à 22 h.',
+          'Alix rappelle calmement la règle familiale. Les téléphones restent au salon dès 22 h.',
           'Alix : « C’est la règle qui s’applique. Qu’est-ce qui compte pour toi, le soir ? »',
           'Lou : « Le vendredi, je joue en ligne avec mes amis. »',
           'Alix : « Le vendredi, minuit. Les autres soirs, 22 h. Ça te va ? »',

@@ -13,7 +13,7 @@ const gestes: Geste[] = [
   {
     id: 'comprendre',
     texte:
-      'Chercher ce que l’autre veut et pourquoi, comme s’il fallait l’expliquer à sa place. Dans des [[simulation|simulations]], cela aide à trouver un accord.',
+      'Chercher ce que l’autre veut et pourquoi. Pouvoir l’expliquer à sa place. Dans des [[simulation|simulations]], cela aide à trouver un accord.',
     court: 'Chercher ce que l’autre veut, et pourquoi.',
     preuve: 'B',
     sources: ['galinsky-2008', 'gilin-2013'],
@@ -21,7 +21,7 @@ const gestes: Geste[] = [
   {
     id: 'les-deux',
     texte:
-      'Dire ce que vous avez compris. Puis, dans la même réponse, ce que vous ne pouvez pas accepter. Cette formule vient de praticiens. Une méta-analyse soutient l’idée : se soucier de l’autre aide, à condition de tenir vos objectifs.',
+      'Dire ce que vous avez compris. Puis, dans la même réponse, ce que vous ne pouvez pas accepter. Cette formule vient de praticiens. Selon une méta-analyse, tenir compte de l’autre aide. Cela suppose de maintenir vos objectifs.',
     court: 'Dire ce que j’ai compris, puis ma limite.',
     preuve: 'D',
     sources: ['de-dreu-2000', 'mnookin-1996'],
@@ -45,7 +45,7 @@ const gestes: Geste[] = [
   {
     id: 'trop-ceder',
     texte:
-      'Repérer quand vous cédez pour protéger le lien. Céder à tout par peur d’abîmer la relation coûte cher à celui qui cède.',
+      'Repérer quand vous cédez pour protéger le lien. Tout céder pour préserver la relation peut vous coûter cher.',
     court: 'Céder pour garder le lien : un coût.',
     preuve: 'C',
     sources: ['amanatullah-2008'],
@@ -53,7 +53,7 @@ const gestes: Geste[] = [
   {
     id: 'compassion',
     texte:
-      'Face à la souffrance de l’autre, lui souhaiter du bien, sans partager toute sa douleur. Dans une étude, chez des femmes en laboratoire, cette [[compassion]] laisse moins d’émotions pénibles. Chez les soignants, cela reste à confirmer.',
+      'Souhaiter du bien à l’autre sans partager toute sa souffrance. Des femmes ont pratiqué cette [[compassion]] en laboratoire. Elles ont ressenti moins d’émotions pénibles. Chez les soignants, cela reste à confirmer.',
     court: 'Souffrance de l’autre : la compassion.',
     preuve: 'C',
     sources: ['klimecki-2014', 'singer-klimecki-2014'],
@@ -73,7 +73,7 @@ const diapos: Diapo[] = [
     titre: 'Empathie et affirmation de soi',
     puces: ['Socle commun de la négociation et du leadership.'],
     notes:
-      'Cette fiche porte sur deux attitudes souvent opposées : comprendre l’autre, et tenir sa position. Les praticiens comme les chercheurs conseillent de tenir les deux ensemble.',
+      'Comment comprendre l’autre tout en tenant sa position ? Les praticiens comme les chercheurs conseillent de tenir les deux ensemble.',
   },
   {
     id: 'idee',
@@ -82,7 +82,7 @@ const diapos: Diapo[] = [
     puces: ['Comprendre ce que l’autre veut.', 'Dire ce que je ne peux pas accepter.'],
     etapes: 2,
     notes:
-      'Comprendre l’autre ne vous oblige pas à céder. Une méta-analyse de 28 études le montre : se soucier de l’autre améliore l’accord pour les deux. À une condition : tenir vos objectifs.',
+      'Comprendre l’autre ne vous oblige pas à céder. Une méta-analyse regroupe 28 études. Se soucier de l’autre améliore l’accord pour les 2 parties. À une condition : tenir vos objectifs.',
   },
   {
     id: 'gestes',
@@ -91,7 +91,7 @@ const diapos: Diapo[] = [
     puces: [puce('comprendre'), puce('les-deux'), puce('trop-ceder')],
     etapes: 3,
     notes:
-      'Chercher ce que l’autre veut, et pourquoi : trois études de simulation, niveau B. Dire ce que vous avez compris, puis votre limite : une formule de praticiens, niveau D. Une méta-analyse de 28 études soutient l’idée de fond : se soucier de l’autre en tenant ses objectifs. Repérer quand vous cédez pour garder le lien : une série d’études d’une équipe, niveau C.',
+      'Trois études de simulation soutiennent la recherche des motivations de l’autre. Niveau B. Les praticiens conseillent de reformuler la demande avant d’annoncer votre limite. Niveau D. Une méta-analyse de 28 études soutient cette démarche. Tenir compte de l’autre tout en maintenant ses objectifs. Repérer les concessions faites pour préserver la relation. Une équipe a mené plusieurs études. Niveau C.',
   },
   {
     id: 'comprendre-ressentir',
@@ -109,7 +109,7 @@ const diapos: Diapo[] = [
     puces: ['Deviner une intention : comprendre aide.', 'Jauger un lien : ressentir aide.'],
     etapes: 2,
     notes:
-      'Quatre autres études de la même équipe nuancent. Pour deviner les intentions d’un adversaire, comprendre ce qu’il pense aide le plus. Pour jauger la force d’une alliance, ressentir ce que vivent les autres aide le plus. Aucune réplication par une autre équipe n’a été trouvée.',
+      'Quatre autres études de la même équipe nuancent. Comprendre le raisonnement d’un adversaire aide surtout à prévoir ses intentions. Partager les émotions des autres aide surtout à évaluer une alliance. Aucune réplication par une autre équipe n’a été trouvée.',
   },
   {
     id: 'cas-budget',
@@ -131,7 +131,7 @@ const diapos: Diapo[] = [
     titre: 'Le budget refusé, pas à pas',
     media: { type: 'video', ref: 'budget-refuse' },
     notes:
-      'La vidéo dure une minute, sans son. D’abord, Kim comprend la contrainte du partenaire, et cède tout : l’outil prévu n’existe pas six mois plus tard. Puis quatre étapes. Redire ce qui a été compris, et vérifier. Dire sa limite, dans la même réponse. Demander ce qui serait possible. Construire la solution ensemble : le poste est financé à deux. Cas fictif.',
+      'La vidéo dure une minute, sans son. Kim comprend la contrainte du partenaire et cède tout. Six mois après, l’outil prévu manque toujours. Puis quatre étapes. Redire ce qui a été compris, et vérifier. Dire sa limite, dans la même réponse. Demander ce qui serait possible. Construire la solution ensemble : le poste est financé à deux. Cas fictif.',
   },
   {
     id: 'faire-eviter',
@@ -227,7 +227,7 @@ export const ficheEmpathieAffirmation: Fiche = {
         title: 'Après : l’outil est prêt à l’été',
         lines: [
           'Le poste est pourvu à mi-temps, financé à deux. L’outil est prêt à l’été.',
-          'Chercher ce que l’autre veut, et pourquoi : plusieurs expériences, niveau B. Dire ce que j’ai compris, puis ma limite : avis de praticiens, niveau D.',
+          'Chercher ce que l’autre veut, et pourquoi : plusieurs expériences, niveau B. Les praticiens conseillent de reformuler la demande puis d’annoncer ma limite. Niveau D.',
           'Cas fictif.',
         ],
       },
@@ -236,7 +236,7 @@ export const ficheEmpathieAffirmation: Fiche = {
   essai: {
     quand: 'Face à une demande que vous ne voulez pas accepter telle quelle.',
     etapes: [
-      'Dire ce qui a été compris de la demande et de sa raison.',
+      'Reformuler la demande et la raison qui la motive.',
       'Puis dire sa limite, en une phrase.',
       'Comprendre ne veut pas dire accepter : garder sa limite.',
     ],
@@ -262,10 +262,10 @@ export const ficheEmpathieAffirmation: Fiche = {
     {
       id: 'double-souci',
       titre: 'Se soucier de l’autre et tenir ses objectifs',
-      resume: 'Une méta-analyse de 28 études : le souci de l’autre aide, si les objectifs tiennent.',
+      resume: 'Une méta-analyse de 28 études souligne une condition. Le souci de l’autre aide si chacun maintient ses objectifs.',
       lines: [
         'Une [[meta-analyse]] réunit 28 études de négociation.',
-        'Quand les personnes se soucient aussi du résultat de l’autre, les disputes baissent.',
+        'Les disputes diminuent quand chacun se soucie aussi du résultat de l’autre.',
         'Elles cherchent davantage des solutions.',
         'Les accords sont meilleurs pour les deux.',
         'À une condition : chacun tient fermement à ses objectifs.',
@@ -280,7 +280,7 @@ export const ficheEmpathieAffirmation: Fiche = {
       illustration: 'comprendre-ressentir',
       resume: 'Comprendre ce que pense l’autre aide à conclure. L’écart avec ressentir reste incertain.',
       lines: [
-        'Les chercheurs distinguent deux façons de se mettre à la place de l’autre.',
+        'Les chercheurs distinguent 2 façons de comprendre le point de vue d’autrui.',
         'Comprendre ce qu’il pense et veut : la [[prise-de-perspective|prise de perspective]].',
         'Ressentir ce qu’il vit : l’[[empathie]].',
         '**Trois études en simulation**',
@@ -320,7 +320,7 @@ export const ficheEmpathieAffirmation: Fiche = {
       lines: [
         'L’entraînement à l’[[affirmation-de-soi|affirmation de soi]] est une méthode de thérapie ancienne.',
         'Une revue de 2018 le juge utile, surtout pour l’anxiété.',
-        'Les résultats sont plus rares pour l’estime de soi, la vie de couple et la dépression.',
+        'Peu de résultats concernent l’estime de soi, le couple ou la dépression.',
         'Les essais datent surtout des années 1970 à 1990.',
         'La culture et le genre y sont peu étudiés.',
         'La revue ne parle pas de négociation.',
@@ -336,7 +336,7 @@ export const ficheEmpathieAffirmation: Fiche = {
         'Les chercheurs distinguent deux réactions face à la souffrance.',
         'Partager la douleur de l’autre : l’[[empathie]].',
         'Lui souhaiter du bien, avec chaleur : la [[compassion]].',
-        'Dans une étude, 25 femmes suivent un entraînement à l’empathie, puis à la compassion. 28 autres font un entraînement de mémoire.',
+        'Une étude suit 25 femmes. Elles travaillent d’abord l’empathie, puis la compassion. 28 autres font un entraînement de mémoire.',
         'Après l’entraînement à l’empathie, les vidéos de souffrance les affectent davantage.',
         'Après l’entraînement à la compassion, ce poids baisse et l’émotion positive monte.',
         'L’ordre des entraînements n’a pas été inversé.',
@@ -374,7 +374,7 @@ export const ficheEmpathieAffirmation: Fiche = {
       },
       debrief: [
         '« Je comprends » a glissé vers « j’accepte ».',
-        'Redire la contrainte du partenaire a montré qu’elle avait une date de fin.',
+        'Reformuler la contrainte du partenaire a révélé sa date de fin.',
         'Dire la limite du projet a ouvert une recherche commune.',
       ],
     },
@@ -384,7 +384,7 @@ export const ficheEmpathieAffirmation: Fiche = {
       titre: 'Un patient qui demande un arrêt de travail',
       situation: [
         'Un patient suivi pour une dépression va mieux.',
-        'Il demande à son psychiatre de prolonger son arrêt de travail d’un mois.',
+        'Il demande à son psychiatre 1 mois d’arrêt de travail supplémentaire.',
         'Le psychiatre pense qu’une reprise progressive est possible.',
       ],
       maladroit: {
@@ -398,7 +398,7 @@ export const ficheEmpathieAffirmation: Fiche = {
           'Le psychiatre redit : « Revoir votre chef vous fait peur. C’est bien ça ? »',
           'Le patient : « Oui. »',
           'Le psychiatre : « Je ne vais pas prolonger d’un mois. »',
-          '« Je peux proposer une reprise à mi-temps, avec un rendez-vous avec le médecin du travail. »',
+          '« Je peux proposer une reprise à mi-temps. Je prévois aussi un rendez-vous avec le médecin du travail. »',
         ],
         suite: ['Le patient accepte.', 'Il reprend à mi-temps deux semaines plus tard.'],
       },
@@ -424,7 +424,7 @@ export const ficheEmpathieAffirmation: Fiche = {
       reussi: {
         lines: [
           'Alix : « Tu as envie de passer la soirée avec ton ami. »',
-          '« Moi, je ne laisse pas dormir chez des gens que je n’ai jamais eus au téléphone. »',
+          '« Avant que tu dormes chez quelqu’un, je veux lui téléphoner. »',
           '« Comment faire pour que ce soit possible ? »',
           'Lou : « Tu peux appeler sa mère ce soir. »',
         ],

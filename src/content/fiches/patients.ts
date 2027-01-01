@@ -17,7 +17,7 @@ const gestes: Geste[] = [
   {
     id: 'raisons',
     texte:
-      'Chercher les raisons du patient, sans le forcer : « Qu’est-ce qui vous gêne dans ce traitement ? Qu’est-ce qui compte pour vous ? » C’est l’[[entretien-motivationnel|entretien motivationnel]]. Une méta-analyse en médecine le soutient. Le refus d’un traitement en psychiatrie n’y est pas étudié à part.',
+      'Chercher ses raisons sans le forcer. « Qu’est-ce qui vous gêne dans ce traitement ? Qu’est-ce qui compte pour vous ? » C’est l’[[entretien-motivationnel|entretien motivationnel]]. Une méta-analyse en médecine le soutient. Le refus d’un traitement en psychiatrie n’y est pas étudié à part.',
     court: 'Chercher ses raisons à lui, sans forcer.',
     preuve: 'C',
     sources: ['lundahl-2013', 'magill-2018'],
@@ -25,7 +25,7 @@ const gestes: Geste[] = [
   {
     id: 'libre',
     texte:
-      'Le patient reste libre de dire non, et de changer d’avis. C’est la loi. Il y a des exceptions : urgence vitale quand il ne peut pas s’exprimer, soins psychiatriques sans consentement, mineurs, majeurs protégés. Si son refus met sa vie en danger, réexpliquer et vérifier qu’il a compris, sans le forcer. Il doit alors redire sa décision après un délai raisonnable. Risque suicidaire : demander vite un avis psychiatrique. Danger immédiat : appeler le 15. Si la décision est imposée, le dire clairement, avec la raison et ses droits. Une contrainte présentée comme un choix est une manipulation.',
+      'Le patient reste libre de dire non, et de changer d’avis. C’est la loi. La loi prévoit des exceptions, notamment les soins psychiatriques sans consentement. En urgence vitale, le patient peut être incapable de s’exprimer. Des règles particulières concernent les mineurs et les majeurs protégés. Son refus met sa vie en danger ? Réexpliquer et vérifier sa compréhension sans le forcer. Il doit alors redire sa décision après un délai raisonnable. Risque suicidaire : demander vite un avis psychiatrique. Danger immédiat : appeler le 15. Annoncer clairement toute décision imposée. Expliquer sa raison et les droits du patient. Une contrainte présentée comme un choix est une manipulation.',
     court: 'Libre de dire non, ou contrainte dite clairement.',
     preuve: 'D',
     sources: ['cnom-consentement', 'aphp-refus', 'sante-gouv-suicide', 'combalbert-furtos-mery-2020'],
@@ -33,7 +33,7 @@ const gestes: Geste[] = [
   {
     id: 'agitation',
     texte:
-      'Face à l’agitation : assurer d’abord la sécurité de tous, et chercher une cause médicale. Puis apaiser par la parole, dans un lieu plus calme. La contention vient en dernier recours.',
+      'Face à l’agitation, protéger d’abord chacun et rechercher une cause médicale. Puis apaiser par la parole, dans un lieu plus calme. La contention vient en dernier recours.',
     court: 'Agitation : sécurité, cause médicale, puis la parole.',
     preuve: 'D',
     sources: ['garriga-2016', 'richmond-2012', 'du-2017'],
@@ -61,7 +61,7 @@ const diapos: Diapo[] = [
     titre: 'Avec les patients',
     puces: ['Refus de soins, colère, agitation.'],
     notes:
-      'Avec un patient, négocier a une condition : il reste libre de dire non. Quand la décision est imposée, ce n’est plus une négociation, et il faut le dire.',
+      'Négocier suppose que le patient reste libre de refuser. Une décision imposée exclut la négociation. Le patient doit le savoir.',
   },
   {
     id: 'idee',
@@ -70,7 +70,7 @@ const diapos: Diapo[] = [
     puces: ['Argumenter peut nourrir le refus.', 'Chercher ses raisons à lui ouvre des options.'],
     etapes: 2,
     notes:
-      'En médecine, 48 essais montrent un avantage modeste de l’entretien motivationnel. Le soignant cherche avec le patient ses propres raisons de changer. Une autre méta-analyse trouve un lien : les gestes contraires à cette approche vont avec plus de paroles qui défendent l’ancienne habitude. Ce lien est faible, et ne prouve pas une cause.',
+      'En médecine, 48 essais montrent un avantage modeste de l’entretien motivationnel. Le soignant cherche avec le patient ses propres raisons de changer. Une autre méta-analyse examine les gestes contraires à cette approche. Les patients défendent alors plus souvent leur ancienne habitude. Ce lien est faible, et ne prouve pas une cause.',
   },
   {
     id: 'gestes',
@@ -79,7 +79,7 @@ const diapos: Diapo[] = [
     puces: [puce('raisons'), puce('libre'), puce('agitation')],
     etapes: 3,
     notes:
-      'Premier geste : chercher les raisons du patient, sans le forcer. Deuxième : il reste libre de dire non, sauf exceptions prévues par la loi. En cas de risque suicidaire, demandez vite un avis psychiatrique. Si la décision est imposée, dites-le, avec la raison et ses droits. Troisième, face à l’agitation : la sécurité d’abord et une cause médicale, puis la parole, et la contention en dernier recours. Ce troisième geste vient de consensus d’experts : une revue Cochrane de 2017 n’a trouvé aucun essai randomisé.',
+      'Premier geste : chercher les raisons du patient, sans le forcer. Deuxièmement, le patient peut refuser, sauf exceptions prévues par la loi. En cas de risque suicidaire, demandez vite un avis psychiatrique. Si la décision est imposée, dites-le, avec la raison et ses droits. Troisièmement, face à l’agitation, protéger chacun et rechercher une cause médicale. Puis dialoguer. Réserver la contention au dernier recours. Ce troisième geste repose sur des consensus d’experts. En 2017, une revue Cochrane ne trouve aucun essai randomisé.',
   },
   {
     id: 'refus',
@@ -87,7 +87,7 @@ const diapos: Diapo[] = [
     titre: 'Un refus de traitement, deux réponses',
     media: { type: 'illustration', ref: 'refus-traitement' },
     notes:
-      'Cas fictif. Un patient veut arrêter un traitement qui le fait grossir. Première façon. La psychiatre argumente, et le patient se ferme. Seconde façon. Elle lui demande ce qui le gêne, puis ce qui compte pour lui. Il a pris dix kilos, et il veut garder son travail. Ils comparent trois options, et il choisit.',
+      'Cas fictif. Un patient veut arrêter un traitement qui le fait grossir. Première façon. La psychiatre argumente, et le patient se ferme. Seconde façon. Elle explore ce qui le gêne puis ses priorités. Il a pris dix kilos, et il veut garder son travail. Ils comparent trois options, et il choisit.',
   },
   {
     id: 'complet',
@@ -96,7 +96,7 @@ const diapos: Diapo[] = [
     puces: [puce('modele'), 'La désescalade : une bonne pratique, sans essai.'],
     etapes: 2,
     notes:
-      'Demandez comment le patient voit son trouble : son nom, sa cause, ses craintes, ses attentes. Un entretien plus long, dans le même esprit, a été jugé faisable et utile dans six pays. Et restez honnêtes sur la désescalade : une revue Cochrane de 2017 n’a trouvé aucun essai randomisé. C’est une bonne pratique, recommandée par des experts.',
+      'Comment le patient nomme-t-il son trouble ? À quoi l’attribue-t-il ? Que craint-il et qu’attend-il ? Dans 6 pays, un entretien similaire plus long paraît faisable et utile. Les preuves sur la désescalade restent limitées. En 2017, une revue Cochrane ne trouve aucun essai randomisé. C’est une bonne pratique, recommandée par des experts.',
   },
   {
     id: 'cas',
@@ -110,7 +110,7 @@ const diapos: Diapo[] = [
     ],
     etapes: 4,
     notes:
-      'Cas fictif. Un patient attend depuis trois heures aux urgences, et crie à l’accueil. Première version : l’infirmière lui demande de se calmer, et il crie plus fort. Seconde version : elle s’assoit à distance, nomme l’attente, promet un retour précis, et revient à l’heure dite. Elle ne promet que ce qui dépend d’elle.',
+      'Cas fictif. Un patient attend depuis trois heures aux urgences, et crie à l’accueil. L’infirmière lui demande de se calmer. Il crie plus fort. Cette fois, elle s’assoit à distance et reconnaît l’attente. Elle annonce son heure de retour et la respecte. Elle ne promet que ce qui dépend d’elle.',
   },
   {
     id: 'video-refus',
@@ -145,7 +145,7 @@ export const fichePatients: Fiche = {
   volet: 'pratique',
   phase: 'contextes',
   essentiel: {
-    idee: ['Le patient reste libre de dire non, sauf exceptions prévues par la loi.', 'Chercher ses raisons à lui, et dire clairement ce qui est imposé.'],
+    idee: ['Le patient peut refuser, sauf exceptions prévues par la loi.', 'Chercher ses raisons à lui, et dire clairement ce qui est imposé.'],
     gestes,
   },
   illustration: {
@@ -170,9 +170,9 @@ export const fichePatients: Fiche = {
       { geste: 'Le patient répond', mots: '« Garder mon travail. »' },
     ],
     suite: 'Ils comparent trois options. Le patient choisit.',
-    repere: 'En médecine, 48 essais montrent un avantage modeste de l’[[entretien-motivationnel|entretien motivationnel]]. Les gestes contraires vont avec plus de paroles qui défendent l’habitude : le lien est faible.',
+    repere: 'En médecine, 48 essais montrent un avantage modeste de l’[[entretien-motivationnel|entretien motivationnel]]. Les gestes contraires accompagnent une défense plus fréquente de l’habitude. Le lien reste faible.',
     legende: 'Cas fictif. Lundahl et coll., 2013. Magill et coll., 2018.',
-    conclusion: 'Chercher les raisons du patient ouvre des options, et le choix lui reste.',
+    conclusion: 'Explorer ses raisons ouvre des possibilités. Le patient garde le choix.',
   },
   video: {
     id: 'traitement-poids',
@@ -208,13 +208,13 @@ export const fichePatients: Fiche = {
         t: 30.5,
         label: 'Options',
         title: 'Étape 3 : proposer plusieurs options',
-        lines: ['Trois options, écrites ensemble : baisser la dose, changer de traitement, un suivi diététique.'],
+        lines: ['Ensemble, ils écrivent 3 options. Réduire la dose, changer de traitement ou prévoir un suivi diététique.'],
       },
       {
         t: 39,
         label: 'Son choix',
         title: 'Étape 4 : lui laisser le choix',
-        lines: ['« C’est vous qui choisissez. » Le patient choisit de changer de traitement, avec un contrôle dans un mois.'],
+        lines: ['« C’est vous qui choisissez. » Le patient choisit de changer de traitement. Un contrôle est prévu dans 1 mois.'],
       },
       {
         t: 48,
@@ -222,7 +222,7 @@ export const fichePatients: Fiche = {
         title: 'Après : il revient au rendez-vous',
         lines: [
           'Un mois plus tard, il revient au rendez-vous.',
-          'Chercher ses raisons, sans forcer : l’entretien motivationnel, une méta-analyse, avantage modeste. Lui laisser le choix : la loi, sauf exceptions, et un principe de soin.',
+          'Chercher ses raisons, sans forcer : l’entretien motivationnel, une méta-analyse, avantage modeste. Laisser le choix au patient est un principe de soin. La loi le prévoit, sauf exceptions.',
           'Cas fictif.',
         ],
       },
@@ -233,7 +233,7 @@ export const fichePatients: Fiche = {
     etapes: [
       'Lui demander ce qui le gêne dans ce soin.',
       'Redire ses raisons avec ses propres mots.',
-      'Dire clairement ce qu’il peut choisir, et ce qui ne se discute pas.',
+      'Préciser les choix possibles et les décisions déjà prises.',
     ],
     bilan: 'Avez-vous appris une raison que vous ne connaissiez pas ?',
   },
@@ -244,17 +244,17 @@ export const fichePatients: Fiche = {
       resume: 'Un avantage modeste, dans 48 essais.',
       lines: [
         'L’[[entretien-motivationnel|entretien motivationnel]] cherche avec le patient ses propres raisons de changer.',
-        'Une [[meta-analyse]] réunit 48 [[essai-randomise|essais randomisés]] en médecine, avec plus de 9 600 personnes.',
+        'Une [[meta-analyse]] réunit 48 [[essai-randomise|essais randomisés]] en médecine. Elle regroupe plus de 9 600 personnes.',
         'L’avantage est modeste.',
         'Il tient aussi en consultation brève.',
         'Il est faible pour les troubles alimentaires et certains résultats médicaux.',
         'Une autre méta-analyse regarde ce qui se dit en séance.',
-        'Les gestes de l’entretien motivationnel vont avec plus de paroles en faveur du changement.',
+        'Avec l’entretien motivationnel, les patients parlent davantage en faveur du changement.',
         'Ils vont aussi avec plus de paroles qui défendent l’ancienne habitude.',
-        'Les gestes contraires à cette approche vont aussi avec ces paroles, mais ce lien est faible.',
+        'Les gestes contraires sont aussi associés à ces paroles. Le lien reste faible.',
         'Ce sont des liens. Ils ne prouvent pas une cause.',
         'Des praticiens décrivent le même piège en consultation : contre-argumenter entretient le refus.',
-        'Combalbert, Furtos et Mery conseillent plutôt de nommer le but que soignant et patient partagent.',
+        'Combalbert, Furtos et Mery conseillent de nommer l’objectif commun. Il doit réunir soignant et patient.',
       ],
       sources: ['lundahl-2013', 'magill-2018', 'combalbert-furtos-mery-2020'],
     },
@@ -266,17 +266,17 @@ export const fichePatients: Fiche = {
         'Deux [[consensus-experts|consensus d’experts]] vont dans le même sens.',
         'Chercher d’abord une cause médicale.',
         'Puis la [[desescalade|désescalade]] par la parole, et un lieu aménagé.',
-        'Un des consensus la décrit en trois temps : entrer en contact, chercher ensemble, apaiser.',
-        'Le but : la sécurité de tous, et aider le patient à reprendre le contrôle.',
+        'Un consensus décrit 3 étapes. Entrer en contact, chercher ensemble, puis apaiser.',
+        'Protéger chacun et aider le patient à reprendre le contrôle.',
         'La [[contention]] vient en dernier recours.',
         '**La sécurité d’abord**',
         'Rester à deux longueurs de bras, avec une sortie libre pour chacun.',
         'Une seule personne parle au patient. Des collègues restent à portée.',
-        'Arme ou danger immédiat : se mettre à l’abri, appeler du renfort et le 17.',
+        'Arme ou danger immédiat ? Se mettre à l’abri, appeler du renfort et le 17.',
         'D’après des praticiens : une seule voix, un ton calme, un vrai choix. « Vous préférez parler ici, ou dans le bureau ? »',
-        'L’isolement et la contention suivent le protocole de l’établissement et le cadre légal. Cette fiche ne les détaille pas.',
+        'L’isolement et la contention doivent respecter la loi et le protocole local. Cette fiche ne les détaille pas.',
         '**Les limites**',
-        'Une revue Cochrane de 2017 a cherché des essais randomisés sur la désescalade. Elle n’en a trouvé aucun.',
+        'En 2017, une revue Cochrane recherche des essais randomisés sur la désescalade. Elle n’en a trouvé aucun.',
         'C’est une bonne pratique, sans preuve par essai.',
       ],
       sources: ['garriga-2016', 'richmond-2012', 'du-2017'],
@@ -287,14 +287,14 @@ export const fichePatients: Fiche = {
       resume: 'Quatre questions, et un entretien testé dans six pays.',
       vitesse: 'complet',
       lines: [
-        'Un texte de 1978 sépare deux choses : la maladie vue par le médecin, et la maladie vécue par le patient.',
+        'Un texte de 1978 distingue 2 points de vue. Le médecin décrit la maladie. Le patient raconte comment il la vit.',
         'Il propose de recueillir la façon dont le patient explique sa maladie.',
         'Par exemple : « Comment l’appelez-vous ? D’où vient-il, selon vous ? Que craignez-vous ? Qu’attendez-vous du soin ? »',
-        'Un entretien plus long, dans le même esprit, a été testé dans six pays, avec 318 patients et 75 cliniciens.',
+        'Six pays ont testé un entretien similaire plus long. L’étude réunit 318 patients et 75 cliniciens.',
         'Il a été jugé faisable, acceptable et utile.',
         'Il prend moins de temps après un premier usage.',
         'Son effet sur la santé des patients reste peu étudié.',
-        'Des praticiens le rappellent : les croyances du patient se prennent au sérieux, même loin de celles du soignant.',
+        'Les praticiens recommandent de prendre au sérieux les croyances du patient. Elles peuvent différer profondément de celles du soignant.',
       ],
       sources: ['kleinman-1978', 'lewis-fernandez-2017', 'combalbert-furtos-mery-2020'],
     },
@@ -305,7 +305,7 @@ export const fichePatients: Fiche = {
       lines: [
         'Avant : repérer son propre état. Voir la fiche « Le stress : repérer son état, redescendre ou se relancer ».',
         'Pendant : écouter et vérifier. Voir la fiche « Écouter et vérifier ».',
-        'Sous pression : ne pas céder pour calmer, ni promettre ce qui ne dépend pas de vous. Voir la fiche « Tenir sous pression ».',
+        'Sous pression, éviter de céder pour calmer l’autre. Promettre uniquement ce qui dépend de vous. Voir la fiche « Tenir sous pression ».',
         'Toujours : la vérité, même quand elle gêne. Voir la fiche « Honnêteté, confiance et filtre éthique ».',
         'Pour conclure : faire redire ce qui est décidé. Voir la fiche « Un engagement clair ».',
       ],
@@ -330,13 +330,13 @@ export const fichePatients: Fiche = {
           'La psychiatre : « Qu’est-ce qui vous gêne dans ce traitement ? »',
           'Le patient : « Les dix kilos. »',
           '« Et qu’est-ce qui compte pour vous, en ce moment ? » « Garder mon travail. »',
-          'Elle propose trois options : baisser la dose, changer de traitement, un suivi diététique.',
+          'Elle propose 3 options. Réduire la dose, changer de traitement ou prévoir un suivi diététique.',
         ],
-        suite: ['Le patient choisit de changer de traitement, avec un contrôle dans un mois.', 'Il revient au rendez-vous.'],
+        suite: ['Le patient choisit de changer de traitement. Un contrôle est prévu dans 1 mois.', 'Il revient au rendez-vous.'],
       },
       debrief: [
         'Ici, argumenter a fermé la discussion.',
-        'Ses raisons à lui, le poids et le travail, ont ouvert la discussion.',
+        'Le patient évoque son poids et son travail. Ses priorités ouvrent la discussion.',
         'Le choix est resté au patient.',
       ],
     },
@@ -364,7 +364,7 @@ export const fichePatients: Fiche = {
       debrief: [
         '« Calmez-vous » a nié sa colère.',
         'Nommer l’attente a reconnu un fait vrai.',
-        'Elle n’a promis que ce qui dépendait d’elle : revenir, et dire ce qu’elle savait.',
+        'Elle promet seulement ce qui dépend d’elle. Elle reviendra dire ce qu’elle sait.',
       ],
     },
     {
@@ -384,7 +384,7 @@ export const fichePatients: Fiche = {
           'Le médecin : « Comment appelez-vous ce qui vous arrive ? »',
           'La patiente : « Mes nerfs sont fatigués. »',
           '« Que craignez-vous avec ce traitement ? » « De ne plus pouvoir m’en passer. »',
-          'Le médecin explique ce risque, et propose une durée courte, avec un arrêt prévu.',
+          'Le médecin explique le risque. Il propose une courte durée et prévoit l’arrêt.',
         ],
         suite: ['La patiente accepte un essai de quatre semaines.'],
       },

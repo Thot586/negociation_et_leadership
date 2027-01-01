@@ -16,7 +16,7 @@ const QUESTIONS: { id: string; texte: string; fiche: string }[] = [
   { id: 'reponse', texte: 'Je prépare ma réponse pendant que l’autre parle.', fiche: 'ecouter-et-verifier' },
   { id: 'ferme', texte: 'Je pose surtout des questions qui appellent oui ou non.', fiche: 'ecouter-et-verifier' },
   { id: 'compris', texte: 'Je découvre après coup que l’autre avait compris autre chose.', fiche: 'un-engagement-clair' },
-  { id: 'non', texte: 'J’ai du mal à dire non, ou à dire ce que je veux.', fiche: 'empathie-et-affirmation' },
+  { id: 'non', texte: 'J’ai du mal à refuser ou à exprimer mes souhaits.', fiche: 'empathie-et-affirmation' },
   { id: 'colere', texte: 'Ma colère part avant que je la remarque.', fiche: 'emotions' },
   { id: 'deviner', texte: 'Je devine ce que l’autre ressent, sans le lui demander.', fiche: 'emotions' },
   { id: 'revenir', texte: 'Après une dispute, j’attends que l’autre revienne vers moi.', fiche: 'debriefer-et-reparer' },

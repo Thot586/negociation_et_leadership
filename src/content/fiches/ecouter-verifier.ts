@@ -42,7 +42,7 @@ const gestes: Geste[] = [
   {
     id: 'reformuler',
     texte:
-      '[[reformuler|Reformuler]] : redire avec vos mots ce que l’autre a dit. Puis lui demander si c’est juste. Dans une étude avec des étudiants, l’autre se sent mieux compris qu’après un conseil ou un simple « je vois ». Demander si c’est juste est un conseil de praticiens.',
+      '[[reformuler|Reformuler]] : redire avec vos mots ce que l’autre a dit. Puis lui demander si c’est juste. Une étude interroge des étudiants. Avec cette écoute, l’autre se sent mieux compris. Un conseil ou un simple « je vois » l’aide moins. Demander si c’est juste est un conseil de praticiens.',
     court: 'Redire avec ses mots, puis : « C’est bien ça ? »',
     preuve: 'C',
     sources: ['weger-2014'],
@@ -218,7 +218,7 @@ export const ficheEcouterVerifier: Fiche = {
     id: 'boucle-ecoute',
     src: 'scenes/redire.webp',
     titre: 'Écouter, redire avec ses mots, vérifier',
-    alt: 'Deux collègues parlent, assis à une petite table. Sacha, l’air fatigué, vient de parler. Camille se penche un peu, tend une main ouverte et demande si c’est bien ça. Leurs regards se croisent.',
+    alt: 'Deux collègues parlent, assis à une petite table. Sacha, l’air fatigué, vient de parler. Camille se penche, ouvre la main et demande confirmation. Leurs regards se croisent.',
     echange: [
       { geste: 'Sacha raconte', mots: '« Les plannings changent tout le temps. »' },
       { geste: 'Camille redit avec ses mots, puis demande', mots: '« Si je comprends bien, les changements de dernière minute vous épuisent ? »' },
@@ -231,14 +231,14 @@ export const ficheEcouterVerifier: Fiche = {
     {
       id: 'questions-appreciation',
       src: 'art/questions-appreciation.svg',
-      alt: 'Graphique. Conversations écrites entre inconnus, 398 personnes. Note d’appréciation sur 7 : 5,31 pour celui qui pose 4 questions ou moins, 5,79 pour celui qui en pose 9 ou plus.',
+      alt: 'Graphique. Conversations écrites entre inconnus, 398 personnes. Avec 4 questions au maximum, la note d’appréciation atteint 5,31 sur 7. Avec au moins 9 questions, elle atteint 5,79.',
       legende: 'Huang et coll., 2017, étude 1.',
       conclusion: 'Un écart réel, mais modeste.',
     },
     {
       id: 'teach-back-20-etudes',
       src: 'art/teach-back-20-etudes.svg',
-      alt: 'Vingt études sur des patients : 19 trouvent un bénéfice à faire redire les consignes avec ses mots, 1 n’en trouve pas de clair.',
+      alt: 'Vingt études évaluent la reformulation des consignes par les patients. Dix-neuf trouvent un bénéfice. Une seule ne trouve aucun bénéfice clair.',
       legende: 'Talevski et coll., 2020, revue de 20 études.',
       conclusion: 'Solide avec un patient, à essayer pour un accord.',
     },
@@ -424,7 +424,7 @@ export const ficheEcouterVerifier: Fiche = {
       lines: [
         '**Être bien écouté**',
         'Dans des expériences, des étudiants parlent d’un sujet de désaccord.',
-        'Leur interlocuteur les écoute très bien, moyennement ou mal : en vidéo, puis en direct.',
+        'L’écoute varie de très bonne à moyenne ou mauvaise. Les participants la découvrent en vidéo, puis en direct.',
         'Très bien écoutés, ils se sentent plus proches de cette personne.',
         'Ils comprennent mieux leur propre avis.',
         'Leur avis devient un peu moins tranché.',
@@ -436,7 +436,7 @@ export const ficheEcouterVerifier: Fiche = {
         'Une [[meta-analyse]] réunit 122 articles sur l’écoute au travail.',
         'Se sentir écouté va avec de meilleurs résultats au travail.',
         'Ce lien ne prouve pas que l’écoute en est la cause.',
-        'Ces liens viennent surtout de questionnaires remplis par les mêmes personnes, ce qui les gonfle.',
+        'Les mêmes personnes remplissent généralement les questionnaires. Cela peut exagérer les liens observés.',
         '**Poser des questions**',
         'Le rôle des [[question-de-suivi|questions de suivi]] vient d’observations.',
         'Aucune expérience ne l’a testé seul.',
@@ -475,7 +475,7 @@ export const ficheEcouterVerifier: Fiche = {
         '**Le mot « pourquoi »**',
         'Les praticiens ne sont pas d’accord entre eux.',
         'Fisher, Ury et Patton conseillent de se demander « pourquoi ? », à la place de l’autre.',
-        'Ils conseillent aussi de le lui demander, pour comprendre ses besoins et ses craintes.',
+        'Ils conseillent de l’interroger directement sur ses besoins et ses craintes.',
         'Ils précisent : la question ne lui demande pas de se justifier.',
         'Voss et Raz conseillent de l’éviter, car elle sonne comme un reproche.',
         'Aucune étude ne compare ces deux façons de demander.',

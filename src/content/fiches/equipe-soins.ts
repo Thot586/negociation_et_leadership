@@ -14,7 +14,7 @@ const gestes: Geste[] = [
   {
     id: 'briefing',
     texte:
-      'Avant la garde ou l’intervention, un court [[briefing]] : qui fait quoi, ce qui peut mal tourner, qui appeler. Les formations au travail d’équipe en santé améliorent les pratiques. Le briefing seul n’a pas été testé.',
+      'Avant la garde ou l’intervention, prévoir un court [[briefing]]. Qui fait quoi ? Quels risques anticiper ? Qui appeler ? Les formations au travail d’équipe en santé améliorent les pratiques. Le briefing seul n’a pas été testé.',
     court: 'Un court briefing : qui fait quoi, quels risques.',
     preuve: 'C',
     sources: ['hughes-2016', 'neily-2010'],
@@ -22,7 +22,7 @@ const gestes: Geste[] = [
   {
     id: 'saed',
     texte:
-      'Pour un appel urgent, quatre phrases : la situation, les antécédents, votre évaluation, votre demande. C’est la méthode [[saed|SAED]]. La preuve est modérée au mieux : la plupart des études sont de faible qualité. Elle porte surtout sur les appels d’infirmier à médecin.',
+      'Pour un appel urgent, préparer 4 phrases. Présenter la situation, les antécédents, votre évaluation et votre demande. C’est la méthode [[saed|SAED]]. La plupart des études sont de faible qualité. La preuve reste au mieux modérée. Elle porte surtout sur les appels d’infirmier à médecin.',
     court: 'Un appel en quatre phrases : la méthode SAED.',
     preuve: 'B',
     sources: ['muller-2018', 'has-saed-2014'],
@@ -38,7 +38,7 @@ const gestes: Geste[] = [
   {
     id: 'crise',
     texte:
-      'En crise, une seule personne dirige. Elle dit à voix haute la situation, la priorité, et qui fait quoi. C’est un avis de praticiens. En réanimation, un mauvais leadership va avec des défauts de prise en charge.',
+      'En crise, une seule personne dirige. Elle annonce la situation, la priorité et les rôles de chacun. C’est un avis de praticiens. En réanimation, un mauvais leadership accompagne souvent des défauts de soins.',
     court: 'En crise : une personne dirige, à voix haute.',
     preuve: 'D',
     sources: ['hunziker-2011'],
@@ -46,7 +46,7 @@ const gestes: Geste[] = [
   {
     id: 'debrief',
     texte:
-      'Après un événement, un débriefing court sur le travail : ce qui a marché, ce qui change. En médecine comme ailleurs, ce débriefing améliore la performance d’environ 20 à 25 %. Après un choc traumatisant, le débriefing psychologique n’est pas conseillé.',
+      'Après l’événement, débriefer brièvement le travail. Qu’est-ce qui a marché ? Que changer ? Le gain atteint environ 20 à 25 % en médecine comme ailleurs. Après un choc traumatisant, le débriefing psychologique n’est pas conseillé.',
     court: 'Après : ce qui a marché, ce qui change.',
     preuve: 'A',
     sources: ['tannenbaum-2013', 'rose-2002'],
@@ -75,7 +75,7 @@ const diapos: Diapo[] = [
     puces: ['Une information mal passée crée des erreurs.', 'Briefing, appel en quatre phrases, droit d’alerter.'],
     etapes: 2,
     notes:
-      'Une méta-analyse sur la formation au travail d’équipe en santé montre des progrès à chaque niveau : l’avis des participants, l’apprentissage, les pratiques, les résultats. Ces formations enseignent des gestes simples, répétés.',
+      'Une méta-analyse étudie la formation au travail d’équipe en santé. Elle relève des progrès dans les avis des participants et l’apprentissage. Les pratiques et les résultats progressent aussi. Ces formations enseignent des gestes simples, répétés.',
   },
   {
     id: 'gestes',
@@ -84,7 +84,7 @@ const diapos: Diapo[] = [
     puces: [puce('briefing'), puce('saed'), puce('inquiet'), puce('crise')],
     etapes: 4,
     notes:
-      'Premier geste : un court briefing avant la garde. Deuxième : un appel urgent en quatre phrases, la méthode SAED. Troisième : une règle d’équipe, chacun peut dire « je suis inquiet ». Quatrième : en crise, une seule personne dirige, à voix haute. Les deux derniers gestes n’ont pas été testés seuls : ils s’appuient sur des revues d’études et sur l’avis de praticiens.',
+      'Premier geste : un court briefing avant la garde. Deuxième : un appel urgent en quatre phrases, la méthode SAED. Troisième : une règle d’équipe, chacun peut dire « je suis inquiet ». Quatrième : en crise, une seule personne dirige, à voix haute. Les 2 derniers gestes reposent sur des synthèses et des avis professionnels. Les chercheurs ne les ont pas testés séparément.',
   },
   {
     id: 'appel',
@@ -92,14 +92,14 @@ const diapos: Diapo[] = [
     titre: 'Un appel de nuit, en quatre phrases',
     media: { type: 'illustration', ref: 'appel-saed' },
     notes:
-      'Cas fictif. Malo, infirmier de nuit, appelle Rose, interne de garde. Sans ordre, Rose doit poser dix questions, et arrive une heure plus tard. En quatre phrases, elle sait tout de suite quoi faire. Une revue de 11 études sur cette méthode a mesuré 26 critères pour les patients : 8 nettement améliorés, 11 améliorés sans calcul pour le vérifier, 6 sans changement, 1 moins bon. Les études sont très différentes. La plupart des études sont de faible qualité. La preuve est modérée au mieux.',
+      'Cas fictif. Malo, infirmier de nuit, appelle Rose, interne de garde. Sans ordre clair, Rose pose 10 questions. Elle arrive 1 heure après. En quatre phrases, elle sait tout de suite quoi faire. Une revue de 11 études examine 26 critères pour les patients. Huit s’améliorent nettement. Onze semblent progresser sans vérification statistique. Six restent stables. Un se dégrade. Les études sont très différentes. La plupart des études sont de faible qualité. La preuve est modérée au mieux.',
   },  {
     id: 'video-appel',
     gabarit: 'video',
     titre: 'Un appel en quatre phrases, pas à pas',
     media: { type: 'video', ref: 'appel-de-nuit' },
     notes:
-      'La vidéo dure moins d’une minute, sans son. À 23 h, Malo, infirmier de nuit, appelle Rose, interne de garde. Sans ordre, Rose doit poser beaucoup de questions. Puis Malo dit quatre phrases : la situation, les antécédents, son évaluation, sa demande avec un délai. Une carte se coche à chaque phrase, et Rose note. Rose arrive en quinze minutes. La preuve est modérée, surtout pour les appels d’infirmier à médecin. En psychiatrie, c’est une extension. Cas fictif.',
+      'La vidéo dure moins d’une minute, sans son. À 23 h, Malo, infirmier de nuit, appelle Rose, interne de garde. Sans ordre, Rose doit poser beaucoup de questions. Malo présente la situation, les antécédents et son évaluation. Sa quatrième phrase précise sa demande et le délai. Une carte se coche à chaque phrase, et Rose note. Rose arrive en quinze minutes. La preuve est modérée, surtout pour les appels d’infirmier à médecin. En psychiatrie, c’est une extension. Cas fictif.',
   },
 
   {
@@ -109,7 +109,7 @@ const diapos: Diapo[] = [
     puces: [puce('debrief'), 'Mortalité : une grande étude, sans tirage au sort.'],
     etapes: 2,
     notes:
-      'Après un événement, un débriefing court sur le travail : ce qui a marché, ce qui change. Ce n’est pas un débriefing psychologique, qui n’est pas conseillé après un traumatisme. Et restez prudents sur les promesses. Une étude dans 108 hôpitaux a vu la mortalité baisser après un programme de formation d’équipe, avec briefings, débriefings et listes de contrôle. Mais elle n’a pas tiré au sort les hôpitaux : d’autres causes restent possibles.',
+      'Après l’événement, débriefer brièvement le travail. Qu’est-ce qui a marché ? Que changer ? Le débriefing psychologique est déconseillé après un traumatisme. Ici, l’équipe examine son travail. Et restez prudents sur les promesses. Une étude suit 108 hôpitaux. La mortalité baisse après une formation au travail d’équipe. Le programme combine briefings, débriefings et listes de contrôle. Les hôpitaux étudiés ne sont pas répartis par tirage au sort. D’autres explications restent possibles.',
   },
   {
     id: 'cas',
@@ -123,7 +123,7 @@ const diapos: Diapo[] = [
     ],
     etapes: 4,
     notes:
-      'Cas fictif. Dans la salle commune, un patient renverse une table et crie. Première version : trois soignants lui parlent en même temps, et il s’agite plus fort. Seconde version : la cadre dit à voix haute qu’elle dirige, donne la priorité, et répartit les rôles. Une seule personne parle au patient. Il se calme.',
+      'Cas fictif. Dans la salle commune, un patient renverse une table et crie. Trois soignants lui parlent en même temps. Son agitation augmente. Cette fois, la cadre annonce qu’elle dirige l’intervention. Elle précise la priorité et répartit les rôles. Une seule personne parle au patient. Il se calme.',
   },
   {
     id: 'faire-eviter',
@@ -156,9 +156,9 @@ export const ficheEquipeSoins: Fiche = {
   illustration: {
     id: 'appel-saed',
     src: 'art/appel-saed.svg',
-    alt: 'Cas fictif : Malo, infirmier de nuit, appelle Rose, interne de garde. Sans ordre : « Allô, c’est Malo… Le patient de la 12 ne va pas bien. Il est bizarre. Je ne sais pas trop… » Rose pose dix questions et arrive une heure plus tard. En quatre phrases : Situation, le patient du lit 12 crie depuis 22 h, et dit qu’il ne supporte plus son traitement. Antécédents, il l’a arrêté il y a trois jours. Évaluation, il n’est pas violent, mais il veut partir. Demande, peux-tu venir dans les vingt minutes ? Rose arrive en quinze minutes. En bas : 11 études sur cette méthode ont mesuré 26 critères pour les patients. 8 nettement améliorés, 11 améliorés sans calcul pour le vérifier, 6 sans changement, 1 moins bon. Preuve modérée.',
+    alt: 'Cas fictif : Malo, infirmier de nuit, appelle Rose, interne de garde. Dans le premier appel, les informations arrivent dans le désordre. « Allô, c’est Malo… Le patient de la 12 ne va pas bien. Il est bizarre. Je ne sais pas trop… » Rose pose dix questions et arrive une heure plus tard. Malo rappelle pour le patient du lit 12. Depuis 22 h, le patient crie qu’il ne supporte plus son traitement. Antécédents, il l’a arrêté il y a trois jours. Évaluation, il n’est pas violent, mais il veut partir. Demande, peux-tu venir dans les vingt minutes ? Rose arrive en quinze minutes. Onze études sur cette méthode évaluent 26 critères pour les patients. Huit s’améliorent nettement. Onze semblent progresser sans vérification statistique. Six restent stables. Un se dégrade. Preuve modérée.',
     legende: 'Cas fictif. Müller et coll., 2018. Haute Autorité de santé, 2014.',
-    conclusion: 'Quatre phrases dans le bon ordre : l’autre sait tout de suite quoi faire.',
+    conclusion: 'Avec 4 phrases ordonnées, l’autre sait immédiatement quoi faire.',
   },
   video: {
     id: 'appel-de-nuit',
@@ -175,7 +175,7 @@ export const ficheEquipeSoins: Fiche = {
         lines: [
           'Il est 23 h. Le patient du lit 12 crie et refuse son traitement.',
           'Malo, infirmier de nuit, appelle Rose, interne de garde.',
-          'Malo : « Allô, c’est Malo… Le patient de la 12 ne va pas bien. Il est bizarre. »',
+          'Malo appelle. « Allô, c’est Malo… Le patient de la 12 ne va pas bien. Il est bizarre. »',
           'Rose : « Bizarre comment ? Depuis quand ? Il a pris quoi ? »',
         ],
       },
@@ -208,8 +208,8 @@ export const ficheEquipeSoins: Fiche = {
         label: 'Après',
         title: 'Après : Rose arrive',
         lines: [
-          'À 23 h 15, Rose arrive au poste de soins, avec ses notes.',
-          'La méthode [[saed|SAED]] : une revue de 11 études, preuve modérée, surtout pour les appels d’infirmier à médecin.',
+          'À 23 h 15, Rose arrive au poste avec ses notes.',
+          'Une revue de 11 études examine la méthode [[saed|SAED]]. La preuve reste modérée, surtout quand un infirmier appelle un médecin.',
           'Aucune de ces 11 études ne porte sur la psychiatrie. Là, c’est une extension.',
           'Cas fictif.',
         ],
@@ -232,11 +232,11 @@ export const ficheEquipeSoins: Fiche = {
       resume: 'Des progrès à chaque niveau, avec prudence sur la mortalité.',
       lines: [
         'Une [[meta-analyse]] porte sur la formation au travail d’équipe en santé.',
-        'Elle montre des progrès à chaque niveau : l’avis des participants, l’apprentissage, les pratiques, les résultats.',
+        'Les avis des participants et l’apprentissage progressent. Les pratiques et les résultats aussi.',
         'Les programmes qui incluent un retour d’information marchent moins bien.',
         'Une étude a suivi la chirurgie de 108 hôpitaux, aux États-Unis.',
-        'Un programme de formation d’équipe y a été mis en place : briefings, débriefings et listes de contrôle au bloc.',
-        'Dans les 74 hôpitaux formés, la mortalité a baissé de 18 % en un an.',
+        'Le bloc opératoire adopte une formation au travail d’équipe. Elle associe briefings, débriefings et listes de contrôle.',
+        'La mortalité baisse de 18 % en 1 an. Ce résultat concerne les 74 hôpitaux formés.',
         'Dans les 34 autres, elle a baissé de 7 %.',
         'Les hôpitaux n’ont pas été tirés au sort : d’autres causes restent possibles.',
       ],
@@ -257,7 +257,7 @@ export const ficheEquipeSoins: Fiche = {
         'Sur 26 critères mesurés pour les patients, 8 sont nettement améliorés.',
         '11 sont décrits comme améliorés, sans calcul pour le vérifier. 6 ne changent pas. 1 est moins bon.',
         'La plupart de ces études sont de faible qualité.',
-        'La preuve est modérée au mieux, surtout pour les appels d’infirmier à médecin.',
+        'La preuve reste au mieux modérée. Elle concerne surtout les appels des infirmiers aux médecins.',
         'Aucune de ces 11 études ne porte sur la psychiatrie. Là, c’est une extension.',
       ],
       sources: ['has-saed-2014', 'muller-2018'],
@@ -269,9 +269,9 @@ export const ficheEquipeSoins: Fiche = {
       lines: [
         'Une revue réunit 26 études sur la prise de parole des soignants.',
         'Hésiter à dire une inquiétude peut contribuer aux erreurs de communication.',
-        'Plusieurs choses comptent : le risque perçu pour le patient, l’attitude des responsables, la peur des réactions.',
+        'Le risque perçu pour le patient compte. L’attitude des responsables et la peur des réactions comptent aussi.',
         'Une formation peut améliorer la prise de parole.',
-        'En pratique : une phrase admise par tous, « Je suis inquiet pour ce patient ».',
+        'Choisir ensemble une phrase comme « Je suis inquiet pour ce patient ».',
         'Et une réponse admise par tous : « Merci. Dis-m’en plus. »',
         'Voir aussi la fiche « Autorité, influence et sécurité psychologique ».',
       ],
@@ -283,13 +283,13 @@ export const ficheEquipeSoins: Fiche = {
       resume: 'Une personne dirige, et parle à voix haute.',
       lines: [
         'Une revue porte sur le travail d’équipe en réanimation, surtout en [[simulation]].',
-        'Une équipe lente à se mettre en place, et un mauvais leadership, vont avec des défauts de réanimation.',
+        'Deux difficultés accompagnent les défauts de réanimation. L’équipe tarde à se constituer ou manque de direction.',
         'Former l’équipe au leadership améliore ensuite sa performance.',
         '**En pratique**',
         'Une seule personne dirige, et le dit : « Je dirige. »',
         'Elle dit la situation, la priorité, et qui fait quoi.',
         'Une seule personne parle au patient. Des collègues restent à portée.',
-        'Arme ou danger immédiat : se mettre à l’abri, appeler du renfort et le 17.',
+        'Arme ou danger immédiat ? Se mettre à l’abri, appeler du renfort et le 17.',
         'Ces gestes sont des [[praticien|avis de praticiens]], sans essai.',
       ],
       sources: ['hunziker-2011', 'richmond-2012'],
@@ -305,7 +305,7 @@ export const ficheEquipeSoins: Fiche = {
         'Malo, infirmier de nuit, appelle Rose, interne de garde.',
       ],
       maladroit: {
-        lines: ['Malo : « Allô, c’est Malo… Le patient de la 12 ne va pas bien. Il est bizarre. Je ne sais pas trop… »'],
+        lines: ['Malo appelle. « Allô, c’est Malo… Le patient de la 12 ne va pas bien. Il est bizarre. Je ne sais pas trop… »'],
         suite: ['Rose pose dix questions.', 'Elle arrive une heure plus tard, sans ce qu’il faut.'],
       },
       reussi: {

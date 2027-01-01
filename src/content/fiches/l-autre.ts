@@ -74,7 +74,7 @@ const diapos: Diapo[] = [
     puces: ['Prendre la demande pour le besoin.', 'Prendre celui qui parle pour celui qui décide.'],
     etapes: 2,
     notes:
-      'Première erreur : croire que la demande affichée est tout ce que l’autre veut. Derrière, il y a souvent un besoin, qui accepte d’autres solutions. Seconde erreur : négocier avec la personne qui parle, sans savoir qui décide.',
+      'Première erreur possible, réduire les attentes de l’autre à sa demande initiale. Derrière, il y a souvent un besoin, qui accepte d’autres solutions. Seconde erreur : négocier avec la personne qui parle, sans savoir qui décide.',
   },
   {
     id: 'gestes',
@@ -83,7 +83,7 @@ const diapos: Diapo[] = [
     puces: [puce('besoin-autre'), puce('pas-oppose'), puce('qui-decide')],
     etapes: 3,
     notes:
-      'Premier geste : chercher le besoin derrière la demande, puis vérifier. C’est un conseil de praticiens, niveau D. Deuxième : ne pas supposer que l’autre veut l’inverse de vous. Une méta-analyse de 32 expériences montre que les points communs passent souvent inaperçus, niveau A. Troisième : écrire qui peut dire oui, qui parle, et qui peut bloquer, niveau D.',
+      'Premier geste : chercher le besoin derrière la demande, puis vérifier. C’est un conseil de praticiens, niveau D. Deuxième : ne pas supposer que l’autre veut l’inverse de vous. Une méta-analyse de 32 expériences révèle des points communs souvent inaperçus. Niveau A. Troisièmement, identifier qui parle, qui peut accepter et qui peut bloquer. Niveau D.',
   },
   {
     id: 'schema',
@@ -91,7 +91,7 @@ const diapos: Diapo[] = [
     titre: 'Le service de médecine refuse',
     media: { type: 'illustration', ref: 'demande-et-decideurs' },
     notes:
-      'Un cas fictif. Une équipe de psychiatrie de liaison demande un lit en médecine pour un patient. La cadre répond non. Derrière ce non, un besoin : ne pas rester seule la nuit avec un patient agité. La cadre parle, mais le chef de service décide. L’équipe de nuit est la plus concernée.',
+      'Un cas fictif. La psychiatrie de liaison demande un lit en médecine pour un patient. La cadre répond non. Elle craint de rester seule la nuit avec un patient agité. La cadre parle, mais le chef de service décide. L’équipe de nuit est la plus concernée.',
   },
   {
     id: 'complet',
@@ -100,7 +100,7 @@ const diapos: Diapo[] = [
     puces: [puce('consequences'), puce('mandat')],
     etapes: 2,
     notes:
-      'Vérifier que l’autre voit ce que sa demande change pour lui. Et si quelqu’un négocie pour vous, fixer ensemble les limites, le seuil et un point d’étape. Dans deux études en simulation, les personnes représentées se sentent moins maîtres de l’accord. Ce sentiment va avec moins de satisfaction. Deux autres études agissent sur ce sentiment : la satisfaction change.',
+      'Vérifier que l’autre voit ce que sa demande change pour lui. Si quelqu’un vous représente, convenir ensemble des limites et du seuil. Prévoir aussi un bilan intermédiaire. Dans 2 simulations, les personnes représentées pensent moins maîtriser l’accord. Ce sentiment va avec moins de satisfaction. Deux autres études agissent sur ce sentiment : la satisfaction change.',
   },
   {
     id: 'cas',
@@ -114,7 +114,7 @@ const diapos: Diapo[] = [
     ],
     etapes: 4,
     notes:
-      'Cas fictif. La cadre de médecine refuse un patient suivi en psychiatrie. Première version : le psychiatre insiste, le refus se durcit. Seconde version : il demande ce qui inquiète l’équipe. La réponse : rester seule la nuit avec un patient agité. Il propose un passage de l’équipe de liaison chaque soir, et un numéro direct. Le chef de service valide.',
+      'Cas fictif. La cadre de médecine refuse un patient suivi en psychiatrie. Première version : le psychiatre insiste, le refus se durcit. Seconde version : il demande ce qui inquiète l’équipe. La réponse : rester seule la nuit avec un patient agité. Il propose un passage chaque soir de l’équipe de liaison. Il donne aussi un numéro direct. Le chef de service valide.',
   },
   {
     id: 'video-lit',
@@ -155,7 +155,7 @@ export const ficheLAutre: Fiche = {
   illustration: {
     id: 'demande-et-decideurs',
     src: 'art/demande-et-decideurs.svg',
-    alt: 'Cas fictif d’un hôpital. À gauche, un iceberg. Au-dessus de l’eau, la demande de la cadre de médecine : « Pas de patient psychiatrique la nuit. » Sous l’eau, son besoin : ne pas rester seule la nuit avec un patient agité, savoir qui appeler. À droite, trois cercles : la cadre parle, le chef de service décide, l’équipe de nuit est concernée.',
+    alt: 'Cas fictif d’un hôpital. À gauche, un iceberg. Au-dessus de l’eau figure la demande de la cadre de médecine. « Pas de patient psychiatrique la nuit. » Sous l’eau apparaissent ses besoins. Elle veut du renfort la nuit si un patient s’agite. Elle veut savoir qui appeler. À droite, 3 cercles distinguent les rôles. La cadre parle et le chef de service décide. L’équipe de nuit est concernée.',
     legende: 'Cas fictif. Fisher, Ury et Patton, avis de praticiens. Thompson et Hrebec, 1996.',
     conclusion: 'Chercher le besoin, et savoir qui décide.',
   },
@@ -188,7 +188,7 @@ export const ficheLAutre: Fiche = {
         title: 'Étape 1 : chercher le besoin derrière la demande',
         lines: [
           'Le psychiatre : « Qu’est-ce qui vous inquiète, la nuit ? »',
-          'La cadre : « L’an dernier, une infirmière est restée seule avec un patient agité. »',
+          'La cadre raconte la situation. « L’an dernier, une infirmière est restée seule avec un patient agité. »',
         ],
       },
       {
@@ -221,7 +221,7 @@ export const ficheLAutre: Fiche = {
         title: 'Après : un accord qui tient',
         lines: [
           'Le patient est admis. L’équipe de nuit a un numéro direct.',
-          'Des points communs, souvent manqués des deux côtés : une méta-analyse, niveau A. Chercher le besoin derrière la demande, savoir qui décide : avis de praticiens, niveau D.',
+          'Des points communs, souvent manqués des deux côtés : une méta-analyse, niveau A. Les praticiens conseillent d’identifier le besoin réel et le décideur. Niveau D.',
           'Cas fictif.',
         ],
       },
@@ -332,9 +332,9 @@ export const ficheLAutre: Fiche = {
       reussi: {
         lines: [
           'Le psychiatre : « Qu’est-ce qui vous inquiète, la nuit ? »',
-          'La cadre : « L’an dernier, une infirmière est restée seule avec un patient agité. »',
+          'La cadre raconte la situation. « L’an dernier, une infirmière est restée seule avec un patient agité. »',
           'Le psychiatre redit : « Vous craignez de rester seuls, sans savoir qui appeler. C’est ça ? »',
-          'Il propose : un passage de l’équipe de liaison chaque soir, et un numéro direct.',
+          'Il propose un numéro direct et une visite chaque soir. L’équipe de liaison assurerait cette visite.',
           'La cadre : « Il faut l’accord du chef de service. » Ils l’appellent ensemble.',
         ],
         suite: ['Le chef de service valide.', 'Le patient est admis, l’équipe de nuit a un numéro direct.'],
@@ -407,7 +407,7 @@ export const ficheLAutre: Fiche = {
       },
       debrief: [
         'La sœur portait le message, l’oncle décidait.',
-        'Son besoin était compatible avec le traitement : voir sa nièce guérir, dans le respect de la tradition.',
+        'Il voulait voir sa nièce guérir dans le respect de la tradition. Le traitement restait compatible avec ce souhait.',
         'La patiente, consultée d’abord, voulait les deux.',
         'Aucune information ne part vers l’oncle sans son accord.',
         'Dans certaines familles, une décision de santé se prend à plusieurs.',

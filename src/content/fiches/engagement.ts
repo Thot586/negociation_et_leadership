@@ -12,7 +12,7 @@ const gestes: Geste[] = [
   {
     id: 'faire-redire',
     texte:
-      'Avant de conclure, demander à l’autre de redire l’accord avec ses mots, point par point. Un « oui » seul ne montre pas ce qu’il a compris.',
+      'Avant de conclure, demander à l’autre de reformuler chaque point de l’accord. Un « oui » seul ne montre pas ce qu’il a compris.',
     court: 'Faire redire l’accord, point par point.',
     preuve: 'C',
     sources: ['talevski-2020'],
@@ -20,7 +20,7 @@ const gestes: Geste[] = [
   {
     id: 'qui-quoi-quand',
     texte:
-      'Pour chaque point, écrire qui fait quoi, et pour quand. Un plan qui dit quand et comment agir aide à passer à l’acte. Cela a été montré surtout pour des buts personnels. Pour tenir un accord, c’est une extension.',
+      'Pour chaque point, écrire qui fait quoi, et pour quand. Préciser quand et comment agir aide à réaliser son projet. Cela a été montré surtout pour des buts personnels. Pour tenir un accord, c’est une extension.',
     court: 'Qui fait quoi, pour quand, par écrit.',
     preuve: 'C',
     sources: ['gollwitzer-sheeran-2006'],
@@ -28,7 +28,7 @@ const gestes: Geste[] = [
   {
     id: 'ressenti',
     texte:
-      'Demander : « Qu’est-ce qui vous convient dans cet accord ? Qu’est-ce qui vous gêne encore ? » Dans une étude sur des embauches, le ressenti sur l’accord prédit la satisfaction un an plus tard. Le salaire obtenu n’avait pas d’effet visible.',
+      'Demander : « Qu’est-ce qui vous convient dans cet accord ? Qu’est-ce qui vous gêne encore ? » Une étude suit des personnes après leur embauche. Leur ressenti sur l’accord prédit leur satisfaction 1 an après. Le salaire obtenu n’avait pas d’effet visible.',
     court: '« Qu’est-ce qui vous gêne encore ? »',
     preuve: 'C',
     sources: ['curhan-2009', 'curhan-2006'],
@@ -36,7 +36,7 @@ const gestes: Geste[] = [
   {
     id: 'promettre-tenir',
     texte:
-      'Ne promettre que ce que vous pouvez tenir. Dans une expérience, une promesse suivie d’actes fiables a fait revenir la confiance plus vite.',
+      'Ne promettre que ce que vous pouvez tenir. Dans une expérience, des actes fiables suivent une promesse. La confiance revient alors plus vite.',
     court: 'Promettre seulement ce que je tiens.',
     preuve: 'C',
     sources: ['schweitzer-2006'],
@@ -53,7 +53,7 @@ const gestes: Geste[] = [
   {
     id: 'si-pas-tenu',
     texte:
-      'Vous doutez qu’un point sera tenu ? Prévoir dans l’accord ce qui se passe alors. « Si le matériel n’arrive pas le 15, la commande passe chez l’autre fournisseur. » Ce n’est pas un procès : la clause ne joue que si le point n’est pas tenu.',
+      'Vous doutez qu’un point sera tenu ? Prévoir dans l’accord ce qui se passe alors. « Si le matériel manque le 15, l’autre fournisseur prendra la commande. » La clause s’applique uniquement si cet engagement reste sans suite. Il ne s’agit pas de juger l’autre.',
     court: 'Prévoir ce qui se passe si un point n’est pas tenu.',
     preuve: 'D',
     sources: ['fisher-ury-patton-2011'],
@@ -73,7 +73,7 @@ const diapos: Diapo[] = [
     titre: 'Un engagement clair',
     puces: ['Conclure la négociation.'],
     notes:
-      'Un accord peut échouer après la poignée de main : chacun a compris autre chose, ou personne ne sait qui fait quoi. C’est un constat de praticiens.',
+      'Même après une poignée de main, l’accord peut échouer. Chacun a compris autre chose ou ignore qui fait quoi. C’est un constat de praticiens.',
   },
   {
     id: 'idee',
@@ -82,7 +82,7 @@ const diapos: Diapo[] = [
     puces: ['Chaque point : qui, quoi, quand.', 'Un accord que l’autre peut défendre chez lui.'],
     etapes: 2,
     notes:
-      'Un accord tient quand il est clair pour les deux, point par point. Et quand l’autre peut l’expliquer à son équipe ou à sa famille sans se sentir perdant.',
+      'Un accord tient si chacun comprend chaque point. Chacun doit aussi pouvoir défendre l’accord auprès de ses proches ou collègues. Personne ne veut se sentir perdant.',
   },
   {
     id: 'gestes',
@@ -91,7 +91,7 @@ const diapos: Diapo[] = [
     puces: [puce('faire-redire'), puce('qui-quoi-quand'), puce('ressenti'), puce('promettre-tenir')],
     etapes: 4,
     notes:
-      'Premier geste : faire redire l’accord, point par point. Avec des patients, 20 études de qualité surtout moyenne ou faible l’ont testé. C’est une extension pour un accord négocié. Deuxième : écrire qui fait quoi, pour quand. Troisième : demander ce qui convient et ce qui gêne encore. Une enquête suivie sur un an montre que le ressenti prédit la satisfaction. Les chiffres obtenus n’ont pas d’effet visible. Quatrième : ne promettre que ce que vous tenez.',
+      'Premier geste : faire redire l’accord, point par point. Vingt études auprès de patients l’ont testé. Leur qualité reste surtout moyenne ou faible. C’est une extension pour un accord négocié. Deuxième : écrire qui fait quoi, pour quand. Troisième : demander ce qui convient et ce qui gêne encore. Dans une enquête sur 1 an, le ressenti prédit la satisfaction. Les chiffres obtenus n’ont pas d’effet visible. Quatrième : ne promettre que ce que vous tenez.',
   },
   {
     id: 'liste',
@@ -107,7 +107,7 @@ const diapos: Diapo[] = [
     titre: 'Un engagement clair, pas à pas',
     media: { type: 'video', ref: 'planning-des-fetes' },
     notes:
-      'La vidéo dure moins d’une minute, sans son. D’abord, un oui de groupe : personne ne note rien, et le 24 au soir il manque une personne. Puis quatre étapes : relire qui fait quoi et pour quand, faire redire, demander ce qui gêne encore, écrire et dire quand le planning sera affiché. Le doute sur le 26 se règle en réunion. Le 24 au soir, Inès est là. Cas fictif.',
+      'La vidéo dure moins d’une minute, sans son. Tout le groupe accepte, sans rien écrire. Le 24 au soir, il manque une personne. Relire les tâches et les dates, puis faire reformuler l’accord. Demander ce qui gêne encore. Enfin, écrire et annoncer la date d’affichage du planning. Le doute sur le 26 se règle en réunion. Le 24 au soir, Inès est là. Cas fictif.',
   },
   {
     id: 'complet',
@@ -116,7 +116,7 @@ const diapos: Diapo[] = [
     puces: [puce('pour-les-siens'), puce('si-pas-tenu')],
     etapes: 2,
     notes:
-      'Aidez l’autre à présenter l’accord à son équipe ou à sa famille. Un accord qu’il ne peut pas défendre chez lui sera remis en cause. Imaginez avec lui la critique la plus dure qu’il entendra, et sa réponse. Et si vous doutez qu’un point sera tenu, prévoyez dans l’accord ce qui se passe alors. Ces deux conseils viennent de Fisher, Ury et Patton, des praticiens.',
+      'Aidez l’autre à présenter l’accord à son équipe ou à sa famille. S’il ne peut pas défendre l’accord chez lui, l’accord sera contesté. Préparer avec lui sa réponse à la critique la plus dure. Pour chaque engagement incertain, convenir ensemble des conséquences possibles. Ces deux conseils viennent de Fisher, Ury et Patton, des praticiens.',
   },
   {
     id: 'cas',
@@ -130,7 +130,7 @@ const diapos: Diapo[] = [
     ],
     etapes: 4,
     notes:
-      'Cas fictif. Alix demande à Lou de ranger sa chambre ce week-end. Première version : la demande reste vague, et rien n’est fait. Seconde version : Alix précise quoi et pour quand, et demande à Lou de redire. Lou redit, et signale un travail le samedi. Ils choisissent dimanche matin, et c’est fait.',
+      'Cas fictif. Alix demande à Lou de ranger sa chambre ce week-end. Première version : la demande reste vague, et rien n’est fait. Cette fois, Alix précise la tâche et le délai. Lou doit les reformuler. Lou redit, et signale un travail le samedi. Ils choisissent dimanche matin, et c’est fait.',
   },
   {
     id: 'faire-eviter',
@@ -157,7 +157,7 @@ export const ficheEngagement: Fiche = {
   volet: 'negociation',
   phase: 'conclure',
   essentiel: {
-    idee: ['Un accord tient quand il est clair pour les deux, point par point.', 'Chaque point dit qui fait quoi, et pour quand.'],
+    idee: ['Un accord tient si chacun comprend chaque point.', 'Chaque point dit qui fait quoi, et pour quand.'],
     gestes,
   },
   illustration: {
@@ -218,7 +218,7 @@ export const ficheEngagement: Fiche = {
         t: 12,
         label: 'Relire',
         title: 'Étape 1 : relire qui fait quoi, pour quand',
-        lines: ['La cadre relit et écrit au tableau : « Inès, nuits du 24 et du 25. Malo, le 31 au soir. »'],
+        lines: ['La cadre relit et écrit au tableau. « Inès, nuits du 24 et du 25. Malo, le 31 au soir. »'],
       },
       {
         t: 20,
@@ -281,12 +281,12 @@ export const ficheEngagement: Fiche = {
         'Un point reste flou ? Le faire préciser tout de suite.',
         '**Faire redire**',
         'Demandez à l’autre de redire l’accord avec ses mots.',
-        '« Pour vérifier que j’ai été clair, vous pouvez me redire ce qui est décidé ? »',
-        'Avec des patients, faire redire les consignes aide dans 19 études sur 20.',
+        '« Je voudrais vérifier la clarté de mes explications. Pouvez-vous redire ce qui est décidé ? »',
+        'Faire reformuler les consignes aide les patients dans 19 études sur 20.',
         'La qualité de ces études est surtout moyenne ou faible.',
         'Pour un accord négocié, ce geste n’a pas été testé.',
         '**Un plan précis**',
-        'Des plans qui disent quand et comment agir aident à passer à l’acte.',
+        'Prévoir quand et comment agir facilite le passage à l’action.',
         'Une méta-analyse le montre pour l’atteinte de buts.',
         'Pour tenir un accord négocié, c’est une extension.',
       ],
@@ -297,13 +297,13 @@ export const ficheEngagement: Fiche = {
       titre: 'Le ressenti après l’accord',
       resume: 'Le ressenti compte, en plus des chiffres.',
       lines: [
-        'Quatre études ont décrit ce que les négociateurs retiennent, en plus du résultat.',
+        'Quatre études décrivent ce que les négociateurs retiennent au-delà du résultat.',
         'Ce qu’ils pensent du résultat. Ce qu’ils pensent d’eux-mêmes.',
         'La façon dont la discussion s’est passée. La relation avec l’autre.',
-        'Une enquête a suivi des salariés un an après la négociation de leur embauche.',
+        'Une enquête suit des salariés 1 an après leur négociation d’embauche.',
         'Un bon ressenti prédit plus de satisfaction, et moins d’envie de partir.',
         'Le salaire obtenu, lui, n’a pas d’effet visible sur ces points.',
-        'En pratique : avant de conclure, demandez ce qui convient et ce qui gêne encore.',
+        'Avant de conclure, demander ce qui convient et ce qui gêne encore.',
       ],
       sources: ['curhan-2006', 'curhan-2009'],
     },
@@ -356,13 +356,13 @@ export const ficheEngagement: Fiche = {
           '« Inès, tu peux me redire tes dates ? »',
           'Inès redit. Malo redit.',
           'La cadre : « Le planning sera affiché demain à 9 h. Qu’est-ce qui vous gêne encore ? »',
-          'Une infirmière signale un doute sur le 26 : il est réglé tout de suite.',
+          'Une infirmière exprime un doute sur le 26. L’équipe le règle aussitôt.',
         ],
         suite: ['Le planning affiché correspond à ce que chacun a compris.', 'Les fêtes se passent sans trou.'],
       },
       debrief: [
         'Un « oui » de groupe cachait des compréhensions différentes.',
-        'Faire redire et demander ce qui gêne a fait apparaître le doute sur le 26, à temps.',
+        'Reformuler et poser des questions a révélé le doute à temps. Il concernait le 26.',
       ],
     },
     {
@@ -380,7 +380,7 @@ export const ficheEngagement: Fiche = {
       reussi: {
         lines: [
           'Sam propose de tout écrire le soir même.',
-          'Les parts, le temps de travail de chacun, et ce qui se passe si l’un part.',
+          'Les parts, le temps de travail et les conditions de départ.',
           'Sam : « Qu’est-ce qui te gêne encore ? »',
           'L’associée : « Si je travaille plus que prévu, je veux pouvoir en reparler. »',
           'Ils ajoutent un point : un bilan chaque année, avec un ajustement possible.',

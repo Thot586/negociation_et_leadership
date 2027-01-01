@@ -12,7 +12,7 @@ const gestes: Geste[] = [
   {
     id: 'fait',
     texte:
-      'Décrire un fait et son effet sur le travail : « La date du suivi manque dans trois dossiers. » Selon les auteurs d’une méta-analyse, un retour centré sur la personne aide moins.',
+      'Décrire le fait et son effet sur le travail. « La date du suivi manque dans 3 dossiers. » Selon une méta-analyse, centrer le retour sur la personne aiderait moins.',
     court: 'Un fait et son effet, sur le travail.',
     preuve: 'C',
     sources: ['kluger-denisi-1996'],
@@ -20,7 +20,7 @@ const gestes: Geste[] = [
   {
     id: 'exigence',
     texte:
-      'Dire l’exigence et la confiance : « J’attends beaucoup de ce travail, et je sais que tu peux y arriver. » Chez des collégiens, ce message a fait réviser plus de textes, qui étaient meilleurs. L’effet était surtout net chez des élèves d’une minorité. À dire seulement si c’est vrai.',
+      'Exprimer exigence et confiance. « J’attends beaucoup de ce travail. Je sais que tu peux y arriver. » Avec ce message, davantage de collégiens ont révisé leur texte. Leurs textes étaient meilleurs. L’effet était surtout net chez des élèves d’une minorité. À dire seulement si c’est vrai.',
     court: '« J’attends beaucoup, et tu peux y arriver. »',
     preuve: 'C',
     sources: ['yeager-2014'],
@@ -56,7 +56,7 @@ const diapos: Diapo[] = [
     titre: 'Donner et recevoir un retour',
     puces: ['Diriger.'],
     notes:
-      'Un retour sur le travail peut aider, ou nuire. Tout dépend de ce sur quoi il attire l’attention : le travail, ou la personne.',
+      'Un retour sur le travail peut aider, ou nuire. Le retour attire-t-il l’attention sur le travail ou sur la personne ? Cette distinction compte.',
   },
   {
     id: 'idee',
@@ -65,7 +65,7 @@ const diapos: Diapo[] = [
     puces: ['Plus d’un tiers des retours font baisser la performance.', 'Viser le travail, et dire sa confiance.'],
     etapes: 2,
     notes:
-      'Une méta-analyse réunit 607 résultats. En moyenne, un retour améliore la performance. Mais plus d’un tiers des retours la font baisser. Selon les auteurs, cela arrive quand le retour attire l’attention sur la personne.',
+      'Une méta-analyse réunit 607 résultats. En moyenne, un retour améliore la performance. Mais plus d’un tiers des retours la font baisser. Selon les auteurs, cela arrive si le retour vise la personne.',
   },
   {
     id: 'gestes',
@@ -74,7 +74,7 @@ const diapos: Diapo[] = [
     puces: [puce('fait'), puce('exigence'), puce('recevoir')],
     etapes: 3,
     notes:
-      'Premier geste : décrire un fait et son effet sur le travail. Deuxième : dire l’exigence et la confiance, si c’est vrai. Chez des collégiens, surtout d’une minorité, ce message a fait réviser plus de textes. Pour des adultes, c’est une extension. Troisième, pour recevoir : repérer ce qui bloque l’écoute, le fond, la relation ou l’identité. C’est un avis de praticiens.',
+      'Premier geste : décrire un fait et son effet sur le travail. Deuxième : dire l’exigence et la confiance, si c’est vrai. Avec ce message, davantage de collégiens ont révisé leur texte. L’effet était particulièrement marqué chez les élèves issus d’une minorité. Pour des adultes, c’est une extension. Troisièmement, identifier ce qui empêche d’écouter un retour. Est-ce le contenu, la relation ou mon identité ? C’est un avis de praticiens.',
   },
   {
     id: 'deux-retours',
@@ -82,7 +82,7 @@ const diapos: Diapo[] = [
     titre: 'Deux retours sur le même oubli',
     media: { type: 'illustration', ref: 'deux-retours' },
     notes:
-      'Cas fictif. Dans trois dossiers de Rose, interne, la date du suivi manque. Première façon. La cheffe juge la personne : « Tu es vraiment désorganisée. » Rose se défend, et l’oubli continue. Seconde façon. La cheffe décrit le fait, dit sa confiance, et demande ce qui bloque. Rose explique : elle ne trouve pas les créneaux. Les dossiers suivants sont complets.',
+      'Cas fictif. Dans trois dossiers de Rose, interne, la date du suivi manque. Première façon. La cheffe juge la personne : « Tu es vraiment désorganisée. » Rose se défend, et l’oubli continue. Seconde façon. La cheffe décrit le fait, exprime sa confiance et explore l’obstacle. Rose explique : elle ne trouve pas les créneaux. Les dossiers suivants sont complets.',
   },
   {
     id: 'complet',
@@ -91,7 +91,7 @@ const diapos: Diapo[] = [
     puces: [puce('raison'), 'Un retour centré sur la personne aide moins.'],
     etapes: 2,
     notes:
-      'Pour annoncer une décision défavorable, expliquez-la. Une méta-analyse de 54 échantillons montre que l’explication améliore la réaction, surtout quand la cause vient de l’extérieur. Et gardez en tête l’explication proposée par Kluger et DeNisi : un retour qui attire l’attention sur la personne aide moins.',
+      'Pour annoncer une décision défavorable, expliquez-la. Une méta-analyse de 54 échantillons relie explication et meilleure réaction. L’effet apparaît surtout quand la cause est extérieure. Kluger et DeNisi proposent une explication. Un retour centré sur la personne aide moins.',
   },
   {
     id: 'cas',
@@ -105,7 +105,7 @@ const diapos: Diapo[] = [
     ],
     etapes: 4,
     notes:
-      'Cas fictif. Lou, 16 ans, montre à Alix un exposé à rendre lundi. Le plan est bon, les sources manquent. Première version : Alix juge l’effort de Lou, et Lou abandonne. Seconde version : Alix dit ce qui va, ce qui manque et pourquoi, puis sa confiance. Lou ajoute les sources.',
+      'Cas fictif. Lou, 16 ans, montre à Alix un exposé à rendre lundi. Le plan est bon, les sources manquent. Première version : Alix juge l’effort de Lou, et Lou abandonne. Cette fois, Alix explique les réussites et les lacunes. Alix exprime ensuite sa confiance. Lou ajoute les sources.',
   },
   {
     id: 'video-retour',
@@ -113,7 +113,7 @@ const diapos: Diapo[] = [
     titre: 'Un retour sur le travail, pas à pas',
     media: { type: 'video', ref: 'dossiers-de-sortie' },
     notes:
-      'La vidéo dure moins d’une minute, sans son. D’abord, la cheffe juge la personne : « Tu es vraiment désorganisée. » Rose se défend. Puis quatre étapes : un fait et son effet, l’exigence et la confiance, une question sur ce qui empêche, une aide concrète, l’agenda partagé. Les dossiers suivants sont complets. Cas fictif.',
+      'La vidéo dure moins d’une minute, sans son. D’abord, la cheffe juge la personne : « Tu es vraiment désorganisée. » Rose se défend. Décrire le fait et son effet, puis exprimer exigence et confiance. Demander ce qui bloque et proposer une aide concrète. Ici, l’équipe partage son agenda. Les dossiers suivants sont complets. Cas fictif.',
   },
   {
     id: 'faire-eviter',
@@ -148,7 +148,7 @@ export const ficheRetour: Fiche = {
     src: 'scenes/dossiers.webp',
     titre: 'Deux retours sur le même oubli',
     contexte: 'La date du suivi manque dans trois dossiers de Rose, interne.',
-    alt: 'Rose, interne, est assise à un bureau, devant un agenda affiché à l’écran. La cheffe, assise près d’elle, tend la main vers l’agenda et lui parle calmement. Le message : parler du travail, et dire sa confiance.',
+    alt: 'Rose, interne, est assise au bureau devant l’agenda affiché à l’écran. Assise près d’elle, la cheffe montre l’agenda et lui parle calmement. Le message : parler du travail, et dire sa confiance.',
     autre: {
       titre: 'Sur la personne',
       echange: [
@@ -164,7 +164,7 @@ export const ficheRetour: Fiche = {
       { geste: 'La cheffe aide', mots: '« Je te montre l’agenda partagé. »' },
     ],
     suite: 'Les dossiers suivants sont complets.',
-    repere: 'Sur 607 résultats étudiés, plus d’un tiers des retours font baisser la performance. Selon les auteurs, un retour qui vise la personne aide le moins.',
+    repere: 'Les chercheurs étudient 607 résultats. Plus du tiers des retours font baisser la performance. Selon les auteurs, un retour qui vise la personne aide le moins.',
     legende: 'Cas fictif. Kluger et DeNisi, 1996. Yeager et coll., 2014.',
     conclusion: 'Rose a pu corriger l’oubli : la remarque visait les dossiers.',
   },
@@ -181,7 +181,7 @@ export const ficheRetour: Fiche = {
         label: 'Avant',
         title: 'Avant : un jugement sur la personne',
         lines: [
-          'Dans trois dossiers de sortie de Rose, interne, la date du suivi manque.',
+          'Trois dossiers de sortie de Rose, interne, sont incomplets. La date du suivi manque.',
           'La cheffe de clinique : « Tu es vraiment désorganisée. »',
           'Rose se sent jugée, et se défend : « J’ai trop de patients ! »',
         ],
@@ -196,7 +196,7 @@ export const ficheRetour: Fiche = {
         t: 20,
         label: 'Exigence',
         title: 'Étape 2 : l’exigence et la confiance',
-        lines: ['« Je te le dis parce que j’attends beaucoup de tes dossiers, et je sais que tu peux y arriver. »', 'Ce message se dit seulement s’il est vrai.'],
+        lines: ['« Je te le dis parce que j’attends beaucoup de tes dossiers. Je sais que tu peux y arriver. »', 'Ce message se dit seulement s’il est vrai.'],
       },
       {
         t: 28.5,
@@ -258,10 +258,10 @@ export const ficheRetour: Fiche = {
         'Un professeur rendait un texte avec des critiques.',
         'Pour certains élèves, il ajoutait deux choses.',
         'Ses exigences étaient élevées. Et il savait que l’élève pouvait les atteindre.',
-        'Avec ce message, plus d’élèves ont révisé leur texte, et les textes se sont améliorés.',
+        'Avec ce message, davantage d’élèves ont révisé leur texte. Les textes se sont améliorés.',
         'L’effet était surtout net chez les élèves noirs, souvent méfiants envers l’école.',
         'Il était plus faible chez les autres élèves.',
-        'Une autre expérience, au lycée, a appris aux élèves à lire ainsi les critiques.',
+        'Une autre expérience apprend aux lycéens à interpréter ainsi les critiques.',
         'Ces études portent sur des adolescents. Pour des adultes, c’est une piste.',
       ],
       sources: ['yeager-2014'],
@@ -290,7 +290,7 @@ export const ficheRetour: Fiche = {
         'Une explication rend la décision plus juste aux yeux de l’autre.',
         'Elle améliore aussi sa réaction : plus de coopération, moins de représailles.',
         'L’effet est plus fort quand la décision est défavorable.',
-        'Il est plus fort aussi quand la cause vient de l’extérieur : un budget, une règle.',
+        'Il augmente aussi quand une contrainte extérieure explique la décision. Ce peut être un budget ou une règle.',
         'La raison doit être vraie.',
       ],
       sources: ['shaw-2003'],
@@ -313,7 +313,7 @@ export const ficheRetour: Fiche = {
       reussi: {
         lines: [
           'La cheffe : « Dans trois dossiers, la date du suivi manque. Le patient ne sait pas quand revenir. »',
-          '« Je te le dis parce que j’attends beaucoup de tes dossiers, et je sais que tu peux y arriver. »',
+          '« Je te le dis parce que j’attends beaucoup de tes dossiers. Je sais que tu peux y arriver. »',
           '« Qu’est-ce qui t’en empêche ? »',
           'Rose : « Je ne trouve pas les créneaux de consultation. »',
           'La cheffe lui montre l’agenda partagé.',
@@ -348,7 +348,7 @@ export const ficheRetour: Fiche = {
         suite: ['Le traitement est ajusté avec le patient.', 'Il revient au rendez-vous suivant.'],
       },
       debrief: [
-        'La critique touchait l’identité de soignant : la première réponse a défendu cette image.',
+        'La critique touchait l’identité de soignant. La première réponse défendait cette image.',
         'L’écran était un fait. Le « jamais » était exagéré.',
         'Retenir le fait a ouvert la discussion.',
       ],
@@ -365,7 +365,7 @@ export const ficheRetour: Fiche = {
       reussi: {
         lines: [
           'Alix : « Ton plan est clair. Il manque les sources : le professeur ne pourra pas vérifier. »',
-          '« J’attends beaucoup de cet exposé, et je sais que tu peux le finir bien. »',
+          '« J’attends beaucoup de cet exposé. Je sais que tu peux bien le terminer. »',
           'Lou : « Je ne sais pas comment les écrire. »',
           'Alix lui montre un exemple.',
         ],
@@ -373,7 +373,7 @@ export const ficheRetour: Fiche = {
       },
       debrief: [
         '« Jamais d’effort » visait Lou : Lou a abandonné.',
-        'Ce qui va, ce qui manque, puis la confiance ont gardé Lou dans le travail.',
+        'Lou a poursuivi son travail. Alix a souligné les réussites, les lacunes et sa confiance.',
         'Ce geste vient d’études menées avec des adolescents.',
       ],
     },

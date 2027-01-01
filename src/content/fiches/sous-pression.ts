@@ -37,7 +37,7 @@ const gestes: Geste[] = [
   {
     id: 'expliquer',
     texte:
-      'Annoncer une décision difficile avec sa raison. Une explication rend la décision plus juste aux yeux de l’autre, surtout quand elle lui est défavorable.',
+      'Annoncer une décision difficile avec sa raison. Une explication rend la décision plus juste aux yeux de l’autre. C’est particulièrement vrai si la décision lui déplaît.',
     court: 'Une décision difficile, avec sa raison.',
     preuve: 'A',
     sources: ['shaw-2003'],
@@ -45,7 +45,7 @@ const gestes: Geste[] = [
   {
     id: 'feuille',
     texte:
-      'Garder sous les yeux votre feuille de préparation : but, seuil, plan sans accord. Un plan prévu d’avance aide à passer à l’acte. La feuille sous les yeux n’a pas été testée.',
+      'Garder votre feuille de préparation visible. Elle rappelle votre objectif, votre seuil et votre plan sans accord. Un plan prévu d’avance aide à passer à l’acte. La feuille sous les yeux n’a pas été testée.',
     court: 'Ma feuille sous les yeux.',
     preuve: 'C',
     sources: ['gollwitzer-sheeran-2006'],
@@ -83,7 +83,7 @@ const diapos: Diapo[] = [
     puces: [puce('ralentir'), puce('pas-pour-calmer'), puce('roles'), puce('expliquer')],
     etapes: 4,
     notes:
-      'Premier geste : ralentir la décision importante, avec une heure de réponse. Deuxième : ne pas céder pour faire baisser la tension. Quatre expériences montrent que l’anxiété pèse sur la négociation : demandes plus basses, départ plus tôt. Troisième : séparer celle qui parle de celle qui décide. C’est une pratique des équipes de crise. Quatrième : annoncer une décision difficile avec sa raison. Une méta-analyse de 54 échantillons montre que l’explication rend la décision plus juste aux yeux de l’autre.',
+      'Premier geste : ralentir la décision importante, avec une heure de réponse. Deuxième : ne pas céder pour faire baisser la tension. Quatre expériences étudient l’anxiété en négociation. Les personnes anxieuses demandent moins et partent plus tôt. Troisième : séparer celle qui parle de celle qui décide. C’est une pratique des équipes de crise. Quatrième : annoncer une décision difficile avec sa raison. Une méta-analyse porte sur 54 échantillons. Avec une explication, la décision paraît plus juste à l’autre.',
   },
   {
     id: 'roles-schema',
@@ -100,7 +100,7 @@ const diapos: Diapo[] = [
     puces: [puce('feuille'), 'Vérifier l’échéance réelle : « Pour quelle heure exactement ? »'],
     etapes: 2,
     notes:
-      'Gardez votre feuille de préparation sous les yeux : un plan écrit d’avance aide à agir comme prévu. Et vérifiez l’échéance réelle : elle laisse souvent plus de temps que la pression ne le fait croire. C’est un conseil de praticiens.',
+      'Garder votre préparation sous les yeux. Un plan écrit à l’avance aide à agir comme prévu. Vérifier l’échéance réelle. La pression fait souvent sous-estimer le temps disponible. C’est un conseil de praticiens.',
   },
   {
     id: 'cas',
@@ -122,7 +122,7 @@ const diapos: Diapo[] = [
     titre: 'Le client pressé, pas à pas',
     media: { type: 'video', ref: 'client-presse' },
     notes:
-      'La vidéo dure une minute, sans son. D’abord, Sam signe dans l’urgence, et la pénalité de retard coûte cher trois mois plus tard. Puis quatre étapes : donner une heure précise pour répondre, relire sa feuille de préparation, relire le contrat à deux, répondre à l’heure promise avec sa raison. Le client accepte une pénalité plafonnée. Cas fictif.',
+      'La vidéo dure une minute, sans son. Sam signe dans l’urgence. Trois mois après, la pénalité de retard coûte cher. Annoncer une heure de réponse précise, puis relire sa préparation. Relire le contrat à 2. Répondre à l’heure promise en expliquant sa décision. Le client accepte une pénalité plafonnée. Cas fictif.',
   },
   {
     id: 'faire-eviter',
@@ -155,8 +155,8 @@ export const ficheSousPression: Fiche = {
   illustration: {
     id: 'qui-parle-qui-decide',
     src: 'art/qui-parle-qui-decide.svg',
-    alt: 'Cas fictif aux urgences. Dans une pièce, un patient exige de sortir tout de suite. L’interne lui parle et dit : « Je dois en parler avant de vous répondre. » Hors de la pièce, la psychiatre de garde décide. Une flèche va de l’une à l’autre. La pression ne pèse plus sur une seule personne.',
-    legende: 'Cas fictif. Nelson, 2009 : une pratique des équipes de négociation de crise, avis de praticiens.',
+    alt: 'Cas fictif aux urgences. Dans une pièce, un patient exige de sortir tout de suite. L’interne explique « Je dois en parler avant de vous répondre. » Hors de la pièce, la psychiatre de garde décide. Une flèche va de l’une à l’autre. La pression ne pèse plus sur une seule personne.',
+    legende: 'Cas fictif. Nelson décrit en 2009 une pratique des équipes de négociation de crise. Avis de praticiens.',
     conclusion: 'Celle qui parle ne décide pas seule.',
   },
   histoire: {
@@ -178,8 +178,8 @@ export const ficheSousPression: Fiche = {
         title: 'Avant : signer dans l’urgence',
         lines: [
           'Lundi, 18 h. Le client écrit : « Signez ce soir, sinon je vais ailleurs. »',
-          'Sous pression, Sam signe à 22 h, sans relire la pénalité de retard.',
-          'Trois mois plus tard, un retard de deux jours coûte 20 000 euros.',
+          'Sous pression, Sam signe à 22 h. La pénalité de retard échappe à sa relecture.',
+          'Trois mois après, 2 jours de retard coûtent 20 000 euros.',
         ],
       },
       {
@@ -196,7 +196,7 @@ export const ficheSousPression: Fiche = {
         label: 'Sa feuille',
         title: 'Étape 2 : relire sa feuille',
         lines: [
-          'Sam relit sa feuille de préparation : son but, son seuil, son plan sans accord.',
+          'Sam relit sa préparation. Son objectif, son seuil et son plan sans accord y figurent.',
           'Deux autres clients sont en vue. Sam n’a pas besoin de céder pour calmer la tension.',
         ],
       },
@@ -223,7 +223,7 @@ export const ficheSousPression: Fiche = {
         title: 'Après : signé, avec un plafond',
         lines: [
           'Le client accepte une pénalité plafonnée. Il signe à midi.',
-          'Une heure précise : sous pression du temps, des accords moins bons, niveau B. Ne pas céder pour calmer : l’anxiété fait demander moins, niveau B.',
+          'Fixer une heure précise. La pression du temps dégrade les accords. Niveau B. Ne pas céder pour calmer : l’anxiété fait demander moins, niveau B.',
           'Une décision avec sa raison : une méta-analyse, niveau A. Relire à deux : avis de praticiens, niveau D.',
           'Cas fictif.',
         ],
@@ -278,11 +278,11 @@ export const ficheSousPression: Fiche = {
       titre: 'Dur ou doux ?',
       resume: 'Dur rapporte plus d’argent, doux garde la relation.',
       lines: [
-        'Une [[meta-analyse]] réunit 34 études de négociations où ce que l’un gagne, l’autre le perd.',
+        'Une [[meta-analyse]] réunit 34 études sur un type de négociation. Chaque gain pour l’un représente une perte pour l’autre.',
         'Une stratégie dure rapporte plus, en argent.',
         'Une stratégie douce donne de meilleurs liens et un meilleur ressenti.',
         'La douceur ne l’emporte pas, même quand une rupture coûte cher.',
-        'Dans une relation qui dure : fermeté sur le but, courtoisie dans la forme. C’est un avis de [[praticien|praticiens]].',
+        'Dans une relation durable, rester ferme sur l’objectif et courtois dans l’échange. C’est un avis de [[praticien|praticiens]].',
       ],
       sources: ['hueffmeier-2014'],
     },
@@ -294,10 +294,10 @@ export const ficheSousPression: Fiche = {
         'Les équipes de négociation de crise séparent les rôles.',
         'Une personne parle. Une autre décide.',
         'Celle qui parle garde la vue sur l’autre, sans porter la décision.',
-        'Devoir consulter quelqu’un donne du temps : « Je dois en parler avant de m’engager. »',
+        'Consulter quelqu’un donne du temps. « Je dois en parler avant de m’engager. »',
         'La pression ne pèse plus sur une seule personne.',
-        'Dans un service de soins, ce peut être : l’interne parle, le senior décide.',
-        'Combalbert et Mery font de même en entreprise : le négociateur au contact, le décideur à distance.',
+        'Dans un service de soins, l’interne peut parler et le senior décider.',
+        'Combalbert et Mery appliquent cette répartition en entreprise. Le négociateur reste au contact et le décideur à distance.',
         'Ces pratiques viennent de praticiens. Elles n’ont pas été mesurées en négociation ordinaire.',
       ],
       sources: ['nelson-2009', 'combalbert-mery-2019'],
@@ -313,7 +313,7 @@ export const ficheSousPression: Fiche = {
         'Une explication rend la décision plus juste aux yeux de l’autre.',
         'Elle améliore aussi sa réaction : plus de coopération, moins de représailles.',
         'L’effet est plus fort quand la décision est défavorable à l’autre.',
-        'Il est plus fort aussi quand la cause vient de l’extérieur, et pas d’un simple choix.',
+        'Il augmente aussi quand une contrainte extérieure explique la décision. Un simple choix personnel a moins d’effet.',
         '« Je ne peux pas, le budget est gelé jusqu’en septembre. »',
         'La raison doit être vraie. Une fausse raison est un mensonge.',
         'S’excuser d’un tort est autre chose : voir la fiche « Débriefer et réparer ».',
@@ -327,7 +327,7 @@ export const ficheSousPression: Fiche = {
       contexte: 'patients',
       titre: 'Un patient qui exige de sortir',
       situation: [
-        'Aux urgences, un patient hospitalisé depuis la veille exige de sortir tout de suite.',
+        'Aux urgences, un patient hospitalisé depuis hier exige de sortir immédiatement.',
         'Il crie, et menace de porter plainte.',
         'L’interne est seule dans la pièce avec lui.',
       ],
@@ -341,7 +341,7 @@ export const ficheSousPression: Fiche = {
           '« Qu’est-ce qui vous presse de sortir ? »',
           'Le patient : « Mon chat est seul chez moi depuis hier. »',
           '« La décision ne dépend pas que de moi. J’en parle à la psychiatre de garde. Je reviens dans vingt minutes. »',
-          'La psychiatre écoute le patient, explique sa décision et lui rappelle ses droits.',
+          'La psychiatre écoute, explique sa décision et rappelle au patient ses droits.',
           'Une voisine accepte de nourrir le chat.',
         ],
         suite: ['Le patient accepte de rester jusqu’au lendemain matin.', 'Il sort avec un rendez-vous, sans nouvelle crise.'],
@@ -349,7 +349,7 @@ export const ficheSousPression: Fiche = {
       debrief: [
         'Céder pour calmer a créé une promesse impossible à tenir.',
         'Demander ce qui le pressait a fait apparaître un besoin concret.',
-        'Séparer celle qui parle de celle qui décide a ôté la pression à l’interne.',
+        'Distinguer les rôles de discussion et de décision a soulagé l’interne.',
         'Une heure de retour précise a aidé le patient à attendre.',
       ],
     },
@@ -359,12 +359,12 @@ export const ficheSousPression: Fiche = {
       titre: 'Le client pressé',
       situation: [
         'Sam négocie un contrat avec un gros client.',
-        'À 18 h, le client écrit : « Signez ce soir, sinon je vais ailleurs. »',
+        'Le client écrit à 18 h. « Signez ce soir, sinon je vais ailleurs. »',
         'Le contrat contient une pénalité de retard très lourde.',
       ],
       maladroit: {
         lines: ['Sam a peur de perdre le client.', 'Sam signe à 22 h, sans relire la pénalité.'],
-        suite: ['Trois mois plus tard, un retard de deux jours coûte 20 000 euros.'],
+        suite: ['Trois mois après, 2 jours de retard coûtent 20 000 euros.'],
       },
       reussi: {
         lines: [
@@ -386,7 +386,7 @@ export const ficheSousPression: Fiche = {
       titre: 'La dispute avant le dîner',
       situation: [
         'Il est 19 h. Jo rentre épuisé.',
-        'Son conjoint veut décider tout de suite des vacances : la réservation ferme ce soir.',
+        'Son conjoint veut décider des vacances immédiatement. Les réservations ferment ce soir.',
         'Le ton monte.',
       ],
       maladroit: {

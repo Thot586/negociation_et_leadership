@@ -14,7 +14,7 @@ const gestes: Geste[] = [
   {
     id: 'ecrit',
     texte:
-      'Régler par écrit, dès le premier mois : les parts, les rôles, le temps de chacun, l’argent. La plupart des équipes partagent les parts très tôt.',
+      'Dès le premier mois, écrire la répartition des parts et des rôles. Préciser le temps de chacun et l’argent engagé. La plupart des équipes partagent les parts très tôt.',
     court: 'Parts, rôles, temps, argent : par écrit.',
     preuve: 'D',
     sources: ['wasserman-2012'],
@@ -22,7 +22,7 @@ const gestes: Geste[] = [
   {
     id: 'depart',
     texte:
-      'Prévoir le départ d’un associé avant qu’il arrive : que deviennent ses parts, ses tâches, et dans quel délai.',
+      'Prévoir le départ éventuel d’un associé. Qui reprend ses parts et ses tâches ? Dans quel délai ?',
     court: 'Prévoir le départ d’un associé.',
     preuve: 'D',
     sources: [],
@@ -30,7 +30,7 @@ const gestes: Geste[] = [
   {
     id: 'proche',
     texte:
-      'Recruter un proche avec les mêmes critères qu’un autre candidat : une mission écrite, un entretien, une période d’essai.',
+      'Appliquer les mêmes critères à un proche qu’aux autres candidats. Prévoir une mission écrite, un entretien et une période d’essai.',
     court: 'Un proche, les mêmes critères.',
     preuve: 'D',
     sources: [],
@@ -49,7 +49,7 @@ const diapos: Diapo[] = [
     titre: 'Dans une jeune entreprise',
     puces: ['Associés, proches, premiers chiffres.'],
     notes:
-      'Dans une jeune entreprise, ce qui n’est pas dit au départ entre associés pèse ensuite. C’est un avis de praticiens. Les données disent surtout une chose : tout se décide très tôt.',
+      'Les non-dits entre associés peuvent peser sur l’avenir d’une jeune entreprise. C’est un avis de praticiens. Les données disent surtout une chose : tout se décide très tôt.',
   },
   {
     id: 'idee',
@@ -58,7 +58,7 @@ const diapos: Diapo[] = [
     puces: ['Les parts se partagent très tôt.', 'Écrire tôt, entre amis aussi : un avis de praticiens.'],
     etapes: 2,
     notes:
-      'Dans une base d’environ 4 000 jeunes entreprises, 73 équipes sur 100 partagent les parts dès le premier mois. 33 sur 100 le font à parts égales. Le partage se décide donc tôt. Écrire ce qui sépare les associés est un avis de praticiens, sans essai.',
+      'Les données portent sur environ 4 000 jeunes entreprises. Dès le premier mois, 73 équipes sur 100 répartissent les parts. 33 sur 100 le font à parts égales. Le partage se décide donc tôt. Des praticiens conseillent d’écrire les désaccords entre associés. Aucun essai ne teste cette pratique.',
   },
   {
     id: 'gestes',
@@ -67,7 +67,7 @@ const diapos: Diapo[] = [
     puces: [puce('ecrit'), puce('depart'), puce('proche')],
     etapes: 3,
     notes:
-      'Premier geste : régler par écrit les parts, les rôles, le temps et l’argent. Deuxième : prévoir le départ d’un associé. Troisième : un proche se recrute avec les mêmes critères qu’un autre. Ces trois gestes sont des avis de praticiens. Avant tout chiffre, les repères de la fiche « Mon état et ce que je veux vraiment » s’appliquent.',
+      'Préciser par écrit les parts, les rôles et le temps de chacun. Ajouter les engagements financiers. Deuxième : prévoir le départ d’un associé. Troisième : un proche se recrute avec les mêmes critères qu’un autre. Ces trois gestes sont des avis de praticiens. Avant les chiffres, les conseils sur votre état et votre objectif s’appliquent.',
   },
   {
     id: 'questions',
@@ -75,7 +75,7 @@ const diapos: Diapo[] = [
     titre: 'Cinq questions, le premier mois',
     media: { type: 'illustration', ref: 'questions-associes' },
     notes:
-      'Les parts, les rôles, le temps, l’argent, le départ. Chaque question a une réponse écrite, signée par tous. Avec des parts égales, l’entreprise est estimée moins cher à sa première levée de fonds. Mais d’autres différences entre équipes semblent l’expliquer : aucune cause n’est démontrée.',
+      'Les parts, les rôles, le temps, l’argent, le départ. Chaque question a une réponse écrite, signée par tous. À parts égales, la première levée de fonds valorise moins l’entreprise. Mais d’autres différences entre équipes semblent l’expliquer : aucune cause n’est démontrée.',
   },
   {
     id: 'cas',
@@ -89,7 +89,7 @@ const diapos: Diapo[] = [
     ],
     etapes: 4,
     notes:
-      'Cas fictif. Nour, Hugo et Paul créent une entreprise, à parts égales. Première version : rien n’est écrit. Un an plus tard, Paul ne travaille plus que deux jours par semaine, et garde son tiers. La dispute casse l’amitié. Seconde version : le premier mois, ils écrivent que les parts s’acquièrent sur quatre ans, et ce qui se passe en cas de départ. Quand Paul réduit son temps, la règle s’applique sans dispute.',
+      'Cas fictif. Nour, Hugo et Paul créent une entreprise, à parts égales. Première version : rien n’est écrit. Un an après, Paul travaille seulement 2 jours par semaine. Il garde son tiers. La dispute casse l’amitié. Cette fois, ils rédigent un accord dès le premier mois. Les parts s’acquièrent sur 4 ans. L’accord prévoit aussi un éventuel départ. Quand Paul réduit son temps, la règle s’applique sans dispute.',
   },
   {
     id: 'video-tiers',
@@ -97,7 +97,7 @@ const diapos: Diapo[] = [
     titre: 'Cinq réponses écrites, pas à pas',
     media: { type: 'video', ref: 'trois-tiers' },
     notes:
-      'La vidéo dure une minute, sans son. D’abord, trois amis partagent l’entreprise sans rien écrire, et la dispute casse l’amitié. Puis quatre étapes, le premier mois. Les parts. Les rôles. Le temps et l’argent. Le départ et le temps partiel. Cas fictif.',
+      'La vidéo dure une minute, sans son. Trois amis se partagent l’entreprise sans rien écrire. La dispute brise leur amitié. Puis quatre étapes, le premier mois. Les parts. Les rôles. Le temps et l’argent. Le départ et le temps partiel. Cas fictif.',
   },
   {
     id: 'faire-eviter',
@@ -141,7 +141,7 @@ export const ficheJeuneEntreprise: Fiche = {
         { intitule: 'Le départ', texte: ['Si quelqu’un part, que deviennent ses parts, ses tâches ?', 'Dans quel délai ?'] },
       ],
     },
-    repere: 'Dans une base d’environ 4\u00a0000 jeunes entreprises, 73 équipes sur 100 partagent les parts dès le premier mois. 33 sur 100, à parts égales. Avec des parts égales, l’entreprise est estimée moins cher à sa première levée de fonds. D’autres différences entre équipes semblent l’expliquer : pas de cause démontrée.',
+    repere: 'Les données portent sur environ 4\u00a0000 jeunes entreprises. Dès le premier mois, 73 équipes sur 100 répartissent les parts. 33 sur 100, à parts égales. À parts égales, la première levée de fonds valorise moins l’entreprise. D’autres différences entre équipes semblent l’expliquer : pas de cause démontrée.',
     legende: 'Questions : avis de praticiens. Données : Wasserman, 2012. Hellmann et Wasserman, 2017.',
     conclusion: 'Cinq réponses écrites, le premier mois : un avis de praticiens, sans essai.',
   },
@@ -168,7 +168,7 @@ export const ficheJeuneEntreprise: Fiche = {
         label: 'Les parts',
         title: 'Étape 1 : les parts, qui a combien, et quand',
         lines: [
-          'Le premier mois, Nour écrit au tableau : un tiers chacun, acquis sur quatre ans.',
+          'Dès le premier mois, Nour écrit la répartition au tableau. Chacun acquerra son tiers sur 4 ans.',
           'Les parts s’acquièrent peu à peu, avec le temps passé dans l’entreprise.',
         ],
       },
@@ -222,13 +222,13 @@ export const ficheJeuneEntreprise: Fiche = {
       titre: 'Ce que disent les données',
       resume: 'Les parts se partagent tôt, souvent à égalité.',
       lines: [
-        'Un chercheur a réuni les données d’environ 10 000 fondateurs, dans près de 4 000 jeunes entreprises.',
+        'Un chercheur rassemble les données d’environ 10 000 fondateurs. Ils représentent près de 4 000 jeunes entreprises.',
         '73 équipes sur 100 partagent les parts dès le premier mois.',
         '33 sur 100 les partagent à égalité.',
         'Une autre étude regarde la première [[levee-de-fonds|levée de fonds]].',
         'Avec des parts égales, l’entreprise y est estimée moins cher.',
-        'Mais les équipes qui partagent à égalité sont différentes des autres : l’égalité n’est pas la cause démontrée.',
-        'Ce sont des observations : elles ne disent pas quel partage marche le mieux.',
+        'Les équipes qui partagent à égalité diffèrent aussi sur d’autres points. Rien ne prouve que le partage explique cet écart.',
+        'Ces observations ne permettent pas de choisir le meilleur partage.',
       ],
       sources: ['wasserman-2012', 'hellmann-wasserman-2017'],
     },
@@ -238,12 +238,12 @@ export const ficheJeuneEntreprise: Fiche = {
       resume: 'Cinq questions, et un départ prévu.',
       lines: [
         'Les parts : qui a combien, et en combien de temps elles s’acquièrent.',
-        'Une règle possible, d’après des praticiens : des parts qui s’acquièrent sur plusieurs années.',
+        'Des praticiens proposent d’acquérir les parts sur plusieurs années.',
         'Les rôles : qui décide quoi, qui tranche un désaccord.',
-        'Le temps et l’argent : combien de jours par semaine, qui est payé, à partir de quand.',
+        'Combien de jours chacun travaille-t-il par semaine ? Qui recevra un salaire et à partir de quand ?',
         'Le départ : ce que deviennent les parts et les tâches.',
         'Ces conseils viennent de [[praticien|praticiens]], sans essai pour les comparer.',
-        'Un écrit sur les parts engage en droit : le faire relire par un juriste.',
+        'Un écrit sur les parts engage juridiquement. Demander sa relecture à un juriste.',
       ],
       sources: [],
     },
@@ -252,7 +252,7 @@ export const ficheJeuneEntreprise: Fiche = {
       titre: 'Avec un proche',
       resume: 'Les mêmes critères qu’un autre candidat.',
       lines: [
-        'Recruter un proche avec les mêmes critères : un entretien, une mission écrite, une période d’essai.',
+        'Garder les mêmes critères pour un proche. Prévoir un entretien, une mission écrite et une période d’essai.',
         'Une personne extérieure à la famille donne son avis.',
         'Le point d’étape se fait au travail, pas à table.',
         'Ce sont des avis de praticiens, sans étude pour les comparer.',
@@ -265,7 +265,7 @@ export const ficheJeuneEntreprise: Fiche = {
       resume: 'Les mêmes gestes, avec des chiffres.',
       lines: [
         'Avant un chiffre : votre but, votre seuil, votre plan sans accord. Voir la fiche « Mon état et ce que je veux vraiment ».',
-        'Face au premier chiffre d’un client ou d’un fonds : voir la fiche « Agrandir avant de partager, et la première offre ».',
+        'Un client ou un fonds annonce un premier chiffre ? La fiche sur la première offre aborde cette situation.',
         'Pour un accord : qui fait quoi, pour quand, écrit et redit. Voir la fiche « Un engagement clair ».',
         'Pour une équipe qui grandit : voir les fiches « Diriger ».',
       ],
@@ -279,7 +279,7 @@ export const ficheJeuneEntreprise: Fiche = {
       titre: 'Trois amis, trois tiers',
       situation: ['Nour, Hugo et Paul, amis d’études, créent une entreprise.', 'Ils partagent les parts à égalité, sans rien écrire.'],
       maladroit: {
-        lines: ['Un an plus tard, Paul a un enfant, et ne travaille plus que deux jours par semaine.', 'Il garde son tiers.'],
+        lines: ['Un an après, Paul a un enfant. Il travaille seulement 2 jours par semaine.', 'Il garde son tiers.'],
         suite: ['Nour et Hugo se sentent lésés.', 'La dispute dure six mois. L’amitié ne s’en remet pas.'],
       },
       reussi: {
@@ -308,7 +308,7 @@ export const ficheJeuneEntreprise: Fiche = {
       reussi: {
         lines: [
           'Sam : « Je veux que tu aies ta chance, comme les autres. »',
-          'Tom passe le même entretien que les autres candidats, avec l’associée de Sam.',
+          'L’associée de Sam reçoit Tom. Il passe le même entretien que les autres candidats.',
           'La mission est écrite : trois clients en six mois. Période d’essai de trois mois.',
         ],
         suite: ['Tom signe deux clients pendant la période d’essai.', 'Le point d’étape se fait au bureau, pas au repas de famille.'],

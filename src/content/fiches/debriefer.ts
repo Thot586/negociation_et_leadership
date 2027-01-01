@@ -14,7 +14,7 @@ const gestes: Geste[] = [
   {
     id: 'debrief',
     texte:
-      'Après une négociation importante, prendre quelques minutes pour débriefer. Qu’est-ce qui a marché ? Qu’est-ce que je change la prochaine fois ? Pour des tâches de travail, un débriefing améliore la performance d’environ 20 à 25 % en moyenne. En négociation, c’est une extension.',
+      'Après une négociation importante, prendre quelques minutes pour débriefer. Qu’est-ce qui a marché ? Qu’est-ce que je change la prochaine fois ? Au travail, le débriefing améliore les performances. Le gain moyen atteint environ 20 à 25 %. En négociation, c’est une extension.',
     court: 'Débriefer : ce qui a marché, ce que je change.',
     preuve: 'C',
     sources: ['tannenbaum-2013'],
@@ -30,7 +30,7 @@ const gestes: Geste[] = [
   {
     id: 'reparer',
     texte:
-      'Si la relation est abîmée, revenir vers l’autre et reconnaître le tort précis. L’excuse va de pair avec le pardon.',
+      'Si la relation souffre, reprendre contact et reconnaître le tort précis. L’excuse va de pair avec le pardon.',
     court: 'Revenir, reconnaître le tort précis.',
     preuve: 'A',
     sources: ['fehr-2010'],
@@ -46,7 +46,7 @@ const gestes: Geste[] = [
   {
     id: 'equipe',
     texte:
-      'En équipe, un débriefing guidé : une personne anime, quelques questions, un objectif pour la suite. L’animation et la structure semblent renforcer l’effet.',
+      'Une personne anime le débriefing d’équipe. Quelques questions aident à choisir le prochain objectif. L’animation et la structure semblent renforcer l’effet.',
     court: 'En équipe : un animateur, des questions, un objectif.',
     preuve: 'B',
     sources: ['tannenbaum-2013'],
@@ -55,7 +55,7 @@ const gestes: Geste[] = [
   {
     id: 'comparer',
     texte:
-      'Comparer deux négociations vécues, pour en tirer une règle commune. Avec des cas écrits, comparer deux cas aide plus que les étudier un par un.',
+      'Comparer deux négociations vécues, pour en tirer une règle commune. Comparer 2 cas écrits aide davantage que les étudier séparément.',
     court: 'Comparer deux cas, en tirer une règle.',
     preuve: 'C',
     sources: ['loewenstein-1999'],
@@ -84,7 +84,7 @@ const diapos: Diapo[] = [
     puces: ['Débriefer une tâche : environ 20 à 25 % de mieux.', 'Une relation abîmée se répare tôt.'],
     etapes: 2,
     notes:
-      'Une méta-analyse réunit 46 échantillons, plus de 2 000 personnes. En moyenne, un débriefing améliore la performance d’environ 20 à 25 %. L’effet est proche en équipe et seul, en simulation et en situation réelle, en médecine et ailleurs. Ces études portent sur des tâches de travail : pour la négociation, c’est une extension.',
+      'Une méta-analyse réunit 46 échantillons, plus de 2 000 personnes. En moyenne, un débriefing améliore la performance d’environ 20 à 25 %. L’effet varie peu entre travail individuel et collectif, simulation et pratique réelle. Il reste comparable en médecine et ailleurs. Ces études portent sur le travail. Leur application à la négociation reste indirecte.',
   },
   {
     id: 'gestes',
@@ -93,7 +93,7 @@ const diapos: Diapo[] = [
     puces: [puce('debrief'), puce('juger'), puce('reparer'), puce('promettre')],
     etapes: 4,
     notes:
-      'Premier geste : débriefer, quelques minutes. Deuxième : juger l’accord face à votre seuil, puis à votre but. Troisième : si la relation est abîmée, revenir vers l’autre et reconnaître le tort précis. Une méta-analyse de 175 études montre que l’excuse va de pair avec le pardon. Quatrième : dire ce qui va changer, puis le faire.',
+      'Premier geste : débriefer, quelques minutes. Deuxième : juger l’accord face à votre seuil, puis à votre but. Troisièmement, reprendre contact et reconnaître le tort si la relation souffre. Une méta-analyse de 175 études associe excuses et pardon. Quatrième : dire ce qui va changer, puis le faire.',
   },
   {
     id: 'trois-questions',
@@ -110,7 +110,7 @@ const diapos: Diapo[] = [
     puces: [puce('equipe'), puce('comparer')],
     etapes: 2,
     notes:
-      'En équipe, un débriefing guidé, avec une personne qui anime, semble plus efficace. Et comparer deux négociations vécues aide à tirer une règle qui servira ailleurs. Dans deux expériences, comparer deux cas a beaucoup plus aidé que les étudier un par un.',
+      'En équipe, le débriefing semble plus efficace quand une personne l’anime. Comparer 2 négociations vécues aide à dégager une règle réutilisable. Dans 2 expériences, comparer les cas a beaucoup aidé. Les étudier séparément a moins aidé.',
   },
   {
     id: 'cas',
@@ -124,7 +124,7 @@ const diapos: Diapo[] = [
     ],
     etapes: 4,
     notes:
-      'Cas fictif. La veille, Jo a haussé le ton pendant une discussion de couple. Première version : Jo s’excuse avec un « mais », et la dispute repart. Seconde version : Jo reconnaît le tort précis, sans se justifier, et dit ce qui changera. La discussion peut reprendre.',
+      'Cas fictif. La veille, Jo a haussé le ton pendant une discussion de couple. Première version : Jo s’excuse avec un « mais », et la dispute repart. Cette fois, Jo reconnaît précisément son tort sans se justifier. Jo précise ce qui changera. La discussion peut reprendre.',
   },
   {
     id: 'video-reunion',
@@ -132,7 +132,7 @@ const diapos: Diapo[] = [
     titre: 'Dix minutes de retour, pas à pas',
     media: { type: 'video', ref: 'reunion-tendue' },
     notes:
-      'La vidéo dure une minute, sans son. D’abord, la cadre passe à autre chose après une réunion tendue, et la tension revient. Puis quatre étapes. Dix minutes de retour, ce qui a marché et ce qui change. Laisser dire ce qui a blessé. Reconnaître le tort précis, sans « mais ». Dire ce qui change, puis le faire. La réunion suivante commence par les chiffres et dure moitié moins. Cas fictif.',
+      'La vidéo dure une minute, sans son. Après une réunion tendue, la cadre passe à autre chose. La tension revient. Puis quatre étapes. Dix minutes de retour, ce qui a marché et ce qui change. Laisser dire ce qui a blessé. Reconnaître le tort précis, sans « mais ». Dire ce qui change, puis le faire. La réunion suivante commence par les chiffres et dure moitié moins. Cas fictif.',
   },
   {
     id: 'faire-eviter',
@@ -180,7 +180,7 @@ export const ficheDebriefer: Fiche = {
     conclusion: 'Trois questions, quelques minutes, après chaque négociation importante.',
   },
   histoire: {
-    munich: 'En 2022 : un manque d’éclaircissement reconnu, une demande de pardon du président, une commission d’historiens.',
+    munich: 'En 2022, le manque d’explications est reconnu. Le président demande pardon. Une commission d’historiens est annoncée.',
     cuba: 'Après la crise, une ligne directe relie la Maison-Blanche et le Kremlin.',
     sources: ['bundesregierung-2022', 'state-historian-cuba'],
   },
@@ -207,7 +207,7 @@ export const ficheDebriefer: Fiche = {
         label: 'Dix minutes',
         title: 'Étape 1 : prendre dix minutes de retour',
         lines: [
-          'Le lendemain, la cadre propose dix minutes de retour : « Qu’est-ce qui a marché ? »',
+          'Le lendemain, la cadre propose 10 minutes de discussion. « Qu’est-ce qui a marché ? »',
           'Une infirmière : « L’accord sur les remplacements. » Puis : qu’est-ce qui change ?',
         ],
       },
@@ -235,7 +235,7 @@ export const ficheDebriefer: Fiche = {
         title: 'Après : une réunion plus courte',
         lines: [
           'La réunion suivante commence par les chiffres, envoyés la veille. Elle dure moitié moins.',
-          'Débriefer : une méta-analyse sur des tâches de travail, niveau C pour une négociation. S’excuser va de pair avec le pardon : une méta-analyse, niveau A.',
+          'Une méta-analyse étudie le débriefing au travail. Pour la négociation, la preuve reste de niveau C. S’excuser va de pair avec le pardon : une méta-analyse, niveau A.',
           'Dire ce qui change, puis le faire : une étude, niveau C. En équipe, un retour guidé : niveau B.',
           'Cas fictif.',
         ],
@@ -265,7 +265,7 @@ export const ficheDebriefer: Fiche = {
         '**Ce que montrent les études**',
         'Une [[meta-analyse]] réunit 46 échantillons et plus de 2 000 personnes.',
         'En moyenne, un débriefing améliore la performance d’environ 20 à 25 %.',
-        'L’effet est proche en équipe et seul, en simulation et en vrai, en médecine et ailleurs.',
+        'L’effet varie peu entre travail individuel et collectif, simulation et pratique réelle. Il reste comparable en médecine et ailleurs.',
         'Ces études portent sur des tâches de travail. Les négociations n’y figurent pas.',
         'Un débriefing animé et structuré semble plus efficace.',
       ],
@@ -279,9 +279,9 @@ export const ficheDebriefer: Fiche = {
         'Comparé à votre but, un bon accord peut décevoir.',
         'Comparez-le d’abord à votre seuil : il est peut-être bien au-dessus.',
         'Des expériences montrent que viser son but rapporte plus, mais satisfait moins.',
-        'Dans l’une d’elles, se rappeler son seuil après l’accord a remonté la satisfaction.',
+        'Dans une expérience, se rappeler son seuil après l’accord améliore la satisfaction.',
         'Regardez aussi votre propre ressenti sur l’accord.',
-        'Dans une étude sur des embauches, il prédit la satisfaction un an plus tard.',
+        'Pour les embauches étudiées, il prédit la satisfaction 1 an après.',
         'Les chiffres obtenus n’ont pas d’effet visible.',
       ],
       sources: ['galinsky-mussweiler-medvec-2002', 'curhan-2009'],
@@ -297,8 +297,8 @@ export const ficheDebriefer: Fiche = {
         'Le pardon va de pair avec une excuse.',
         'Il va aussi de pair avec l’empathie de la victime pour l’auteur.',
         'Plus le tort semble voulu, moins le pardon vient.',
-        'Ces liens sont des corrélations : ils ne prouvent pas qu’une excuse cause le pardon.',
-        'Une promesse de changer accélère le retour de la confiance, dans une expérience.',
+        'Ces corrélations ne prouvent pas que les excuses entraînent le pardon.',
+        'Dans une expérience, promettre de changer accélère le retour de la confiance.',
         'Dans cette même expérience, l’excuse n’a pas eu d’effet visible.',
         '**En pratique**',
         'Revenir tôt. Nommer le tort précis : « J’ai haussé le ton. »',
@@ -316,8 +316,8 @@ export const ficheDebriefer: Fiche = {
       lines: [
         'Une négociation seule apprend peu : chaque situation semble unique.',
         'Comparer deux négociations fait apparaître ce qu’elles partagent.',
-        'Dans deux expériences, des étudiants comparent deux cas qui utilisent la même idée.',
-        'Ils appliquent ensuite cette idée bien plus souvent que ceux qui les ont lus un par un.',
+        'Dans 2 expériences, des étudiants comparent 2 cas illustrant la même idée.',
+        'D’autres étudiants lisent chaque cas séparément. Les premiers réutilisent ensuite cette idée bien plus souvent.',
         'En pratique : relisez deux débriefings, et cherchez la règle commune.',
       ],
       sources: ['loewenstein-1999'],
@@ -357,7 +357,7 @@ export const ficheDebriefer: Fiche = {
       id: 'dispute',
       contexte: 'famille',
       titre: 'Après la dispute',
-      situation: ['La veille, Jo a haussé le ton pendant une discussion sur les vacances.', 'Son conjoint est resté froid toute la soirée.'],
+      situation: ['Hier, Jo a haussé le ton en parlant des vacances.', 'Son conjoint est resté froid toute la soirée.'],
       maladroit: {
         lines: ['Jo : « Désolé pour hier, mais tu sais bien que j’étais fatigué. »'],
         suite: ['Le conjoint : « Donc c’est ma faute ? »', 'La dispute repart.'],
@@ -394,7 +394,7 @@ export const ficheDebriefer: Fiche = {
           'Ce qui a marché : la présentation du projet.',
           'Ce que je change : demander d’abord ce qui compte pour l’entreprise.',
           'Kim compare avec un partenariat réussi l’an dernier.',
-          'La règle tirée : le partenariat réussi avait commencé par une question sur leurs priorités. Celui-ci, non.',
+          'Le partenariat réussi avait commencé par une question sur leurs priorités. Celui-ci, non.',
         ],
         suite: ['La négociation suivante commence par cette question.', 'L’entreprise accepte.'],
       },

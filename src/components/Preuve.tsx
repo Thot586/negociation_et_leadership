@@ -1,7 +1,7 @@
 import { PREUVES, type Preuve as P } from '../content/types';
 import { sourceParId } from '../content';
 
-/** Niveau de preuve d'un geste : une lettre et une jauge de quatre points, en couleur neutre. Le libellé complet s'affiche au survol et se lit avec un lecteur d'écran. */
+/** Niveau de preuve d'un geste. Une lettre et quatre points de couleur neutre indiquent ce niveau. Le libellé complet s'affiche au survol et se lit avec un lecteur d'écran. */
 export function Preuve({ niveau, small = false }: { niveau: P; small?: boolean }) {
   const p = PREUVES[niveau];
   return (

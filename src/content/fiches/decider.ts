@@ -22,7 +22,7 @@ const gestes: Geste[] = [
   {
     id: 'seul-a-savoir',
     texte:
-      'Organiser la discussion pour que chacun dise ce qu’il est seul à savoir : « Qu’est-ce que toi seul sais, sur ce patient ? » Une discussion organisée favorise ce partage. Le partage va avec de meilleures décisions.',
+      'Inviter chacun à partager ses informations. « Que sais-tu que les autres ignorent sur ce patient ? » Une discussion organisée favorise ce partage. Le partage va avec de meilleures décisions.',
     court: '« Qu’est-ce que toi seul sais ? »',
     preuve: 'A',
     sources: ['lu-2012', 'mesmer-magnus-2009'],
@@ -30,7 +30,7 @@ const gestes: Geste[] = [
   {
     id: 'dernier',
     texte:
-      'Le responsable donne son avis en dernier. Dans une méta-analyse, un chef qui impose son avis rend un groupe soudé moins bon pour décider. Parler en dernier prolonge ce résultat.',
+      'Le responsable donne son avis en dernier. Selon une méta-analyse, imposer son avis nuit aux décisions des groupes soudés. Parler en dernier prolonge ce résultat.',
     court: 'Le responsable parle en dernier.',
     preuve: 'C',
     sources: ['mullen-1994'],
@@ -38,7 +38,7 @@ const gestes: Geste[] = [
   {
     id: 'deleguer',
     texte:
-      'Déléguer le résultat, et laisser la méthode : « Le but, c’est ceci. Tu choisis comment. Préviens-moi si la date bouge. » Un style qui donne de l’autonomie va avec plus de performance et de créativité.',
+      'Déléguer le résultat, et laisser la méthode : « Le but, c’est ceci. Tu choisis comment. Préviens-moi si la date bouge. » Davantage d’autonomie va de pair avec plus de performance et de créativité.',
     court: 'Confier le but, laisser la méthode.',
     preuve: 'A',
     sources: ['lee-willis-tian-2018'],
@@ -46,7 +46,7 @@ const gestes: Geste[] = [
   {
     id: 'desaccord',
     texte:
-      'Garder un vrai désaccord sur la table. Dans une expérience, les groupes aux avis de départ différents ont trouvé plus souvent la bonne solution. Même quand aucun avis de départ n’était juste.',
+      'Garder un vrai désaccord sur la table. Dans une expérience, certains groupes partaient d’avis différents. Ils ont plus souvent trouvé la bonne solution. Même quand aucun avis de départ n’était juste.',
     court: 'Garder un vrai désaccord.',
     preuve: 'C',
     sources: ['schulz-hardt-2006'],
@@ -75,7 +75,7 @@ const diapos: Diapo[] = [
     puces: ['Un groupe parle surtout de ce que tous savent.', 'Faire dire ce que chacun est seul à savoir.'],
     etapes: 2,
     notes:
-      'Une méta-analyse réunit 65 études. Les groupes parlent beaucoup plus de ce que tous savent que de ce qu’un seul sait. Quand l’information est répartie entre les membres, ils trouvent huit fois moins souvent la bonne solution.',
+      'Une méta-analyse réunit 65 études. Les groupes discutent surtout des faits connus de tous. Ils négligent souvent les informations détenues par une seule personne. Quand chacun détient une partie des faits, le groupe peine davantage. Il trouve 8 fois moins souvent la bonne solution.',
   },
   {
     id: 'gestes',
@@ -84,7 +84,7 @@ const diapos: Diapo[] = [
     puces: [puce('ecrire-avant'), puce('seul-a-savoir'), puce('dernier'), puce('deleguer')],
     etapes: 4,
     notes:
-      'Premier geste : chacun écrit son avis avant de parler. Deuxième : demander à chacun ce qu’il est seul à savoir. Troisième : le responsable parle en dernier. Ces deux gestes, écrire avant et parler en dernier, prolongent les résultats des études : ils n’ont pas été testés seuls. Quatrième : déléguer le but, et laisser la méthode. Une méta-analyse de 105 échantillons soutient ce dernier geste.',
+      'Premier geste : chacun écrit son avis avant de parler. Deuxième : demander à chacun ce qu’il est seul à savoir. Troisième : le responsable parle en dernier. Écrire avant la réunion et parler en dernier découlent de ces études. Les chercheurs n’ont pas testé ces gestes séparément. Quatrième : déléguer le but, et laisser la méthode. Une méta-analyse de 105 échantillons soutient ce dernier geste.',
   },
   {
     id: 'seul-a-savoir',
@@ -92,7 +92,7 @@ const diapos: Diapo[] = [
     titre: 'Ce que chacun est seul à savoir',
     media: { type: 'illustration', ref: 'seul-a-savoir' },
     notes:
-      'Cas fictif. Au staff, faut-il laisser sortir le patient du lit 7 samedi ? Tous savent qu’il va mieux. Malo, de nuit, sait qu’il dort mal. Inès sait qu’il sera seul. Rose sait qu’une prise de sang est prévue lundi. En discussion libre, ces trois faits restent tus. Avec des avis écrits et la question « qu’est-ce que toi seul sais ? », ils sortent. L’équipe propose au patient de rester jusqu’à mardi, et c’est lui qui décide.',
+      'Cas fictif. Au staff, faut-il laisser sortir le patient du lit 7 samedi ? Tous savent qu’il va mieux. Malo, de nuit, sait qu’il dort mal. Inès sait qu’il sera seul. Rose sait qu’une prise de sang est prévue lundi. En discussion libre, ces trois faits restent tus. Avec des avis écrits et la question « qu’est-ce que toi seul sais ? », ils sortent. L’équipe propose au patient de rester jusqu’à mardi. Le patient décide.',
   },
   {
     id: 'complet',
@@ -101,7 +101,7 @@ const diapos: Diapo[] = [
     puces: [puce('desaccord'), 'Conflit entre personnes : il nuit. Sur la tâche : ça dépend.'],
     etapes: 2,
     notes:
-      'Gardez un vrai désaccord : des groupes aux avis de départ différents trouvent plus souvent la bonne solution. Mais ne cherchez pas le conflit pour lui-même. Une méta-analyse de 2003 liait le conflit sur la tâche à une moins bonne performance. Une plus récente, en 2012, ne retrouve pas ce lien fort. Le résultat est meilleur quand ce conflit reste séparé du conflit entre personnes.',
+      'Préserver les désaccords réels. Les groupes aux avis initialement différents trouvent plus souvent la bonne solution. Mais ne cherchez pas le conflit pour lui-même. Une méta-analyse de 2003 associait désaccords sur la tâche et moindre performance. Une plus récente, en 2012, ne retrouve pas ce lien fort. Les résultats s’améliorent quand le désaccord porte uniquement sur la tâche.',
   },
   {
     id: 'cas',
@@ -115,7 +115,7 @@ const diapos: Diapo[] = [
     ],
     etapes: 4,
     notes:
-      'Cas fictif. Sam confie à Léo la refonte de la page de paiement. Première version : Sam dicte chaque étape et vérifie tous les jours. Léo attend les consignes, et le projet prend une semaine de retard. Seconde version : Sam donne le but et la date, laisse la méthode, et demande à être prévenu si la date bouge. Léo propose une solution plus simple, livrée la veille.',
+      'Cas fictif. Sam confie à Léo la refonte de la page de paiement. Première version : Sam dicte chaque étape et vérifie tous les jours. Léo attend les consignes, et le projet prend une semaine de retard. Cette fois, Sam précise le but et la date. L’équipe choisit la méthode et prévient Sam si la date change. Léo propose une solution plus simple, livrée la veille.',
   },
   {
     id: 'video-staff',
@@ -150,15 +150,15 @@ export const ficheDecider: Fiche = {
   volet: 'leadership',
   phase: 'leadership',
   essentiel: {
-    idee: ['Un groupe parle surtout de ce que tous savent.', 'Faire dire ce que chacun est seul à savoir, puis confier le but.'],
+    idee: ['Un groupe parle surtout de ce que tous savent.', 'Inviter chacun à partager ses informations, puis confier l’objectif à l’équipe.'],
     gestes,
   },
   illustration: {
     id: 'seul-a-savoir',
     src: 'art/seul-a-savoir.svg',
-    alt: 'Cas fictif : au staff, le patient du lit 7 peut-il sortir samedi ? Tous savent qu’il va mieux et qu’il veut sortir. Malo seul sait qu’il dort mal depuis deux nuits. Inès seule sait qu’il sera seul tout le week-end. Rose seule sait qu’une prise de sang est prévue lundi. En discussion libre, la discussion tourne autour de ce que tous savent : sortie samedi. Avec des avis écrits, puis la question « Qu’est-ce que toi seul sais ? », les trois faits sortent : l’équipe propose au patient une sortie mardi, après la prise de sang, et lui demande son avis. Quand l’information est répartie, les groupes trouvent huit fois moins souvent la bonne solution que s’ils avaient toute l’information, d’après une méta-analyse de 65 études.',
+    alt: 'Cas fictif : au staff, le patient du lit 7 peut-il sortir samedi ? Tous savent qu’il va mieux et qu’il veut sortir. Malo seul sait qu’il dort mal depuis deux nuits. Inès seule sait qu’il sera seul tout le week-end. Rose seule sait qu’une prise de sang est prévue lundi. En discussion libre, tous reprennent la sortie prévue samedi. Chacun la connaît déjà. Avec des avis écrits, puis la question « Qu’est-ce que toi seul sais ? », chacun apporte un fait. L’équipe propose alors une sortie mardi après la prise de sang. Elle demande son avis au patient. Une méta-analyse compare 65 études. Certains groupes disposent de toutes les informations. Ailleurs, chacun en possède seulement une partie. Ceux-ci trouvent 8 fois moins souvent la bonne solution.',
     legende: 'Cas fictif. Lu et coll., 2012.',
-    conclusion: 'Ce que chacun est seul à savoir change la décision, à condition de le dire.',
+    conclusion: 'Une information détenue par une seule personne peut changer la décision. Encore faut-il la partager.',
   },
   video: {
     id: 'sortie-samedi',
@@ -173,7 +173,7 @@ export const ficheDecider: Fiche = {
         label: 'Avant',
         title: 'Avant : l’avis du médecin d’abord',
         lines: [
-          'Au staff, l’équipe décide si le patient du lit 7 peut sortir samedi.',
+          'En réunion, l’équipe examine la sortie du patient du lit 7. Peut-il sortir samedi ?',
           'Le médecin : « Il va mieux. Je pense qu’il peut sortir. Tout le monde est d’accord ? » Personne ne contredit.',
           'Dimanche, seul et sans sommeil, le patient revient aux urgences.',
         ],
@@ -197,15 +197,15 @@ export const ficheDecider: Fiche = {
         t: 31,
         label: 'En dernier',
         title: 'Étape 3 : le responsable parle en dernier',
-        lines: ['Le médecin donne son avis en dernier : en parler avec le patient, avec ces trois points.'],
+        lines: ['Le médecin donne son avis en dernier. Il propose de discuter des 3 points avec le patient.'],
       },
       {
         t: 39.5,
         label: 'Le patient',
         title: 'Étape 4 : le patient garde le dernier mot',
         lines: [
-          'Le médecin va voir le patient : « Vous dormez mal, et vous serez seul ce week-end. Qu’en pensez-vous ? »',
-          'Le patient, en soins libres : « Je préfère rester jusqu’à mardi, après la prise de sang. »',
+          'Le médecin rejoint le patient. « Vous dormez mal. Vous serez seul ce week-end. Qu’en pensez-vous ? »',
+          'Le patient en soins libres répond. « Je préfère rester jusqu’à mardi, après la prise de sang. »',
         ],
       },
       {
@@ -214,7 +214,7 @@ export const ficheDecider: Fiche = {
         title: 'Après : une sortie préparée',
         lines: [
           'Le patient reste jusqu’à mardi. Sa sœur rentre lundi soir : il ne sera plus seul.',
-          'Faire dire ce que chacun est seul à savoir : deux méta-analyses, niveau A. Écrire avant, parler en dernier : extension de ces résultats, niveau C.',
+          'Deux méta-analyses soutiennent le partage des faits connus d’un seul membre. Niveau A. Écrire avant, parler en dernier : extension de ces résultats, niveau C.',
           'Cas fictif.',
         ],
       },
@@ -237,12 +237,12 @@ export const ficheDecider: Fiche = {
       lines: [
         'Une [[meta-analyse]] réunit 65 études et plus de 3 000 groupes.',
         'Chaque membre reçoit une partie de l’information. La bonne solution demande de tout mettre en commun.',
-        'Les groupes parlent beaucoup plus de ce que tous savent que de ce qu’un seul sait.',
-        'Ils trouvent huit fois moins souvent la bonne solution que les groupes qui ont toute l’information.',
+        'Les groupes discutent surtout des faits connus de tous. Ils négligent souvent les informations détenues par une seule personne.',
+        'D’autres groupes disposent de toutes les informations. Ils trouvent la bonne solution 8 fois plus souvent.',
         'Une autre méta-analyse réunit 72 études.',
         'Partager l’information va avec une meilleure performance de l’équipe.',
         'Une discussion organisée et la coopération favorisent ce partage.',
-        'La première porte sur des expériences, avec des tâches préparées par les chercheurs.',
+        'Dans la première synthèse, les chercheurs avaient conçu les exercices.',
       ],
       sources: ['lu-2012', 'mesmer-magnus-2009'],
     },
@@ -252,9 +252,9 @@ export const ficheDecider: Fiche = {
       resume: 'Des avis de départ différents trouvent mieux.',
       vitesse: 'complet',
       lines: [
-        'Une expérience a réuni 135 groupes de trois personnes, pour choisir un candidat.',
-        'Quand tous les membres préféraient au départ le même mauvais candidat, presque aucun groupe n’a trouvé le bon.',
-        'Quand les avis de départ différaient, les groupes ont trouvé nettement plus souvent.',
+        'Dans une expérience, 135 groupes de 3 personnes choisissent un candidat.',
+        'Dans certains groupes, tous préféraient le même mauvais candidat au départ. Presque aucun n’a trouvé le bon.',
+        'Avec des avis initialement différents, les groupes réussissaient nettement plus souvent.',
         'Même quand aucun avis de départ n’était juste.',
         'La discussion était plus riche, et moins orientée.',
         'Les chercheurs n’ont pas testé l’avis écrit avant la discussion. C’est une piste pour garder les différences visibles.',
@@ -272,7 +272,7 @@ export const ficheDecider: Fiche = {
         'Le conflit entre personnes va avec une moins bonne performance.',
         'Pour le conflit sur la tâche, les résultats varient.',
         'Une méta-analyse de 2003 le liait à une moins bonne performance.',
-        'Une méta-analyse de 2012, sur 116 études, ne retrouve pas ce lien fort.',
+        'En 2012, une méta-analyse de 116 études trouve un lien moins net.',
         'Le résultat est meilleur quand il reste séparé du conflit entre personnes.',
         'Une autre méta-analyse porte sur la cohésion des groupes.',
         'En moyenne, la cohésion ne change pas la qualité des décisions.',
@@ -288,7 +288,7 @@ export const ficheDecider: Fiche = {
       lines: [
         'Une [[meta-analyse]] réunit 105 échantillons.',
         'Un responsable qui donne de l’autonomie va avec plus de performance.',
-        'Aussi avec plus d’entraide et de créativité, pour chaque personne et pour l’équipe.',
+        'L’autonomie va aussi avec davantage d’entraide et de créativité. Ce lien concerne chaque personne et l’équipe.',
         'L’effet s’ajoute à celui des autres styles de direction.',
         'La confiance, et le sentiment de maîtriser son travail, font le lien.',
         'Ce sont des corrélations.',
@@ -303,7 +303,7 @@ export const ficheDecider: Fiche = {
       contexte: 'equipe-soignante',
       titre: 'La sortie du samedi',
       situation: [
-        'Au staff, l’équipe décide si le patient du lit 7 peut sortir samedi.',
+        'En réunion, l’équipe examine la sortie du patient du lit 7. Peut-il sortir samedi ?',
         'Tous savent qu’il va mieux, et qu’il veut sortir.',
         'Le patient est en soins libres. Inès, Malo et Rose savent chacun une chose que les autres ignorent.',
       ],
@@ -317,7 +317,7 @@ export const ficheDecider: Fiche = {
           '« Ensuite : qu’est-ce que toi seul sais, sur ce patient ? »',
           'Malo : il dort mal. Inès : il sera seul ce week-end. Rose : une prise de sang est prévue lundi.',
           'Le médecin donne son avis en dernier.',
-          'Il va voir le patient, explique ces trois points, et lui demande ce qu’il en pense.',
+          'Il explique ces 3 points au patient et sollicite son avis.',
         ],
         suite: ['Le patient choisit de rester jusqu’à mardi, après la prise de sang.', 'Sa sœur rentre lundi soir : il ne sera plus seul.'],
       },
@@ -349,7 +349,7 @@ export const ficheDecider: Fiche = {
       },
       debrief: [
         'Dicter chaque étape a fait attendre Léo.',
-        'Un but clair, une date, une règle pour prévenir : Léo a pu décider.',
+        'Léo connaissait l’objectif, la date et la règle pour prévenir. Il a pu décider.',
         'La méthode de Léo était meilleure que celle prévue par Sam.',
       ],
     },
@@ -358,7 +358,7 @@ export const ficheDecider: Fiche = {
       contexte: 'famille',
       titre: 'Les vacances d’été',
       situation: [
-        'Alix, son conjoint Jo, et Lou, 16 ans, choisissent les dates des vacances.',
+        'Alix et son conjoint Jo choisissent les dates des vacances. Lou, 16 ans, participe au choix.',
         'Deux semaines sont possibles : juillet ou août.',
       ],
       maladroit: {

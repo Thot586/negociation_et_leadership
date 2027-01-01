@@ -3,7 +3,7 @@ import { fr } from '../lib/text';
 import { neighbours, type ViewId } from '../routes';
 import { Icon } from './Icon';
 
-/** Titre d'une vue : reçoit le focus au changement de vue, pour les lecteurs d'écran. */
+/** Titre d'une vue. Son focus signale le changement de vue aux lecteurs d'écran. */
 export function ViewTitle({ children, className }: { children: ReactNode; className?: string }) {
   return (
     <h1 id="view-title" tabIndex={-1} className={className}>

@@ -85,7 +85,7 @@ const diapos: Diapo[] = [
     puces: ['Agrandir avant de partager.', 'Le premier chiffre sert de repère : le préparer, ou s’en défendre.'],
     etapes: 2,
     notes:
-      'Une méta-analyse de 2025 réunit 90 études et plus de 16 000 personnes. En moyenne, la personne qui fait la première offre obtient plus. Ce premier chiffre sert de repère pour toute la suite.',
+      'Une méta-analyse de 2025 regroupe 90 études. Elle inclut plus de 16 000 personnes. En moyenne, la personne qui fait la première offre obtient plus. Ce premier chiffre sert de repère pour toute la suite.',
   },
   {
     id: 'gestes',
@@ -94,7 +94,7 @@ const diapos: Diapo[] = [
     puces: [puce('tout-sur-la-table'), puce('ouvrir'), puce('contre-repere'), puce('pas-extreme')],
     etapes: 4,
     notes:
-      'Premier geste : lister tous les sujets avant de parler chiffres. Deuxième : si vous connaissez le terrain, ouvrir, avec une offre ambitieuse et défendable. Troisième : face au chiffre de l’autre, revenir à votre but et à ce qu’il fera sans accord. Trois expériences montrent que cela annule l’avantage de son ouverture. Quatrième : pas d’offre extrême. Elle augmente les ruptures, et l’autre se sent moins bien traité.',
+      'Premier geste : lister tous les sujets avant de parler chiffres. Deuxièmement, proposer une offre ambitieuse et défendable si vous connaissez le marché. Troisièmement, face à son chiffre, retrouver votre objectif. Que fera l’autre sans accord ? Trois expériences montrent que cela annule l’avantage de son ouverture. Quatrième : pas d’offre extrême. Elle augmente les ruptures, et l’autre se sent moins bien traité.',
   },
   {
     id: 'schema',
@@ -102,7 +102,7 @@ const diapos: Diapo[] = [
     titre: 'Le devis de la plateforme',
     media: { type: 'illustration', ref: 'face-au-premier-chiffre' },
     notes:
-      'Cas fictif. Une plateforme d’analyses propose un devis de 40 000 euros. Ana ne répond pas dans ce cadre. Elle revient à son but, 25 000 euros, et à son autre option : une plateforme à 30 000 euros. Elle demande ce qui est compris dans le devis. L’accord se fait à 28 000 euros, pour un périmètre ajusté.',
+      'Cas fictif. Une plateforme d’analyses propose un devis de 40 000 euros. Ana ne répond pas dans ce cadre. Elle reprend son objectif de 25 000 euros. Une autre plateforme lui propose 30 000 euros. Elle demande ce qui est compris dans le devis. L’accord se fait à 28 000 euros, pour un périmètre ajusté.',
   },
   {
     id: 'complet',
@@ -111,7 +111,7 @@ const diapos: Diapo[] = [
     puces: [puce('terrain-inconnu'), puce('sur-quoi')],
     etapes: 2,
     notes:
-      'Si vous connaissez mal le terrain, posez des questions avant d’ouvrir : l’effet du premier chiffre diminue un peu quand l’information augmente. Et demandez sur quoi repose le chiffre de l’autre. La réponse ouvre souvent d’autres sujets à échanger.',
+      'Si le marché vous est peu familier, commencer par questionner. Avec davantage d’informations, le premier chiffre influence un peu moins. Et demandez sur quoi repose le chiffre de l’autre. La réponse ouvre souvent d’autres sujets à échanger.',
   },
   {
     id: 'cas',
@@ -125,7 +125,7 @@ const diapos: Diapo[] = [
     ],
     etapes: 4,
     notes:
-      'Cas fictif. Lou, 16 ans, demande 60 euros par mois. Première version : Alix répond 10 euros, par principe. La dispute éclate. Seconde version : Alix demande à quoi servira cet argent. Le bus pour le lycée, et les sorties. Alix propose 30 euros pour les sorties, et paie le pass de bus.',
+      'Cas fictif. Lou, 16 ans, demande 60 euros par mois. Première version : Alix répond 10 euros, par principe. La dispute éclate. Seconde version : Alix demande à quoi servira cet argent. Le bus pour le lycée, et les sorties. Alix propose 30 euros de sorties et paie le pass de bus.',
   },
   {
     id: 'video-devis',
@@ -133,7 +133,7 @@ const diapos: Diapo[] = [
     titre: 'Face au premier chiffre, pas à pas',
     media: { type: 'video', ref: 'devis-plateforme' },
     notes:
-      'La vidéo dure une minute, sans son. D’abord, Ana répond au devis par un autre chiffre, et l’accord se fait autour du devis. Puis quatre étapes. Préparer ses repères : son but, et un autre devis. Noter le chiffre de l’autre, sans y répondre. Demander ce qui est compris dans le prix. Revenir à son but, et ajuster les sujets. Cas fictif.',
+      'La vidéo dure une minute, sans son. Ana répond au devis par un autre chiffre. L’accord final reste proche du devis. Puis quatre étapes. Préparer ses repères : son but, et un autre devis. Noter le chiffre de l’autre, sans y répondre. Demander ce qui est compris dans le prix. Revenir à son but, et ajuster les sujets. Cas fictif.',
   },
   {
     id: 'faire-eviter',
@@ -149,7 +149,7 @@ const diapos: Diapo[] = [
       'Couper la poire en deux avec son chiffre.',
     ],
     notes:
-      'À faire : lister tous les sujets avant les chiffres. Ouvrir quand vous connaissez le terrain. Revenir à votre but face au chiffre de l’autre. À éviter : discuter le prix seul, tout de suite. Une offre extrême, qui fâche. Couper la poire en deux à partir de son chiffre : vous acceptez son repère.',
+      'À faire : lister tous les sujets avant les chiffres. Ouvrir quand vous connaissez le terrain. Revenir à votre but face au chiffre de l’autre. À éviter : discuter le prix seul, tout de suite. Une offre extrême, qui fâche. Partir de son chiffre pour partager l’écart revient à accepter son repère.',
   },
 ];
 
@@ -166,7 +166,7 @@ export const fichePremiereOffre: Fiche = {
   illustration: {
     id: 'face-au-premier-chiffre',
     src: 'art/face-au-premier-chiffre.svg',
-    alt: 'Cas fictif. Sur un axe des prix, le devis d’une plateforme d’analyses à 40 000 euros. Ana revient à deux repères. Son but : 25 000 euros. Une autre plateforme : 30 000 euros. Elle demande ce que comprend le devis. Accord à 28 000 euros, pour un périmètre ajusté.',
+    alt: 'Cas fictif. L’axe des prix situe le devis de la plateforme d’analyses. Il atteint 40 000 euros. Ana revient à deux repères. Son but : 25 000 euros. Une autre plateforme : 30 000 euros. Elle demande ce que comprend le devis. Accord à 28 000 euros, pour un périmètre ajusté.',
     legende: 'Cas fictif. Galinsky et Mussweiler, 2001. Petrowsky et coll., 2025.',
     conclusion: 'Face au premier chiffre, revenir à son but et à ses options.',
   },
@@ -211,7 +211,7 @@ export const fichePremiereOffre: Fiche = {
         title: 'Étape 3 : demander ce qui est compris',
         lines: [
           'Ana : « Qu’est-ce qui est compris dans ce prix ? »',
-          'La plateforme détaille : les analyses, le stockage pendant cinq ans, et un rapport complet.',
+          'La plateforme détaille son offre. Elle comprend les analyses, 5 ans de stockage et un rapport complet.',
         ],
       },
       {
@@ -229,7 +229,7 @@ export const fichePremiereOffre: Fiche = {
         title: 'Après : toutes les analyses faites',
         lines: [
           'Le devis passe de 40 000 à 28 000 euros. Toutes les analyses prévues sont faites.',
-          'Le premier chiffre tire le résultat : une méta-analyse, niveau A. Penser à un autre repère annule cet avantage : trois expériences, niveau B. Demander ce qui est compris dans le prix : avis de praticiens, niveau D.',
+          'Le premier chiffre tire le résultat : une méta-analyse, niveau A. Penser à un autre repère annule cet avantage : trois expériences, niveau B. Les praticiens conseillent de demander ce que le prix comprend. Niveau D.',
           'Cas fictif.',
         ],
       },
@@ -250,7 +250,7 @@ export const fichePremiereOffre: Fiche = {
       titre: 'Agrandir avant de partager',
       resume: 'Tous les sujets sur la table, avant le premier chiffre.',
       lines: [
-        'Parler tout de suite du prix réduit la discussion à un seul sujet.',
+        'Commencer par le prix limite la discussion à ce seul sujet.',
         'Chaque euro gagné par l’un est perdu par l’autre.',
         'Avec plusieurs sujets, les échanges deviennent possibles.',
         'Délais, qualité, garanties, horaires, reconnaissance.',
@@ -265,15 +265,15 @@ export const fichePremiereOffre: Fiche = {
       titre: 'La première offre, un repère qui tire',
       resume: 'Un avantage net, et deux coûts.',
       lines: [
-        'Le premier chiffre posé sur la table sert de repère à toute la suite.',
+        'Le premier chiffre sert de repère pour la suite.',
         '**Ce que montrent les études**',
-        'Une [[meta-analyse]] de 2025 réunit 90 études et plus de 16 000 personnes.',
+        'Une [[meta-analyse]] de 2025 regroupe 90 études. Elle inclut plus de 16 000 personnes.',
         'En moyenne, la personne qui ouvre obtient plus.',
         'Plus son offre est ambitieuse, plus le résultat l’est.',
         'Les offres ambitieuses ont deux coûts.',
         'Plus de ruptures, et l’autre se sent moins bien traité.',
         'Ces effets diminuent quand les sujets sont nombreux.',
-        'Une méta-analyse plus ancienne montre aussi un lien fort entre premier chiffre et résultat.',
+        'Une méta-analyse antérieure relie aussi fortement le premier chiffre au résultat.',
         'Ce lien diminue un peu quand les personnes sont bien informées.',
         'Les études portent surtout sur des [[simulation|simulations]].',
       ],
@@ -285,7 +285,7 @@ export const fichePremiereOffre: Fiche = {
       resume: 'Ne pas répondre dans son cadre.',
       lines: [
         'L’autre ouvre avec un chiffre loin de votre but.',
-        'Le réflexe : proposer un chiffre en face, puis couper la poire en deux.',
+        'Par réflexe, chacun propose un chiffre, puis les 2 partagent l’écart.',
         'Le résultat se fait alors autour de son repère.',
         '**Ce que montrent les études**',
         'Dans trois expériences, la personne qui ouvre obtient plus.',
@@ -305,7 +305,7 @@ export const fichePremiereOffre: Fiche = {
       lines: [
         'Dans une relation qui dure, une offre extrême laisse une trace.',
         'L’autre risque de se sentir moins bien traité.',
-        'En famille ou avec un patient, une proposition juste et expliquée préserve le lien.',
+        'En famille ou avec un patient, préserver la relation compte. Une offre juste et expliquée y contribue.',
         'La méta-analyse ne porte pas sur ces situations. Ce conseil reste un avis.',
       ],
       sources: ['petrowsky-2025'],
@@ -352,7 +352,7 @@ export const fichePremiereOffre: Fiche = {
       situation: [
         'Élie crée une entreprise de formation.',
         'Une clinique veut une formation pour ses équipes.',
-        'Élie connaît bien les prix du marché : de 1 500 à 2 500 euros la journée.',
+        'Élie connaît les tarifs du marché. Une journée coûte entre 1 500 et 2 500 euros.',
       ],
       maladroit: {
         lines: [
@@ -364,7 +364,7 @@ export const fichePremiereOffre: Fiche = {
       },
       reussi: {
         lines: [
-          'Élie ouvre : « Pour deux jours, avec un suivi à un mois : 4 400 euros. »',
+          'Élie propose « Je demande 4 400 euros pour 2 jours. Ce prix inclut un suivi à 1 mois. »',
           '« C’est le prix d’une formation avec suivi, dans la région. »',
           'La clinique : « C’est au-dessus de notre budget. »',
           'Élie : « Sans le suivi à un mois, 3 800 euros. »',
@@ -373,7 +373,7 @@ export const fichePremiereOffre: Fiche = {
       },
       debrief: [
         'Demander le budget a laissé l’autre poser le repère.',
-        'Élie connaissait le terrain : ouvrir avec une raison a fixé un repère juste.',
+        'Élie connaissait le marché. Justifier son premier chiffre a fixé un repère équitable.',
         'L’offre était ambitieuse, pas extrême : la discussion a continué.',
       ],
     },

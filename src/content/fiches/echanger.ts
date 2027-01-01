@@ -14,7 +14,7 @@ const gestes: Geste[] = [
   {
     id: 'priorites',
     texte:
-      'Classer vos sujets, du plus important au moins important. Puis demander à l’autre les siens : « Qu’est-ce qui compte le plus pour vous ? » Chercher ces informations mène à de meilleurs accords pour les deux.',
+      'Classer vos sujets, du plus important au moins important. Puis demander ses priorités à l’autre. « Qu’est-ce qui compte le plus pour vous ? » Chercher ces informations mène à de meilleurs accords pour les deux.',
     court: 'Mes priorités, puis les siennes.',
     preuve: 'B',
     sources: ['thompson-1991'],
@@ -30,7 +30,7 @@ const gestes: Geste[] = [
   {
     id: 'trois-offres',
     texte:
-      'Proposer deux ou trois offres de même valeur pour vous, en même temps. L’autre choisit. Son choix montre ce qui compte pour lui.',
+      'Proposer ensemble 2 ou 3 offres de même valeur pour vous. L’autre choisit. Son choix montre ce qui compte pour lui.',
     court: 'Deux ou trois offres de même valeur pour moi.',
     preuve: 'B',
     sources: ['leonardelli-2019'],
@@ -46,7 +46,7 @@ const gestes: Geste[] = [
   {
     id: 'reveler',
     texte:
-      'Dire vos priorités, sans dire votre [[seuil]]. Quand un seul sujet est en jeu, révéler ce que vous voulez peut coûter.',
+      'Dire vos priorités, sans dire votre [[seuil]]. Sur un seul sujet, dévoiler ses préférences peut coûter cher.',
     court: 'Dire mes priorités, garder mon seuil.',
     preuve: 'C',
     sources: ['murnighan-1999', 'thompson-1991'],
@@ -93,7 +93,7 @@ const diapos: Diapo[] = [
     puces: [puce('priorites'), puce('echanger'), puce('trois-offres'), puce('ferme-souple')],
     etapes: 4,
     notes:
-      'Premier geste : classer vos sujets, puis demander ceux de l’autre. Deux expériences montrent que chercher ces informations mène à de meilleurs accords communs. Deuxième : céder ce qui compte peu pour vous, contre ce qui compte beaucoup. Troisième : proposer deux ou trois offres de même valeur pour vous. Six expériences appuient ce geste. Quatrième : vous soucier du résultat de l’autre, et tenir vos objectifs. Une méta-analyse le soutient.',
+      'Premier geste : classer vos sujets, puis demander ceux de l’autre. Dans 2 expériences, chercher ces informations améliore l’accord pour les 2 parties. Deuxièmement, céder sur un point secondaire pour obtenir votre priorité. Troisième : proposer deux ou trois offres de même valeur pour vous. Six expériences appuient ce geste. Quatrième : vous soucier du résultat de l’autre, et tenir vos objectifs. Une méta-analyse le soutient.',
   },
   {
     id: 'trois-offres',
@@ -101,7 +101,7 @@ const diapos: Diapo[] = [
     titre: 'Trois offres, un choix qui renseigne',
     media: { type: 'illustration', ref: 'trois-offres' },
     notes:
-      'Cas fictif. Une jeune entreprise propose trois offres à un premier client. Les trois ont la même valeur pour elle. Le client choisit l’offre au prix le plus bas, avec un délai plus long. Il tient au prix, moins au délai. La suite de la discussion peut porter sur le délai.',
+      'Cas fictif. Une jeune entreprise propose trois offres à un premier client. Les trois ont la même valeur pour elle. Le client accepte un délai plus long pour payer moins. Il tient au prix, moins au délai. La suite de la discussion peut porter sur le délai.',
   },
   {
     id: 'complet',
@@ -110,7 +110,7 @@ const diapos: Diapo[] = [
     puces: [puce('reveler'), puce('but-commun')],
     etapes: 2,
     notes:
-      'Dire vos priorités aide à trouver des échanges. Votre seuil, gardez-le pour vous. Deux expériences montrent qu’en marchandage sur un seul sujet, révéler ses préférences coûte. Nommer un but commun donne un cadre aux échanges, c’est un conseil de praticiens.',
+      'Dire vos priorités aide à trouver des échanges. Votre seuil, gardez-le pour vous. Dans 2 expériences, le marchandage porte sur un seul sujet. Dévoiler ses préférences coûte alors cher. Des praticiens conseillent de nommer un but commun pour guider les échanges.',
   },
   {
     id: 'cas',
@@ -132,7 +132,7 @@ const diapos: Diapo[] = [
     titre: 'Trois offres de même valeur, pas à pas',
     media: { type: 'video', ref: 'premier-client' },
     notes:
-      'La vidéo dure une minute, sans son. D’abord, Sam baisse son prix sans rien demander, et le client demande plus encore. Puis quatre étapes. Classer ses priorités. Préparer trois offres de même valeur. Laisser le client choisir : son choix montre que le prix compte plus que le délai. Demander en retour ce qui compte : une référence. Cas fictif.',
+      'La vidéo dure une minute, sans son. Sam baisse son prix sans contrepartie. Le client demande encore plus. Puis quatre étapes. Classer ses priorités. Préparer trois offres de même valeur. Laisser choisir le client. Il privilégie le prix au délai. Demander en retour ce qui compte : une référence. Cas fictif.',
   },
   {
     id: 'faire-eviter',
@@ -165,13 +165,13 @@ export const ficheEchanger: Fiche = {
   illustration: {
     id: 'trois-offres',
     src: 'art/trois-offres.svg',
-    alt: 'Cas fictif. Une jeune entreprise propose trois offres de même valeur pour elle à un premier client. Offre A : 12 000 euros, livraison en 2 mois, assistance 6 mois. Offre B : 10 000 euros, livraison en 4 mois, assistance 6 mois. Offre C : 14 000 euros, livraison en 2 mois, assistance 12 mois. Le client choisit B. Il tient au prix, moins au délai.',
+    alt: 'Cas fictif. Une jeune entreprise propose 3 offres à son premier client. Toutes ont la même valeur pour elle. Offre A : 12 000 euros, livraison en 2 mois, assistance 6 mois. Offre B : 10 000 euros, livraison en 4 mois, assistance 6 mois. Offre C : 14 000 euros, livraison en 2 mois, assistance 12 mois. Le client choisit B. Il tient au prix, moins au délai.',
     legende: 'Cas fictif. Leonardelli et coll., 2019, six expériences.',
     conclusion: 'Le choix de l’autre montre ses priorités.',
   },
   histoire: {
     munich: 'Les ravisseurs réclament plus de 200 prisonniers, puis un avion. Leurs chefs attendent aussi un succès de propagande.',
-    cuba: 'L’échange public : le retrait des missiles, contre la promesse de ne pas envahir Cuba.',
+    cuba: 'Publiquement, le retrait des missiles répond à une promesse. Les États-Unis s’engagent à ne pas envahir Cuba.',
     sources: ['bpb-2022', 'riegler-2022', 'frus-1962-d96'],
   },
   video: {
@@ -196,7 +196,7 @@ export const ficheEchanger: Fiche = {
         t: 13.5,
         label: 'Priorités',
         title: 'Étape 1 : classer ses priorités',
-        lines: ['Avant le rendez-vous, Sam classe ses priorités : couvrir les coûts, une référence pour la suite, puis le délai, qui compte peu.'],
+        lines: ['Avant le rendez-vous, Sam classe ses priorités. Couvrir les coûts vient en premier, puis obtenir une référence. Le délai compte peu.'],
       },
       {
         t: 21.5,
@@ -222,7 +222,7 @@ export const ficheEchanger: Fiche = {
         title: 'Après : un contrat qui couvre les coûts',
         lines: [
           'Le contrat couvre les coûts. Sam obtient une référence utile pour les clients suivants.',
-          'Classer ses priorités : des expériences, niveau B. Trois offres de même valeur : six expériences, niveau B. Céder ce qui compte peu, contre ce qui compte beaucoup : avis de praticiens, niveau D.',
+          'Classer ses priorités : des expériences, niveau B. Trois offres de même valeur : six expériences, niveau B. Les praticiens conseillent une concession secondaire en échange d’une priorité. Niveau D.',
           'Cas fictif.',
         ],
       },
@@ -250,8 +250,8 @@ export const ficheEchanger: Fiche = {
         'Céder la date contre le télétravail fait gagner les deux.',
         '**Ce que montrent les études**',
         'Beaucoup de personnes pensent que l’autre veut l’inverse sur tout.',
-        'Une méta-analyse de 32 expériences montre que les points communs passent souvent inaperçus.',
-        'Deux expériences l’ont testé : chercher les priorités de l’autre, ou dire les siennes.',
+        'Une méta-analyse de 32 expériences révèle des points communs souvent inaperçus.',
+        'Deux expériences comparent ces stratégies. Chercher les priorités de l’autre ou indiquer les siennes.',
         'Les accords deviennent meilleurs pour les deux.',
         'Il suffit qu’une seule des deux personnes le fasse.',
       ],
@@ -262,7 +262,7 @@ export const ficheEchanger: Fiche = {
       titre: 'Deux ou trois offres en même temps',
       resume: 'Même valeur pour vous, un choix qui renseigne.',
       lines: [
-        'Préparez deux ou trois offres qui ont vraiment la même valeur pour vous.',
+        'Préparer 2 ou 3 offres de valeur vraiment égale pour vous.',
         'Elles diffèrent sur les sujets.',
         'Plus cher et plus rapide, ou moins cher et plus lent.',
         'Présentez-les ensemble, et laissez l’autre choisir.',
@@ -315,7 +315,7 @@ export const ficheEchanger: Fiche = {
       contexte: 'equipe-soignante',
       titre: 'Les gardes de janvier',
       situation: [
-        'Inès et Malo, infirmiers dans le même service, doivent se répartir les gardes de janvier.',
+        'Inès et Malo travaillent comme infirmiers dans le même service. Ils se répartissent les gardes de janvier.',
         'Chacun voudrait en faire moins.',
         'La cadre leur demande de s’entendre.',
       ],

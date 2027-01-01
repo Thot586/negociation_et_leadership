@@ -11,7 +11,7 @@ export const glossaire: Terme[] = [
     mot: 'Simulation',
     definition: [
       'En recherche : une situation jouée, avec un enjeu inventé.',
-      'Par exemple, une négociation entre étudiants, ou un soin d’urgence sur un mannequin.',
+      'Une négociation entre étudiants ou un soin urgent sur mannequin, par exemple.',
       'Ses résultats ne valent pas toujours dans la vraie vie.',
     ],
   },
@@ -27,8 +27,8 @@ export const glossaire: Terme[] = [
     id: 'risque-de-biais',
     mot: 'Risque de biais',
     definition: [
-      'Le risque qu’une étude se trompe à cause de sa façon de faire.',
-      'Par exemple : des groupes mal comparés, ou des résultats mesurés par ceux qui savent qui a reçu quoi.',
+      'Risque que la méthode de l’étude fausse ses résultats.',
+      'Les groupes peuvent différer dès le départ. Les évaluateurs peuvent aussi connaître le traitement reçu par chacun.',
     ],
   },
   {
@@ -51,7 +51,7 @@ export const glossaire: Terme[] = [
     id: 'essai-randomise',
     mot: 'Essai randomisé',
     definition: [
-      'Une étude où le tirage au sort décide qui reçoit la méthode testée.',
+      'Une étude où le hasard détermine qui reçoit la méthode testée.',
       'C’est la façon la plus sûre de savoir si une méthode marche.',
     ],
   },
@@ -128,7 +128,7 @@ export const glossaire: Terme[] = [
       'Lettre qui dit si la recherche appuie un conseil.',
       'A : au moins une méta-analyse, ou une revue systématique d’essais.',
       'B : plusieurs études concordantes, ou une revue d’études d’observation.',
-      'C : une étude isolée, des observations, ou un résultat étendu à une autre situation.',
+      'Le niveau C couvre notamment les études isolées et les observations. Il inclut aussi les résultats appliqués à une autre situation.',
       'D : avis de praticiens, principe, ou cas historique.',
     ],
   },
@@ -147,8 +147,8 @@ export const glossaire: Terme[] = [
     definition: [
       'Une image utilisée par des cliniciens.',
       'Dans la fenêtre, une personne peut réfléchir et écouter.',
-      'Au-dessus, elle est trop agitée. En dessous, elle est éteinte.',
-      'Elle aide à se repérer.',
+      'Au-dessus, elle est trop agitée pour écouter. En dessous, elle peut se figer et ne plus répondre.',
+      'Cette image aide à choisir quand proposer une pause.',
       'Aucune étude ne la mesure.',
     ],
   },
@@ -168,7 +168,7 @@ export const glossaire: Terme[] = [
     mot: 'Plan « si… alors… »',
     definition: [
       'Une réaction préparée à l’avance pour une situation précise.',
-      'Par exemple : « Si l’autre dit non, alors je demande ce qui le gêne. »',
+      '« Si l’autre refuse, je lui demande ce qui le gêne. »',
       'Le moment venu, la réaction vient plus facilement.',
     ],
   },
@@ -215,14 +215,14 @@ export const glossaire: Terme[] = [
     mot: 'Entretien motivationnel',
     definition: [
       'Une façon de parler avec une personne qui hésite à changer.',
-      'Le soignant cherche avec elle ses propres raisons de changer, sans la forcer.',
+      'Le soignant explore avec elle ses raisons de changer, sans la forcer.',
     ],
   },
   {
     id: 'desescalade',
     mot: 'Désescalade',
     definition: [
-      'Des gestes et des paroles pour aider une personne agitée à se calmer.',
+      'Des gestes et des paroles pour apaiser une personne agitée.',
       'Sans contrainte physique, et sans médicament forcé.',
     ],
   },
@@ -230,7 +230,7 @@ export const glossaire: Terme[] = [
     id: 'correlation',
     mot: 'Corrélation',
     definition: [
-      'Deux choses qui vont ensemble : quand l’une monte, l’autre monte aussi, ou baisse.',
+      'Deux éléments varient ensemble. Quand l’un augmente, l’autre peut augmenter ou diminuer.',
       'Cela ne prouve pas que l’une cause l’autre.',
     ],
   },
@@ -238,14 +238,14 @@ export const glossaire: Terme[] = [
     id: 'tirage-au-sort',
     mot: 'Tirage au sort',
     definition: [
-      'Dans une étude, le hasard décide qui reçoit la méthode testée et qui ne la reçoit pas.',
-      'Les deux groupes se ressemblent au départ, en moyenne : une différence nette à la fin vient de la méthode.',
+      'Le hasard répartit les participants entre les groupes. Certains reçoivent la méthode testée, les autres non.',
+      'Les groupes se ressemblent en moyenne au départ. Cela aide à distinguer l’effet de la méthode des différences initiales.',
     ],
   },
   {
     id: 'contention',
     mot: 'Contention',
-    definition: ['Attacher une personne agitée pour l’empêcher de se blesser ou de blesser les autres.', 'C’est une décision médicale, encadrée par la loi.'],
+    definition: ['Immobiliser une personne agitée par des attaches pour prévenir les blessures. Le risque peut concerner la personne ou son entourage.', 'C’est une décision médicale, encadrée par la loi.'],
   },
   {
     id: 'consensus-experts',
@@ -255,12 +255,12 @@ export const glossaire: Terme[] = [
   {
     id: 'psychose',
     mot: 'Psychose',
-    definition: ['Une maladie où la personne perd en partie le contact avec la réalité.', 'Elle peut entendre des voix, ou avoir des idées fausses dont elle est sûre.'],
+    definition: ['Cette maladie peut modifier la perception de la réalité.', 'La personne peut entendre des voix ou avoir des convictions erronées.'],
   },
   {
     id: 'levee-de-fonds',
     mot: 'Levée de fonds',
-    definition: ['Une jeune entreprise reçoit de l’argent d’investisseurs, en échange d’une part de l’entreprise.'],
+    definition: ['Des investisseurs apportent de l’argent à une jeune entreprise. Ils reçoivent en échange des parts de cette entreprise.'],
   },
   {
     id: 'propagande',
@@ -270,7 +270,7 @@ export const glossaire: Terme[] = [
   {
     id: 'blocus',
     mot: 'Blocus',
-    definition: ['Fermer par la force l’accès à un pays, par la mer ou par la terre.', 'C’est un acte de guerre.'],
+    definition: ['Empêcher par la force l’accès terrestre ou maritime à un pays.', 'C’est un acte de guerre.'],
   },
   {
     id: 'saed',

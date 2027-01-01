@@ -13,7 +13,7 @@ const gestes: Geste[] = [
   {
     id: 'nommer',
     texte:
-      'Mettre un mot sur votre émotion, pour vous : « Je sens de la colère. » En laboratoire, cela aide quand l’émotion est forte. Quand elle est faible, cela peut l’augmenter.',
+      'Nommer votre émotion intérieurement. « Je sens de la colère. » En laboratoire, cela aide quand l’émotion est forte. Quand elle est faible, cela peut l’augmenter.',
     court: 'Émotion forte : la nommer pour soi.',
     preuve: 'C',
     sources: ['levy-gigi-2022', 'torre-lieberman-2018'],
@@ -37,7 +37,7 @@ const gestes: Geste[] = [
   {
     id: 'colere-autre',
     texte:
-      'Face à la colère de l’autre, ne pas céder à l’intensité. Lui demander ce qui compte vraiment, et jusqu’où il peut aller. La colère pousse souvent à céder, car elle fait croire que l’autre est à sa limite.',
+      'Face à la colère de l’autre, ne pas céder à l’intensité. Lui demander ce qui compte vraiment, et jusqu’où il peut aller. La colère laisse croire que l’autre a atteint sa limite. Elle pousse souvent à céder.',
     court: 'Colère de l’autre : demander sa vraie limite.',
     preuve: 'D',
     sources: ['van-kleef-2004a', 'sharma-2020'],
@@ -91,7 +91,7 @@ const diapos: Diapo[] = [
     puces: ['Mon émotion : la nommer, la relire.', 'Celle de l’autre : chercher ce qui compte.'],
     etapes: 2,
     notes:
-      'Votre émotion vous renseigne sur ce qui compte pour vous. Vous pouvez la nommer et chercher une autre lecture. L’émotion de l’autre renseigne sur ce qui compte pour lui. Une colère forte ne prouve pas qu’il a raison, ni qu’il ne peut pas bouger.',
+      'Votre émotion vous renseigne sur ce qui compte pour vous. Vous pouvez la nommer et chercher une autre lecture. L’émotion de l’autre renseigne sur ce qui compte pour lui. Sa colère ne prouve rien. Il peut se tromper ou avoir encore une marge de négociation.',
   },
   {
     id: 'gestes-soi',
@@ -100,7 +100,7 @@ const diapos: Diapo[] = [
     puces: [puce('nommer'), puce('autre-regard'), puce('cacher')],
     etapes: 3,
     notes:
-      'En laboratoire, nommer son émotion aide quand elle est forte, et peut gêner quand elle est faible : niveau C. Regarder la scène avec du recul, comme un témoin, calme l’émotion un peu, ou moyennement : une méta-analyse de laboratoire, niveau A. Retenir l’expression de sa colère la calme un peu. Chasser le ressenti ou les pensées ne marche pas. Même méta-analyse, niveau A.',
+      'En laboratoire, nommer une émotion forte aide. Nommer une émotion faible peut gêner. Niveau C. Une méta-analyse regroupe des expériences de laboratoire. Observer la scène en témoin calme légèrement à modérément l’émotion. Niveau A. Retenir l’expression de sa colère la calme un peu. Chasser le ressenti ou les pensées ne marche pas. Même méta-analyse, niveau A.',
   },
   {
     id: 'calmer',
@@ -109,7 +109,7 @@ const diapos: Diapo[] = [
     puces: ['Mesuré tout de suite, en laboratoire.'],
     media: { type: 'illustration', ref: 'calmer-emotion' },
     notes:
-      'Une méta-analyse réunit 306 comparaisons, en laboratoire. Prendre du recul, comme un témoin extérieur, a l’effet le plus net, petit à moyen. Relire la situation a un effet petit à moyen. Retenir l’expression sur le visage a un petit effet. Chasser le ressenti ou les pensées n’a aucun effet. Ces effets sont mesurés tout de suite, sur des émotions provoquées par des images ou des films.',
+      'Une méta-analyse réunit 306 comparaisons, en laboratoire. Observer la scène en témoin a l’effet le plus net. Cet effet reste faible à modéré. Relire la situation a un effet petit à moyen. Retenir l’expression sur le visage a un petit effet. Chasser le ressenti ou les pensées n’a aucun effet. Des images ou des films provoquent ces émotions. Les chercheurs mesurent les effets immédiatement après.',
   },
   {
     id: 'gestes-autre',
@@ -118,7 +118,7 @@ const diapos: Diapo[] = [
     puces: [puce('colere-autre'), puce('pas-jouer')],
     etapes: 2,
     notes:
-      'Dans des simulations, les personnes concèdent plus à un adversaire en colère qu’à un adversaire content. Elles en déduisent sa limite. Une méta-analyse de 64 études, sur les émotions négatives, va dans le même sens. Elle montre aussi que la confiance baisse. Demander à l’autre sa vraie limite découle de ce mécanisme : c’est un avis, niveau D. Jouer la colère est écarté : c’est tromper. La colère affichée abîme la confiance, et l’effet s’inverse chez certains négociateurs.',
+      'Dans les simulations, les adversaires en colère obtiennent davantage de concessions. Face à un adversaire content, les négociateurs cèdent moins. Les négociateurs croient que la colère révèle la limite de l’autre. Une méta-analyse regroupe 64 études sur les émotions négatives. Ses résultats vont dans le même sens. Elle montre aussi que la confiance baisse. Cette observation suggère de demander à l’autre sa vraie limite. Cet avis relève du niveau D. Jouer la colère est écarté : c’est tromper. La colère affichée abîme la confiance, et l’effet s’inverse chez certains négociateurs.',
   },
   {
     id: 'conditions',
@@ -131,7 +131,7 @@ const diapos: Diapo[] = [
     ],
     etapes: 3,
     notes:
-      'L’effet de la colère a des limites. Il disparaît si l’autre a déjà fait de grosses concessions. Une personne pressée, ou en position de force, est moins influencée par la colère de l’autre. Dans trois études, la colère fait céder les Américains d’origine européenne. Des négociateurs asiatiques et américains d’origine asiatique cèdent alors moins que sans colère. Une étude montre que la norme de ce qui est convenable explique l’écart.',
+      'L’effet de la colère a des limites. Il disparaît si l’autre a déjà fait de grosses concessions. La colère influence moins les personnes pressées ou en position de force. Dans trois études, la colère fait céder les Américains d’origine européenne. Les négociateurs asiatiques et américains d’origine asiatique étudiés cèdent alors moins. Sans colère, ils cèdent davantage. Une étude explique cet écart par les règles de conduite jugées acceptables.',
   },
   {
     id: 'cas-patient',
@@ -145,7 +145,7 @@ const diapos: Diapo[] = [
     ],
     etapes: 4,
     notes:
-      'Cas fictif. Un patient crie à l’accueil qu’il veut voir le médecin tout de suite. Première version : l’infirmière cède pour l’apaiser. Un patient prévu attend une heure de plus. Seconde version : elle nomme ce qu’elle entend et demande ce qui compte. Le patient attend le résultat d’une prise de sang. Elle le lui obtient en dix minutes.',
+      'Cas fictif. Un patient crie à l’accueil. Il exige de voir le médecin immédiatement. Première version : l’infirmière cède pour l’apaiser. Un patient prévu attend une heure de plus. Seconde version : elle nomme ce qu’elle entend et demande ce qui compte. Le patient attend le résultat d’une prise de sang. Elle le lui obtient en dix minutes.',
   },
   {
     id: 'video-accueil',
@@ -153,7 +153,7 @@ const diapos: Diapo[] = [
     titre: 'Le patient qui veut voir le médecin, pas à pas',
     media: { type: 'video', ref: 'patient-accueil' },
     notes:
-      'La vidéo dure une minute, sans son. D’abord, Camille cède au patient qui crie, et un patient prévu attend une heure de plus. Puis quatre étapes. Camille respire et met un mot sur son émotion. Elle voit la situation du côté du patient. Elle demande ce qui compte vraiment : un résultat de prise de sang. Elle garde la limite et propose ce qui est possible. Le patient repart rassuré. Cas fictif.',
+      'La vidéo dure une minute, sans son. Camille cède au patient qui crie. Un patient avec rendez-vous attend 1 heure de plus. Puis quatre étapes. Camille respire et met un mot sur son émotion. Elle voit la situation du côté du patient. Elle demande ce qui compte vraiment : un résultat de prise de sang. Elle garde la limite et propose ce qui est possible. Le patient repart rassuré. Cas fictif.',
   },
   {
     id: 'faire-eviter',
@@ -169,7 +169,7 @@ const diapos: Diapo[] = [
       'Deviner l’émotion sur un visage.',
     ],
     notes:
-      'À faire : nommer votre émotion, pour vous. Demander à l’autre ce qui compte vraiment. Écrire votre première offre avant de négocier, si vous êtes anxieux. À éviter : céder parce que l’autre crie. Jouer la colère pour obtenir quelque chose. Deviner l’émotion de l’autre à partir de son visage ou de sa posture : la recherche ne soutient pas ce décodage.',
+      'À faire : nommer votre émotion, pour vous. Demander à l’autre ce qui compte vraiment. Écrire votre première offre avant de négocier, si vous êtes anxieux. À éviter : céder parce que l’autre crie. Jouer la colère pour obtenir quelque chose. Le visage et la posture donnent des indices. La recherche ne valide pas leur interprétation comme preuve d’une émotion précise.',
   },
   {
     id: 'conclusion',
@@ -178,7 +178,7 @@ const diapos: Diapo[] = [
     puces: ['Nommer.', 'Relire.', 'Demander ce qui compte.'],
     etapes: 3,
     notes:
-      'Une émotion forte, la vôtre ou celle de l’autre, ne fixe pas la limite. Nommer l’émotion. Chercher une autre lecture. Demander ce qui compte vraiment.',
+      'Ni votre émotion ni celle de l’autre ne fixe la limite. Nommer l’émotion. Chercher une autre lecture. Demander ce qui compte vraiment.',
   },
 ];
 
@@ -189,7 +189,7 @@ export const ficheEmotions: Fiche = {
   volet: 'socle',
   phase: 'socle',
   essentiel: {
-    idee: ['Une émotion donne une information sur ce qui compte.', 'Son intensité ne dit pas qui a raison, ni jusqu’où l’autre peut aller.'],
+    idee: ['Une émotion donne une information sur ce qui compte.', 'Son intensité ne révèle ni le bon droit ni la marge disponible.'],
     gestes,
   },
   illustrations: [
@@ -214,7 +214,7 @@ export const ficheEmotions: Fiche = {
         label: 'Avant',
         title: 'Avant : céder à l’intensité',
         lines: [
-          'Un patient sans rendez-vous crie à l’accueil : « Je veux voir le médecin maintenant ! »',
+          'Un patient sans rendez-vous crie à l’accueil. « Je veux voir le médecin maintenant ! »',
           'Camille, infirmière, gênée : « Bon, je vais voir ce que je peux faire. » Elle le fait passer avant les autres.',
           'Un patient prévu attend une heure de plus.',
         ],
@@ -253,7 +253,7 @@ export const ficheEmotions: Fiche = {
         lines: [
           'Le résultat est arrivé, il est normal. Le médecin le confirme par écrit dans la journée. Le patient repart rassuré.',
           'Mettre un mot sur son émotion : des expériences, niveau C.',
-          'Voir son côté, ne pas céder, chercher le besoin : avis de praticiens, niveau D.',
+          'Les praticiens conseillent de reconnaître son point de vue sans céder. Chercher ensuite son besoin. Niveau D.',
           'Cas fictif.',
         ],
       },
@@ -294,7 +294,7 @@ export const ficheEmotions: Fiche = {
         'Ces expériences portent sur des émotions variées. Aucune ne porte sur un vrai conflit.',
         'Relire la situation la calme de façon petite à moyenne.',
         '**Retenir l’expression**',
-        'Retenir sa colère sur le visage diminue un peu ses signes, sur le moment.',
+        'Cacher sa colère atténue un peu ses signes visibles sur le moment.',
         'Chasser le ressenti ou les pensées ne calme pas.',
         'Le coût dans la durée n’a pas été mesuré.',
         '**Choisir**',
@@ -311,17 +311,17 @@ export const ficheEmotions: Fiche = {
         '**Ce que montrent les études**',
         'Dans des négociations sur ordinateur, l’adversaire est simulé.',
         'Ses émotions sont annoncées par écrit.',
-        'Les personnes concèdent plus à un adversaire en colère qu’à un adversaire content.',
-        'Elles en déduisent sa limite, et baissent leurs demandes.',
+        'Un adversaire en colère obtient davantage de concessions qu’un adversaire content.',
+        'Les négociateurs croient connaître sa limite et réduisent leurs demandes.',
         'Une méta-analyse de 64 études, sur les émotions négatives, concorde.',
         'Elle montre aussi que la confiance baisse.',
         '**Les conditions**',
         'L’effet disparaît si l’autre a déjà fait de gros efforts.',
-        'Une personne pressée par le temps est moins influencée par la colère de l’autre.',
+        'La colère de l’autre influence moins une personne pressée.',
         'Chez une personne en position de force, l’effet n’apparaît pas.',
         'Dans trois études, des négociateurs asiatiques ou d’origine asiatique font l’inverse.',
-        'Face à la colère, ils cèdent moins que face à un adversaire sans colère.',
-        'Une étude montre que la norme de ce qui est convenable explique l’écart.',
+        'Ils cèdent moins face à la colère que face au calme.',
+        'Une étude explique cet écart par les règles de conduite jugées acceptables.',
         '**Ce que la fiche en tire**',
         'La colère de l’autre vous renseigne sur ce qui compte pour lui.',
         'Elle ne vous dit pas sa vraie limite.',
@@ -335,12 +335,12 @@ export const ficheEmotions: Fiche = {
       titre: 'L’anxiété fait demander moins',
       resume: 'Des étudiants anxieux font de plus petites offres et partent plus tôt.',
       lines: [
-        'Dans 4 expériences, des étudiants sont rendus anxieux par de la musique ou des films.',
+        'Dans 4 expériences, des musiques ou des films rendent des étudiants anxieux.',
         'Leurs premières offres sont plus basses.',
         'Ils quittent la négociation plus tôt.',
         'Ils gagnent moins.',
         'La confiance en soi réduit cet effet.',
-        'Écrire sa première offre à l’avance est un remède proposé par des [[praticien|praticiens]].',
+        'Des [[praticien|praticiens]] proposent d’écrire sa première offre à l’avance.',
         'Ce remède n’a pas été testé.',
       ],
       sources: ['brooks-schweitzer-2011'],
@@ -362,7 +362,7 @@ export const ficheEmotions: Fiche = {
         'Pour connaître l’émotion de l’autre, une question vaut mieux qu’une supposition.',
         '« Vous avez l’air contrarié. Je me trompe ? »',
         'Même chose pour le mensonge.',
-        'En regardant ou en écoutant quelqu’un, une personne repère le vrai du faux 54 fois sur 100.',
+        'En regardant ou écoutant quelqu’un, chacun essaie de repérer les mensonges. Le jugement est juste 54 fois sur 100.',
         'Le hasard donne 50.',
       ],
       sources: ['sharma-2020', 'adam-2010', 'bond-depaulo-2006'],
@@ -433,8 +433,8 @@ export const ficheEmotions: Fiche = {
         suite: ['Le client accepte.', 'Le problème est réglé en deux jours.'],
       },
       debrief: [
-        'La colère du client a fait croire à Sam qu’il n’y avait pas d’autre issue.',
-        'La question a fait apparaître ce qui comptait vraiment : la clôture du mois.',
+        'Devant la colère du client, Sam croyait n’avoir aucun choix.',
+        'La question révèle la priorité du client. Il faut clôturer le mois.',
         'Le geste commercial est resté à la mesure du problème.',
       ],
     },
@@ -444,7 +444,7 @@ export const ficheEmotions: Fiche = {
       titre: 'Un enfant qui crie',
       situation: ['Mia a 8 ans.', 'Il est 20 h, l’heure du coucher.', 'Mia crie : « Je ne veux pas dormir ! »', 'Alix, son parent, est à bout de forces.'],
       maladroit: {
-        lines: ['Alix crie à son tour : « Tu vas au lit, un point c’est tout ! »'],
+        lines: ['Alix crie aussi. « Tu vas au lit, un point c’est tout ! »'],
         suite: ['Mia pleure pendant une demi-heure.', 'Alix s’en veut toute la soirée.'],
       },
       reussi: {

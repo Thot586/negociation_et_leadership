@@ -14,7 +14,7 @@ const gestes: Geste[] = [
   {
     id: 'mon-etat',
     texte:
-      'Avant la rencontre, repérer votre état. Trop agité, prêt à réfléchir, ou éteint ? Si besoin, d’abord redescendre ou vous relancer. La [[fenetre-de-tolerance|fenêtre de tolérance]], une image venue de la clinique, aide à se repérer.',
+      'Avant la rencontre, pouvez-vous écouter et réfléchir ? Votre cœur bat-il très vite ? Avez-vous envie de tout accepter pour en finir ? Une pause peut aider dans ces deux situations. La [[fenetre-de-tolerance|fenêtre de tolérance]] aide à se repérer. Cette image vient de la pratique clinique.',
     court: 'Repérer mon état avant d’entrer.',
     preuve: 'D',
     sources: ['nordanger-braarud-2014'],
@@ -30,7 +30,7 @@ const gestes: Geste[] = [
   {
     id: 'seuil',
     texte:
-      'Écrire votre [[seuil]] : le résultat le plus bas que vous acceptez. Il dépend de votre [[solution-de-rechange|solution de rechange]], votre plan sans accord. Fisher, Ury et Patton mettent en garde contre une limite trop rigide : ils comparent chaque offre à la solution de rechange.',
+      'Écrire votre [[seuil]] : le résultat le plus bas que vous acceptez. Il dépend de votre [[solution-de-rechange|solution de rechange]], votre plan sans accord. Fisher, Ury et Patton déconseillent une limite trop rigide. Ils comparent chaque offre à la solution de rechange.',
     court: 'Écrire mon seuil, et mon plan sans accord.',
     preuve: 'D',
     sources: ['fisher-ury-patton-2011'],
@@ -83,7 +83,7 @@ const diapos: Diapo[] = [
     titre: 'Munich, septembre 1972',
     media: { type: 'illustration', ref: 'frise-munich' },
     notes:
-      'En ouverture, une prise d’otages. Le 5 septembre 1972, huit membres de Septembre noir entrent dans le village olympique de Munich. Onze membres de l’équipe d’Israël et un policier sont tués. Les historiens relèvent un manque à chaque étape : ni plan de crise, ni négociateur formé, les mêmes responsables qui parlent et décident, une ruse sans les moyens de la mener, des questions restées trop longtemps sans réponse. Chaque fiche du cycle reprend une de ces étapes, avec Cuba 1962 en regard. Un cas historique illustre : il ne prouve pas.',
+      'En ouverture, une prise d’otages. Le 5 septembre 1972, 8 hommes entrent dans le village olympique. Ils appartiennent au groupe Septembre noir. Onze membres de l’équipe d’Israël et un policier sont tués. Les historiens relèvent des lacunes à chaque étape. Les responsables manquent de plan de crise et de négociateur formé. Les mêmes personnes parlent et décident. Une ruse échoue faute de moyens. Des questions restent trop longtemps sans réponse. Chaque fiche compare une étape avec la crise de Cuba en 1962. Un cas historique illustre : il ne prouve pas.',
   },
   {
     id: 'idee',
@@ -92,7 +92,7 @@ const diapos: Diapo[] = [
     puces: ['Un but ambitieux rapporte plus.', 'Un seuil écrit protège d’un mauvais accord.'],
     etapes: 2,
     notes:
-      'Les négociateurs qui ont un but ambitieux obtiennent plus que ceux qui ont un but facile. Une méta-analyse le montre. Le seuil, lui, vient des praticiens : en dessous, votre solution de rechange vaut plus que l’accord.',
+      'Un but ambitieux rapporte davantage aux négociateurs qu’un but facile. Une méta-analyse le montre. Les praticiens proposent un seuil. En dessous, votre solution de rechange vaut davantage que l’accord.',
   },
   {
     id: 'gestes',
@@ -109,7 +109,7 @@ const diapos: Diapo[] = [
     titre: 'Trois lignes sur une feuille',
     media: { type: 'illustration', ref: 'trois-reperes' },
     notes:
-      'Un exemple fictif. Yaël négocie son salaire dans une jeune entreprise. Son but : 48 000 euros par an. Son seuil : 44 000 euros. Sans accord, elle garde son poste actuel, à 42 000 euros, loin de chez elle. Le seuil se place au-dessus de la solution de rechange, car le nouveau poste a d’autres atouts.',
+      'Un exemple fictif. Yaël négocie son salaire dans une jeune entreprise. Son but : 48 000 euros par an. Son seuil : 44 000 euros. Sans accord, elle garde son poste éloigné, payé 42 000 euros. Son seuil dépasse le salaire de son poste actuel. Le nouveau poste offre aussi d’autres avantages.',
   },
   {
     id: 'pendant-apres',
@@ -118,7 +118,7 @@ const diapos: Diapo[] = [
     puces: [puce('but-pendant'), puce('seuil-apres')],
     etapes: 2,
     notes:
-      'Trois expériences d’une même équipe. Les négociateurs centrés sur leur but obtiennent plus que ceux centrés sur leur seuil. Mais ils sont moins satisfaits de leur résultat. Dans la troisième, leur rappeler leur seuil après l’accord rend la satisfaction.',
+      'Trois expériences d’une même équipe. Viser son but rapporte davantage que se concentrer sur son seuil. Mais ils sont moins satisfaits de leur résultat. Dans la troisième, leur rappeler leur seuil après l’accord rend la satisfaction.',
   },
   {
     id: 'cas',
@@ -140,7 +140,7 @@ const diapos: Diapo[] = [
     titre: 'Le salaire de Yaël, pas à pas',
     media: { type: 'video', ref: 'salaire-yael' },
     notes:
-      'La vidéo dure une minute, sans son. D’abord, Yaël n’a rien écrit et accepte la première offre. Elle apprend ensuite qu’un collègue gagne plus. Puis quatre étapes. La veille, elle écrit un but ambitieux, son seuil et son plan sans accord. Pendant l’entretien, elle garde son but en tête et donne ses raisons. Après, elle relit son seuil : l’accord est au-dessus. Cas fictif.',
+      'La vidéo dure une minute, sans son. D’abord, Yaël n’a rien écrit et accepte la première offre. Elle apprend ensuite qu’un collègue gagne plus. Puis quatre étapes. La veille, elle écrit son objectif ambitieux et son seuil. Elle précise aussi son plan sans accord. Pendant l’entretien, elle garde son but en tête et donne ses raisons. Après, elle relit son seuil : l’accord est au-dessus. Cas fictif.',
   },
   {
     id: 'faire-eviter',
@@ -173,16 +173,16 @@ export const ficheMonBut: Fiche = {
   illustration: {
     id: 'trois-reperes',
     src: 'art/trois-reperes.svg',
-    alt: 'Une feuille de préparation à trois lignes, pour un cas fictif de salaire. Mon but : 48 000 euros par an. Mon seuil : 44 000 euros, en dessous je refuse. Sans accord : je garde mon poste actuel, 42 000 euros, à une heure de chez moi. Une flèche montre que le seuil se place au-dessus de la solution de rechange.',
+    alt: 'Un salaire fictif sert d’exemple pour cette préparation en 3 lignes. Mon but : 48 000 euros par an. Mon seuil : 44 000 euros, en dessous je refuse. Sans accord, je conserve mon poste à 42 000 euros. Le trajet dure 1 heure. La flèche situe le seuil au-dessus de la solution de rechange.',
     legende: 'Cas fictif. But ambitieux : Zetik et Stuhlmacher, 2002. Seuil et solution de rechange : Fisher, Ury et Patton.',
-    conclusion: 'Le seuil se place au-dessus de ce que donne la solution de rechange.',
+    conclusion: 'Le seuil dépasse le montant offert par la solution de rechange.',
   },
   ouverture: {
     id: 'frise-munich',
     src: 'art/frise-munich.svg',
-    alt: 'Frise, Munich, septembre 1972, une prise d’otages, en cinq moments. Le 5 septembre, vers 4 h, huit membres de Septembre noir entrent dans le village olympique. Le même jour, deux membres de l’équipe d’Israël sont tués, neuf sont pris en otages. Les ravisseurs réclament plus de 200 prisonniers, puis un avion, et les échéances reculent. À la base de Fürstenfeldbruck, les neuf otages sont tués, avec un policier et cinq ravisseurs. En 2022, le président allemand demande pardon, et une commission d’historiens est annoncée. Sous chaque moment, ce que les historiens relèvent. Avant : ni plan de crise, ni négociateur formé. Ceux qui comptent : la police relevait de la Bavière, l’armée ne pouvait pas intervenir. Pendant : les mêmes responsables parlent et décident. Conclure : un départ promis, une ruse sans les moyens de la mener. Après : des questions restées trop longtemps sans réponse. En bas : en mémoire des onze membres de l’équipe olympique d’Israël, et du policier tué. Un cas historique illustre : il ne prouve pas.',
+    alt: 'Frise, Munich, septembre 1972, une prise d’otages, en cinq moments. Le 5 septembre, vers 4 h, 8 membres de Septembre noir arrivent. Ils entrent dans le village olympique. Ce jour-là, 2 membres de l’équipe d’Israël sont tués. Les ravisseurs prennent 9 autres membres en otages. Les ravisseurs réclament la libération de plus de 200 prisonniers. Ils demandent ensuite un avion. Les échéances reculent. Les 9 otages sont tués à la base de Fürstenfeldbruck. Un policier et 5 ravisseurs y sont également tués. En 2022, le président allemand demande pardon. Une commission d’historiens est annoncée. Sous chaque moment, ce que les historiens relèvent. Avant : ni plan de crise, ni négociateur formé. La police dépendait de la Bavière. L’armée ne pouvait pas intervenir. Pendant : les mêmes responsables parlent et décident. Conclure : un départ promis, une ruse sans les moyens de la mener. Après : des questions restées trop longtemps sans réponse. Hommage aux 11 membres de l’équipe olympique d’Israël et au policier tués. Un cas historique illustre : il ne prouve pas.',
     legende: 'Oberloskamp, Riegler, 2022. Agence fédérale d’éducation civique, 2022. Gouvernement fédéral allemand, 2022. Wolff, 2002.',
-    conclusion: 'Chaque fiche du cycle reprend une de ces étapes, avec Cuba 1962 en regard.',
+    conclusion: 'Chaque fiche compare une étape avec la crise de Cuba en 1962.',
   },
   histoire: {
     munich: 'Avant la crise : ni plan, ni unité spéciale, ni négociateur formé.',
@@ -203,7 +203,7 @@ export const ficheMonBut: Fiche = {
         title: 'Avant : arriver sans rien écrire',
         lines: [
           'Yaël n’a rien écrit. La fondatrice propose 43 000 euros. Yaël accepte.',
-          'Un mois plus tard, un collègue au même poste lui dit qu’il gagne 47 000 euros. Elle se sent piégée.',
+          'Un mois après, un collègue lui révèle son salaire. Il gagne 47 000 euros au même poste. Elle se sent piégée.',
         ],
       },
       {
@@ -231,7 +231,7 @@ export const ficheMonBut: Fiche = {
         t: 40.5,
         label: 'Relire',
         title: 'Étape 4 : après, relire son seuil',
-        lines: ['Yaël est d’abord déçue. Puis elle relit sa feuille : l’accord est 2 000 euros au-dessus de son seuil.'],
+        lines: ['Yaël est d’abord déçue. Elle relit sa feuille. L’accord dépasse son seuil de 2 000 euros.'],
       },
       {
         t: 49,
@@ -279,7 +279,7 @@ export const ficheMonBut: Fiche = {
         'Ce poste est à une heure de chez elle.',
         'Le plan sans accord vient de [[praticien|praticiens]], Fisher, Ury et Patton.',
         'Eux se méfient d’un seuil fixé d’avance et trop rigide.',
-        'Ils parlent plutôt d’un signal d’alarme : en dessous, prendre le temps de réfléchir avant d’accepter.',
+        'Pour eux, ce seuil donne l’alerte. En dessous, prendre le temps de réfléchir avant d’accepter.',
       ],
       sources: ['fisher-ury-patton-2011'],
     },
@@ -289,7 +289,7 @@ export const ficheMonBut: Fiche = {
       resume: 'Un but ambitieux augmente votre part. La part commune reste la même.',
       lines: [
         'Une [[meta-analyse]] de 2002 réunit 22 rapports de recherche.',
-        'Les négociateurs qui ont un but précis et difficile obtiennent plus qu’avec un but facile ou flou.',
+        'Un objectif précis et difficile rapporte davantage aux négociateurs. Ils obtiennent moins avec un objectif facile ou flou.',
         'Une méta-analyse plus récente réunit 32 études.',
         'Elle confirme l’effet d’un but ambitieux sur votre part.',
         'Elle ne trouve pas d’effet d’un but précis.',
@@ -335,13 +335,13 @@ export const ficheMonBut: Fiche = {
     {
       id: 'mon-etat',
       titre: 'Arriver prêt à réfléchir',
-      resume: 'Trop agité ou éteint, d’abord revenir au milieu.',
+      resume: 'Prendre le temps de pouvoir écouter et réfléchir.',
       lines: [
-        'Juste avant la rencontre, repérez votre état.',
-        'Trop agité : le cœur bat vite, les phrases se préparent toutes seules.',
-        'Éteint : envie d’en finir, de dire oui à tout.',
-        'Dans les deux cas, revenez d’abord au milieu.',
-        'Les gestes sont dans la fiche « Le stress ».',
+        'Juste avant la rencontre, comment vous sentez-vous ?',
+        'Si votre cœur bat vite, vous préparez peut-être déjà votre réponse.',
+        'Il arrive aussi de vouloir tout accepter pour en finir.',
+        'Dans les deux cas, une pause peut aider.',
+        'La discussion peut reprendre quand vous arrivez à écouter.',
       ],
       sources: ['nordanger-braarud-2014'],
     },
@@ -399,7 +399,7 @@ export const ficheMonBut: Fiche = {
         lines: [
           'Avant la réunion, Sacha sépare sa demande de son besoin.',
           'Demande : le 1er janvier. Besoin : une soirée avec sa fille pendant les fêtes.',
-          'Sacha : « Ce qui compte pour moi, c’est une soirée avec ma fille pendant les fêtes. »',
+          'Sacha exprime son souhait. « Je voudrais une soirée avec ma fille pendant les fêtes. »',
           '« Le 31 au soir me va aussi. »',
           'Une collègue préfère justement travailler le 31.',
         ],

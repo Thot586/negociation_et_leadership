@@ -13,15 +13,15 @@ const gestes: Geste[] = [
   {
     id: 'reperer',
     texte:
-      'Avant de parler du fond, repérer votre état et celui de l’autre. Trop agité ? Prêt à réfléchir ? Éteint ? La [[fenetre-de-tolerance|fenêtre de tolérance]] donne une image pour se repérer. Ce n’est pas une mesure.',
-    court: 'Repérer son état avant le fond : agité, prêt, éteint.',
+      'Chacun peut-il écouter et réfléchir avant de discuter des offres ? Une personne peut hausser la voix. Une autre peut se figer. La [[fenetre-de-tolerance|fenêtre de tolérance]] donne une image pour se repérer. Ce n’est pas une mesure.',
+    court: 'Puis-je écouter et réfléchir avant de négocier ?',
     preuve: 'D',
     sources: ['nordanger-braarud-2014', 'arnsten-2009'],
   },
   {
     id: 'pause',
     texte:
-      'Si l’un de vous est submergé, proposer une pause avec l’heure de reprise. Par exemple : « Faisons une pause. Reprenons à 16 h. » Sous un stress fort, la réflexion se dégrade.',
+      'Si l’émotion déborde, proposer une pause et préciser quand reprendre. Par exemple : « Faisons une pause. Reprenons à 16 h. » Sous un stress fort, la réflexion se dégrade.',
     court: 'Submergé : pause, avec l’heure de reprise.',
     preuve: 'D',
     sources: ['arnsten-2009'],
@@ -37,7 +37,7 @@ const gestes: Geste[] = [
   {
     id: 'prenom',
     texte:
-      'Se parler à soi-même par son prénom : « Camille, qu’est-ce que tu vas faire ? » Cela aide à prendre du recul avant une épreuve.',
+      'Utiliser son propre prénom. « Camille, qu’est-ce que tu vas faire ? » Cela aide à prendre du recul avant une épreuve.',
     court: 'Se parler par son prénom.',
     preuve: 'B',
     sources: ['kross-2014'],
@@ -100,7 +100,7 @@ const diapos: Diapo[] = [
     puces: ['Stress fort : réflexion dégradée.', 'Anxieux : offres plus basses, départ plus tôt.'],
     etapes: 2,
     notes:
-      'La partie du cerveau qui sert à réfléchir est très sensible au stress. Même un stress modéré peut la gêner vite, surtout quand la personne n’a pas de prise sur la situation. En négociation, des étudiants rendus anxieux font des offres plus basses. Ils quittent la table plus tôt et gagnent moins.',
+      'La région du cerveau qui aide à réfléchir réagit fortement au stress. Même un stress modéré peut vite gêner son fonctionnement. C’est particulièrement vrai si la situation échappe à votre contrôle. En négociation, des étudiants rendus anxieux font des offres plus basses. Ils quittent la table plus tôt et gagnent moins.',
   },
   {
     id: 'carte',
@@ -108,7 +108,7 @@ const diapos: Diapo[] = [
     titre: 'Une carte pour se repérer',
     media: { type: 'illustration', ref: 'fenetre-tolerance' },
     notes:
-      'La fenêtre de tolérance est une image venue de la clinique. Au milieu, la personne pense de façon souple. Au-dessus, elle est trop agitée. En dessous, elle est éteinte. Cette image aide à se repérer. Aucune étude ne la mesure. Elle ne sert jamais à juger quelqu’un.',
+      'La fenêtre de tolérance est une image venue de la clinique. Au milieu, la personne écoute et peut changer d’avis. Au-dessus, elle est trop agitée pour écouter. En dessous, elle peut se figer et ne plus répondre. Cette image aide à se repérer. Aucune étude ne la mesure. Elle ne sert jamais à juger quelqu’un.',
   },
   {
     id: 'gestes-moment',
@@ -117,7 +117,7 @@ const diapos: Diapo[] = [
     puces: [puce('reperer'), puce('pause'), puce('relire')],
     etapes: 3,
     notes:
-      'Repérer son état et celui de l’autre avant le fond : c’est un repère de clinicien, niveau D. Proposer une pause avec l’heure de reprise : niveau D aussi. Sans heure de retour, la pause peut être vécue comme un abandon. Relire la situation autrement calme un peu l’émotion. Une méta-analyse de 306 comparaisons l’appuie, niveau A.',
+      'Des cliniciens proposent d’évaluer vos états respectifs avant la discussion. Niveau D. Proposer une pause avec l’heure de reprise : niveau D aussi. Sans heure de retour, la pause peut être vécue comme un abandon. Relire la situation autrement calme un peu l’émotion. Une méta-analyse de 306 comparaisons l’appuie, niveau A.',
   },
   {
     id: 'gestes-soi',
@@ -126,7 +126,7 @@ const diapos: Diapo[] = [
     puces: [puce('prenom'), puce('respirer'), puce('nommer')],
     etapes: 3,
     notes:
-      'Se parler par son prénom aide à prendre du recul : plusieurs expériences d’une même équipe, niveau B. La respiration lente, sur plusieurs séances, réduit un peu le stress : niveau A, sans essai à faible risque de biais. En laboratoire, nommer son émotion aide quand elle est forte, et peut gêner quand elle est faible : niveau C.',
+      'Se parler par son prénom aide à prendre du recul. Une même équipe a mené plusieurs expériences. Niveau B. Plusieurs séances de respiration lente réduisent légèrement le stress. Niveau A. Aucun essai ne présente un faible risque de biais. En laboratoire, nommer une émotion forte aide. Nommer une émotion faible peut gêner. Niveau C.',
   },
   {
     id: 'video-respirer',
@@ -134,7 +134,7 @@ const diapos: Diapo[] = [
     titre: 'Respirer lentement, pas à pas',
     media: { type: 'video', ref: 'respirer' },
     notes:
-      'La vidéo dure un peu plus d’une minute, sans son. Avant une réunion difficile, Camille a le souffle court et les épaules hautes. Elle inspire par le nez, ajoute une petite inspiration, puis expire longtemps par la bouche. Elle recommence deux fois. La tension disparaît, les épaules descendent. Sur plusieurs séances, la respiration lente réduit un peu le stress ressenti. Juste avant une conversation, l’effet n’a pas été mesuré. Cas fictif.',
+      'La vidéo dure un peu plus d’une minute, sans son. Avant une réunion difficile, Camille respire mal et hausse les épaules. Elle inspire par le nez puis reprend un peu d’air. Elle expire ensuite longuement par la bouche. Elle recommence deux fois. La tension disparaît, les épaules descendent. Sur plusieurs séances, la respiration lente réduit un peu le stress ressenti. Juste avant une conversation, l’effet n’a pas été mesuré. Cas fictif.',
   },
   {
     id: 'se-relancer',
@@ -143,7 +143,7 @@ const diapos: Diapo[] = [
     puces: [puce('excite'), puce('repeter')],
     etapes: 2,
     notes:
-      'Avant une prise de parole, se dire que le corps se prépare. Une méta-analyse trouve un petit gain. Corrigé des études non publiées, il devient très petit. S’entraîner plusieurs fois à voix haute réduit le trac quand l’entraînement est complet. L’effet d’une seule répétition avec un collègue reste incertain.',
+      'Avant une prise de parole, se dire que le corps se prépare. Une méta-analyse trouve un petit gain. Corrigé des études non publiées, il devient très petit. Un entraînement complet avec plusieurs répétitions à voix haute réduit le trac. L’effet d’une seule répétition avec un collègue reste incertain.',
   },
   {
     id: 'cas-garde',
@@ -157,7 +157,7 @@ const diapos: Diapo[] = [
     ],
     etapes: 4,
     notes:
-      'Cas fictif. À la relève de 14 h, Sacha crie que tout le travail lui retombe dessus. Première version : Camille argumente, point par point. La dispute s’envenime devant l’équipe. Seconde version : Camille voit que Sacha est submergé. Camille propose une pause et une reprise à 14 h 30. À la reprise, Sacha explique le vrai souci : une sortie de patient mal préparée.',
+      'Cas fictif. À la relève de 14 h, Sacha crie. Tout le travail lui retombe dessus. Première version : Camille argumente, point par point. La dispute s’envenime devant l’équipe. Seconde version : Camille voit que Sacha est submergé. Camille propose une pause et une reprise à 14 h 30. À la reprise, Sacha explique son inquiétude. La sortie d’un patient a été mal préparée.',
   },
   {
     id: 'ecarte',
@@ -182,7 +182,7 @@ const diapos: Diapo[] = [
       'Promettre un effet garanti.',
     ],
     notes:
-      'À faire : repérer votre état avant de parler du fond. Proposer une pause avec l’heure de reprise. Chercher une autre lecture de la situation. À éviter : argumenter avec quelqu’un de submergé. Répondre à chaud à un message écrit. Présenter un geste comme un effet garanti : les effets mesurés sont petits à moyens.',
+      'À faire : repérer votre état avant de parler du fond. Proposer une pause avec l’heure de reprise. Chercher une autre lecture de la situation. À éviter : argumenter avec quelqu’un de submergé. Répondre à chaud à un message écrit. Garantir le résultat d’un geste. Les effets mesurés restent faibles à modérés.',
   },
   {
     id: 'conclusion',
@@ -258,7 +258,7 @@ export const ficheStress: Fiche = {
         lines: [
           'Camille recommence deux fois, à son rythme, sans forcer.',
           'Les traits de tension disparaissent. Les épaules descendent.',
-          'Dans un essai, les personnes pratiquaient 5 minutes par jour, pendant un mois.',
+          'Dans cet essai, chacun pratique 5 minutes par jour pendant 1 mois.',
           'En cas de crise de panique, ne forcez pas la respiration.',
         ],
       },
@@ -278,7 +278,7 @@ export const ficheStress: Fiche = {
   essai: {
     quand: 'Avant un moment qui vous stresse : un appel, une réunion, un rendez-vous.',
     etapes: [
-      'Noter son état en un mot : agité, prêt ou éteint.',
+      'Noter son état en un mot. Par exemple, agité, disponible ou figé.',
       'Agité : une minute de respiration lente, avec une expiration longue.',
       'Se parler par son prénom, comme à un ami.',
     ],
@@ -289,18 +289,18 @@ export const ficheStress: Fiche = {
       id: 'carte',
       titre: 'La fenêtre de tolérance, une carte pour se repérer',
       illustration: 'fenetre-tolerance',
-      resume: 'Trois états : trop agité, prêt à réfléchir, éteint. Peu d’études testent cette image.',
+      resume: 'Une personne peut écouter, s’agiter ou se figer. Peu d’études testent cette image.',
       lines: [
         'Des cliniciens utilisent une image : la [[fenetre-de-tolerance|fenêtre de tolérance]].',
         '**Au milieu : prêt à réfléchir**',
-        'La personne écoute, pèse, change d’avis si besoin.',
-        'Le fond peut se discuter.',
+        'La personne écoute, compare les offres et peut changer d’avis.',
+        'La négociation peut commencer.',
         '**Au-dessus : trop agité**',
         'La voix monte, les phrases se coupent, le cœur bat vite.',
-        'Le fond attend : d’abord redescendre.',
+        'Une pause peut aider la personne à retrouver son calme.',
         '**En dessous : éteint**',
         'La personne se tait, se fige ou décroche.',
-        'Le fond attend aussi : d’abord se relancer.',
+        'Quelques pas peuvent l’aider à reprendre la discussion.',
         '**Les limites de cette image**',
         'Peu d’études testent cette fenêtre. Elle sert à se repérer. Elle ne mesure rien.',
         'Elle ne sert jamais à juger une personne.',
@@ -313,13 +313,13 @@ export const ficheStress: Fiche = {
       resume: 'La réflexion se dégrade. En négociation, l’anxiété fait perdre.',
       lines: [
         '**La réflexion**',
-        'Une région à l’avant du cerveau sert à réfléchir et à s’adapter : le [[cortex-prefrontal|cortex préfrontal]].',
+        'Le [[cortex-prefrontal|cortex préfrontal]] se situe à l’avant du cerveau. Il aide à réfléchir et à s’adapter.',
         'C’est la région la plus sensible au stress.',
         'Même un stress modéré peut la gêner vite.',
         'Surtout quand la personne n’a pas de prise sur la situation.',
         'Ces mécanismes viennent surtout d’études chez l’animal.',
         '**La négociation**',
-        'Dans 4 expériences, des étudiants sont rendus anxieux par de la musique ou des films.',
+        'Dans 4 expériences, des musiques ou des films rendent des étudiants anxieux.',
         'Leurs premières offres sont plus basses.',
         'Ils quittent la négociation plus tôt.',
         'Ils gagnent moins.',
@@ -350,11 +350,11 @@ export const ficheStress: Fiche = {
         '**Respirer lentement**',
         'Inspirer par le nez, puis expirer longtemps par la bouche.',
         'Une méta-analyse réunit 12 essais sur le stress.',
-        'Pratiquée sur plusieurs séances, la respiration lente réduit un peu le stress ressenti.',
+        'Plusieurs séances de respiration lente réduisent légèrement le stress ressenti.',
         'Aucun essai n’est à faible [[risque-de-biais|risque de biais]].',
-        'Les essais auprès de personnes avec un trouble sont trop peu nombreux pour conclure.',
+        'Trop peu d’essais concernent les personnes présentant un trouble pour conclure.',
         'Un essai teste le [[soupir-cyclique|soupir cyclique]] : deux inspirations, puis une longue expiration.',
-        'Chez 108 personnes, 5 minutes par jour pendant un mois améliorent l’humeur plus que la méditation, surtout avec le soupir cyclique.',
+        'Un essai suit 108 personnes pendant 1 mois. Elles pratiquent 5 minutes par jour. L’humeur s’améliore davantage qu’avec la méditation, surtout avec le soupir cyclique.',
         'L’anxiété, elle, ne baisse pas plus qu’avec la méditation.',
         'Cet essai est exploratoire, déclaré après coup : niveau C.',
         'L’effet juste avant une conversation n’a pas été mesuré.',
@@ -368,7 +368,7 @@ export const ficheStress: Fiche = {
       resume: 'Une étude d’imagerie et deux expériences : l’effet dépend de l’intensité.',
       lines: [
         'Dire pour soi : « Je suis en colère. » « J’ai peur de rater. »',
-        'Dans une étude d’imagerie, des personnes nomment l’émotion de visages sur des images.',
+        'Dans une étude d’imagerie, des participants nomment l’émotion de visages photographiés.',
         'Une région du cerveau liée à la peur réagit moins.',
         'Cette étude ne mesure pas ce que ressentent les personnes.',
         'Deux expériences plus récentes réunissent 142 personnes.',
@@ -388,7 +388,7 @@ export const ficheStress: Fiche = {
         'Avant de parler en public, le cœur bat vite.',
         'Une idée : lire ce signal comme une préparation, pas comme un danger.',
         'Par exemple : « Mon cœur bat vite : mon corps se prépare. »',
-        'Une méta-analyse réunit 44 résultats d’essais, surtout avec des jeunes adultes, souvent étudiants.',
+        'Une méta-analyse regroupe 44 résultats d’essais. La plupart des participants sont de jeunes adultes, souvent étudiants.',
         'Elle trouve un petit gain de performance.',
         'Corrigé des études restées dans les tiroirs, le gain devient très petit.',
         'Une étude future pourrait ne trouver aucun effet.',
@@ -399,7 +399,7 @@ export const ficheStress: Fiche = {
         'L’[[inoculation-du-stress|entraînement au stress]] combine trois étapes.',
         'Comprendre ce qui va arriver.',
         'Apprendre des gestes pour faire face.',
-        'S’exercer peu à peu, dans des conditions de plus en plus proches du réel.',
+        'S’exercer progressivement dans des conditions toujours plus proches du réel.',
         'Une méta-analyse de 37 études trouve moins d’anxiété et une meilleure performance.',
         'L’effet d’une seule répétition avec un collègue reste incertain.',
       ],
@@ -413,8 +413,8 @@ export const ficheStress: Fiche = {
       lines: [
         '**La théorie polyvagale**',
         'Elle est très citée dans les formations sur le stress.',
-        'En 2026, un groupe d’experts du nerf vague, de l’évolution et du comportement social juge ses grands principes non soutenus.',
-        'Son auteur répond que cette critique vise une version déformée de sa théorie.',
+        'En 2026, des experts contestent les preuves de ses grands principes. Leurs domaines couvrent le nerf vague, l’évolution et le comportement social.',
+        'L’auteur répond que cette critique déforme sa théorie.',
         'Le débat reste ouvert.',
         'Aucun geste de cette fiche n’a besoin de cette théorie.',
         '**Le « cerveau reptilien »**',
@@ -461,7 +461,7 @@ export const ficheStress: Fiche = {
       },
       debrief: [
         'Argumenter avec une personne submergée a durci la dispute.',
-        'La pause avait une heure de reprise : Sacha savait que le sujet reviendrait.',
+        'Une heure de reprise était fixée. Sacha savait que la discussion reprendrait.',
         'Après la pause, le vrai souci est apparu : une sortie mal préparée.',
       ],
     },
@@ -523,7 +523,7 @@ export const ficheStress: Fiche = {
           'Dom dit : « Je suis trop fatigué pour bien en parler. »',
           '« Reprenons demain soir, à 19 h, après le dîner ? »',
           'Sam : « D’accord. »',
-          'Le lendemain, à 19 h, Dom demande : « Qu’est-ce qui compte pour toi cet été ? »',
+          'Le lendemain à 19 h, Dom demande « Que veux-tu pour cet été ? »',
           'Sam : « Voir ma grand-mère. Elle a 92 ans. »',
         ],
         suite: ['Ils partent une semaine chez la grand-mère de Sam.', 'Puis une semaine chez les parents de Dom.'],
@@ -554,8 +554,8 @@ export const ficheStress: Fiche = {
         eviter: ['Compter sur une phrase pour effacer le trac.', 'Promettre aux autres un effet garanti.'],
       },
       {
-        situation: 'Quand vous êtes éteint',
-        faire: ['Le remarquer, puis repousser le fond si possible.', 'Se lever, marcher, boire un verre d’eau : des repères de praticiens.'],
+        situation: 'Quand vous vous figez ou perdez le fil',
+        faire: ['Si possible, proposer de reprendre la discussion plus tard.', 'Se lever, marcher, boire un verre d’eau : des repères de praticiens.'],
         eviter: ['Accepter une proposition pour en finir.', 'Prendre une décision importante dans cet état.'],
       },
     ],

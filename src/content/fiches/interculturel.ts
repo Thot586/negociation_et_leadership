@@ -15,7 +15,7 @@ const gestes: Geste[] = [
   {
     id: 'hypothese',
     texte:
-      'Traiter un cadre culturel comme une hypothèse : je suppose, je vérifie par une question, j’ajuste. Même les valeurs d’une personne prédisent faiblement ce qu’elle fait. Elles prédisent un peu mieux ses attitudes et ses émotions.',
+      'Traiter le cadre culturel comme une hypothèse. Je pose une question pour la vérifier, puis j’ajuste mon avis. Même les valeurs d’une personne prédisent faiblement ce qu’elle fait. Elles prédisent un peu mieux ses attitudes et ses émotions.',
     court: 'Supposer, vérifier, ajuster.',
     preuve: 'A',
     sources: ['taras-2010', 'oyserman-2002'],
@@ -23,7 +23,7 @@ const gestes: Geste[] = [
   {
     id: 'demander',
     texte:
-      'Demander comment l’autre préfère avancer : « Comment préférez-vous procéder ? » Les modèles de stratégie vérifiés en Occident ne prédisent pas les résultats en Asie ni au Moyen-Orient.',
+      'Demander comment l’autre préfère avancer : « Comment préférez-vous procéder ? » Ces modèles de stratégie fonctionnent en Occident. Leur capacité prédictive reste incertaine en Asie et au Moyen-Orient.',
     court: '« Comment préférez-vous procéder ? »',
     preuve: 'D',
     sources: ['brett-2021', 'adair-brett-2005'],
@@ -31,7 +31,7 @@ const gestes: Geste[] = [
   {
     id: 'relation',
     texte:
-      'Avec un partenaire nouveau, construire la relation avant l’offre. Chez des négociateurs indiens et américains, la méfiance envers la personne va avec de moins bons résultats. Le conseil lui-même n’a pas été testé.',
+      'Avec un partenaire nouveau, construire la relation avant l’offre. Une étude observe des négociateurs indiens et américains. La méfiance envers l’autre y accompagne de moins bons résultats. Le conseil lui-même n’a pas été testé.',
     court: 'La relation avant l’offre.',
     preuve: 'D',
     sources: ['gunia-2011', 'aslani-2016'],
@@ -39,7 +39,7 @@ const gestes: Geste[] = [
   {
     id: 'sortie',
     texte:
-      'Laisser à l’autre une sortie honorable : un refus en privé, une formule qui préserve sa place. Le souci de la face compte dans le style de conflit, mais n’explique qu’une petite partie des différences.',
+      'Permettre à l’autre de refuser en privé sans perdre la face. Le souci de préserver la face influence la gestion des conflits. Il explique peu les différences observées.',
     court: 'Une sortie honorable.',
     preuve: 'C',
     sources: ['oetzel-2003'],
@@ -75,7 +75,7 @@ const diapos: Diapo[] = [
     puces: ['Les valeurs culturelles disent peu de ce qu’une personne fait.', 'Supposer, vérifier, ajuster.'],
     etapes: 2,
     notes:
-      'Une méta-analyse de 598 études mesure les valeurs culturelles de chaque personne. Ces valeurs prédisent faiblement ce qu’elle fait, un peu mieux ses attitudes et ses émotions. Une autre méta-analyse trouve que les modèles de stratégie prédisent les gains communs en Occident, pas en Asie de l’Est, du Sud, ni au Moyen-Orient. Elle n’a aucun échantillon africain.',
+      'Une méta-analyse de 598 études mesure les valeurs culturelles de chaque personne. Ces valeurs prédisent peu ses actes. Elles prédisent un peu mieux ses attitudes et ses émotions. Une autre méta-analyse étudie les modèles de stratégie. Ils prédisent les gains communs en Occident. Ces prédictions ne se vérifient pas en Asie orientale ou méridionale. Elles ne se vérifient pas non plus au Moyen-Orient. Elle n’a aucun échantillon africain.',
   },
   {
     id: 'gestes',
@@ -84,7 +84,7 @@ const diapos: Diapo[] = [
     puces: [puce('hypothese'), puce('demander'), puce('relation'), puce('sortie'), puce('interprete')],
     etapes: 5,
     notes:
-      'Premier geste : supposer, vérifier, ajuster. Deuxième : demander comment l’autre préfère procéder. Troisième : la relation avant l’offre, avec un partenaire nouveau. Quatrième : une sortie honorable. Cinquième, en soin : un interprète professionnel. Le premier repose sur des méta-analyses, le dernier sur deux revues systématiques. Le troisième et le quatrième s’appuient sur des études isolées, ou sur des avis.',
+      'Premier geste : supposer, vérifier, ajuster. Deuxième : demander comment l’autre préfère procéder. Troisième : la relation avant l’offre, avec un partenaire nouveau. Quatrième : une sortie honorable. Cinquième, en soin : un interprète professionnel. Le premier repose sur des méta-analyses, le dernier sur deux revues systématiques. Les 2 suivants reposent sur des études isolées ou des avis.',
   },
   {
     id: 'moyennes',
@@ -92,7 +92,7 @@ const diapos: Diapo[] = [
     titre: 'Les moyennes diffèrent, les personnes se recoupent',
     media: { type: 'illustration', ref: 'moyennes-personnes' },
     notes:
-      'Schéma, sans mesure. Deux groupes ont des moyennes différentes sur une valeur, par exemple dire les choses directement. Mais les courbes se chevauchent largement : beaucoup de personnes des deux groupes se ressemblent. Une personne du groupe A peut être plus directe qu’une personne du groupe B.',
+      'Schéma, sans mesure. Deux groupes diffèrent en moyenne sur une valeur. Par exemple, leurs membres parlent plus ou moins directement. Les courbes se chevauchent largement. Des personnes de groupes différents se ressemblent souvent. Une personne du groupe A peut parler plus directement. La personne du groupe B peut être moins directe.',
   },
   {
     id: 'cas',
@@ -106,7 +106,7 @@ const diapos: Diapo[] = [
     ],
     etapes: 4,
     notes:
-      'Cas fictif. Sam présente son offre à une clinique, à l’étranger. Le directeur dit non, devant toute son équipe. Première version : Sam insiste, chiffres à l’appui. Le directeur se ferme, et la clinique ne répond plus. Seconde version : Sam accepte le non en public, et propose d’en reparler le lendemain, en privé. Le directeur explique alors son vrai frein : la formation de son équipe. Sam ajoute deux jours de formation. La clinique signe un mois plus tard.',
+      'Cas fictif. Sam présente son offre à une clinique, à l’étranger. Le directeur dit non, devant toute son équipe. Première version : Sam insiste, chiffres à l’appui. Le directeur se ferme, et la clinique ne répond plus. Cette fois, Sam accepte le refus en public. Sam propose une discussion privée le lendemain. Le directeur explique alors son vrai frein : la formation de son équipe. Sam ajoute deux jours de formation. La clinique signe un mois plus tard.',
   },
   {
     id: 'video-refus',
@@ -141,15 +141,15 @@ export const ficheInterculturel: Fiche = {
   volet: 'pratique',
   phase: 'contextes',
   essentiel: {
-    idee: ['Un cadre culturel est une hypothèse sur une moyenne, jamais une étiquette sur une personne.', 'Supposer, vérifier, ajuster.'],
+    idee: ['Un cadre culturel décrit une tendance moyenne. Il ne suffit pas pour décrire une personne.', 'Supposer, vérifier, ajuster.'],
     gestes,
   },
   illustration: {
     id: 'moyennes-personnes',
     src: 'art/moyennes-personnes.svg',
-    alt: 'Schéma sans mesure : deux courbes en cloche sur une valeur comme dire les choses directement. Une courbe bleu clair pour le groupe A, dont les personnes sont des ronds. Une courbe orangé clair pour le groupe B, dont les personnes sont des carrés. Les moyennes sont différentes, mais les courbes se chevauchent largement, et les ronds et les carrés se mélangent. En bas : dans 598 études, les valeurs culturelles d’une personne prédisent faiblement ce qu’elle fait. Les modèles de stratégie prédisent les gains communs en Occident, pas en Asie de l’Est, du Sud, ni au Moyen-Orient. Cette méta-analyse n’a aucun échantillon africain.',
+    alt: 'Deux courbes en cloche illustrent la franchise sans donner de mesures. La courbe bleu clair représente le groupe A. Chaque rond représente une personne. La courbe orange clair représente le groupe B. Chaque carré représente une personne. Les moyennes diffèrent, mais les courbes se chevauchent largement. Les ronds et les carrés se mélangent. Dans 598 études, les valeurs culturelles prédisent peu les comportements individuels. Les modèles de stratégie prédisent les gains communs en Occident. Ces prédictions ne se vérifient pas en Asie orientale ou méridionale. Elles ne se vérifient pas non plus au Moyen-Orient. Cette méta-analyse n’a aucun échantillon africain.',
     legende: 'Schéma, sans mesure. Taras et coll., 2010. Brett et coll., 2021.',
-    conclusion: 'Deux groupes peuvent différer en moyenne, et deux personnes se ressembler d’un groupe à l’autre.',
+    conclusion: 'Les moyennes peuvent différer entre groupes. Deux personnes de groupes différents peuvent pourtant se ressembler.',
   },
   video: {
     id: 'refus-public',
@@ -165,7 +165,7 @@ export const ficheInterculturel: Fiche = {
         title: 'Avant : insister devant l’équipe',
         lines: [
           'Sam présente son offre à une clinique, à l’étranger. Le directeur : « Non. Ce logiciel ne convient pas à ma clinique. »',
-          'Sam insiste, devant toute l’équipe : « Regardez les chiffres : deux heures gagnées par jour ! »',
+          'Sam insiste devant toute l’équipe. « Les chiffres montrent 2 heures gagnées par jour ! »',
           'Le directeur se ferme. La clinique ne répond plus.',
         ],
       },
@@ -222,14 +222,14 @@ export const ficheInterculturel: Fiche = {
       titre: 'Les cadres culturels, et leurs limites',
       resume: 'Des moyennes, qui ne disent pas qui est en face.',
       lines: [
-        'Des chercheurs classent les pays selon des valeurs, par exemple la hiérarchie ou la place du groupe.',
+        'Des chercheurs classent les pays selon certaines valeurs. Ils examinent notamment la hiérarchie et la place du groupe.',
         'Une [[meta-analyse]] de 598 études mesure ces valeurs chez chaque personne.',
         'Le lien entre ses valeurs et ses actes est faible.',
-        'Le lien est un peu plus net avec ses attitudes et ses émotions.',
+        'Le lien apparaît légèrement plus net avec ses attitudes et ses émotions.',
         'Une autre méta-analyse nuance des idées reçues.',
-        'En moyenne, les Américains d’origine européenne sont plus individualistes que les autres.',
-        'Mais ils ne le sont pas plus que les Afro-Américains ou les Latinos.',
-        'Ils ne sont pas moins attachés au groupe que les Japonais ou les Coréens.',
+        'Dans certaines comparaisons, les Américains d’origine européenne semblent plus individualistes.',
+        'Cette tendance ne se retrouve pas face aux Afro-Américains et aux Latinos.',
+        'Leur attachement au groupe égale ou dépasse celui des Japonais et Coréens.',
         'Parmi les groupes asiatiques étudiés, seuls les Chinois montrent de grands écarts.',
         'En pratique : un cadre sert à poser une question. « La hiérarchie compte-t-elle beaucoup pour vous ? »',
       ],
@@ -244,8 +244,8 @@ export const ficheInterculturel: Fiche = {
         'Les modèles de stratégie prédisent les gains communs en Occident.',
         'Pas en Asie de l’Est, du Sud, ni au Moyen-Orient. Aucun échantillon ne vient d’Afrique.',
         'Ces modèles ne sont donc pas vérifiés partout.',
-        'Une étude a analysé 236 duos : le rythme des échanges change selon la façon de communiquer.',
-        'Dans des [[simulation|simulations]] aux États-Unis, en Chine et au Qatar, une relation nouvelle commence parfois par des stratégies plus dures.',
+        'Une étude analyse 236 duos. Le rythme des échanges varie selon la manière de communiquer.',
+        'Des [[simulation|simulations]] comparent les États-Unis, la Chine et le Qatar. Une nouvelle relation commence parfois par des stratégies plus dures.',
         'Une autre étude compare des négociateurs indiens et américains. La méfiance envers la personne va avec des résultats plus faibles.',
       ],
       sources: ['brett-2021', 'adair-brett-2005', 'aslani-2016', 'gunia-2011'],
@@ -256,8 +256,8 @@ export const ficheInterculturel: Fiche = {
       resume: 'Préserver sa place et celle de l’autre.',
       vitesse: 'complet',
       lines: [
-        'Une étude a interrogé 768 personnes, en Chine, en Allemagne, au Japon et aux États-Unis.',
-        'Le souci de sa face, et de celle de l’autre, compte dans la façon de vivre un conflit.',
+        'Une étude interroge 768 personnes dans 4 pays. Ces pays sont la Chine, l’Allemagne, le Japon et les États-Unis.',
+        'En cas de conflit, chacun peut vouloir préserver sa propre image. L’image de l’autre compte aussi.',
         'Il n’en explique qu’une petite partie.',
         'En pratique : refuser en privé. Laisser à l’autre une formule pour reculer sans perdre sa place.',
         '« Je vous propose d’en reparler demain, tous les deux. »',
@@ -286,7 +286,7 @@ export const ficheInterculturel: Fiche = {
       resume: 'Les mêmes gestes, vérifiés plus souvent.',
       lines: [
         'Écouter et vérifier : voir la fiche « Écouter et vérifier ».',
-        'Prendre le point de vue de l’autre : voir la fiche « Empathie et affirmation de soi ».',
+        'Comment envisager le point de vue de l’autre ? La fiche « Empathie et affirmation de soi » propose des pistes.',
         'Faire redire l’accord : voir la fiche « Un engagement clair ».',
         'Avec un patient : voir la fiche « Avec les patients ».',
       ],
@@ -304,7 +304,7 @@ export const ficheInterculturel: Fiche = {
       ],
       maladroit: {
         lines: ['Le psychiatre accepte. Il parle au fils.'],
-        suite: ['Le fils ne traduit pas ce qui gêne sa mère : ses nuits sans sommeil, ses peurs.', 'Le traitement ne répond pas au problème.'],
+        suite: ['Le fils ne traduit pas les propos de sa mère. Elle parlait de ses insomnies et de ses peurs.', 'Le traitement ne répond pas au problème.'],
       },
       reussi: {
         lines: [
@@ -335,7 +335,7 @@ export const ficheInterculturel: Fiche = {
       reussi: {
         lines: [
           'Sam : « Je comprends. Je vous propose d’en reparler demain, tous les deux. »',
-          'Le lendemain, en privé, le directeur explique son vrai frein : la formation de son équipe.',
+          'Le lendemain, en privé, le directeur explique son hésitation. La formation de son équipe le préoccupe.',
         ],
         suite: ['Sam ajoute deux jours de formation.', 'La clinique signe un mois plus tard.'],
       },

@@ -47,12 +47,12 @@ export const vraiFauxSocle: VraiFaux = {
     },
     {
       id: 'colere-autre',
-      affirmation: 'Face à un adversaire en colère, les personnes concèdent souvent plus qu’à un adversaire content.',
+      affirmation: 'Un adversaire en colère obtient souvent davantage de concessions qu’un adversaire content.',
       vrai: true,
       court: 'Vrai, sous conditions. La confiance baisse.',
       explication: [
-        'Une méta-analyse de 64 études, sur les émotions négatives, va dans le même sens.',
-        'L’effet est moindre chez une personne pressée, et n’apparaît pas chez une personne en position de force.',
+        'Une méta-analyse regroupe 64 études sur les émotions négatives. Ses résultats vont dans le même sens.',
+        'L’effet diminue chez les personnes pressées. Il disparaît chez les personnes en position de force.',
         'La confiance, elle, baisse.',
       ],
       fiche: 'emotions',
@@ -65,7 +65,7 @@ export const vraiFauxSocle: VraiFaux = {
       court: 'Faux. Changer de regard aide, chasser non.',
       explication: [
         'En laboratoire, chasser ses pensées ne calme pas l’émotion.',
-        'Regarder la scène comme un témoin extérieur la calme un peu, ou moyennement.',
+        'Observer la scène en témoin atténue légèrement ou modérément cette émotion.',
       ],
       fiche: 'emotions',
       sources: ['webb-2012'],
@@ -161,12 +161,12 @@ export const vraiFauxNegocier: VraiFaux = {
     },
     {
       id: 'inverse',
-      affirmation: 'En négociation, l’autre veut en général l’inverse de vous, sur tous les sujets.',
+      affirmation: 'En général, l’autre veut l’inverse de vous sur chaque sujet.',
       vrai: false,
       court: 'Faux. Des points communs passent souvent inaperçus.',
       explication: [
         'Une méta-analyse de 32 expériences le montre.',
-        'Les intérêts communs sont souvent manqués, et l’accord est moins bon pour les deux.',
+        'Les intérêts communs passent souvent inaperçus. Les 2 parties obtiennent alors un moins bon accord.',
       ],
       fiche: 'l-autre-et-ceux-qui-comptent',
       sources: ['thompson-hrebec-1996'],
@@ -178,7 +178,7 @@ export const vraiFauxNegocier: VraiFaux = {
       court: 'Vrai. Mais une offre très ambitieuse augmente les ruptures.',
       explication: [
         'Une méta-analyse de 90 études le confirme.',
-        'Une offre très ambitieuse rapporte plus à qui la fait, mais bloque plus souvent.',
+        'Une offre très ambitieuse peut rapporter davantage à son auteur. Elle bloque aussi plus souvent la discussion.',
       ],
       fiche: 'agrandir-et-premiere-offre',
       sources: ['petrowsky-2025'],
@@ -209,7 +209,7 @@ export const vraiFauxNegocier: VraiFaux = {
     },
     {
       id: 'ressenti',
-      affirmation: 'Un an après une embauche, le ressenti compte plus que le salaire obtenu.',
+      affirmation: 'Un an après l’embauche, le ressenti compte davantage que le salaire obtenu.',
       vrai: true,
       court: 'Vrai. Pour la satisfaction et l’envie de rester.',
       explication: [
@@ -233,11 +233,11 @@ export const vraiFauxNegocier: VraiFaux = {
     },
     {
       id: 'mensonge',
-      affirmation: 'Après un mensonge découvert, une excuse et une promesse suffisent à tout réparer.',
+      affirmation: 'Après un mensonge découvert, excuses et promesse suffisent à tout réparer.',
       vrai: false,
       court: 'Faux. La confiance ne revient pas en entier.',
       explication: [
-        'Dans une expérience de 262 personnes, la confiance trompée n’est pas revenue en entier.',
+        'Une expérience réunit 262 personnes. Après une tromperie, la confiance ne revient pas entièrement.',
         'Même avec une promesse, des excuses et des actes fiables.',
         'C’est une seule expérience, en laboratoire.',
       ],
@@ -285,7 +285,7 @@ export const vraiFauxDiriger: VraiFaux = {
       vrai: false,
       court: 'Faux. Le lien est faible avec la performance mesurée.',
       explication: [
-        'Une méta-analyse de 136 échantillons trouve un lien moyen quand les personnes jugent elles-mêmes leur performance.',
+        'Une méta-analyse regroupe 136 échantillons. Le lien reste moyen quand les participants évaluent leur propre performance.',
         'Le lien est faible quand la performance est mesurée objectivement.',
       ],
       fiche: 'securite-psychologique',
@@ -298,7 +298,7 @@ export const vraiFauxDiriger: VraiFaux = {
       court: 'Vrai. Ce qu’un seul sait reste souvent tu.',
       explication: [
         'Une méta-analyse de 65 études le montre.',
-        'Quand l’information est répartie, les groupes trouvent huit fois moins souvent la bonne solution que s’ils avaient tout.',
+        'Certains groupes répartissent les informations entre leurs membres. Ils trouvent 8 fois moins souvent la bonne solution. La comparaison porte sur les groupes qui disposent de tout.',
         'Ces études portent sur des tâches de laboratoire.',
       ],
       fiche: 'decider-et-deleguer',
@@ -319,7 +319,7 @@ export const vraiFauxDiriger: VraiFaux = {
     },
     {
       id: 'desaccord',
-      affirmation: 'Un groupe aux avis de départ différents trouve plus souvent la bonne solution, même si aucun avis n’était juste.',
+      affirmation: 'Des avis initialement différents favorisent la découverte de la bonne solution. Cela vaut même si tous se trompent au départ.',
       vrai: true,
       court: 'Vrai. Le désaccord rend la discussion plus riche.',
       explication: [
@@ -331,19 +331,19 @@ export const vraiFauxDiriger: VraiFaux = {
     },
     {
       id: 'mortalite',
-      affirmation: 'Il est prouvé qu’un programme de travail d’équipe fait baisser la mortalité à l’hôpital.',
+      affirmation: 'Les programmes de travail d’équipe réduisent la mortalité hospitalière avec certitude.',
       vrai: false,
       court: 'Faux. Une grande étude le suggère, sans tirage au sort.',
       explication: [
-        'Dans 108 hôpitaux, la mortalité a plus baissé là où l’équipe était formée : briefings, débriefings, listes de contrôle.',
-        'Mais les hôpitaux n’ont pas été tirés au sort : d’autres causes restent possibles.',
+        'Une étude suit 108 hôpitaux. La mortalité baisse davantage là où les équipes sont formées. Leur formation comprend briefings, débriefings et listes de contrôle.',
+        'Les hôpitaux étudiés ne sont pas répartis par tirage au sort. D’autres explications restent possibles.',
       ],
       fiche: 'equipe-de-soins',
       sources: ['neily-2010'],
     },
     {
       id: 'assurance',
-      affirmation: 'Une personne dominante est jugée plus compétente par son groupe, même quand elle ne l’est pas plus.',
+      affirmation: 'Le groupe juge la personne dominante plus compétente, même à compétence égale.',
       vrai: true,
       court: 'Vrai. L’assurance passe pour de la compétence.',
       explication: [
@@ -359,7 +359,7 @@ export const vraiFauxDiriger: VraiFaux = {
       vrai: false,
       court: 'Faux. Les deux vont ensemble, sans preuve de cause.',
       explication: [
-        'Une méta-analyse de 105 échantillons trouve que l’autonomie va avec plus de performance.',
+        'Une méta-analyse de 105 échantillons associe autonomie et meilleures performances.',
         'Ce sont des corrélations : la cause n’est pas démontrée.',
       ],
       fiche: 'decider-et-deleguer',
@@ -402,7 +402,7 @@ export const vraiFauxPratique: VraiFaux = {
   questions: [
     {
       id: 'motivationnel',
-      affirmation: 'En médecine, chercher avec le patient ses propres raisons de changer donne un avantage.',
+      affirmation: 'En médecine, explorer les motivations du patient avec lui présente un avantage.',
       vrai: true,
       court: 'Vrai. Un avantage modeste.',
       explication: ['Une méta-analyse de 48 essais randomisés le montre.', 'L’avantage reste modeste.'],
@@ -424,8 +424,8 @@ export const vraiFauxPratique: VraiFaux = {
       vrai: false,
       court: 'Faux. Ces prédictions n’avaient pas été vérifiées sur d’autres couples.',
       explication: [
-        'Le début d’une dispute va avec le devenir du couple : c’est une corrélation.',
-        'Dans une démonstration, 90 % de bons classements sont tombés à environ 69 % sur un autre groupe.',
+        'Le début des disputes est lié à l’avenir du couple. Il s’agit d’une corrélation.',
+        'Dans une démonstration, le modèle classe correctement 90 % des cas. Dans un autre groupe, ce taux tombe à environ 69 %.',
       ],
       fiche: 'en-famille',
       sources: ['carrere-gottman-1999', 'heyman-slep-2001'],
@@ -441,11 +441,11 @@ export const vraiFauxPratique: VraiFaux = {
     },
     {
       id: 'parts-egales',
-      affirmation: 'Il est prouvé que partager les parts à égalité entre associés fait baisser la valeur de l’entreprise.',
+      affirmation: 'Un partage égal des parts entre associés dévalorise l’entreprise. La recherche le prouve.',
       vrai: false,
       court: 'Faux. Un lien, sans cause démontrée.',
       explication: [
-        'Avec des parts égales, l’entreprise est estimée moins cher à sa première levée de fonds.',
+        'À parts égales, la première levée de fonds valorise moins l’entreprise.',
         'Mais d’autres différences entre équipes semblent l’expliquer.',
       ],
       fiche: 'jeune-entreprise',
@@ -495,7 +495,7 @@ export const vraiFauxPratique: VraiFaux = {
     },
     {
       id: 'stress',
-      affirmation: 'Suivre un entraînement au stress en plusieurs étapes améliore la performance sous pression.',
+      affirmation: 'Un entraînement progressif au stress améliore les performances sous pression.',
       vrai: true,
       court: 'Vrai. Et réduit l’anxiété.',
       explication: ['Une méta-analyse de 37 études le montre.', 'En pratique : un jeu de rôle, du facile au difficile.'],

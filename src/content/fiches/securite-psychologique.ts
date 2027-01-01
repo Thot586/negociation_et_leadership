@@ -14,7 +14,7 @@ const gestes: Geste[] = [
   {
     id: 'inviter',
     texte:
-      'Inviter nommément les personnes qui parlent peu. « Inès, qu’en penses-tu ? » Dans des services de soins, un responsable qui invite à parler va avec une équipe qui ose davantage.',
+      'Inviter nommément les personnes qui parlent peu. « Inès, qu’en penses-tu ? » Des études observent les équipes de soins. Elles osent davantage parler quand leur responsable les y invite.',
     court: 'Inviter nommément ceux qui parlent peu.',
     preuve: 'C',
     sources: ['nembhard-2006'],
@@ -22,7 +22,7 @@ const gestes: Geste[] = [
   {
     id: 'remercier',
     texte:
-      'Remercier la personne qui signale une erreur ou un doute, avant de corriger. « Merci de le dire. Je vérifie avec toi. »',
+      'Remercier d’abord la personne qui signale une erreur ou un doute. Corriger ensuite. « Merci de le dire. Je vérifie avec toi. »',
     court: 'Remercier qui signale un doute.',
     preuve: 'C',
     sources: ['nembhard-2006'],
@@ -30,7 +30,7 @@ const gestes: Geste[] = [
   {
     id: 'roles',
     texte:
-      'Clarifier les rôles : qui décide quoi, qui fait quoi. Dans une méta-analyse, des rôles clairs vont fortement de pair avec une équipe où chacun ose parler. C’est une [[correlation|corrélation]].',
+      'Clarifier les rôles : qui décide quoi, qui fait quoi. Une méta-analyse relie fortement rôles clairs et liberté de parole en équipe. C’est une [[correlation|corrélation]].',
     court: 'Des rôles clairs : qui décide, qui fait.',
     preuve: 'A',
     sources: ['frazier-2017'],
@@ -46,7 +46,7 @@ const gestes: Geste[] = [
   {
     id: 'assurance',
     texte:
-      'Ne pas confondre assurance et compétence. Les personnes dominantes sont jugées plus compétentes par leur groupe, même quand elles ne le sont pas plus.',
+      'Ne pas confondre assurance et compétence. Le groupe juge les personnes dominantes plus compétentes. Leurs compétences réelles ne justifient pas toujours cette impression.',
     court: 'L’assurance n’est pas la compétence.',
     preuve: 'C',
     sources: ['anderson-kilduff-2009'],
@@ -66,7 +66,7 @@ const diapos: Diapo[] = [
     titre: 'Autorité, influence et sécurité psychologique',
     puces: ['Diriger.'],
     notes:
-      'Une équipe apprend quand chacun ose dire un doute, une erreur, une idée. Le responsable a beaucoup de poids sur ce climat.',
+      'Pour apprendre, l’équipe doit pouvoir exprimer ses doutes, erreurs et idées. Le responsable a beaucoup de poids sur ce climat.',
   },
   {
     id: 'idee',
@@ -75,7 +75,7 @@ const diapos: Diapo[] = [
     puces: ['Une équipe où chacun ose parler apprend plus.', 'Le responsable peut le rendre possible.'],
     etapes: 2,
     notes:
-      'Les chercheurs appellent cela la sécurité psychologique : la croyance partagée de pouvoir prendre un risque devant l’équipe, sans être humilié. Elle va de pair avec l’apprentissage et le partage d’information. Ce sont des corrélations : la cause n’est pas démontrée.',
+      'Les chercheurs parlent de sécurité psychologique. Chacun se croit libre de prendre un risque devant l’équipe sans humiliation. Elle va de pair avec l’apprentissage et le partage d’information. Ce sont des corrélations : la cause n’est pas démontrée.',
   },
   {
     id: 'gestes',
@@ -84,7 +84,7 @@ const diapos: Diapo[] = [
     puces: [puce('inviter'), puce('remercier'), puce('roles'), puce('je-peux-me-tromper')],
     etapes: 4,
     notes:
-      'Premier geste : inviter nommément ceux qui parlent peu. Deuxième : remercier qui signale un doute, avant de corriger. Ces deux gestes définissent l’inclusion par le responsable, étudiée dans 23 services de réanimation néonatale. Troisième : clarifier les rôles. Une méta-analyse de 136 échantillons montre un lien fort avec la sécurité psychologique. Quatrième : dire ce que vous ignorez.',
+      'Premier geste : inviter nommément ceux qui parlent peu. Deuxième : remercier qui signale un doute, avant de corriger. Ces 2 gestes définissent l’inclusion par le responsable. Une étude l’examine dans 23 services de réanimation néonatale. Troisième : clarifier les rôles. Une méta-analyse regroupe 136 échantillons. Elle trouve un lien fort avec la sécurité psychologique. Quatrième : dire ce que vous ignorez.',
   },
   {
     id: 'deux-reunions',
@@ -92,7 +92,7 @@ const diapos: Diapo[] = [
     titre: 'Deux réunions, la même erreur possible',
     media: { type: 'illustration', ref: 'deux-reunions' },
     notes:
-      'Cas fictif. Dans les deux réunions, une infirmière a un doute sur une dose. Première façon. Le médecin demande « Des questions ? Non ? » en rangeant ses papiers. Personne ne parle. Seconde façon. Il demande à Inès ce qu’elle en pense, et ce qu’il ne voit pas. Elle signale la dose. Il la remercie, puis vérifie.',
+      'Cas fictif. Dans les deux réunions, une infirmière a un doute sur une dose. Première façon. Le médecin demande « Des questions ? Non ? » en rangeant ses papiers. Personne ne parle. Seconde façon. Il sollicite l’avis d’Inès. Qu’est-ce qui a pu lui échapper ? Elle signale la dose. Il la remercie, puis vérifie.',
   },
   {
     id: 'complet',
@@ -101,7 +101,7 @@ const diapos: Diapo[] = [
     puces: [puce('assurance'), 'Lien net avec l’apprentissage, faible avec la performance mesurée.'],
     etapes: 2,
     notes:
-      'Ne confondez pas assurance et compétence : les personnes dominantes sont jugées plus compétentes, même sans l’être. Et restez prudents sur les promesses : la sécurité psychologique va avec l’apprentissage. Son lien avec la performance mesurée objectivement est faible.',
+      'Les personnes dominantes semblent souvent plus compétentes. Leur assurance peut donner une impression trompeuse. Et restez prudents sur les promesses : la sécurité psychologique va avec l’apprentissage. Son lien avec la performance mesurée objectivement est faible.',
   },
   {
     id: 'cas',
@@ -115,7 +115,7 @@ const diapos: Diapo[] = [
     ],
     etapes: 4,
     notes:
-      'Cas fictif. Dans la jeune entreprise de Sam, la réunion du lundi est un monologue. Première version : un bug connu d’un développeur passe en production. Seconde version : Sam interroge chacun, en commençant par le plus récent. Léo signale le bug. Sam le remercie, et la mise en ligne est décalée d’un jour.',
+      'Cas fictif. Dans la jeune entreprise de Sam, une seule personne parle le lundi. Première version : un bug connu d’un développeur passe en production. Seconde version : Sam interroge chacun, en commençant par le plus récent. Léo signale le bug. Sam le remercie, et la mise en ligne est décalée d’un jour.',
   },
   {
     id: 'video-doute',
@@ -157,8 +157,8 @@ export const ficheSecuritePsychologique: Fiche = {
     id: 'deux-reunions',
     src: 'scenes/visite.webp',
     titre: 'Deux réunions, la même erreur possible',
-    contexte: 'À la visite du matin, Inès, infirmière, a un doute sur une dose.',
-    alt: 'La visite du matin, devant une chambre. Le médecin, un dossier à la main, s’est arrêté et écoute Inès, infirmière. Inès lui parle, l’air inquiet, une main posée sur le chariot de soins. Le message : poser une question à une personne par son prénom, puis la remercier.',
+    contexte: 'Pendant la visite du matin, Inès, infirmière, doute d’une dose.',
+    alt: 'La visite du matin, devant une chambre. Le médecin s’arrête, dossier en main, et écoute Inès, infirmière. Inès lui parle avec inquiétude, une main sur le chariot de soins. Appeler la personne par son prénom, la questionner puis la remercier.',
     autre: {
       titre: '« Des questions ? » en partant',
       echange: [
@@ -176,7 +176,7 @@ export const ficheSecuritePsychologique: Fiche = {
     suite: 'La dose est corrigée.',
     repere: 'Inviter et remercier : c’est ce que fait un responsable inclusif. L’étude porte sur 23 services de réanimation néonatale. Elle montre des [[correlation|corrélations]].',
     legende: 'Cas fictif. Nembhard et Edmondson, 2006. Frazier et coll., 2017.',
-    conclusion: 'Demander à quelqu’un par son prénom, puis le remercier, peut l’aider à dire son doute.',
+    conclusion: 'Appeler la personne par son prénom puis la remercier après sa réponse. Elle peut alors oser exprimer son doute.',
   },
   video: {
     id: 'dose-inquiete',
@@ -229,7 +229,7 @@ export const ficheSecuritePsychologique: Fiche = {
         title: 'Après : le doute arrive à temps',
         lines: [
           'La semaine suivante, Malo signale un doute, sans attendre une question. Le médecin : « Merci de le dire. Je vérifie avec toi. »',
-          'Inviter à parler, remercier : une étude dans 23 services de soins, niveau C. Dire ce que j’ignore : des études sur les responsables humbles, niveau C. Ce sont des corrélations : la cause n’est pas démontrée.',
+          'Une étude dans 23 services examine 2 gestes. Inviter à parler et remercier. Niveau C. Dire ce que j’ignore : des études sur les responsables humbles, niveau C. Ce sont des corrélations : la cause n’est pas démontrée.',
           'Cas fictif.',
         ],
       },
@@ -251,7 +251,7 @@ export const ficheSecuritePsychologique: Fiche = {
       resume: 'Pouvoir prendre un risque devant l’équipe, sans être humilié.',
       lines: [
         'La [[securite-psychologique|sécurité psychologique]] est une croyance partagée dans une équipe.',
-        'Chacun pense pouvoir dire un doute, une erreur, une idée, sans être humilié.',
+        'Chacun pense pouvoir partager doutes, erreurs et idées sans subir d’humiliation.',
         'Une étude de 51 équipes, dans une entreprise, l’a mesurée.',
         'Les équipes où chacun ose parler font plus d’efforts pour apprendre ensemble.',
         'Cet apprentissage va avec une meilleure performance d’équipe.',
@@ -269,9 +269,9 @@ export const ficheSecuritePsychologique: Fiche = {
         'Elle va aussi avec un travail qui oblige à agir ensemble.',
         '**Les limites**',
         'Ce sont des corrélations : la cause n’est pas démontrée.',
-        'Le lien avec la performance est moyen quand les personnes la jugent elles-mêmes.',
+        'Le lien avec la performance reste moyen quand chacun s’évalue lui-même.',
         'Il est faible quand la performance est mesurée objectivement.',
-        'Une étude de Google, très citée, n’a pas été publiée dans une revue scientifique : elle ne sert pas de preuve.',
+        'Les revues scientifiques n’ont pas publié cette étude très citée de Google. Elle ne sert donc pas de preuve ici.',
       ],
       sources: ['frazier-2017'],
     },
@@ -281,7 +281,7 @@ export const ficheSecuritePsychologique: Fiche = {
       resume: 'Le responsable qui invite réduit l’écart entre les métiers.',
       lines: [
         'Une étude a suivi 23 services de réanimation néonatale.',
-        'Quand le responsable invite à parler et remercie les contributions, l’équipe ose plus.',
+        'L’équipe ose davantage quand le responsable sollicite et remercie les participants.',
         'L’écart entre les métiers, selon leur statut, se réduit.',
         'En pratique : inviter nommément, surtout les personnes de statut moins élevé.',
         'Puis remercier, avant de corriger.',
@@ -309,7 +309,7 @@ export const ficheSecuritePsychologique: Fiche = {
       resume: 'Les personnes dominantes semblent plus compétentes, à tort.',
       vitesse: 'complet',
       lines: [
-        'Dans des groupes de travail, les personnes dominantes sont jugées plus compétentes par leur groupe.',
+        'Les groupes de travail jugent les personnes dominantes plus compétentes.',
         'Même quand leur compétence réelle est la même que celle des autres.',
       ],
       sources: ['anderson-kilduff-2009'],
@@ -321,7 +321,7 @@ export const ficheSecuritePsychologique: Fiche = {
       contexte: 'equipe-soignante',
       titre: 'La dose qui inquiète',
       situation: [
-        'Lors de la visite du matin, Inès, infirmière, a un doute sur une dose prescrite.',
+        'Pendant la visite du matin, Inès, infirmière, doute d’une dose prescrite.',
         'Le médecin senior parle vite, et l’équipe est pressée.',
       ],
       maladroit: {
@@ -335,7 +335,7 @@ export const ficheSecuritePsychologique: Fiche = {
           'Le médecin : « Merci de le dire. Vérifions. »',
           'La dose est corrigée.',
         ],
-        suite: ['Le patient va bien.', 'La semaine suivante, un autre infirmier signale un doute, sans attendre une question.'],
+        suite: ['Le patient va bien.', 'La semaine suivante, un autre infirmier exprime spontanément un doute.'],
       },
       debrief: [
         '« Des questions ? » en partant ne laissait pas de place à un doute.',

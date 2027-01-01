@@ -20,7 +20,7 @@ const gestes: Geste[] = [
   {
     id: 'silence',
     texte:
-      'Avant de répondre, se taire environ 3 secondes. Dans des négociations simulées, ces silences vont avec plus de valeur créée en commun.',
+      'Avant de répondre, se taire environ 3 secondes. En simulation, ces silences accompagnent des gains communs plus élevés.',
     court: 'Avant de répondre : 3 secondes de silence.',
     preuve: 'B',
     sources: ['curhan-2022'],
@@ -45,7 +45,7 @@ const gestes: Geste[] = [
   {
     id: 'si-alors',
     texte:
-      'Préparer 1 ou 2 réactions sous la forme d’un [[plan-si-alors|plan « si… alors… »]]. Par exemple : « Si l’autre dit non, alors je demande ce qui le gêne. » Ces plans aident à passer à l’acte dans la vie de tous les jours. En négociation, ils n’ont pas été testés.',
+      'Préparer 1 ou 2 réactions sous la forme d’un [[plan-si-alors|plan « si… alors… »]]. « Si l’autre refuse, je lui demande ce qui le gêne. » Ces plans facilitent le passage à l’action au quotidien. En négociation, ils n’ont pas été testés.',
     court: 'Prévoir 1 ou 2 « si… alors… ».',
     preuve: 'C',
     sources: ['gollwitzer-sheeran-2006'],
@@ -98,7 +98,7 @@ const diapos: Diapo[] = [
     titre: 'Avant de répondre',
     media: { type: 'illustration', ref: 'avant-de-repondre' },
     notes:
-      'Un exemple fictif. Une collègue dit que le planning de décembre ne lui va pas. Vous la laissez finir. Vous comptez jusqu’à 3 dans votre tête. Puis vous posez une question : qu’est-ce qui compte le plus pour elle en décembre ? Votre proposition vient après. Dans 4 études en laboratoire, ces silences vont avec de meilleurs accords pour les deux.',
+      'Un exemple fictif. Une collègue dit que le planning de décembre ne lui va pas. Vous la laissez finir. Vous comptez jusqu’à 3 dans votre tête. Puis vous lui demandez ce qui compte le plus en décembre. Votre proposition vient après. Quatre études en laboratoire associent ces silences à de meilleurs accords mutuels.',
   },
   {
     id: 'gestes-preparer',
@@ -107,7 +107,7 @@ const diapos: Diapo[] = [
     puces: [puce('si-alors'), puce('but-de-cote'), puce('ce-que-je-ne-vois-pas')],
     etapes: 3,
     notes:
-      'Un plan du type « si… alors… » aide à passer à l’acte. C’est très étudié pour des buts personnels, comme la santé ou les études. En négociation, ce n’est pas testé : niveau C. Noter son but, puis le mettre de côté, vient de praticiens, niveau D. La question « Qu’est-ce que je ne vois pas ? » aussi.',
+      'Un plan du type « si… alors… » aide à passer à l’acte. De nombreuses études concernent les objectifs personnels, notamment scolaires ou de santé. En négociation, ce n’est pas testé : niveau C. Les praticiens proposent d’écrire son objectif puis de le ranger. Niveau D. La question « Qu’est-ce que je ne vois pas ? » aussi.',
   },
   {
     id: 'silence',
@@ -116,7 +116,7 @@ const diapos: Diapo[] = [
     puces: ['Plus de valeur créée, pour les deux.', 'Aucun signe d’intimidation.', 'Statut bas : pas d’effet.'],
     etapes: 3,
     notes:
-      'Dans des négociations simulées, les pauses d’au moins 3 secondes vont avec des accords meilleurs pour les deux parties. Quand les chercheurs demandent de faire des silences, le résultat s’améliore. Les données ne montrent pas que l’autre se sent intimidé. Une limite : quand les écarts de statut sont visibles, seul le silence de la personne au statut le plus haut aide. Ces 4 études viennent d’une même équipe, en laboratoire.',
+      'En simulation, certaines pauses durent au moins 3 secondes. Elles sont associées à de meilleurs accords pour chacun. Quand les chercheurs demandent de faire des silences, le résultat s’améliore. Les données ne montrent pas que l’autre se sent intimidé. Quand la hiérarchie est visible, un seul silence aide. C’est celui de la personne la plus haut placée. Ces 4 études viennent d’une même équipe, en laboratoire.',
   },
   {
     id: 'trame',
@@ -125,7 +125,7 @@ const diapos: Diapo[] = [
     puces: ['Mon but.', 'Ma première question.', '1 ou 2 « si… alors… ».'],
     etapes: 3,
     notes:
-      'Une trame tient en trois lignes. Votre but. La première question que vous poserez. Une ou deux réactions prévues, du type : si l’autre dit non, alors je demande ce qui le gêne. Une trame laisse de la place à ce que l’autre va dire. Un plan trop détaillé en laisse peu.',
+      'Une trame tient en trois lignes. Votre but. La première question que vous poserez. Prévoir 1 ou 2 réponses possibles. Si l’autre refuse, je lui demande ce qui le gêne. Une trame laisse de la place à ce que l’autre va dire. Un plan trop détaillé en laisse peu.',
   },
   {
     id: 'cas-planning',
@@ -139,7 +139,7 @@ const diapos: Diapo[] = [
     ],
     etapes: 4,
     notes:
-      'Cas fictif. En réunion, Noa dit que le nouveau planning est injuste. Première version : Camille coupe la parole et défend son planning. Le ton monte. Noa se tait jusqu’à la fin. Seconde version : Camille laisse finir, se tait un instant, puis demande ce qui coince le plus. Noa explique : le mercredi, elle ne peut plus récupérer son enfant à l’école. Un échange de poste règle le problème.',
+      'Cas fictif. En réunion, Noa dit que le nouveau planning est injuste. Première version : Camille coupe la parole et défend son planning. Le ton monte. Noa se tait jusqu’à la fin. Cette fois, Camille écoute jusqu’au bout, puis marque une pause. Camille demande ensuite quelle difficulté compte le plus. Noa ne peut plus récupérer son enfant à l’école le mercredi. Un échange de poste règle le problème.',
   },
   {
     id: 'video-associe',
@@ -147,7 +147,7 @@ const diapos: Diapo[] = [
     titre: 'Comprendre avant de répondre, pas à pas',
     media: { type: 'video', ref: 'associe-hesite' },
     notes:
-      'La vidéo dure une minute, sans son. D’abord, Alex répond tout de suite avec des chiffres, et Sam se ferme. Puis quatre étapes. Noter son but, puis le mettre de côté. Se taire trois secondes. Poser une question avant toute proposition. Laisser finir, sans couper. Cas fictif.',
+      'La vidéo dure une minute, sans son. Alex répond aussitôt avec des chiffres. Sam se ferme. Puis quatre étapes. Noter son but, puis le mettre de côté. Se taire trois secondes. Poser une question avant toute proposition. Laisser finir, sans couper. Cas fictif.',
   },
   {
     id: 'faire-eviter',
@@ -189,7 +189,7 @@ export const fichePostureDepart: Fiche = {
   illustration: {
     id: 'avant-de-repondre',
     src: 'art/avant-de-repondre.svg',
-    alt: 'Trois temps d’un échange fictif. Une collègue dit que le planning de décembre ne lui va pas. 1, laisser finir. 2, trois secondes de silence. 3, une question avant de proposer : « Qu’est-ce qui compte le plus pour vous en décembre ? » Dans 4 études en laboratoire, ces silences vont avec de meilleurs accords pour les deux.',
+    alt: 'Trois temps d’un échange fictif. Une collègue dit que le planning de décembre ne lui va pas. 1, laisser finir. 2, trois secondes de silence. 3. Questionner avant de proposer. « Qu’est-ce qui compte le plus pour vous en décembre ? » Quatre études en laboratoire associent ces silences à de meilleurs accords mutuels.',
     legende: 'Itzchakov et coll., 2024. Curhan et coll., 2022. Huang et coll., 2017. Cas fictif.',
     conclusion: '3 secondes de silence : de meilleurs accords pour les deux.',
   },
@@ -244,7 +244,7 @@ export const fichePostureDepart: Fiche = {
         title: 'Après : un contrat signé à deux',
         lines: [
           'Alex : « Proposons-lui dix semaines. » Le client accepte. Les deux associés signent.',
-          'Laisser finir, sans couper : des expériences, niveau B. Trois secondes de silence : des négociations simulées, niveau B. Une question avant de proposer : une étude, niveau C. Noter son but, puis le mettre de côté : avis de praticiens, niveau D.',
+          'Laisser finir, sans couper : des expériences, niveau B. Trois secondes de silence : des négociations simulées, niveau B. Une question avant de proposer : une étude, niveau C. Des praticiens conseillent d’écrire son objectif puis de le ranger. Niveau D.',
           'Cas fictif.',
         ],
       },
@@ -272,14 +272,14 @@ export const fichePostureDepart: Fiche = {
         'Sinon, vous posez une question ou vous répondez.',
         '**Ce que montrent les études**',
         'Une équipe a fait 4 études de négociations simulées.',
-        'Les pauses d’au moins 3 secondes vont avec plus de valeur créée en commun.',
+        'Les pauses d’au moins 3 secondes accompagnent des gains communs plus élevés.',
         'Les chercheurs ont aussi demandé de faire des silences.',
         'Les accords se sont alors améliorés.',
-        'Le silence aide à penser plus large, au lieu de se battre pour une part fixe.',
+        'Le silence aide à imaginer d’autres possibilités de gains pour chacun.',
         'Les données ne montrent pas que l’autre se sent intimidé.',
         '**Les limites**',
         'Parfois, l’un a un statut plus haut que l’autre.',
-        'Dans une étude, seul le silence de la personne au statut le plus haut aide.',
+        'Une étude distingue les positions hiérarchiques. Seul le silence de la personne la plus haut placée aide.',
         'Le silence étudié est celui de la personne qui négocie.',
         'Ces études viennent d’une seule équipe.',
       ],
@@ -310,7 +310,7 @@ export const fichePostureDepart: Fiche = {
       titre: 'Écouter et questionner : ce qui est mesuré',
       resume: 'Des effets réels, mesurés surtout chez des étudiants.',
       lines: [
-        'Dans des expériences, des personnes très bien écoutées réfléchissent à leur avis sans se braquer.',
+        'Dans ces expériences, les participants bénéficient d’une écoute attentive. Ils reconsidèrent leur avis sans se braquer.',
         'Leur avis devient un peu moins tranché.',
         'Ces expériences viennent d’une même équipe, en laboratoire.',
         'Entre inconnus, la personne qui pose des questions est mieux appréciée.',
@@ -327,7 +327,7 @@ export const fichePostureDepart: Fiche = {
         'Ces conseils viennent de [[praticien|praticiens]] de la négociation.',
         'Leur [[niveau-de-preuve]] est D.',
         '**Mettre son but de côté**',
-        'Fisher, Ury et Patton conseillent de chercher d’abord ce qui compte pour l’autre.',
+        'Fisher, Ury et Patton conseillent d’explorer d’abord les priorités de l’autre.',
         'Ensuite seulement, vous présentez ce qui compte pour vous.',
         'Pour eux, une personne écoute mieux quand elle se sent comprise.',
         'Noter votre but aide à le garder en tête pendant l’écoute.',
@@ -436,7 +436,7 @@ export const fichePostureDepart: Fiche = {
           'Après un silence, Dom dit : « Raconte-moi, si tu veux. »',
           'Eli : « Mon meilleur ami ne me parle plus. »',
           'Dom écoute jusqu’au bout, sans conseil.',
-          'Plus tard, Dom ajoute : « Et le sac, tu le ranges avant le dîner ? »',
+          'Dom ajoute ensuite « Et le sac, tu le ranges avant le dîner ? »',
           'Eli : « Oui. »',
         ],
         suite: ['Eli range son sac.', 'Au dîner, Eli parle de son ami.'],
