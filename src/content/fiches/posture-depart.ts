@@ -287,10 +287,10 @@ export const fichePostureDepart: Fiche = {
     },
     {
       id: 'trame',
-      titre: 'Une trame plutôt qu’un plan figé',
-      resume: 'Trois lignes : votre but, votre première question, une ou deux réactions prévues.',
+      titre: 'Le but de la rencontre et les réactions possibles',
+      resume: 'Quel est votre but ? Quelle question poser en premier ? Comment réagir selon la réponse ?',
       lines: [
-        'Avant la rencontre, écrivez trois lignes.',
+        'Les points à préparer avant la rencontre',
         '1. Votre but, en une phrase.',
         '2. La première question que vous poserez.',
         '3. Une ou deux réactions prévues, sous la forme « si… alors… ».',
