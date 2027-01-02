@@ -15,7 +15,7 @@ Le poids et la dose calculée (48 kg, 80 kg) sont des choix du cas fictif. Aucun
 
 ## Choix
 
-- Le médecin en pêche, Inès en ciel, Malo en sauge, debout, en corps entiers, au poste de soins : le bureau entre eux, la prescription posée dessus.
+- Le médecin en bleu clair, Inès en vert profond, Malo en vert sauge, debout, en corps entiers, au poste de soins : le bureau entre eux, la prescription posée dessus.
 - Le médecin ouvre la main vers Inès quand il l'invite, puis quand il la remercie.
 - Gros plan sur la prescription : la dose calculée pour 80 kg est barrée, corrigée pour 48 kg.
 

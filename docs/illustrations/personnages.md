@@ -19,7 +19,49 @@ d'une image à l'autre. Tous les cas sont fictifs.
 | `refus.webp` | Le patient, 35 ans | cheveux châtains, barbe courte, chemise bleu jean |
 | | La psychiatre, 45 ans | carré noir lisse, pull bordeaux |
 
-La suite de ce fichier décrit les bonhommes au feutre. Elle vaut pour les vidéos.
+## Les personnes des vidéos
+
+Depuis le 2 janvier 2027, les vidéos montrent les mêmes personnes, peintes de la même façon. Une personne garde sa tête
+et son habit d'une vidéo à l'autre. Les personnes du tableau ci-dessus jouent aussi dans les vidéos, sans blouse ni
+stéthoscope, avec le même haut.
+
+| Qui | Dans | Haut |
+| --- | --- | --- |
+| Camille | `respirer`, `ecouter_verifier`, `emotions_accueil` | vert forêt |
+| Sacha | `ecouter_verifier` | prune |
+| Noa | `ecouter_verifier`, `emotions_accueil` | bleu |
+| Le visiteur | `emotions_accueil` | terre cuite |
+| Alix et Mia | `matin_tendu` | bleu canard, jaune |
+| Sam | `associe_hesite`, `client_presse`, `refus_public`, `retard_cache`, `seul_investisseur`, `trois_offres` | bleu roi |
+| Alex | `associe_hesite` | cuivre |
+| L'associée | `client_presse` | violet |
+| Le directeur, 2 membres de l'équipe | `refus_public` | brun, violet clair, vert d'eau |
+| La responsable | `retard_cache` | violet |
+| La personne du fonds | `seul_investisseur` | vert sapin |
+| Le client | `trois_offres` | terre cuite |
+| Malo | `appel_saed`, `dose_inquiete`, `engagement_clair`, `jeu_de_role`, `sortie_samedi` | vert sauge |
+| Rose | `appel_saed`, `retour_travail`, `sortie_samedi` | framboise |
+| Inès | `dose_inquiete`, `engagement_clair`, `jeu_de_role`, `sortie_samedi` | vert profond |
+| Le médecin | `dose_inquiete`, `sortie_samedi` | bleu clair |
+| La cadre | `engagement_clair`, `retour_reunion` | ocre |
+| 2 infirmières | `retour_reunion` | bleu, vert d'eau |
+| La cheffe | `retour_travail` | bleu pétrole |
+| Le patient | `refus_traitement`, `jeu_de_role`, `sortie_samedi` | bleu jean |
+| La psychiatre | `refus_traitement` | bordeaux |
+| Le psychiatre de liaison | `lit_medecine` | indigo |
+| La cadre de médecine | `lit_medecine` | brun doré |
+| Kim, le partenaire | `budget_refuse` | bleu canard, brique |
+| Ana, la personne de la plateforme | `devis_plateforme` | bleu, vert |
+| Yaël, la fondatrice, le collègue | `salaire_yael` | bleu, terre cuite, vert tendre |
+| Hugo, Paul, Nour | `trois_tiers` | bleu, moutarde, vert |
+
+Refaire une personne : `illustrations/gouache/scenes/table_commun.py lutin <qui> <geste> <dossier>` dans `fenohasina-village`,
+puis `mines` pour ses mines. Le dossier à remplir ici est `tools/art/videos/lutins/`. Refaire une vidéo :
+`python tools/art/videos/<nom>.py` ; `--images 3,12` rend seulement des images fixes.
+
+## Les bonhommes au feutre, avant 2027
+
+Plus aucune image du guide ne les montre. La suite est gardée pour les teintes des schémas et pour l'histoire.
 
 Style : trait de feutre presque noir, épaisseur variable, un aplat pastel décalé, personnages ronds et neutres,
 sans cheveux, sans vêtements, sans couleur de peau. Code : `tools/art/personnage.py`.

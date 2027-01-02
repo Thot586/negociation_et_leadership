@@ -1,6 +1,6 @@
 """Vidéo pas à pas de la fiche 20 « En famille » : le matin tendu, repris le soir, au calme, en trois temps.
 
-Scénario : tools/art/videos/matin_tendu.md. Outils communs : ecouter_verifier.py, respirer.py, appel_saed.py.
+Scénario : tools/art/videos/matin_tendu.md. Outils communs : outils.py, gouache.py, appel_saed.py.
 
 Commandes, depuis la racine du dépôt :
   python3 tools/art/videos/matin_tendu.py                  # les 2 formats, puis public/videos/
@@ -8,36 +8,19 @@ Commandes, depuis la racine du dépôt :
 """
 from __future__ import annotations
 
-import argparse
-import hashlib
-import json
 import os
-import shutil
-import subprocess
 import sys
-import tempfile
-from concurrent.futures import ProcessPoolExecutor
-
-import numpy as np
 
 ICI = os.path.dirname(os.path.abspath(__file__))
-ART = os.path.dirname(ICI)
-RACINE = os.path.dirname(os.path.dirname(ART))
-sys.path.insert(0, ART)
-sys.path.insert(0, ICI)
+sys.path[:0] = [os.path.dirname(ICI), ICI]
 
 import appel_saed as base  # noqa: E402
-from ecouter_verifier import (FORMATS, PAPIER, ToileV, carton, coupe, graine_fixe, largeur, polices, rond,  # noqa: E402
+from outils import (horloge, FORMATS, carton, coupe, graine_fixe, largeur, rond,  # noqa: E402
                               sous_titre, texte)
 from feutre import ellipse  # noqa: E402
-from personnage import Personnage, Pose  # noqa: E402
-from a_table import pose_table, scene_table  # noqa: E402
+from gouache import FPS, ToileG, lancer, table_peinte  # noqa: E402
 from objets import tasse  # noqa: E402
-from respirer import bureau, horloge  # noqa: E402
 
-FPS = 12
-CACHE = os.path.join(tempfile.gettempdir(), "video-matin-tendu")
-SORTIE = os.path.join(RACINE, "public", "videos")
 NOM = "matin-tendu"
 
 base.ETAPES = [("Avant", "Avant : crier sur le moment"), ("Remarquer", "Dire ce que j'ai remarqué"),
@@ -91,8 +74,8 @@ def etat(i, fmt_nom):
         if a <= tau < b:
             st["sous_titre"] = txt
     parle = "parle" if int(tau * 6) % 2 == 0 else "neutre"
-    alix = dict(sourcils="calmes", bouche="neutre", tension=False, regard=0.6)
-    mia = dict(sourcils="calmes", bouche="neutre", tension=False, regard=-0.6)
+    alix = dict(qui="alix", sourcils="calmes", bouche="neutre")
+    mia = dict(qui="mia", sourcils="calmes", bouche="neutre")
     bulles = {}
     moment, heure, cartable, affaires = "soir", (19, 30), "sol", True
     if nom in ("affiche", "apres"):
@@ -102,7 +85,7 @@ def etat(i, fmt_nom):
     elif nom == "avant":
         moment, heure = "matin", (8, 15)
         if tau < 3.2:
-            mia.update(sourcils="inquiets", bouche="ondulee", regard_y=0.6, regard=0.3)
+            mia.update(sourcils="inquiets", bouche="ondulee")
             alix.update(sourcils="fronces", bouche="serree", tension=True, geste="serrees")
         elif tau < 6.4:
             alix.update(sourcils="fronces", bouche=parle if tau < 5.6 else "serree", tension=True, geste="insiste")
@@ -145,89 +128,80 @@ def etat(i, fmt_nom):
 
 # ====================================================================== dessin
 
-def cartable_(t, cx, yb, L, w, ouvert=False):
-    """Un cartable d'écolier : corps, rabat, fermoir, poignée ; posé sur sa base."""
-    h = 0.78 * L
-    x0, x1 = cx - L / 2, cx + L / 2
-    t.trait([(cx - 0.18 * L, yb - h - 2), (cx - 0.12 * L, yb - h - 0.2 * L), (cx + 0.12 * L, yb - h - 0.2 * L), (cx + 0.18 * L, yb - h - 2)],
-            w=w * 0.9, tremble=0.1)
-    t.piece(rond((x0, yb - h, x1, yb), 0.1 * L), "jaune", w=w * 0.8)
-    t.piece(rond((x0 + 0.04 * L, yb - h, x1 - 0.04 * L, yb - 0.45 * h), 0.08 * L), "jaune", w=w * 0.7)
-    t.piece(rond((cx - 0.08 * L, yb - 0.52 * h, cx + 0.08 * L, yb - 0.4 * h), 0.02 * L), "gris", w=w * 0.6)
+def cartable_(t, cx, yb, L, w):
+    """Un cartable d'écolier, posé sur sa base : poignée, corps, rabat, 2 sangles à boucle, poche de devant."""
+    h = 0.80 * L
+    x0, x1, y = cx - L / 2, cx + L / 2, yb - h
+    corps, rabat, cuir, metal = "#D98A5F", "#C26B45", "#8A4B30", "#E9DFC6"
+    t.trait([(cx - 0.16 * L, y + 2), (cx - 0.13 * L, y - 0.13 * L), (cx + 0.13 * L, y - 0.13 * L), (cx + 0.16 * L, y + 2)], w=0.055 * L, couleur=cuir)
+    t.piece(rond((x0, y, x1, yb), 0.11 * L), corps, w=w * 0.8)
+    t.piece(rond((x0 + 0.13 * L, yb - 0.34 * h, x1 - 0.13 * L, yb - 0.05 * h), 0.05 * L), "#E0996F", w=w * 0.6)
+    t.piece(rond((x0 - 0.01 * L, y, x1 + 0.01 * L, y + 0.55 * h), 0.11 * L), rabat, w=w * 0.8)
+    t.trait([(x0 + 0.07 * L, y + 0.49 * h), (x1 - 0.07 * L, y + 0.49 * h)], w=w * 0.5, lisse=False, couleur="#DB9A78")
+    for sx in (-0.24, 0.24):
+        x = cx + sx * L
+        t.piece([(x - 0.035 * L, y + 0.05 * h), (x + 0.035 * L, y + 0.05 * h), (x + 0.035 * L, y + 0.70 * h), (x - 0.035 * L, y + 0.70 * h)], cuir, w=w * 0.4, lisse=False)
+        t.piece(rond((x - 0.055 * L, y + 0.56 * h, x + 0.055 * L, y + 0.66 * h), 0.015 * L), metal, w=w * 0.5)
 
 
 def affaires_(t, x0, yb, L, w):
-    """Les affaires éparpillées : un cahier, une trousse, un livre, une chaussure."""
-    t.piece([(x0, yb), (x0 + 0.5 * L, yb - 0.08 * L), (x0 + 0.52 * L, yb), ], "ciel", w=w * 0.6, lisse=False)
-    t.piece(rond((x0 + 0.7 * L, yb - 0.14 * L, x0 + 1.15 * L, yb), 0.06 * L), "peche", w=w * 0.6)
-    t.piece([(x0 + 1.3 * L, yb), (x0 + 1.3 * L, yb - 0.1 * L), (x0 + 1.8 * L, yb - 0.1 * L), (x0 + 1.8 * L, yb)], "sauge", w=w * 0.6, lisse=False)
+    """Les affaires éparpillées au sol : un cahier ouvert, une trousse, 2 crayons."""
+    def au_sol(x, l, p, biais):
+        return [(x + biais, yb - p), (x + l + biais, yb - p), (x + l, yb), (x, yb)]
+    for k, b in ((0, 0.16), (0.44, 0.10)):                       # les 2 pages du cahier
+        t.piece(au_sol(x0 + k * L, 0.44 * L, 0.20 * L, b * L), "#FFFFFF", w=w * 0.6, lisse=False)
+        for v in (0.25, 0.5, 0.75):
+            t.trait([(x0 + (k + 0.07 + b * v) * L, yb - 0.20 * v * L), (x0 + (k + 0.36 + b * v) * L, yb - 0.20 * v * L)], w=w * 0.35, lisse=False, couleur="#9FB6CC")
+    t.piece(rond((x0 + 1.12 * L, yb - 0.17 * L, x0 + 1.66 * L, yb + 0.02 * L), 0.075 * L), "#6FA08C", w=w * 0.6)
+    t.trait([(x0 + 1.17 * L, yb - 0.11 * L), (x0 + 1.61 * L, yb - 0.11 * L)], w=w * 0.5, lisse=False, couleur="#DDEBE2")
+    for dx, dy, c in ((1.00, 0.10, "#CF6247"), (1.72, 0.02, "#D9992E")):
+        t.trait([(x0 + dx * L, yb - dy * L), (x0 + (dx + 0.20) * L, yb - (dy - 0.10) * L)], w=w * 1.6, lisse=False, couleur=c)
 
 
 def fenetre(t, x0, y0, x1, y1, moment, w):
-    """Une fenêtre à deux battants : le jour le matin, le ciel du soir avec la lune."""
-    t.piece([(x0 - 8, y0 - 8), (x1 + 8, y0 - 8), (x1 + 8, y1 + 12), (x0 - 8, y1 + 12)], "#FFFFFF", w=w * 0.8, lisse=False)
-    fond = "ciel" if moment == "matin" else "lavande"
-    t.piece([(x0, y0), (x1, y0), (x1, y1), (x0, y1)], fond, w=w * 0.7, lisse=False)
-    xm = (x0 + x1) / 2
-    t.trait([(xm, y0), (xm, y1)], w=w * 0.8, lisse=False, tremble=0.1)
-    if moment == "matin":
-        t.piece(ellipse(x0 + 0.28 * (x1 - x0), y0 + 0.32 * (y1 - y0), 0.1 * (x1 - x0), 0.1 * (x1 - x0), n=24), "jaune", w=w * 0.6)
+    """Une fenêtre à 2 battants sur des collines : le soleil bas le matin, la lune et 2 étoiles le soir."""
+    L, H, matin = x1 - x0, y1 - y0, moment == "matin"
+    ciel, loin, pres, astre = ("#CFE3EE", "#B5CFC0", "#8FB59F", "#F3CF7A") if matin else ("#4F5F8C", "#3F5470", "#33475C", "#F4E8C4")
+    t.piece([(x0 - 10, y0 - 10), (x1 + 10, y0 - 10), (x1 + 10, y1 + 10), (x0 - 10, y1 + 10)], "#FBF7EE", w=w * 0.8, lisse=False)
+    t.aplat([(x0, y0), (x1, y0), (x1, y1), (x0, y1)], ciel, lisse=False)
+    if matin:
+        t.aplat(ellipse(x0 + 0.27 * L, y0 + 0.42 * H, 0.085 * L, 0.085 * L, n=32), astre)
     else:
-        r = 0.09 * (x1 - x0)
-        t.piece(ellipse(x1 - 0.28 * (x1 - x0), y0 + 0.3 * (y1 - y0), r, r, n=24), "jaune", w=w * 0.6)
+        t.aplat(ellipse(x0 + 0.72 * L, y0 + 0.28 * H, 0.085 * L, 0.085 * L, n=32), astre)
+        t.aplat(ellipse(x0 + 0.69 * L, y0 + 0.25 * H, 0.075 * L, 0.075 * L, n=32), ciel)
+        for u, v in ((0.22, 0.22), (0.38, 0.45)):
+            t.aplat(ellipse(x0 + u * L, y0 + v * H, 0.011 * L, 0.011 * L, n=12), astre)
+    for c, h0, h1, h2 in ((loin, 0.66, 0.52, 0.70), (pres, 0.82, 0.78, 0.64)):
+        haut = [(x0 + u * L, y0 + (h0 * (1 - u) ** 2 + 2 * h1 * u * (1 - u) + h2 * u * u) * H) for u in [i / 16 for i in range(17)]]
+        t.aplat([*haut, (x1, y1), (x0, y1)], c, lisse=False)
+    xm = (x0 + x1) / 2
+    for bord in ((xm - 5, y0, xm + 5, y1), (x0, y0 + 0.5 * H - 3, x1, y0 + 0.5 * H + 3)):
+        t.aplat([(bord[0], bord[1]), (bord[2], bord[1]), (bord[2], bord[3]), (bord[0], bord[3])], "#FBF7EE", lisse=False)
+    t.contour([(x0, y0), (x1, y0), (x1, y1), (x0, y1)], w=w * 0.5, lisse=False, couleur="#B8A98F")
+    t.piece([(x0 - 20, y1 + 8), (x1 + 20, y1 + 8), (x1 + 16, y1 + 19), (x0 - 16, y1 + 19)], "#F2EBDC", w=w * 0.7, lisse=False)
 
 
 def scene_maison(t, fmt, st):
-    """La cuisine : Alix et Mia assises face à face à la table ronde ; Mia, 8 ans, sur une chaise d'adulte,
-    les pieds qui ne touchent pas le sol, les coudes plus haut sur la table."""
-    y0, y1 = fmt.scene
-    W = fmt.W
-    w = 3.0
-    if fmt.nom == "large":
-        R, sol, cx = 62, 597, 560
-        fenetre(t, 980, y0 + 92, 1200, y0 + 270, st["moment"], w)
-        horloge(t, 870, y0 + 158, 34, st["heure"], w)
-        tb, haut0, pas_l, zone = 22, y0 + 58, 64, (30, 940)
-        xc, Lc = 1080, 120
-    else:
-        R, sol, cx = 70, 922, 330
-        if not st["affiche"]:
-            fenetre(t, W * 0.58, y0 + 30, W * 0.92, y0 + 230, st["moment"], w)
-            horloge(t, W * 0.22, y0 + 100, 40, st["heure"], w)
-        tb, haut0, pas_l, zone = 23, y0 + 280, 70, (24, W - 24)
-        xc, Lc = W - 50, 66
-    t.trait([(0, sol), (W, sol)], w=2.4, tremble=0.5)
-    a, m = st["alix"], st["mia"]
-    tetes = scene_table(
-        t, cx, sol, R,
-        dict(couleur="ciel", pose=pose_table(a.get("geste", "posees"), regard=a["regard"], sourcils=a["sourcils"], bouche=a["bouche"],
-                                              tension=a.get("tension", False))),
-        dict(couleur="jaune", echelle=0.76, carrure=0.9,
-             pose=pose_table(m.get("geste", "posees"), regard=-m["regard"], regard_y=m.get("regard_y", 0.0), sourcils=m["sourcils"],
-                             bouche=m["bouche"], sueur=m.get("larmes", False), bras_dy=-0.36, jambes_courtes=True)),
-        sur_table=(lambda t_, x0, x1, yc, b: tasse(t_, x0 + 0.42 * (x1 - x0), yc + 0.1 * b, R)) if st["moment"] == "matin" else None)
-    # le cartable : par terre, ouvert, le matin d'avant ; prêt près de la porte une fois préparé la veille
-    if st["cartable"] == "pret":
-        cartable_(t, xc, sol - 2, Lc, w)
-    elif st["affaires"]:
-        if fmt.nom == "large":
-            affaires_(t, 900, sol - 2, 90, w)
-            cartable_(t, 1160, sol - 2, 90, w)
-        else:
-            cartable_(t, xc, sol - 2, Lc, w)
-    for rang, (q, cote, coul) in enumerate((q_, c_, k_) for q_, c_, k_ in (("alix", "gauche", "ciel"), ("mia", "droite", "jaune"))
-                                           if q_ in st["bulles"]):
-        txt = st["bulles"][q]
-        x, yt = tetes[cote]
-        lb = min(zone[1] - zone[0], largeur(txt, tb, 600) + 56)
-        x0b = min(max(zone[0], x - lb / 2), zone[1] - lb)
-        base.bulle_auto(t, x0b, x0b + lb, haut0 + rang * pas_l, (x, yt), coul, txt, tb, w)
+    """La cuisine : Alix et Mia assises face à face à la table ronde ; Mia, 8 ans, sur une chaise d'adulte, les pieds en l'air."""
+    (y0, y1), W, w, affiche_ = fmt.scene, fmt.W, 3.0, st["affiche"]
+    large = fmt.nom == "large"
+    if large:
+        fenetre(t, 74, y0 + 110, 264, y0 + 268, st["moment"], w)
+    elif not affiche_:
+        fenetre(t, 46, y0 + 26, 246, y0 + 172, st["moment"], w)
+    table_peinte(t, fmt, st["alix"], st["mia"], [({"alix": "gauche", "mia": "droite"}[q], txt) for q, txt in st["bulles"].items()],
+                 horloge_=lambda t_, x, y, r: horloge(t_, x, y, r, st["heure"], w), affiche=affiche_, haut_bulles=None if large else y0 + 205,
+                 sur_table=(lambda t_, cx, yc, b, R, w_: tasse(t_, cx - 0.3 * R, yc + 0.35 * b, R)) if st["moment"] == "matin" else None)
+    # le cartable : par terre, avec les affaires autour, le matin d'avant ; fermé et seul une fois préparé la veille
+    yb, L = (592, 112) if large else (y1 - 8, 118)
+    if st["affaires"]:
+        affaires_(t, 958 if large else 22, yb, 92, w)
+    cartable_(t, (1090 if st["cartable"] == "pret" else 1210) if large else W - 74, yb, L, w)
 
 
 def affiche(t, fmt):
     with graine_fixe(t, 51):
         if fmt.nom == "large":
-            t.couches.append(("papier", np.array([(0, 0), (fmt.W, 0), (fmt.W, 128), (0, 128)]), PAPIER))
             texte(t, 48, 70, "En famille", 50, 800, titre=True)
             lw = largeur("Vidéo pas à pas", 20, 700) + 34
             x = 48 + largeur("En famille", 50, 800, titre=True) + 26
@@ -235,7 +209,6 @@ def affiche(t, fmt):
             texte(t, x + lw / 2, 64, "Vidéo pas à pas", 20, 700, "middle")
             texte(t, 50, 108, "Le matin tendu, avec Mia, 8 ans. Cas fictif.", 22, 500)
         else:
-            t.couches.append(("papier", np.array([(0, 0), (fmt.W, 0), (fmt.W, 250), (0, 250)]), PAPIER))
             texte(t, 36, 82, "En famille", 56, 800, titre=True)
             lw = largeur("Vidéo pas à pas", 24, 700) + 40
             t.piece(rond((36, 120, 36 + lw, 164), 21), "ciel", w=2.2)
@@ -292,7 +265,7 @@ def carte_fin(t, fmt, st):
 
 def dessiner(fmt_nom, st, graine):
     fmt = FORMATS[fmt_nom]
-    t = ToileV(fmt.W, fmt.H, seed=graine)
+    t = ToileG(fmt.W, fmt.H, seed=graine)
     plan = st["plan"]
     if plan == "maison":
         scene_maison(t, fmt, st)
@@ -310,98 +283,5 @@ def dessiner(fmt_nom, st, graine):
     return t
 
 
-# ====================================================================== rendu
-
-def _version():
-    h = hashlib.md5()
-    for f in (os.path.abspath(__file__), os.path.join(ICI, "appel_saed.py"), os.path.join(ICI, "ecouter_verifier.py"),
-              os.path.join(ICI, "respirer.py"), os.path.join(ICI, "a_table.py"), *(os.path.join(ART, n) for n in ("feutre.py", "personnage.py"))):
-        with open(f, "rb") as fh:
-            h.update(fh.read())
-    return h.hexdigest()[:10]
-
-
-VERSION = _version()
-
-
-def rendre(tache):
-    fmt_nom, st, graine, png = tache
-    if os.path.exists(png):
-        return png
-    t = dessiner(fmt_nom, st, graine)
-    svg = png[:-4] + ".svg"
-    with open(svg, "w") as f:
-        f.write(t.svg_image())
-    tmp = png[:-4] + ".tmp.png"
-    subprocess.run(["rsvg-convert", svg, "-o", tmp], check=True)
-    os.replace(tmp, png)
-    os.remove(svg)
-    return png
-
-
-def video(fmt_nom, travailleurs=2):
-    polices()
-    _, total = debuts()
-    n = int(round(total * FPS))
-    dossier = os.path.join(CACHE, fmt_nom)
-    os.makedirs(dossier, exist_ok=True)
-    taches, suite = {}, []
-    for i in range(n):
-        st = etat(i, fmt_nom)
-        g = base.graine_de(i)
-        cle = hashlib.md5(f"{VERSION}|{fmt_nom}|{g}|{json.dumps(st, sort_keys=True)}".encode()).hexdigest()[:16]
-        png = os.path.join(dossier, cle + ".png")
-        suite.append(png)
-        taches.setdefault(png, (fmt_nom, st, g, png))
-    a_faire = [tch for p, tch in taches.items() if not os.path.exists(p)]
-    print(f"{fmt_nom} : {n} images, {len(taches)} différentes, {len(a_faire)} à rendre", flush=True)
-    with ProcessPoolExecutor(travailleurs) as ex:
-        list(ex.map(rendre, a_faire, chunksize=4))
-    seq = os.path.join(CACHE, f"seq-{fmt_nom}")
-    shutil.rmtree(seq, ignore_errors=True)
-    os.makedirs(seq)
-    for i, png in enumerate(suite):
-        os.link(png, os.path.join(seq, f"{i:05d}.png"))
-    os.makedirs(SORTIE, exist_ok=True)
-    suffixe = "" if fmt_nom == "large" else "-portrait"
-    mp4 = os.path.join(SORTIE, f"{NOM}{suffixe}.mp4")
-    tmp = mp4[:-4] + ".tmp.mp4"
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS), "-i", os.path.join(seq, "%05d.png"),
-                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-pix_fmt", "yuv420p", "-tune", "animation",
-                    "-movflags", "+faststart", tmp], check=True)
-    os.replace(tmp, mp4)
-    jpg = os.path.join(SORTIE, f"{NOM}{suffixe}.jpg")
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", suite[0], "-q:v", "3", jpg], check=True)
-    print(f"  {mp4} ({os.path.getsize(mp4) / 1e6:.1f} Mo), {jpg}", flush=True)
-
-
-def images(fmt_nom, temps, dossier):
-    polices()
-    os.makedirs(dossier, exist_ok=True)
-    out = []
-    for ts in temps:
-        i = int(round(ts * FPS))
-        png = os.path.join(dossier, f"{fmt_nom}-{ts:05.1f}.png")
-        if os.path.exists(png):
-            os.remove(png)
-        rendre((fmt_nom, etat(i, fmt_nom), base.graine_de(i), png))
-        out.append(png)
-    return out
-
-
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--format", choices=["large", "portrait", "tous"], default="tous")
-    ap.add_argument("--images", help="secondes, séparées par des virgules : images fixes seulement")
-    ap.add_argument("--dossier", default=os.path.join(tempfile.gettempdir(), "video-matin-tendu-images"))
-    a = ap.parse_args()
-    fmts = ["large", "portrait"] if a.format == "tous" else [a.format]
-    if a.images:
-        for f in fmts:
-            for p in images(f, [float(x) for x in a.images.split(",")], a.dossier):
-                print(p)
-    else:
-        debut, total = debuts()
-        print("Durée", round(total, 2), "s ; début des scènes :", {k_: round(v, 2) for k_, v in debut.items()})
-        for f in fmts:
-            video(f)
+    lancer(sys.modules[__name__])

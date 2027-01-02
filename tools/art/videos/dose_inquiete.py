@@ -1,6 +1,6 @@
 """Vidéo pas à pas de la fiche 15 « Autorité, influence et sécurité psychologique » : la dose qui inquiète.
 
-Scénario : tools/art/videos/dose_inquiete.md. Outils communs : ecouter_verifier.py, respirer.py, appel_saed.py, a_table.py.
+Scénario : tools/art/videos/dose_inquiete.md. Outils communs : outils.py, gouache.py, appel_saed.py.
 
 Commandes, depuis la racine du dépôt :
   python3 tools/art/videos/dose_inquiete.py                  # les 2 formats, puis public/videos/
@@ -8,36 +8,23 @@ Commandes, depuis la racine du dépôt :
 """
 from __future__ import annotations
 
-import argparse
-import hashlib
-import json
 import os
-import shutil
-import subprocess
 import sys
-import tempfile
-from concurrent.futures import ProcessPoolExecutor
 
 import numpy as np
 
 ICI = os.path.dirname(os.path.abspath(__file__))
 ART = os.path.dirname(ICI)
-RACINE = os.path.dirname(os.path.dirname(ART))
 sys.path.insert(0, ART)
 sys.path.insert(0, ICI)
 
 import appel_saed as base  # noqa: E402
-from ecouter_verifier import (FORMATS, PAPIER, ToileV, carton, coupe, graine_fixe, largeur, polices, rond,  # noqa: E402
+from outils import (feuille, horloge, FORMATS, PAPIER, carton, coupe, graine_fixe, largeur, rond,  # noqa: E402
                               sous_titre, texte)
 from feutre import ellipse  # noqa: E402
-from personnage import Bras, Personnage, Pose, miroir  # noqa: E402
-from a_table import SOL_DEBOUT, bureau_droit, feuille, pose_debout  # noqa: E402
+from gouache import FPS, ToileG, bulles_des_gens, lancer, meuble, tenue, une_personne  # noqa: E402
 from objets import CM  # noqa: E402
-from respirer import bureau, horloge  # noqa: E402
 
-FPS = 12
-CACHE = os.path.join(tempfile.gettempdir(), "video-dose-inquiete")
-SORTIE = os.path.join(RACINE, "public", "videos")
 NOM = "dose-inquiete"
 
 base.ETAPES = [("Avant", "Avant : « Des questions ? » en partant"), ("Inviter", "Inviter nommément qui parle peu"),
@@ -46,7 +33,7 @@ base.ETAPES = [("Avant", "Avant : « Des questions ? » en partant"), ("Inviter"
 base.APRES = "Après : le doute arrive à temps"
 ETAPES = base.ETAPES
 BLEU = "#1f3f8f"
-COULEURS = {"med": "peche", "ines": "ciel", "malo": "sauge"}
+PERSONNES = ("med", "ines", "malo")
 
 SCENES = [
     ("affiche", 3.5, "visite", 0, None, [(0, 3.5, "Oser dire un doute, | en équipe.")]),
@@ -90,7 +77,7 @@ def etat(i, fmt_nom):
         if a <= tau < b:
             st["sous_titre"] = txt
     parle = "parle" if int(tau * 6) % 2 == 0 else "neutre"
-    v = {q: dict(sourcils="calmes", bouche="neutre", regard=0.6) for q in COULEURS}
+    v = {q: dict(sourcils="calmes", bouche="neutre", regard=0.6) for q in PERSONNES}
     bulles, corrige, lignes = {}, False, 0
     if nom == "affiche":
         for q in v:
@@ -130,7 +117,7 @@ def etat(i, fmt_nom):
         corrige = nom == "e4" and tau > 2.4
     elif nom == "apres":
         if tau < 3.2:
-            v["malo"].update(sourcils="hauts", bouche=parle, geste="propose")
+            v["malo"].update(sourcils="hauts", bouche=parle)  # sans geste : Inès est juste devant lui
             bulles["malo"] = "J'ai un doute sur le lit 2."
         else:
             v["med"].update(bouche=parle if tau < 5.6 else "sourire", geste="propose")
@@ -181,57 +168,24 @@ def plan_feuille(t, fmt, st):
     stylo(t, x1 + 30 if fmt.nom == "large" else x1 - 190, yb - 40 if fmt.nom == "large" else yb + 60, 150, w)
 
 
-def pose_debout_geste(geste="posees", **visage):
-    """Debout, tourné vers la droite ; propose : la main ouverte vers l'autre."""
-    bras = {}
-    if geste == "propose":
-        bras["bras_d"] = Bras((1.45, 1.35), (2.1, 0.95), "ouverte", angle_main=-30, pouce=-1)
-        bras["devant"] = ("d", "g")
-    return pose_debout(**visage, **bras)
-
-
 def plan_visite(t, fmt, st):
     """La visite du matin, au poste de soins : le médecin d'un côté du bureau, Inès et Malo de l'autre, debout.
     Sur le bureau, la prescription du lit 4."""
-    y0, y1 = fmt.scene
-    W = fmt.W
-    w = 3.0
+    y0, W, w = fmt.scene[0], fmt.W, 3.0
     if fmt.nom == "large":
-        R, sol = 52, 597
-        xs = {"med": 340, "ines": 900, "malo": 1080}
-        bx0, bx1 = 450, 790
-        tb, haut0, pas_l, zone = 21, y0 + 60, 64, (24, W - 24)
-        horloge(t, 110, y0 + 190, 32, (8, 30), w)
+        e, sol, xs, xb = .272, 583, dict(med=250, ines=880, malo=1080), 560
+        tb, haut0, pas_l, zone = 21, y0 + 12, 56, (24, W - 24)
+        horloge(t, 110, y0 + 150, 32, (8, 30), w)
     else:
-        R, sol = 48, 922
-        xs = {"med": 92, "ines": 440, "malo": 638}   # assez d'écart pour que le geste de Malo ne touche pas Inès
-        bx0, bx1 = 162, 362
-        tb, haut0, pas_l, zone = 22, y0 + 330, 72, (24, W - 24)
+        e, sol, xs, xb = .228, 896, dict(med=70, ines=506, malo=654), 284
+        tb, haut0, pas_l, zone = 22, y0 + 310, 62, (24, W - 24)
         if not st["affiche"]:
             horloge(t, W / 2, y0 + 110, 40, (8, 30), w)
-    t.trait([(0, sol), (W, sol)], w=2.4, tremble=0.5)
-    y_top, prof = bureau_droit(t, bx0, bx1, sol, R)
-    feuille(t, (bx0 + bx1) / 2, y_top - prof * 0.45, prof / 2, R, w, lignes=3)
-    yN = sol - SOL_DEBOUT * R
-    ordre = ("malo", "ines", "med")
-    for q in ordre:
-        vq = st["v"][q]
-        p = pose_debout_geste(vq.get("geste", "posees"), regard=vq.get("regard", 0.6), sourcils=vq["sourcils"],
-                              bouche=vq["bouche"], tension=vq.get("tension", False))
-        if q != "med":
-            p = miroir(p)
-        Personnage(t, xs[q], yN, R, COULEURS[q], p, tour=0.4 if q == "med" else -0.4,
-                   carrure=1.06 if q == "malo" else (1.04 if q == "med" else 1.0), taille=1.04 if q == "med" else 1.0).dessiner()
-    for rang, q in enumerate([q for q in ("med", "ines", "malo") if q in st["bulles"]]):
-        txt = st["bulles"][q]
-        zw = zone[1] - zone[0]
-        lb = min(zw, largeur(txt, tb, 600) + 56)
-        if lb >= zw:
-            n = len(coupe(txt, tb, zw - 36, 600))
-            while lb > 200 and len(coupe(txt, tb, lb - 44, 600)) == n:
-                lb -= 8
-        x0b = min(max(zone[0], xs[q] - lb / 2), zone[1] - lb)
-        base.bulle_auto(t, x0b, x0b + lb, haut0 + rang * pas_l, (xs[q], yN - 2.0 * R), COULEURS[q], txt, tb, w)
+    x0, x1, yc, b = meuble(t, "bureau", xb, sol, e)
+    feuille(t, (x0 + x1) / 2, yc, b, e * 880 / (100 * CM), w, lignes=3)
+    qui = dict(med="medecin", ines="ines", malo="malo")
+    tetes = {q: une_personne(t, tenue(dict(qui=qui[q], **st["v"][q]), "debout"), xs[q], sol, e, 1 if q == "med" else -1) for q in ("malo", "ines", "med")}
+    bulles_des_gens(t, [(qui[q], st["bulles"][q], tetes[q]) for q in ("med", "ines", "malo") if q in st["bulles"]], haut0, pas_l, zone, tb)
 
 
 def affiche(t, fmt):
@@ -305,7 +259,7 @@ def carte_fin(t, fmt, st):
 
 def dessiner(fmt_nom, st, graine):
     fmt = FORMATS[fmt_nom]
-    t = ToileV(fmt.W, fmt.H, seed=graine)
+    t = ToileG(fmt.W, fmt.H, seed=graine)
     plan = st["plan"]
     if plan == "visite":
         plan_visite(t, fmt, st)
@@ -340,98 +294,5 @@ def stylo(t, x, y, L, w):
     t.piece([P(-0.02 * L, -e * 1.1), P(0.22 * L, -e * 1.1), P(0.22 * L, e * 1.1), P(-0.02 * L, e * 1.1)], "gris", w=w * 0.7, lisse=False)
 
 
-# ====================================================================== rendu
-
-def _version():
-    h = hashlib.md5()
-    for f in (os.path.abspath(__file__), os.path.join(ICI, "appel_saed.py"), os.path.join(ICI, "ecouter_verifier.py"),
-              os.path.join(ICI, "respirer.py"), os.path.join(ICI, "a_table.py"), *(os.path.join(ART, n) for n in ("feutre.py", "personnage.py"))):
-        with open(f, "rb") as fh:
-            h.update(fh.read())
-    return h.hexdigest()[:10]
-
-
-VERSION = _version()
-
-
-def rendre(tache):
-    fmt_nom, st, graine, png = tache
-    if os.path.exists(png):
-        return png
-    t = dessiner(fmt_nom, st, graine)
-    svg = png[:-4] + ".svg"
-    with open(svg, "w") as f:
-        f.write(t.svg_image())
-    tmp = png[:-4] + ".tmp.png"
-    subprocess.run(["rsvg-convert", svg, "-o", tmp], check=True)
-    os.replace(tmp, png)
-    os.remove(svg)
-    return png
-
-
-def video(fmt_nom, travailleurs=2):
-    polices()
-    _, total = debuts()
-    n = int(round(total * FPS))
-    dossier = os.path.join(CACHE, fmt_nom)
-    os.makedirs(dossier, exist_ok=True)
-    taches, suite = {}, []
-    for i in range(n):
-        st = etat(i, fmt_nom)
-        g = base.graine_de(i)
-        cle = hashlib.md5(f"{VERSION}|{fmt_nom}|{g}|{json.dumps(st, sort_keys=True)}".encode()).hexdigest()[:16]
-        png = os.path.join(dossier, cle + ".png")
-        suite.append(png)
-        taches.setdefault(png, (fmt_nom, st, g, png))
-    a_faire = [tch for p, tch in taches.items() if not os.path.exists(p)]
-    print(f"{fmt_nom} : {n} images, {len(taches)} différentes, {len(a_faire)} à rendre", flush=True)
-    with ProcessPoolExecutor(travailleurs) as ex:
-        list(ex.map(rendre, a_faire, chunksize=4))
-    seq = os.path.join(CACHE, f"seq-{fmt_nom}")
-    shutil.rmtree(seq, ignore_errors=True)
-    os.makedirs(seq)
-    for i, png in enumerate(suite):
-        os.link(png, os.path.join(seq, f"{i:05d}.png"))
-    os.makedirs(SORTIE, exist_ok=True)
-    suffixe = "" if fmt_nom == "large" else "-portrait"
-    mp4 = os.path.join(SORTIE, f"{NOM}{suffixe}.mp4")
-    tmp = mp4[:-4] + ".tmp.mp4"
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS), "-i", os.path.join(seq, "%05d.png"),
-                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-pix_fmt", "yuv420p", "-tune", "animation",
-                    "-movflags", "+faststart", tmp], check=True)
-    os.replace(tmp, mp4)
-    jpg = os.path.join(SORTIE, f"{NOM}{suffixe}.jpg")
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", suite[0], "-q:v", "3", jpg], check=True)
-    print(f"  {mp4} ({os.path.getsize(mp4) / 1e6:.1f} Mo), {jpg}", flush=True)
-
-
-def images(fmt_nom, temps, dossier):
-    polices()
-    os.makedirs(dossier, exist_ok=True)
-    out = []
-    for ts in temps:
-        i = int(round(ts * FPS))
-        png = os.path.join(dossier, f"{fmt_nom}-{ts:05.1f}.png")
-        if os.path.exists(png):
-            os.remove(png)
-        rendre((fmt_nom, etat(i, fmt_nom), base.graine_de(i), png))
-        out.append(png)
-    return out
-
-
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--format", choices=["large", "portrait", "tous"], default="tous")
-    ap.add_argument("--images", help="secondes, séparées par des virgules : images fixes seulement")
-    ap.add_argument("--dossier", default=os.path.join(tempfile.gettempdir(), "video-dose-inquiete-images"))
-    a = ap.parse_args()
-    fmts = ["large", "portrait"] if a.format == "tous" else [a.format]
-    if a.images:
-        for f in fmts:
-            for p in images(f, [float(x) for x in a.images.split(",")], a.dossier):
-                print(p)
-    else:
-        debut, total = debuts()
-        print("Durée", round(total, 2), "s ; début des scènes :", {k_: round(v, 2) for k_, v in debut.items()})
-        for f in fmts:
-            video(f)
+    lancer(sys.modules[__name__])

@@ -14,10 +14,10 @@ Faire dire ce que chacun est seul à savoir : deux méta-analyses (Lu, Yuan et M
 
 ## Choix
 
-- Inès en ciel, Malo en sauge, Rose en lavande, le médecin en pêche, le patient en jaune.
+- Inès en vert profond, Malo en vert sauge, Rose en framboise, le médecin en bleu clair, le patient en bleu jean.
 - Le staff : les trois soignants assis côte à côte, le médecin assis en face d'eux, chacun une planchette sur les cuisses. Le médecin est assis, comme les autres : son avis ne domine pas par la posture.
 - L'horloge et le jour : vendredi, 14 h ; dimanche pour le retour aux urgences ; vendredi, 16 h dans la chambre ; mardi après.
-- La chambre : le médecin et le patient en corps entiers, à la petite table ronde (`a_table.py`).
+- La chambre : le médecin et le patient en corps entiers, à la petite table ronde.
 
 ## Déroulé (61 s)
 

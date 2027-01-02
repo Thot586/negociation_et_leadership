@@ -13,7 +13,7 @@ const DESSINS = import.meta.glob('../art/*.svg', { query: '?raw', import: 'defau
 
 const chemin = (nom: string) => `../art/${nom}.svg`;
 
-/** Nom d'un dessin à partir d'un chemin de contenu (`art/boucle-ecoute.svg`), ou undefined. */
+/** Nom d'un dessin à partir d'un chemin de contenu (`art/trois-reperes.svg`), ou undefined. */
 export function nomDessin(src: string): string | undefined {
   const m = /^art\/([\w-]+)\.svg$/.exec(src);
   return m && DESSINS[chemin(m[1])] ? m[1] : undefined;

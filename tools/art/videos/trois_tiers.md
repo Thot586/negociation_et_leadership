@@ -14,7 +14,7 @@ Régler par écrit les parts, les rôles, le temps, l'argent et le départ : avi
 
 ## Choix
 
-- Hugo en ciel et Paul en sable, assis face au tableau blanc ; Nour en sauge, debout à côté (`a_table.scene_equipe`).
+- Hugo en pull bleu et Paul en pull moutarde, assis face au tableau blanc ; Nour en pull vert, debout à côté.
 - Le tableau porte les cinq thèmes à partir de l'étape 1 ; chaque réponse s'écrit au feutre bleu à son étape.
   Avant, le tableau reste vide.
 - Les signatures ne vont pas sur un tableau blanc : dans l'affiche et un an plus tard, la feuille imprimée et signée

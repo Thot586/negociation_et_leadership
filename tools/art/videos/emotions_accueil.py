@@ -1,6 +1,6 @@
 """Vidéo pas à pas de la fiche 4 « Les émotions » : à l'accueil, un patient exige de voir le médecin tout de suite.
 
-Scénario : tools/art/videos/emotions_accueil.md. Outils communs : ecouter_verifier.py, respirer.py, appel_saed.py.
+Scénario : tools/art/videos/emotions_accueil.md. Outils communs : outils.py, gouache.py, appel_saed.py.
 
 Commandes, depuis la racine du dépôt :
   python3 tools/art/videos/emotions_accueil.py                  # les 2 formats, puis public/videos/
@@ -8,35 +8,22 @@ Commandes, depuis la racine du dépôt :
 """
 from __future__ import annotations
 
-import argparse
-import hashlib
-import json
 import os
-import shutil
-import subprocess
 import sys
-import tempfile
-from concurrent.futures import ProcessPoolExecutor
 
 import numpy as np
 
 ICI = os.path.dirname(os.path.abspath(__file__))
 ART = os.path.dirname(ICI)
-RACINE = os.path.dirname(os.path.dirname(ART))
 sys.path.insert(0, ART)
 sys.path.insert(0, ICI)
 
 import appel_saed as base  # noqa: E402
-import ecouter_verifier as ev  # noqa: E402
-from ecouter_verifier import (FORMATS, PAPIER, Camera, ToileV, carton, coupe, graine_fixe, largeur, polices, rond,  # noqa: E402
+from outils import (horloge, FORMATS, PAPIER, carton, coupe, graine_fixe, largeur, rond,  # noqa: E402
                               sous_titre, texte)
 from feutre import ellipse  # noqa: E402
-from personnage import Personnage, Pose  # noqa: E402
-from respirer import bureau  # noqa: E402
+from gouache import FPS, ToileG, bulles_des_gens, lancer, meuble, tenue, une_personne  # noqa: E402
 
-FPS = 12
-CACHE = os.path.join(tempfile.gettempdir(), "video-emotions-accueil")
-SORTIE = os.path.join(RACINE, "public", "videos")
 NOM = "emotions-accueil"
 
 base.ETAPES = [("Avant", "Avant : céder à l'intensité"), ("Nommer", "Mettre un mot sur son émotion"),
@@ -45,27 +32,12 @@ base.ETAPES = [("Avant", "Avant : céder à l'intensité"), ("Nommer", "Mettre u
 base.APRES = "Après : le patient repart rassuré"
 ETAPES = base.ETAPES
 
-# Le patient en pêche (l'autre partie, la tension), le patient prévu en gris ; Camille garde son allure de la fiche 3.
-ev.TEINTES.update(patient="peche", attente="gris")
-ev.GABARITS.update(patient=dict(carrure=1.12, taille=1.06), attente=dict(carrure=0.95, taille=0.97))
-
-# L'accueil, en cm : comptoir haut, Camille derrière, le patient devant, la porte du cabinet, l'horloge.
-MONDE = {
-    "large": dict(comptoir=(150, 400), camille=335, patient=505, attente=655, porte=700, horloge=(590, 232)),
-    "portrait": dict(comptoir=(10, 190), camille=140, patient=262, attente=262, porte=None, horloge=(122, 250)),
-}
-CAMS = {
-    ("large", "large"): Camera(ox=0, sol=590, u=40 * 0.04),
-    ("large", "rapproche"): Camera(ox=640 - 420 * 2.48, sol=425 + 5.05 * 62, u=62 * 0.04),
-    ("portrait", "large"): Camera(ox=-30, sol=912, u=62 * 0.04),
-    ("portrait", "rapproche"): Camera(ox=360 - 201 * 2.88, sol=700 + 5.05 * 72, u=72 * 0.04),
-}
-
-CAMILLE = dict(face=1, regard=0.6, bouche="neutre", sourcils="calmes", incl=0, bras="bas")
-PATIENT_CRIE = dict(face=-1, regard=0.5, bras="explique", devant=("d", "g"), epaules=1.0, sourcils="fronces", bouche="ouverte")
-PATIENT_INQ = dict(face=-1, regard=0.5, bras="serres_bas", devant=("d", "g"), epaules=0.6, sourcils="inquiets", bouche="ondulee")
-PATIENT_CALME = dict(face=-1, regard=0.5, bras="bas", epaules=0.0, sourcils="calmes", bouche="sourire")
-ATTENTE = dict(face=-1, regard=0.4, bras="serres_bas", devant=("d", "g"), epaules=0.5, sourcils="inquiets", bouche="ondulee")
+QUI = dict(camille="camille", patient="visiteur", attente="noa")
+CAMILLE = dict(bouche="neutre", sourcils="calmes")
+PATIENT_CRIE = dict(geste="parle", sourcils="fronces", bouche="ouverte", tension=True)
+PATIENT_INQ = dict(sourcils="inquiets", bouche="ondulee")
+PATIENT_CALME = dict(sourcils="calmes", bouche="sourire")
+ATTENTE = dict(sourcils="inquiets", bouche="ondulee")
 
 
 def avec(b, **kw):
@@ -88,7 +60,7 @@ def sc_affiche(tau):
 def sc_avant(tau):
     pers, bul = {}, []
     if tau < 6.7:
-        pers["camille"] = avec(CAMILLE, sourcils="inquiets", bouche=parle(tau, 3.6, 5.8) or "ondulee", regard=0.6)
+        pers["camille"] = avec(CAMILLE, sourcils="inquiets", bouche=parle(tau, 3.6, 5.8) or "ondulee")
         pers["patient"] = avec(PATIENT_CRIE, bouche=parle(tau, 0.4, 3.0, "ouverte") or "serree")
         if 0.4 <= tau < 3.4:
             bul.append(("patient", "Je veux voir le médecin|maintenant !", -1))
@@ -109,22 +81,22 @@ def sc_carton(num, titre_, etape):
 
 def sc_e1(tau):
     souffle = tau < 3.2
-    cam = avec(CAMILLE, yeux="fermes" if souffle else "tirets", souffle=souffle, sourcils="calmes", bouche="neutre", regard=0.3)
+    cam = avec(CAMILLE, yeux="fermes" if souffle else "ouverts", souffle=souffle, sourcils="calmes", bouche="neutre")
     pat = avec(PATIENT_CRIE, bouche="serree")
     st = "Camille respire lentement." if tau < 3.2 else "Elle se dit : « Je sens | la pression monter. »"
     return dict(plan="rapproche", etape=1, personnes={"camille": cam, "patient": pat}, bulles=[], sous_titre=st, heure=(10, 1))
 
 
 def sc_e2(tau):
-    cam = avec(CAMILLE, sourcils="hauts", bouche=parle(tau, 0.3, 2.4) or "neutre", incl=5)
-    pat = avec(PATIENT_INQ if tau > 2.6 else PATIENT_CRIE, bouche="ondulee" if tau > 2.6 else "serree", epaules=0.6 if tau > 2.6 else 1.0)
+    cam = avec(CAMILLE, sourcils="hauts", bouche=parle(tau, 0.3, 2.4) or "neutre", geste="parle" if tau < 4.6 else "posees")
+    pat = avec(PATIENT_INQ if tau > 2.6 else PATIENT_CRIE, bouche="ondulee" if tau > 2.6 else "serree")
     bul = [("camille", "Vous êtes très inquiet.", 1)] if 0.3 <= tau < 4.6 else []
     st = "Voir la situation | du côté du patient." if tau < 3.2 else "Dire ce qu'il ressent, | sans céder."
     return dict(plan="rapproche", etape=2, personnes={"camille": cam, "patient": pat}, bulles=bul, sous_titre=st, heure=(10, 2))
 
 
 def sc_e3(tau):
-    cam = avec(CAMILLE, sourcils="hauts", bouche=parle(tau, 0.3, 2.8) or "neutre", incl=5)
+    cam = avec(CAMILLE, sourcils="hauts", bouche=parle(tau, 0.3, 2.8) or "neutre", geste="parle" if tau < 3.2 else "posees")
     pat = avec(PATIENT_INQ, bouche=parle(tau, 3.4, 6.2, "ondulee") or "ondulee")
     bul = []
     if 0.3 <= tau < 3.2:
@@ -136,7 +108,7 @@ def sc_e3(tau):
 
 
 def sc_e4(tau):
-    cam = avec(CAMILLE, sourcils="calmes", bouche=parle(tau, 0.3, 6.6) or "sourire", incl=3)
+    cam = avec(CAMILLE, sourcils="calmes", bouche=parle(tau, 0.3, 6.6) or "sourire", geste="parle")
     pat = avec(PATIENT_INQ if tau < 4.0 else PATIENT_CALME, bouche="ondulee" if tau < 4.0 else "neutre")
     bul = []
     if 0.3 <= tau < 3.7:
@@ -202,32 +174,26 @@ def etat(i, fmt_nom):
 
 # ====================================================================== dessin
 
-def plan_accueil(t, fmt, st, nom_cam):
-    cam = CAMS[(fmt.nom, nom_cam)]
-    m = MONDE[fmt.nom]
-    w = ev.trait_de(cam.R)
-    ev.murs(t, cam, fmt, w)
-    if m["porte"] is not None:
-        ev.porte_chambre(t, cam, m["porte"], w, numero="1")
-    hx, hh = m["horloge"]
-    ev.horloge(t, cam, hx, hh, *st["heure"], w)
-    tetes = {}
-    pers = st["personnes"]
-    if "camille" in pers:   # assise derrière le comptoir haut : on voit le haut du corps
-        p = pers["camille"]
-        s = ev.personne(t, "camille", cam.X(m["camille"]), ev.y_cou(cam.sol, cam.R, "camille", -0.4 * cam.R), cam.R, p, w)
-        tetes["camille"] = s.tete_c
-    ev.comptoir(t, cam, *m["comptoir"], w)
-    for qui in ("attente", "patient"):
-        if qui in pers and m.get(qui) is not None:
-            s = ev.personne(t, qui, cam.X(m[qui]), ev.y_cou(cam.sol, cam.R, qui), cam.R, pers[qui], w)
-            tetes[qui] = s.tete_c
-    r = 16 * cam.u
-    hc = cam.P(hx, hh)
-    obst = [(hc[0] - r, hc[1] - r, hc[0] + r, hc[1] + r)]
-    for qui, txt, cote in st.get("bulles", []):
-        if qui in tetes:
-            ev.bulle_vers(t, fmt, txt, qui, tetes[qui], cam.R, cote, fmt.bt, max(1.6, w * 0.8), ev.scene_zone(fmt), obst)
+def plan_accueil(t, fmt, st):
+    """L'accueil : Camille debout derrière le comptoir, le patient devant, la porte du cabinet, l'horloge."""
+    y0, W, w = fmt.scene[0], fmt.W, 3.0
+    if fmt.nom == "large":
+        e, sol, xs, xc = .272, 583, dict(camille=500, patient=850, attente=900), 440
+        tb, haut0, pas_l, zone = 21, y0 + 14, 60, (200, W - 24)
+        base.porte_poste(t, 1040, 1206, y0 + 74, sol - 6, w)
+        horloge(t, 110, y0 + 96, 40, st["heure"], w)
+    else:
+        e, sol, xs, xc = .268, 896, dict(camille=226, patient=566, attente=566), 190
+        tb, haut0, pas_l, zone = 23, y0 + 210, 88, (24, W - 24)
+        if not st.get("affiche"):
+            horloge(t, W - 90, y0 + 92, 46, st["heure"], w)
+    tetes, pers = {}, st["personnes"]
+    for q in ("camille", "attente", "patient"):
+        if q in pers:
+            tetes[q] = une_personne(t, tenue(dict(qui=QUI[q], **pers[q]), "debout"), xs[q], sol, e, 1 if q == "camille" else -1)
+        if q == "camille":
+            meuble(t, "comptoir", xc, sol, e)
+    bulles_des_gens(t, [(QUI[q], txt.replace("|", " "), tetes[q]) for q, txt, _ in st.get("bulles", []) if q in tetes], haut0, pas_l, zone, tb)
 
 
 def affiche(t, fmt):
@@ -298,10 +264,10 @@ def carte_fin(t, fmt, st):
 
 def dessiner(fmt_nom, st, graine):
     fmt = FORMATS[fmt_nom]
-    t = ToileV(fmt.W, fmt.H, seed=graine)
+    t = ToileG(fmt.W, fmt.H, seed=graine)
     plan = st["plan"]
     if plan in ("large", "rapproche"):
-        plan_accueil(t, fmt, st, plan)
+        plan_accueil(t, fmt, st)
     elif plan == "fin":
         carte_fin(t, fmt, st)
     if st.get("carton"):
@@ -316,98 +282,5 @@ def dessiner(fmt_nom, st, graine):
     return t
 
 
-# ====================================================================== rendu
-
-def _version():
-    h = hashlib.md5()
-    for f in (os.path.abspath(__file__), os.path.join(ICI, "appel_saed.py"), os.path.join(ICI, "ecouter_verifier.py"),
-              os.path.join(ICI, "respirer.py"), *(os.path.join(ART, n) for n in ("feutre.py", "personnage.py"))):
-        with open(f, "rb") as fh:
-            h.update(fh.read())
-    return h.hexdigest()[:10]
-
-
-VERSION = _version()
-
-
-def rendre(tache):
-    fmt_nom, st, graine, png = tache
-    if os.path.exists(png):
-        return png
-    t = dessiner(fmt_nom, st, graine)
-    svg = png[:-4] + ".svg"
-    with open(svg, "w") as f:
-        f.write(t.svg_image())
-    tmp = png[:-4] + ".tmp.png"
-    subprocess.run(["rsvg-convert", svg, "-o", tmp], check=True)
-    os.replace(tmp, png)
-    os.remove(svg)
-    return png
-
-
-def video(fmt_nom, travailleurs=2):
-    polices()
-    _, total = debuts()
-    n = int(round(total * FPS))
-    dossier = os.path.join(CACHE, fmt_nom)
-    os.makedirs(dossier, exist_ok=True)
-    taches, suite = {}, []
-    for i in range(n):
-        st = etat(i, fmt_nom)
-        g = base.graine_de(i)
-        cle = hashlib.md5(f"{VERSION}|{fmt_nom}|{g}|{json.dumps(st, sort_keys=True)}".encode()).hexdigest()[:16]
-        png = os.path.join(dossier, cle + ".png")
-        suite.append(png)
-        taches.setdefault(png, (fmt_nom, st, g, png))
-    a_faire = [tch for p, tch in taches.items() if not os.path.exists(p)]
-    print(f"{fmt_nom} : {n} images, {len(taches)} différentes, {len(a_faire)} à rendre", flush=True)
-    with ProcessPoolExecutor(travailleurs) as ex:
-        list(ex.map(rendre, a_faire, chunksize=4))
-    seq = os.path.join(CACHE, f"seq-{fmt_nom}")
-    shutil.rmtree(seq, ignore_errors=True)
-    os.makedirs(seq)
-    for i, png in enumerate(suite):
-        os.link(png, os.path.join(seq, f"{i:05d}.png"))
-    os.makedirs(SORTIE, exist_ok=True)
-    suffixe = "" if fmt_nom == "large" else "-portrait"
-    mp4 = os.path.join(SORTIE, f"{NOM}{suffixe}.mp4")
-    tmp = mp4[:-4] + ".tmp.mp4"
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS), "-i", os.path.join(seq, "%05d.png"),
-                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-pix_fmt", "yuv420p", "-tune", "animation",
-                    "-movflags", "+faststart", tmp], check=True)
-    os.replace(tmp, mp4)
-    jpg = os.path.join(SORTIE, f"{NOM}{suffixe}.jpg")
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", suite[0], "-q:v", "3", jpg], check=True)
-    print(f"  {mp4} ({os.path.getsize(mp4) / 1e6:.1f} Mo), {jpg}", flush=True)
-
-
-def images(fmt_nom, temps, dossier):
-    polices()
-    os.makedirs(dossier, exist_ok=True)
-    out = []
-    for ts in temps:
-        i = int(round(ts * FPS))
-        png = os.path.join(dossier, f"{fmt_nom}-{ts:05.1f}.png")
-        if os.path.exists(png):
-            os.remove(png)
-        rendre((fmt_nom, etat(i, fmt_nom), base.graine_de(i), png))
-        out.append(png)
-    return out
-
-
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--format", choices=["large", "portrait", "tous"], default="tous")
-    ap.add_argument("--images", help="secondes, séparées par des virgules : images fixes seulement")
-    ap.add_argument("--dossier", default=os.path.join(tempfile.gettempdir(), "video-emotions-accueil-images"))
-    a = ap.parse_args()
-    fmts = ["large", "portrait"] if a.format == "tous" else [a.format]
-    if a.images:
-        for f in fmts:
-            for p in images(f, [float(x) for x in a.images.split(",")], a.dossier):
-                print(p)
-    else:
-        debut, total = debuts()
-        print("Durée", round(total, 2), "s ; début des scènes :", {k_: round(v, 2) for k_, v in debut.items()})
-        for f in fmts:
-            video(f)
+    lancer(sys.modules[__name__])

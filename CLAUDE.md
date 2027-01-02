@@ -143,8 +143,8 @@ Recherche : `recherche/01` à `08` (sources), `recherche/09-synthese.md` (tri, b
   comparent, l'image montre celle qui aide, l'autre reste en texte (champ `autre`). Voir `docs/illustrations/personnages.md`.
 - Schémas et pictogrammes sans personne : au feutre noir, avec un aplat pastel décalé.
 - Un tableau ou une liste s'écrit en vrai texte, jamais en dessin.
-- Les vidéos gardent leurs bonhommes au feutre, construits comme suit :
-- Mains : modèle 3D, ombres calculées, rendues en 2D avec le trait de feutre (`tools/art/mains.py`).
-  Ni personnages ni scènes en 3D.
-- Personnages en corps entiers, avec leurs mains, dans les illustrations et les vidéos : assis à une vraie table ou sur une chaise, debout.
-  Un buste seulement dans un gros plan voulu (visages, respiration). Outils communs : `tools/art/videos/a_table.py`.
+- Personnes dans une vidéo : à la gouache aussi, les mêmes têtes et les mêmes habits que dans les images fixes. Chaque geste est
+  une image peinte d'après la 3D (`tools/art/videos/lutins/`), fabriquée dans le dépôt `fenohasina-village` par
+  `illustrations/gouache/scenes/table_commun.py` ; la mine change sans repeindre le corps.
+- Personnes en corps entiers, avec leurs mains et leurs pieds : assises à une vraie table ou sur une chaise, debout, en marche.
+  Outils communs des vidéos : `tools/art/videos/gouache.py` (personnes, décor, montage) et `outils.py` (textes, cartons, horloge).

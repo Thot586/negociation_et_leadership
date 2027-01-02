@@ -5,41 +5,24 @@ viennent de ecouter_verifier.py, la vidéo de la fiche 3.
 
 Commandes, depuis la racine du dépôt :
   python3 tools/art/videos/respirer.py                    # les 2 formats, puis public/videos/
-  python3 tools/art/videos/respirer.py --format large     # un seul format
   python3 tools/art/videos/respirer.py --images 5,24.5    # images fixes à ces secondes, sans vidéo
 """
 from __future__ import annotations
 
-import argparse
-import hashlib
-import json
 import math
 import os
-import shutil
-import subprocess
 import sys
-import tempfile
-from concurrent.futures import ProcessPoolExecutor
-
-import numpy as np
 
 ICI = os.path.dirname(os.path.abspath(__file__))
-ART = os.path.dirname(ICI)
-RACINE = os.path.dirname(os.path.dirname(ART))
-sys.path.insert(0, ART)
-sys.path.insert(0, ICI)
+sys.path[:0] = [os.path.dirname(ICI), ICI]
 
-import ecouter_verifier as ev  # noqa: E402
-from ecouter_verifier import (FORMATS, PAPIER, ToileV, carton, coche, coupe, graine_fixe, k, largeur,  # noqa: E402
-                              mix, polices, rond, sous_titre, texte)
+import outils as ev  # noqa: E402
+from outils import (FORMATS, horloge, carton, coche, coupe, graine_fixe, k, largeur,  # noqa: E402
+                              mix, rond, sous_titre, texte)
 from feutre import ellipse  # noqa: E402
-from personnage import Bras, Jambe, Personnage, Pose  # noqa: E402
-from a_table import bureau_droit, pose_table  # noqa: E402
-from objets import CM, chaise, tasse  # noqa: E402
+from gouache import FPS, ToileG, lancer, meuble, une_personne  # noqa: E402
+from objets import CM, tasse  # noqa: E402
 
-FPS = 12
-CACHE = os.path.join(tempfile.gettempdir(), "video-respirer")
-SORTIE = os.path.join(RACINE, "public", "videos")
 NOM = "respirer"
 
 ETAPES = [("Avant", "Avant : un souffle court"), ("Inspirer", "Inspirer par le nez"),
@@ -61,12 +44,12 @@ SCENES = [
                                        (2.8, 5.5, "Deux inspirations : | c'est le soupir cyclique.")]),
     ("c3", 2.0, "rapproche", 3, ("Étape 3", "Expirer longtemps par la bouche"), []),
     ("e3", 8.5, "rapproche", 3, None, [(0, 3.5, "Soufflez lentement | par la bouche."),
-                                       (3.5, 8.5, "L'expiration dure plus longtemps | que l'inspiration.")]),
+                                       (3.5, 8.5, "L'expiration dure | plus longtemps | que l'inspiration.")]),
     ("c4", 2.0, "rapproche", 4, ("Étape 4", "Recommencer quelques minutes"), []),
     ("e4", 19.0, "rapproche", 4, None, [(0, 6.0, "Recommencez, à votre rythme, | sans forcer."),
-                                        (6.0, 12.5, "Dans un essai : 5 minutes par jour, | pendant un mois."),
+                                        (6.0, 12.5, "Dans un essai : | 5 minutes par jour, | pendant un mois."),
                                         (12.5, 19.0, "En cas de crise de panique, | ne forcez pas.")]),
-    ("apres", 7.0, "large", 5, None, [(0, 7.0, "Sur plusieurs séances, la respiration lente | réduit un peu le stress.")]),
+    ("apres", 7.0, "large", 5, None, [(0, 7.0, "Sur plusieurs séances, | la respiration lente | réduit un peu le stress.")]),
     ("fin", 6.5, "fin", 5, None, []),
 ]
 
@@ -158,8 +141,8 @@ def etat(i, fmt_nom):
     elif nom == "apres":
         calme = 1.0
         air = 0.2 + 0.25 * (0.5 - 0.5 * math.cos(2 * math.pi * tau / 8.0))
-    st["camille"] = dict(calme=round(calme, 3), air=round(air, 3), phase=phase,
-                         ph=round((tau * 2.2) % 1.0, 2) if phase else 0.0)
+    st["camille"] = camille(calme, air, phase, round((tau * 2.2) % 1.0, 2) if phase else 0.0,
+                            "genoux" if nom in ("avant", "apres") else "ventre")
     st["compte"] = compte
     st["heure"] = heure
     st["jauge"] = plan == "rapproche" and nom not in ("affiche",)
@@ -168,90 +151,26 @@ def etat(i, fmt_nom):
 
 # ====================================================================== dessin
 
-def pose_camille(c):
-    calme, air, phase = c["calme"], c["air"], c["phase"]
-    hy = mix(0.27, 0.46, calme)                  # épaules hautes quand Camille est tendue
-    sourcils = "fronces" if calme < 0.2 else ("inquiets" if calme < 0.6 else "calmes")
-    if phase == "bouche":
-        bouche = "o"
-    elif phase == "nez":
-        bouche = "neutre"
-    else:
-        bouche = "serree" if calme < 0.3 else ("neutre" if calme < 0.85 else "sourire")
-    # assise de face, le dos contre le dossier, les mains posées sur les cuisses, les pieds à plat
-    return Pose(regard=0.0, inclinaison=0.0, epaule_g=(-1.02, hy), epaule_d=(1.02, hy),
-                ventre=0.16 * air, yeux="tirets", sourcils=sourcils, bouche=bouche, tension=calme < 0.5,
-                hanche_g=(-0.5, 2.15), hanche_d=(0.5, 2.15),
-                bras_g=Bras((-1.3, hy + 1.12), (-0.88, 2.42), "posee", angle_main=72, pouce=1),
-                bras_d=Bras((1.3, hy + 1.12), (0.88, 2.42), "posee", angle_main=108, pouce=-1),
-                jambe_g=Jambe((-0.56, 2.62), (-0.6, 3.92), 0), jambe_d=Jambe((0.56, 2.62), (0.6, 3.92), 0),
-                devant=("g", "d"), cuisses_devant=True, taille_main=1.0)
-
-
-def camille(t, x, yN, R, c):
-    Personnage(t, x, yN, R, "ciel", pose_camille(c), tour=0.0, carrure=1.0).dessiner()
-
-
-def fleche(t, pts, w):
-    t.trait(pts, w=w, tremble=0.08)
-    (x1, y1), (x0, y0) = pts[-1], pts[-2]
-    a = math.atan2(y1 - y0, x1 - x0)
-    for da in (2.6, -2.6):
-        t.trait([(x1, y1), (x1 + 9 * math.cos(a + da) * w / 2.4, y1 + 9 * math.sin(a + da) * w / 2.4)], w=w, lisse=False, tremble=0.05)
-
-
-def air_visible(t, x, cy, R, c, w):
-    """L'air se voit : deux flèches qui entrent par le nez, des traits ondulés qui sortent de la bouche."""
-    ph = c["ph"]
-    yn = cy + 0.22 * R
-    if c["phase"] == "nez":
-        f = ph
-        for s in (-1, 1):
-            d0 = R * (1.95 - 0.3 * f)
-            pts = [(x + s * d0, yn + 0.36 * R), (x + s * (d0 - 0.3 * R), yn + 0.16 * R), (x + s * (d0 - 0.52 * R), yn + 0.08 * R)]
-            fleche(t, pts, w * 0.8)
-    elif c["phase"] == "bouche":
-        ym = cy + 0.5 * R
-        for j in range(3):
-            f = (ph + j / 3) % 1.0
-            x0 = x + R * (1.1 + 0.9 * f)
-            y0 = ym + (j - 1) * R * 0.22
-            pts = [(x0 + q * R * 0.09, y0 + R * 0.06 * math.sin(2 * math.pi * (q / 5 + f))) for q in range(7)]
-            t.trait(pts, w=w * 0.75, tremble=0.1)
-
-
-def bureau(t, x0, x1, y, y1, w, tasse=True):
-    t.piece([(x0, y), (x1, y), (x1, y1), (x0, y1)], "sable", w=w, lisse=False)
-    t.trait([(x0, y + 0.18 * (y1 - y)), (x1, y + 0.18 * (y1 - y))], w=w * 0.5, lisse=False, tremble=0.2)
-    if tasse:
-        # une tasse posée sur le plateau, à gauche
-        h = 0.11 * (x1 - x0)
-        cx, yb = x0 + 0.14 * (x1 - x0), y + 0.1 * (y1 - y)
-        t.piece([(cx - 0.36 * h, yb - h), (cx + 0.36 * h, yb - h), (cx + 0.3 * h, yb), (cx - 0.3 * h, yb)], "ciel", w=w * 0.7, lisse=False)
-        t.trait([(cx + 0.36 * h, yb - 0.8 * h), (cx + 0.62 * h, yb - 0.62 * h), (cx + 0.34 * h, yb - 0.3 * h)], w=w * 0.6, tremble=0.08)
-
-
-def horloge(t, cx, cy, r, heure, w):
-    h, m = heure
-    t.piece(ellipse(cx, cy, r, r, n=40), "#FFFFFF", w=w)
-    for q in range(12):
-        a = q * math.pi / 6
-        t.trait([(cx + 0.8 * r * math.sin(a), cy - 0.8 * r * math.cos(a)), (cx + 0.9 * r * math.sin(a), cy - 0.9 * r * math.cos(a))],
-                w=w * 0.5, lisse=False, tremble=0.05)
-    am = m / 60 * 2 * math.pi
-    ah = ((h % 12) + m / 60) / 12 * 2 * math.pi
-    t.trait([(cx, cy), (cx + 0.75 * r * math.sin(am), cy - 0.75 * r * math.cos(am))], w=w * 0.8, lisse=False, tremble=0.05)
-    t.trait([(cx, cy), (cx + 0.5 * r * math.sin(ah), cy - 0.5 * r * math.cos(ah))], w=w * 1.1, lisse=False, tremble=0.05)
+def camille(calme, air, phase=None, ph=0.0, geste="ventre"):
+    """Camille, de tendue (0) à apaisée (1) : la mine, les épaules, le ventre qui se gonfle, l'air qui entre et qui sort."""
+    bouche = "o" if phase == "bouche" else "neutre" if phase == "nez" else "serree" if calme < 0.3 else "neutre" if calme < 0.85 else "sourire"
+    monte = (1 - k(calme, 0, 0.6)) * (0.55 + 1.5 * air if geste == "genoux" else 0.55)
+    return dict(qui="camille", geste=geste, sourcils="inquiets" if calme < 0.6 else "calmes", bouche=bouche,
+                tension=calme < 0.5, air=round(air if geste == "ventre" else 0.35 * air, 3), monte=round(monte, 3),
+                souffle=phase == "bouche", inspire=phase == "nez", ph=ph)
 
 
 def porte(t, x0, x1, y0, y1, w, taille):
-    t.piece([(x0 - 10, y0 - 10), (x1 + 10, y0 - 10), (x1 + 10, y1), (x0 - 10, y1)], "gris", w=w, lisse=False)
-    t.piece([(x0, y0), (x1, y0), (x1, y1), (x0, y1)], "#FFFFFF", w=w, lisse=False)
-    t.trait([(x0 + 0.12 * (x1 - x0), (y0 + y1) / 2 + 10), (x0 + 0.24 * (x1 - x0), (y0 + y1) / 2 + 10)], w=w * 1.3, lisse=False)
-    pw = largeur("Salle de réunion", taille, 700) + 24
-    cx = (x0 + x1) / 2
-    t.piece([(cx - pw / 2, y0 + 30), (cx + pw / 2, y0 + 30), (cx + pw / 2, y0 + 30 + taille * 1.7), (cx - pw / 2, y0 + 30 + taille * 1.7)],
-            "lavande", w=w * 0.7, lisse=False)
+    """La porte de la salle de réunion : huisserie, vantail à 2 panneaux, béquille, plaque."""
+    l, h = x1 - x0, y1 - y0
+    t.piece([(x0 - 11, y0 - 11), (x1 + 11, y0 - 11), (x1 + 11, y1), (x0 - 11, y1)], "#D8CBB0", w=w * 0.8, lisse=False)
+    t.piece([(x0, y0), (x1, y0), (x1, y1), (x0, y1)], "#F3ECDD", w=w * 0.8, lisse=False)
+    for a, b in ((0.25, 0.50), (0.60, 0.93)):
+        t.piece(rond((x0 + 0.16 * l, y0 + a * h, x1 - 0.12 * l, y0 + b * h), 4), "#EBE2CE", w=w * 0.5)
+    t.piece(rond((x0 + 0.05 * l, y0 + 0.515 * h, x0 + 0.11 * l, y0 + 0.585 * h), 3), "#B9BEC4", w=w * 0.4)
+    t.trait([(x0 + 0.08 * l, y0 + 0.535 * h), (x0 + 0.21 * l, y0 + 0.535 * h)], w=w * 1.9, lisse=False, couleur="#8C939B")
+    pw, cx = largeur("Salle de réunion", taille, 700) + 22, (x0 + x1) / 2
+    t.piece(rond((cx - pw / 2, y0 + 30, cx + pw / 2, y0 + 30 + taille * 1.7), 6), "lavande", w=w * 0.7)
     texte(t, cx, y0 + 30 + taille * 1.2, "Salle de réunion", taille, 700, "middle")
 
 
@@ -268,61 +187,41 @@ def jauge(t, x, y0, y1, larg, air, compte, taille, w):
 
 
 def scene_large(t, fmt, st):
-    y0, y1 = fmt.scene
-    W = fmt.W
-    w = 3.2
-    c = st["camille"]
+    """La pièce : l'horloge, la porte de la salle de réunion, Camille assise près de son bureau."""
+    w, c = 3.2, st["camille"]
+    heure = f"{st['heure'][0]} h {st['heure'][1]:02d}".replace(" h 00", " h")
     if fmt.nom == "large":
-        R, x, sol = 56, 300, 597
-        horloge(t, 150, 190, 52, st["heure"], w)
-        porte(t, 960, 1150, 130, sol, w, 19)
-        texte(t, 150, 272, f"{st['heure'][0]} h {st['heure'][1]:02d}".replace(" h 00", " h"), 22, 700, "middle")
-        bx0, bx1 = x + 1.3 * R, x + 7.2 * R
+        e, x, sol, xb, xh, yh, ts = .345, 300, 583, 652, 128, 176, 22
+        porte(t, 980, 1160, 150, sol - 12, w, 19)
     else:
-        R, x, sol = 60, 150, 922
-        horloge(t, 110, 260, 52, st["heure"], w)
-        porte(t, 520, 696, 330, sol, w, 19)
-        texte(t, 110, 344, f"{st['heure'][0]} h {st['heure'][1]:02d}".replace(" h 00", " h"), 24, 700, "middle")
-        bx0, bx1 = x + 1.3 * R, 500
-    t.trait([(0, sol), (W, sol)], w=2.4, tremble=0.5)
-    # le bureau à côté de Camille, avec sa tasse et le dossier de la réunion
-    y_top, prof = bureau_droit(t, bx0, bx1, sol, R)
-    u = R * CM
-    tasse(t, bx0 + 0.25 * (bx1 - bx0), y_top - prof * 0.45, R)
-    fx, fy = bx0 + 0.62 * (bx1 - bx0), y_top - prof * 0.45
-    t.piece([(fx - 12 * u, fy - 2.4 * u), (fx + 12 * u, fy - 2.8 * u), (fx + 12 * u, fy + 1.2 * u), (fx - 12 * u, fy + 1.4 * u)], "#FFFFFF",
-            w=w * 0.5, lisse=False)
-    chaise(t, x - 0.1 * R, sol, R, 1)
-    yN = sol - 4.2 * R
-    p = pose_camille(c)
-    q = pose_table("posees", regard=0.6, sourcils=p.sourcils, bouche=p.bouche, tension=p.tension)
-    q.epaule_g, q.epaule_d, q.ventre = (-0.96, p.epaule_g[1] + 0.02), (1.04, p.epaule_d[1]), p.ventre
-    Personnage(t, x, yN, R, "ciel", q, tour=0.55).dessiner()
-    air_visible(t, x + 0.3 * R, yN - 0.88 * R, R, c, w)
+        e, x, sol, xb, xh, yh, ts = .42, 190, 896, 566, 104, 232, 24
+        porte(t, 500, 676, 250, sol - 16, w, 19)
+    horloge(t, xh, yh, 48, st["heure"], w)
+    texte(t, xh, yh + 82, heure, ts, 700, "middle")
+    x0, x1, yc, b = meuble(t, "bureau", xb, sol - 14, e)
+    R = e * 880 / (100 * CM)
+    tasse(t, x0 + 0.34 * (x1 - x0), yc, R)
+    u, fx = R * CM, x0 + 0.66 * (x1 - x0)
+    t.piece([(fx - 13 * u, yc + 1.0 * b), (fx - 9 * u, yc - 0.5 * b), (fx + 15 * u, yc - 0.5 * b), (fx + 13 * u, yc + 1.0 * b)], "#FFFFFF", w=w * 0.5, lisse=False)
+    une_personne(t, c, x, sol, e, 1, chaise=True)
 
 
 def scene_rapproche(t, fmt, st):
-    y0, y1 = fmt.scene
-    W = fmt.W
-    c = st["camille"]
+    """Camille seule, en grand, et la jauge d'air."""
+    W, affiche_ = fmt.W, st.get("affiche")
     if fmt.nom == "large":
-        R, x, yN = 74, W * 0.4, 330
-        jx, jy0, jy1, jl, jt = W * 0.72, 150, 470, 64, 26
+        e, x, sol = (.37 if affiche_ else .405), W * (.46 if affiche_ else .42), 583
+        jx, jy0, jy1, jl, jt = W * 0.70, 170, 480, 64, 26
     else:
-        R, x, yN = 82, W * 0.38, 470
-        jx, jy0, jy1, jl, jt = W * 0.78, 250, 530, 64, 28
-    w = max(3.2, R * 0.06)
-    camille(t, x, yN, R, c)
-    dl = 3.3 * R if fmt.nom == "large" else 2.95 * R
-    bureau(t, x - dl, x + dl, yN + 1.75 * R, y1, w)
-    air_visible(t, x, yN - 0.88 * R, R, c, w)
+        e, x, sol = (.53 if affiche_ else .575), W * (.44 if affiche_ else .36), 900
+        jx, jy0, jy1, jl, jt = W * 0.782, 250, 560, 64, 28
+    une_personne(t, st["camille"], x, sol, e, 1, chaise=True)
     if st["jauge"]:
-        jauge(t, jx, jy0, jy1, jl, c["air"], st["compte"], jt, 2.6)
+        jauge(t, jx, jy0, jy1, jl, st["camille"]["air"], st["compte"], jt, 2.6)
 
 
 def barre(t, fmt, etape):
     y0, y1 = fmt.barre
-    t.couches.append(("papier", np.array([(0, y0), (fmt.W, y0), (fmt.W, y1), (0, y1)]), PAPIER))
     with graine_fixe(t, 21):
         n = len(ETAPES)
         if fmt.nom == "large":
@@ -375,7 +274,6 @@ def barre(t, fmt, etape):
 def affiche(t, fmt):
     with graine_fixe(t, 51):
         if fmt.nom == "large":
-            t.couches.append(("papier", np.array([(0, 0), (fmt.W, 0), (fmt.W, 128), (0, 128)]), PAPIER))
             texte(t, 48, 70, "Respirer lentement", 50, 800, titre=True)
             lw = largeur("Vidéo pas à pas", 20, 700) + 34
             x = 48 + largeur("Respirer lentement", 50, 800, titre=True) + 26
@@ -383,7 +281,6 @@ def affiche(t, fmt):
             texte(t, x + lw / 2, 64, "Vidéo pas à pas", 20, 700, "middle")
             texte(t, 50, 108, "Avant une réunion difficile. Cas fictif.", 22, 500)
         else:
-            t.couches.append(("papier", np.array([(0, 0), (fmt.W, 0), (fmt.W, 250), (0, 250)]), PAPIER))
             texte(t, 36, 82, "Respirer", 58, 800, titre=True)
             texte(t, 36, 146, "lentement", 58, 800, titre=True)
             lw = largeur("Vidéo pas à pas", 24, 700) + 40
@@ -415,8 +312,7 @@ def carte_fin(t, fmt, st):
             for j, l in enumerate(PREUVES_FIN):
                 texte(t, 60, 548 + j * 32, l, 23, 600)
             texte(t, fmt.W - 60, 676, "Cas fictif", 23, 700, "end")
-            camille(t, 1040, 190, 44, dict(calme=1.0, air=0.3, phase=None, ph=0.0))
-            bureau(t, 1040 - 3.0 * 44, 1040 + 3.0 * 44, 190 + 1.75 * 44, 330, 2.6)
+            une_personne(t, camille(1.0, 0.3), 1010, 356, .26, 1, chaise=True)
         else:
             texte(t, 36, 86, "Respirer", 52, 800, titre=True)
             texte(t, 36, 146, "lentement", 52, 800, titre=True)
@@ -451,7 +347,7 @@ def carte_fin(t, fmt, st):
 
 def dessiner(fmt_nom, st, graine):
     fmt = FORMATS[fmt_nom]
-    t = ToileV(fmt.W, fmt.H, seed=graine)
+    t = ToileG(fmt.W, fmt.H, seed=graine)
     plan = st["plan"]
     if plan == "large":
         scene_large(t, fmt, st)
@@ -471,109 +367,5 @@ def dessiner(fmt_nom, st, graine):
     return t
 
 
-# ====================================================================== rendu
-
-def _version():
-    h = hashlib.md5()
-    for f in (os.path.abspath(__file__), os.path.join(ICI, "ecouter_verifier.py"), os.path.join(ICI, "a_table.py"),
-              *(os.path.join(ART, n) for n in ("feutre.py", "personnage.py", "objets.py"))):
-        with open(f, "rb") as fh:
-            h.update(fh.read())
-    return h.hexdigest()[:10]
-
-
-VERSION = _version()
-
-
-def cle(fmt_nom, st, graine):
-    s = json.dumps(st, sort_keys=True)
-    return hashlib.md5(f"{VERSION}|{fmt_nom}|{graine}|{s}".encode()).hexdigest()[:16]
-
-
-def rendre(tache):
-    fmt_nom, st, graine, png = tache
-    if os.path.exists(png):
-        return png
-    t = dessiner(fmt_nom, st, graine)
-    svg = png[:-4] + ".svg"
-    with open(svg, "w") as f:
-        f.write(t.svg_image())
-    tmp = png[:-4] + ".tmp.png"
-    subprocess.run(["rsvg-convert", svg, "-o", tmp], check=True)
-    os.replace(tmp, png)
-    os.remove(svg)
-    return png
-
-
-def graine_de(i):
-    return 100 + (i // 2) % 3
-
-
-def video(fmt_nom, travailleurs=2):
-    polices()
-    _, total = debuts()
-    n = int(round(total * FPS))
-    dossier = os.path.join(CACHE, fmt_nom)
-    os.makedirs(dossier, exist_ok=True)
-    taches, suite = {}, []
-    for i in range(n):
-        st = etat(i, fmt_nom)
-        g = graine_de(i)
-        png = os.path.join(dossier, cle(fmt_nom, st, g) + ".png")
-        suite.append(png)
-        taches.setdefault(png, (fmt_nom, st, g, png))
-    a_faire = [tch for p, tch in taches.items() if not os.path.exists(p)]
-    print(f"{fmt_nom} : {n} images, {len(taches)} différentes, {len(a_faire)} à rendre", flush=True)
-    with ProcessPoolExecutor(travailleurs) as ex:
-        for j, _ in enumerate(ex.map(rendre, a_faire, chunksize=4)):
-            if j % 100 == 0:
-                print(f"  {j}/{len(a_faire)}", flush=True)
-    seq = os.path.join(CACHE, f"seq-{fmt_nom}")
-    shutil.rmtree(seq, ignore_errors=True)
-    os.makedirs(seq)
-    for i, png in enumerate(suite):
-        os.link(png, os.path.join(seq, f"{i:05d}.png"))
-    os.makedirs(SORTIE, exist_ok=True)
-    suffixe = "" if fmt_nom == "large" else "-portrait"
-    mp4 = os.path.join(SORTIE, f"{NOM}{suffixe}.mp4")
-    tmp = mp4[:-4] + ".tmp.mp4"
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS), "-i", os.path.join(seq, "%05d.png"),
-                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-pix_fmt", "yuv420p", "-tune", "animation",
-                    "-movflags", "+faststart", tmp], check=True)
-    os.replace(tmp, mp4)
-    jpg = os.path.join(SORTIE, f"{NOM}{suffixe}.jpg")
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", suite[0], "-q:v", "3", jpg], check=True)
-    print(f"  {mp4} ({os.path.getsize(mp4) / 1e6:.1f} Mo), {jpg}", flush=True)
-    return mp4
-
-
-def images(fmt_nom, temps, dossier):
-    polices()
-    os.makedirs(dossier, exist_ok=True)
-    out = []
-    for ts in temps:
-        i = int(round(ts * FPS))
-        png = os.path.join(dossier, f"{fmt_nom}-{ts:05.1f}.png")
-        if os.path.exists(png):
-            os.remove(png)
-        rendre((fmt_nom, etat(i, fmt_nom), graine_de(i), png))
-        out.append(png)
-    return out
-
-
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--format", choices=["large", "portrait", "tous"], default="tous")
-    ap.add_argument("--images", help="secondes, séparées par des virgules : images fixes seulement")
-    ap.add_argument("--dossier", default=os.path.join(tempfile.gettempdir(), "video-respirer-images"))
-    a = ap.parse_args()
-    fmts = ["large", "portrait"] if a.format == "tous" else [a.format]
-    if a.images:
-        for f in fmts:
-            for p in images(f, [float(x) for x in a.images.split(",")], a.dossier):
-                print(p)
-    else:
-        debut, total = debuts()
-        print("Durée", round(total, 2), "s ; début des scènes :", {k_: round(v, 2) for k_, v in debut.items()})
-        for f in fmts:
-            video(f)
+    lancer(sys.modules[__name__])

@@ -1,6 +1,6 @@
 """Vidéo pas à pas de la fiche 11 « Tenir sous pression » : le client pressé, une heure précise, une réponse avec sa raison.
 
-Scénario : tools/art/videos/client_presse.md. Outils communs : ecouter_verifier.py, respirer.py, appel_saed.py.
+Scénario : tools/art/videos/client_presse.md. Outils communs : outils.py, gouache.py, appel_saed.py.
 
 Commandes, depuis la racine du dépôt :
   python3 tools/art/videos/client_presse.py                  # les 2 formats, puis public/videos/
@@ -8,36 +8,23 @@ Commandes, depuis la racine du dépôt :
 """
 from __future__ import annotations
 
-import argparse
-import hashlib
-import json
 import os
-import shutil
-import subprocess
 import sys
-import tempfile
-from concurrent.futures import ProcessPoolExecutor
 
 import numpy as np
 
 ICI = os.path.dirname(os.path.abspath(__file__))
 ART = os.path.dirname(ICI)
-RACINE = os.path.dirname(os.path.dirname(ART))
 sys.path.insert(0, ART)
 sys.path.insert(0, ICI)
 
 import appel_saed as base  # noqa: E402
-from ecouter_verifier import (FORMATS, PAPIER, ToileV, carton, coupe, graine_fixe, largeur, polices, rond,  # noqa: E402
+from outils import (clavier, horloge, FORMATS, PAPIER, carton, coupe, coupe_egale, graine_fixe, largeur, rond,  # noqa: E402
                               sous_titre, texte)
 from feutre import ellipse  # noqa: E402
-from personnage import Bras, Personnage, Pose, miroir  # noqa: E402
-from a_table import SOL_DEBOUT, bureau_droit, clavier, pose_debout, pose_table  # noqa: E402
-from objets import CM, chaise  # noqa: E402
-from respirer import bureau, horloge  # noqa: E402
+from gouache import FPS, ToileG, au_bureau, bulles_des_gens, lancer, tenue, une_personne  # noqa: E402
+from objets import CM  # noqa: E402
 
-FPS = 12
-CACHE = os.path.join(tempfile.gettempdir(), "video-client-presse")
-SORTIE = os.path.join(RACINE, "public", "videos")
 NOM = "client-presse"
 
 base.ETAPES = [("Avant", "Avant : signer dans l'urgence"), ("Une heure", "Donner une heure précise"),
@@ -141,7 +128,7 @@ def etat(i, fmt_nom):
                 if tau > 0.6:
                     bulles["assoc"] = "Cette pénalité n'a pas de plafond."
             else:
-                sam.update(regard=-0.6, bouche=parle if tau < 5.5 else "sourire", geste="parle")
+                sam.update(regard=-0.6, bouche=parle if tau < 5.5 else "sourire")
                 bulles["sam"] = "Je la discute demain."
     elif nom in ("c4", "e4"):
         ecran, heure, jour = "raison", (10, 0), "Mardi, 10 h"
@@ -204,63 +191,49 @@ def feuille_mur(t, x0, y0, x1, y1, taille, w):
 def pendule(t, cx, cy, r, st, taille, w):
     horloge(t, cx, cy, r, st["heure"], w)
     with graine_fixe(t, 45):
-        texte(t, cx, cy + r + taille * 1.3, st["jour"], taille, 700, "middle")
+        for j, l in enumerate(coupe_egale(st["jour"], taille, 136, 700)):
+            texte(t, cx, cy + r + taille * (1.3 + 1.2 * j), l, taille, 700, "middle")
 
 
 def scene_bureau(t, fmt, st):
     """Sam assis au bout de son bureau, corps entier, face à l'écran ; l'associée debout derrière sa chaise."""
-    y0, y1 = fmt.scene
-    W = fmt.W
-    w = 3.0
+    y0, W, w = fmt.scene[0], fmt.W, 3.0
     if fmt.nom == "large":
-        R, sol = 60, 597
-        bx0, bx1 = 360, 930
+        e, sol, xs, xa, tb, haut, zone = .300, 583, 880, 1130, 22, y0 + 8, (24, W - 24)
         if st["feuille"]:
-            feuille_mur(t, 30, y0 + 84, 276, y0 + 320, 20, w)
-        pendule(t, 368, y0 + 100, 32, st, 17, w)
-        tb, haut = 22, y0 + 14
-        ecr = (470, y0 + 70, 890, y0 + 328, 22)
-        xa = 1172
+            feuille_mur(t, 30, y0 + 64, 276, y0 + 300, 20, w)
+        if not st["affiche"]:
+            pendule(t, 352, y0 + 72, 32, st, 17, w)
+        ecr = (424, y0 + 52, 766, y0 + 286, 19)
     else:
-        R, sol = 56, 922
-        bx0, bx1 = 30, 470
+        e, sol, xs, xa, tb, haut, zone = .262, 896, 462, 634, 23, y0 + 336, (24, W - 24)
         if not st["affiche"]:
             if st["feuille"]:
                 feuille_mur(t, 24, y0 + 22, 384, y0 + 318, 23, w)
             horloge(t, W - 74, y0 + 82, 44, st["heure"], w)
             with graine_fixe(t, 45):
                 texte(t, W - 24, y0 + 82 + 44 + 30, st["jour"], 22, 700, "end")
-        tb, haut = 23, y0 + 336
-        ecr = (52, y0 + 360, 432, y0 + 586, 20)
-        xa = 636
-    u = R * CM
-    yN = sol - 4.2 * R
-    xs = bx1 + 1.3 * R
-    t.trait([(0, sol), (W, sol)], w=2.4, tremble=0.5)
+        ecr = (36, y0 + 372, 372, y0 + 580, 18)
+    tetes = {}
     if st["assoc"]:
-        a_ = st["assoc"]
-        bras = dict(bras_d=Bras((1.55, 0.9), (2.4, 0.45), "montre", pouce=-1)) if a_.get("montre") else {}
-        Personnage(t, xa, sol - SOL_DEBOUT * R, R, "lavande",
-                   miroir(pose_debout(regard=a_["regard"], sourcils=a_["sourcils"], bouche=a_["bouche"], **bras)),
-                   tour=-0.45, carrure=0.95).dessiner()
-    chaise(t, xs + 0.1 * R, sol, R, -1)
-    y_top, prof = bureau_droit(t, bx0, bx1, sol, R)
-    ecran(t, *ecr[:4], st["ecran"], ecr[4], w, socle=y_top - prof * 0.45)
-    clavier(t, bx1 - 50 * u, bx1 - 6 * u, y_top - prof * 0.22, R, w)
-    v = st["sam"]
-    Personnage(t, xs, yN, R, "ciel",
-               miroir(pose_table(v.get("geste", "posees"), regard=v["regard"], regard_y=v.get("regard_y", 0.0), sourcils=v["sourcils"],
-                                 bouche=v["bouche"], tension=v.get("tension", False), souffle=v.get("souffle", False))),
-               tour=-0.55).dessiner()
-    rang = 0
-    for q, x, coul in (("assoc", xa, "lavande"), ("sam", xs, "ciel")):
+        a_ = dict(qui="associee", **st["assoc"])
+        a_["geste"] = "montre" if a_.pop("montre", False) else "posees"
+        tetes["associee"] = une_personne(t, tenue(a_, "debout"), xa, sol, e, -1)
+
+    def sur_bureau(t_, x0, x1, yc, b, R):
+        u = R * CM
+        ecran(t_, *ecr[:4], st["ecran"], ecr[4], w, socle=yc)
+        clavier(t_, x1 - 52 * u, x1 - 12 * u, yc + .5 * b, R, w)
+
+    tetes["sam"] = au_bureau(t, dict(qui="sam", **st["sam"]), xs, sol, e, -1, sur_bureau)
+    noms = dict(assoc="associee", sam="sam")
+    for q in ("assoc", "sam"):
         if q in st["bulles"]:
-            txt = st["bulles"][q]
-            lb = largeur(txt, tb, 600) + 56
-            x0b = min(max(24, x - lb / 2), W - 24 - lb)
-            cible_y = (sol - SOL_DEBOUT * R if q == "assoc" else yN) - 2.0 * R
-            base.bulle_auto(t, x0b, x0b + lb, haut + rang * 62, (x, cible_y), coul, txt, tb, w)
-            rang += 1
+            etroit = q == "assoc" and fmt.nom != "large"     # à droite de la feuille, au-dessus de sa tête
+            if q == "sam" and (fmt.nom == "large" or not st["feuille"]):
+                zone = (ecr[2] + 12, W - 24)                 # à droite de l'écran : son en-tête reste lisible
+            bulles_des_gens(t, [(noms[q], st["bulles"][q], tetes[noms[q]])], y0 + 236 if etroit else haut - (58 if fmt.nom != "large" and not st["feuille"] else 0), 0, (408, W - 24) if etroit else zone, tb,
+                            equilibre=etroit)
 
 
 def affiche(t, fmt):
@@ -335,7 +308,7 @@ def carte_fin(t, fmt, st):
 
 def dessiner(fmt_nom, st, graine):
     fmt = FORMATS[fmt_nom]
-    t = ToileV(fmt.W, fmt.H, seed=graine)
+    t = ToileG(fmt.W, fmt.H, seed=graine)
     plan = st["plan"]
     if plan == "bureau":
         scene_bureau(t, fmt, st)
@@ -353,98 +326,5 @@ def dessiner(fmt_nom, st, graine):
     return t
 
 
-# ====================================================================== rendu
-
-def _version():
-    h = hashlib.md5()
-    for f in (os.path.abspath(__file__), os.path.join(ICI, "appel_saed.py"), os.path.join(ICI, "ecouter_verifier.py"),
-              os.path.join(ICI, "respirer.py"), os.path.join(ICI, "a_table.py"), *(os.path.join(ART, n) for n in ("feutre.py", "personnage.py"))):
-        with open(f, "rb") as fh:
-            h.update(fh.read())
-    return h.hexdigest()[:10]
-
-
-VERSION = _version()
-
-
-def rendre(tache):
-    fmt_nom, st, graine, png = tache
-    if os.path.exists(png):
-        return png
-    t = dessiner(fmt_nom, st, graine)
-    svg = png[:-4] + ".svg"
-    with open(svg, "w") as f:
-        f.write(t.svg_image())
-    tmp = png[:-4] + ".tmp.png"
-    subprocess.run(["rsvg-convert", svg, "-o", tmp], check=True)
-    os.replace(tmp, png)
-    os.remove(svg)
-    return png
-
-
-def video(fmt_nom, travailleurs=2):
-    polices()
-    _, total = debuts()
-    n = int(round(total * FPS))
-    dossier = os.path.join(CACHE, fmt_nom)
-    os.makedirs(dossier, exist_ok=True)
-    taches, suite = {}, []
-    for i in range(n):
-        st = etat(i, fmt_nom)
-        g = base.graine_de(i)
-        cle = hashlib.md5(f"{VERSION}|{fmt_nom}|{g}|{json.dumps(st, sort_keys=True)}".encode()).hexdigest()[:16]
-        png = os.path.join(dossier, cle + ".png")
-        suite.append(png)
-        taches.setdefault(png, (fmt_nom, st, g, png))
-    a_faire = [tch for p, tch in taches.items() if not os.path.exists(p)]
-    print(f"{fmt_nom} : {n} images, {len(taches)} différentes, {len(a_faire)} à rendre", flush=True)
-    with ProcessPoolExecutor(travailleurs) as ex:
-        list(ex.map(rendre, a_faire, chunksize=4))
-    seq = os.path.join(CACHE, f"seq-{fmt_nom}")
-    shutil.rmtree(seq, ignore_errors=True)
-    os.makedirs(seq)
-    for i, png in enumerate(suite):
-        os.link(png, os.path.join(seq, f"{i:05d}.png"))
-    os.makedirs(SORTIE, exist_ok=True)
-    suffixe = "" if fmt_nom == "large" else "-portrait"
-    mp4 = os.path.join(SORTIE, f"{NOM}{suffixe}.mp4")
-    tmp = mp4[:-4] + ".tmp.mp4"
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS), "-i", os.path.join(seq, "%05d.png"),
-                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-pix_fmt", "yuv420p", "-tune", "animation",
-                    "-movflags", "+faststart", tmp], check=True)
-    os.replace(tmp, mp4)
-    jpg = os.path.join(SORTIE, f"{NOM}{suffixe}.jpg")
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", suite[0], "-q:v", "3", jpg], check=True)
-    print(f"  {mp4} ({os.path.getsize(mp4) / 1e6:.1f} Mo), {jpg}", flush=True)
-
-
-def images(fmt_nom, temps, dossier):
-    polices()
-    os.makedirs(dossier, exist_ok=True)
-    out = []
-    for ts in temps:
-        i = int(round(ts * FPS))
-        png = os.path.join(dossier, f"{fmt_nom}-{ts:05.1f}.png")
-        if os.path.exists(png):
-            os.remove(png)
-        rendre((fmt_nom, etat(i, fmt_nom), base.graine_de(i), png))
-        out.append(png)
-    return out
-
-
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--format", choices=["large", "portrait", "tous"], default="tous")
-    ap.add_argument("--images", help="secondes, séparées par des virgules : images fixes seulement")
-    ap.add_argument("--dossier", default=os.path.join(tempfile.gettempdir(), "video-client-presse-images"))
-    a = ap.parse_args()
-    fmts = ["large", "portrait"] if a.format == "tous" else [a.format]
-    if a.images:
-        for f in fmts:
-            for p in images(f, [float(x) for x in a.images.split(",")], a.dossier):
-                print(p)
-    else:
-        debut, total = debuts()
-        print("Durée", round(total, 2), "s ; début des scènes :", {k_: round(v, 2) for k_, v in debut.items()})
-        for f in fmts:
-            video(f)
+    lancer(sys.modules[__name__])

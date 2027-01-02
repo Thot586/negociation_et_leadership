@@ -15,7 +15,7 @@ Le détail du devis (22 000, 9 000, 9 000, puis 6 000 pour le rapport allégé) 
 
 ## Choix
 
-- Ana en ciel, la personne de la plateforme en sauge, en corps entiers, assises face à face à une table ronde (`a_table.py`).
+- Ana en pull bleu, la personne de la plateforme en pull vert, en corps entiers, assises face à face à une table ronde.
 - Sur la table : le devis, devant la plateforme ; les notes d'Ana, devant elle, à partir de l'étape 1.
 - Les mains parlent avec la scène : la plateforme ouvre la main pour annoncer son chiffre ; Ana serre les poings quand elle a cédé ; elle montre ses notes quand elle dit « Je note votre chiffre » ; la plateforme montre le devis quand elle le détaille.
 - Deux gros plans sur feuille : les repères d'Ana, la veille ; le devis final, corrigé au stylo.

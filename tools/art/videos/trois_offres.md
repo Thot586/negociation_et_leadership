@@ -14,7 +14,7 @@ Céder ce qui compte peu, contre ce qui compte beaucoup : avis de praticiens (Fi
 
 ## Choix
 
-- Sam en ciel, le client en pêche, en corps entiers, assis face à face à une table ronde (`a_table.py`).
+- Sam en pull bleu roi, le client en pull terre cuite, en corps entiers, assis face à face à une table ronde.
 - Les mains parlent avec la scène : Sam ouvre la main quand il cède, puis quand il présente les offres ; il serre les poings quand le contrat ne couvre plus les coûts ; le client montre la feuille pour choisir B.
 - Gros plan sur la feuille de Sam : ses priorités, puis les trois offres, lettres A, B et C.
 - Avant : traits de tension autour de la tête de Sam quand le contrat ne couvre plus les coûts.
