@@ -148,3 +148,7 @@ Recherche : `recherche/01` à `08` (sources), `recherche/09-synthese.md` (tri, b
   `illustrations/gouache/scenes/table_commun.py` ; la mine change sans repeindre le corps.
 - Personnes en corps entiers, avec leurs mains et leurs pieds : assises à une vraie table ou sur une chaise, debout, en marche.
   Outils communs des vidéos : `tools/art/videos/gouache.py` (personnes, décor, montage) et `outils.py` (textes, cartons, horloge).
+- Rythme d'une vidéo : chaque passage reste 1 seconde, plus le temps de lire ses mots nouveaux à 130 mots par minute
+  (`tools/art/videos/rythme.py`). Les gestes et le souffle gardent leur vitesse, le temps ajouté est une pause. Règle du
+  propriétaire, 2 janvier 2027 : il trouvait les vidéos trop rapides à suivre. Après un changement de texte ou de durée : refaire
+  le film, reporter les repères dans la fiche, puis `python3 tools/art/videos/rythme.py --verifie`.

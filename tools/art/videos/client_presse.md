@@ -23,7 +23,7 @@ La feuille de préparation : un plan prévu d'avance aide à passer à l'acte, m
 - La feuille de préparation est punaisée au mur, à gauche de l'écran, à partir de l'étape 2 : but, seuil, sans accord.
 - Les traits de tension autour de la tête de Sam disparaissent quand Sam relit sa feuille.
 
-## Déroulé (61 s)
+## Déroulé (114,2 s)
 
 | Scène | Ce qu'on voit | Sous-titres |
 | --- | --- | --- |
@@ -36,4 +36,4 @@ La feuille de préparation : un plan prévu d'avance aide à passer à l'acte, m
 | Après | Midi, « D'accord pour le plafond. Je signe à midi. » Sam sourit | Le client accepte une pénalité plafonnée. / Il signe à midi. |
 | Fin | Les quatre étapes, la conclusion, les niveaux de preuve, « Cas fictif » | |
 
-Repères du site : Avant 3,5 ; Une heure 13,5 ; Sa feuille 22 ; À deux 30,5 ; Sa raison 39,5 ; Après 48,5.
+Repères du site : Avant 6 ; Une heure 32,2 ; Sa feuille 46,9 ; À deux 61 ; Sa raison 78,7 ; Après 94,4.

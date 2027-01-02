@@ -153,7 +153,7 @@ const diapos: Diapo[] = [
     titre: 'Le patient qui veut voir le médecin, pas à pas',
     media: { type: 'video', ref: 'patient-accueil' },
     notes:
-      'La vidéo dure une minute, sans son. Camille cède au patient qui crie. Un patient avec rendez-vous attend 1 heure de plus. Puis quatre étapes. Camille respire et met un mot sur son émotion. Elle voit la situation du côté du patient. Elle demande ce qui compte vraiment : un résultat de prise de sang. Elle garde la limite et propose ce qui est possible. Le patient repart rassuré. Cas fictif.',
+      'La vidéo dure moins de deux minutes, sans son. Camille cède au patient qui crie. Un patient avec rendez-vous attend 1 heure de plus. Puis quatre étapes. Camille respire et met un mot sur son émotion. Elle voit la situation du côté du patient. Elle demande ce qui compte vraiment : un résultat de prise de sang. Elle garde la limite et propose ce qui est possible. Le patient repart rassuré. Cas fictif.',
   },
   {
     id: 'faire-eviter',
@@ -210,7 +210,7 @@ export const ficheEmotions: Fiche = {
     // Repères recalés sur tools/art/videos/emotions_accueil.py (début de chaque scène, en secondes).
     steps: [
       {
-        t: 3.5,
+        t: 6,
         label: 'Avant',
         title: 'Avant : céder à l’intensité',
         lines: [
@@ -220,19 +220,19 @@ export const ficheEmotions: Fiche = {
         ],
       },
       {
-        t: 13.5,
+        t: 27.5,
         label: 'Nommer',
         title: 'Étape 1 : mettre un mot sur son émotion',
         lines: ['Camille respire lentement. Elle se dit : « Je sens la pression monter. »'],
       },
       {
-        t: 22,
+        t: 39.1,
         label: 'Son côté',
         title: 'Étape 2 : voir la situation de son côté',
         lines: ['Camille regarde la situation du côté du patient : « Vous êtes très inquiet. » Elle ne cède pas pour autant.'],
       },
       {
-        t: 30.5,
+        t: 54.5,
         label: 'Le besoin',
         title: 'Étape 3 : demander ce qui compte vraiment',
         lines: [
@@ -241,13 +241,13 @@ export const ficheEmotions: Fiche = {
         ],
       },
       {
-        t: 40,
+        t: 73.8,
         label: 'La limite',
         title: 'Étape 4 : garder la limite, proposer',
         lines: ['Camille : « Le médecin consulte jusqu’à midi. Je peux vérifier si le résultat est arrivé. »'],
       },
       {
-        t: 49.5,
+        t: 90.6,
         label: 'Après',
         title: 'Après : le patient repart rassuré',
         lines: [

@@ -18,7 +18,7 @@ Chercher le besoin derrière la demande, savoir qui décide : avis de praticiens
 - Le chef de service n'apparaît pas : un téléphone posé à plat, sur haut-parleur, et une bulle grise « Le chef de service, au téléphone ».
 - Avant : le psychiatre pointe l'index, la cadre lève la main pour refuser ; les deux se crispent.
 
-## Déroulé (61 s)
+## Déroulé (118,3 s)
 
 | Scène | Ce qu'on voit | Sous-titres |
 | --- | --- | --- |
@@ -31,4 +31,4 @@ Chercher le besoin derrière la demande, savoir qui décide : avis de praticiens
 | Après | Les deux sourient | Le patient est admis. / L'équipe de nuit a un numéro direct. |
 | Fin | Les quatre étapes, la conclusion, les niveaux de preuve, « Cas fictif » | |
 
-Repères du site : Avant 3,5 ; Le besoin 13,5 ; Redire 22,5 ; Proposer 31 ; Qui décide 39,5 ; Après 48,5.
+Repères du site : Avant 6 ; Le besoin 30,3 ; Redire 49 ; Proposer 65,5 ; Qui décide 82,8 ; Après 99,1.

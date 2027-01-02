@@ -19,7 +19,7 @@ Comprendre ne veut pas dire donner raison : avis de praticiens, niveau D.
 - L'horloge et le mois situent l'histoire : mars, septembre pour l'outil absent, juillet pour l'outil prêt.
 - Gros plan sur la feuille du projet : le mi-temps sur l'année, l'équipe de Kim jusqu'en août, l'université ensuite.
 
-## Déroulé (60 s)
+## Déroulé (106,8 s)
 
 | Scène | Ce qu'on voit | Sous-titres |
 | --- | --- | --- |
@@ -32,4 +32,4 @@ Comprendre ne veut pas dire donner raison : avis de praticiens, niveau D.
 | Après | Juillet, les deux sourient | Le poste est pourvu. L'outil est prêt à l'été. |
 | Fin | Les quatre étapes, la conclusion, les niveaux de preuve, « Cas fictif » | |
 
-Repères du site : Avant 3,5 ; Redire 13,5 ; Ma limite 22,5 ; Possible 30,5 ; Ensemble 39,5 ; Après 48.
+Repères du site : Avant 6 ; Redire 25,8 ; Ma limite 45,5 ; Possible 61 ; Ensemble 75,2 ; Après 89,3.

@@ -134,7 +134,7 @@ const diapos: Diapo[] = [
     titre: 'Respirer lentement, pas à pas',
     media: { type: 'video', ref: 'respirer' },
     notes:
-      'La vidéo dure un peu plus d’une minute, sans son. Avant une réunion difficile, Camille respire mal et hausse les épaules. Elle inspire par le nez puis reprend un peu d’air. Elle expire ensuite longuement par la bouche. Elle recommence deux fois. La tension disparaît, les épaules descendent. Sur plusieurs séances, la respiration lente réduit un peu le stress ressenti. Juste avant une conversation, l’effet n’a pas été mesuré. Cas fictif.',
+      'La vidéo dure moins de deux minutes, sans son. Avant une réunion difficile, Camille respire mal et hausse les épaules. Elle inspire par le nez puis reprend un peu d’air. Elle expire ensuite longuement par la bouche. Elle recommence deux fois. La tension disparaît, les épaules descendent. Sur plusieurs séances, la respiration lente réduit un peu le stress ressenti. Juste avant une conversation, l’effet n’a pas été mesuré. Cas fictif.',
   },
   {
     id: 'se-relancer',
@@ -223,7 +223,7 @@ export const ficheStress: Fiche = {
     // Repères recalés sur tools/art/videos/respirer.py (début de chaque scène, en secondes).
     steps: [
       {
-        t: 3.5,
+        t: 5.5,
         label: 'Avant',
         title: 'Avant : un souffle court',
         lines: [
@@ -234,25 +234,25 @@ export const ficheStress: Fiche = {
         ],
       },
       {
-        t: 11,
+        t: 16,
         label: 'Inspirer',
         title: 'Étape 1 : inspirer par le nez',
         lines: ['Camille inspire par le nez, sans forcer, en deux temps.', 'Le ventre se gonfle doucement.', 'La jauge d’air se remplit aux deux tiers.'],
       },
       {
-        t: 19,
+        t: 27.8,
         label: 'Encore',
         title: 'Étape 2 : une petite inspiration en plus',
         lines: ['Camille ajoute une petite inspiration, par le nez.', 'La jauge d’air est pleine.', 'Deux inspirations : c’est le [[soupir-cyclique|soupir cyclique]].'],
       },
       {
-        t: 26.5,
+        t: 40.1,
         label: 'Expirer',
         title: 'Étape 3 : expirer longtemps par la bouche',
         lines: ['Camille souffle lentement par la bouche, en six temps.', 'L’expiration dure plus longtemps que l’inspiration.', 'La jauge d’air se vide lentement.'],
       },
       {
-        t: 37,
+        t: 53.5,
         label: 'Recommencer',
         title: 'Étape 4 : recommencer quelques minutes',
         lines: [
@@ -263,7 +263,7 @@ export const ficheStress: Fiche = {
         ],
       },
       {
-        t: 58,
+        t: 74.9,
         label: 'Après',
         title: 'Après : un souffle plus lent',
         lines: [

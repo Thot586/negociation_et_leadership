@@ -34,17 +34,17 @@ ETAPES = [("Avant", "Avant : un souffle court"), ("Inspirer", "Inspirer par le n
 # (nom, durée, plan, étape, carton, sous-titres [(début, fin, texte)])
 SCENES = [
     ("affiche", 3.5, "rapproche", 0, None, [(0, 3.5, "Respirer lentement, | avec une longue expiration.")]),
-    ("avant", 7.5, "large", 0, None, [(0, 3.8, "Camille a une réunion difficile | à 14 h."),
-                                      (3.8, 7.5, "Son souffle est court, | ses épaules montent.")]),
+    ("avant", 10.5, "large", 0, None, [(0, 6.0, "Camille a une réunion difficile | à 14 h."),
+                                       (6.0, 10.5, "Son souffle est court, | ses épaules montent.")]),
     ("c1", 2.0, "rapproche", 1, ("Étape 1", "Inspirer par le nez"), []),
-    ("e1", 6.0, "rapproche", 1, None, [(0, 3.3, "Inspirez par le nez, | sans forcer."),
-                                       (3.3, 6.0, "Le ventre se gonfle | doucement.")]),
+    ("e1", 9.0, "rapproche", 1, None, [(0, 5.0, "Inspirez par le nez, | sans forcer."),
+                                       (5.0, 9.0, "Le ventre se gonfle | doucement.")]),
     ("c2", 2.0, "rapproche", 2, ("Étape 2", "Une petite inspiration en plus"), []),
-    ("e2", 5.5, "rapproche", 2, None, [(0, 2.8, "Ajoutez une petite inspiration, | par le nez."),
-                                       (2.8, 5.5, "Deux inspirations : | c'est le soupir cyclique.")]),
+    ("e2", 9.0, "rapproche", 2, None, [(0, 4.8, "Ajoutez une petite inspiration, | par le nez."),
+                                       (4.8, 9.0, "Deux inspirations : | c'est le soupir cyclique.")]),
     ("c3", 2.0, "rapproche", 3, ("Étape 3", "Expirer longtemps par la bouche"), []),
-    ("e3", 8.5, "rapproche", 3, None, [(0, 3.5, "Soufflez lentement | par la bouche."),
-                                       (3.5, 8.5, "L'expiration dure | plus longtemps | que l'inspiration.")]),
+    ("e3", 10.0, "rapproche", 3, None, [(0, 4.5, "Soufflez lentement | par la bouche."),
+                                        (4.5, 10.0, "L'expiration dure | plus longtemps | que l'inspiration.")]),
     ("c4", 2.0, "rapproche", 4, ("Étape 4", "Recommencer quelques minutes"), []),
     ("e4", 19.0, "rapproche", 4, None, [(0, 6.0, "Recommencez, à votre rythme, | sans forcer."),
                                         (6.0, 12.5, "Dans un essai : | 5 minutes par jour, | pendant un mois."),
@@ -52,6 +52,7 @@ SCENES = [
     ("apres", 7.0, "large", 5, None, [(0, 7.0, "Sur plusieurs séances, | la respiration lente | réduit un peu le stress.")]),
     ("fin", 6.5, "fin", 5, None, []),
 ]
+VITESSE_VRAIE = ("avant", "e1", "e2", "e3", "e4")   # le souffle garde son rythme : rythme.py n'allonge pas ces scènes
 
 
 def debuts():
@@ -115,18 +116,18 @@ def etat(i, fmt_nom):
         air = 0.0 if nom != "c4" else 0.0
     elif nom == "e1":
         calme = mix(0.05, 0.15, tau / duree)
-        u = tau - 0.6
+        u = tau - 3.0      # le temps de lire la consigne, puis le geste
         air, phase, compte = cycle(min(u, 2.0)) if u < 2.0 else (0.7, None, "Inspirer : 2")
         if u < 0:
             air, phase, compte = 0.0, None, ""
     elif nom == "e2":
         calme = mix(0.15, 0.25, tau / duree)
-        air, phase, compte = cycle(min(tau - 0.4, 2.95))
-        if tau - 0.4 >= 2.95:
+        air, phase, compte = cycle(min(tau - 1.6, 2.95))
+        if tau - 1.6 >= 2.95:
             air, phase, compte = 1.0, None, "Encore un peu"
     elif nom == "e3":
         calme = mix(0.25, 0.4, tau / duree)
-        u = tau - 0.6
+        u = tau - 2.4
         if u < 0:
             air, phase, compte = 1.0, None, "Encore un peu"
         else:

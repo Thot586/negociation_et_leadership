@@ -18,7 +18,7 @@ Vérifier que le plan tient vraiment : avis de praticiens (Fisher, Ury et Patton
 - Deux gros plans sur la feuille « Si le fonds dit non » : les pistes, puis les pistes améliorées.
 - Sam dit sa limite la main ouverte, sans menace, et ne parle pas des autres fonds : le plan sert de repère, il n'est pas brandi.
 
-## Déroulé (61 s)
+## Déroulé (117,4 s)
 
 | Scène | Ce qu'on voit | Sous-titres |
 | --- | --- | --- |
@@ -31,4 +31,4 @@ Vérifier que le plan tient vraiment : avis de praticiens (Fisher, Ury et Patton
 | Après | « D'accord. Je signe. » Les deux sourient | La clause devient un siège d'observateur. / Sam signe, et garde la direction. |
 | Fin | Les quatre étapes, la conclusion, les niveaux de preuve, « Cas fictif » | |
 
-Repères du site : Avant 3,5 ; Lister 13,5 ; Améliorer 22 ; Ma limite 31 ; Expliquer 39,5 ; Après 48,5.
+Repères du site : Avant 6 ; Lister 30 ; Améliorer 46,6 ; Ma limite 61,3 ; Expliquer 78,2 ; Après 96,5.

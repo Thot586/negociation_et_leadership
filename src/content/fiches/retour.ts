@@ -113,7 +113,7 @@ const diapos: Diapo[] = [
     titre: 'Un retour sur le travail, pas à pas',
     media: { type: 'video', ref: 'dossiers-de-sortie' },
     notes:
-      'La vidéo dure moins d’une minute, sans son. D’abord, la cheffe juge la personne : « Tu es vraiment désorganisée. » Rose se défend. Décrire le fait et son effet, puis exprimer exigence et confiance. Demander ce qui bloque et proposer une aide concrète. Ici, l’équipe partage son agenda. Les dossiers suivants sont complets. Cas fictif.',
+      'La vidéo dure moins de deux minutes, sans son. D’abord, la cheffe juge la personne : « Tu es vraiment désorganisée. » Rose se défend. Décrire le fait et son effet, puis exprimer exigence et confiance. Demander ce qui bloque et proposer une aide concrète. Ici, l’équipe partage son agenda. Les dossiers suivants sont complets. Cas fictif.',
   },
   {
     id: 'faire-eviter',
@@ -177,7 +177,7 @@ export const ficheRetour: Fiche = {
     // Repères recalés sur tools/art/videos/retour_travail.py (début de chaque scène, en secondes).
     steps: [
       {
-        t: 3.5,
+        t: 6,
         label: 'Avant',
         title: 'Avant : un jugement sur la personne',
         lines: [
@@ -187,31 +187,31 @@ export const ficheRetour: Fiche = {
         ],
       },
       {
-        t: 12,
+        t: 19.5,
         label: 'Un fait',
         title: 'Étape 1 : un fait et son effet',
         lines: ['La cheffe : « Dans trois dossiers, la date du suivi manque. Le patient ne sait pas quand revenir. »'],
       },
       {
-        t: 20,
+        t: 35.2,
         label: 'Exigence',
         title: 'Étape 2 : l’exigence et la confiance',
         lines: ['« Je te le dis parce que j’attends beaucoup de tes dossiers. Je sais que tu peux y arriver. »', 'Ce message se dit seulement s’il est vrai.'],
       },
       {
-        t: 28.5,
+        t: 53.4,
         label: 'Demander',
         title: 'Étape 3 : demander ce qui empêche',
         lines: ['« Qu’est-ce qui t’en empêche ? »', 'Rose : « Je ne trouve pas les créneaux de consultation. »'],
       },
       {
-        t: 37,
+        t: 69.5,
         label: 'Aider',
         title: 'Étape 4 : chercher la solution ensemble',
         lines: ['La cheffe montre à Rose l’agenda partagé, avec un créneau libre.'],
       },
       {
-        t: 45,
+        t: 78.4,
         label: 'Après',
         title: 'Après : des dossiers complets',
         lines: [

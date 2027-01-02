@@ -20,7 +20,7 @@ Noter son but, puis le mettre de côté : avis de praticiens (Fisher, Ury et Pat
 - Le silence se voit : un nuage au-dessus d'Alex compte « 1… 2… 3 ».
 - Les mains : Alex pointe l'index quand il assène ses chiffres ; Sam serre les poings ; Alex ouvre la main pour poser sa question.
 
-## Déroulé (61 s)
+## Déroulé (114,1 s)
 
 | Scène | Ce qu'on voit | Sous-titres |
 | --- | --- | --- |
@@ -33,4 +33,4 @@ Noter son but, puis le mettre de côté : avis de praticiens (Fisher, Ury et Pat
 | Après | « Proposons-lui dix semaines. » Le contrat sur la table, les deux sourient | Ils proposent au client de livrer en dix semaines. / Le client accepte. Les deux associés signent. |
 | Fin | Les quatre étapes, la conclusion, les niveaux de preuve, « Cas fictif » | |
 
-Repères du site : Avant 3,5 ; Mon but 13,5 ; Silence 21,5 ; Question 30 ; Laisser finir 38,5 ; Après 48.
+Repères du site : Avant 5,6 ; Mon but 30,4 ; Silence 45,7 ; Question 61,8 ; Laisser finir 74,5 ; Après 91,4.

@@ -123,7 +123,7 @@ const diapos: Diapo[] = [
     titre: 'Décider à plusieurs, pas à pas',
     media: { type: 'video', ref: 'sortie-samedi' },
     notes:
-      'La vidéo dure une minute, sans son. D’abord, le médecin donne son avis en premier, et personne ne contredit. Puis quatre étapes. Chacun écrit son avis avant de parler. Chacun dit ce qu’il est seul à savoir. Le responsable parle en dernier. Et le patient, en soins libres, garde le dernier mot. Cas fictif.',
+      'La vidéo dure un peu plus de deux minutes, sans son. D’abord, le médecin donne son avis en premier, et personne ne contredit. Puis quatre étapes. Chacun écrit son avis avant de parler. Chacun dit ce qu’il est seul à savoir. Le responsable parle en dernier. Et le patient, en soins libres, garde le dernier mot. Cas fictif.',
   },
   {
     id: 'faire-eviter',
@@ -169,7 +169,7 @@ export const ficheDecider: Fiche = {
     // Repères recalés sur tools/art/videos/sortie_samedi.py (début de chaque scène, en secondes).
     steps: [
       {
-        t: 3.5,
+        t: 6,
         label: 'Avant',
         title: 'Avant : l’avis du médecin d’abord',
         lines: [
@@ -179,13 +179,13 @@ export const ficheDecider: Fiche = {
         ],
       },
       {
-        t: 13.5,
+        t: 27.5,
         label: 'Écrire',
         title: 'Étape 1 : chacun écrit son avis avant de parler',
         lines: ['Le médecin : « Chacun écrit son avis, et une raison. » Les avis différents restent visibles.'],
       },
       {
-        t: 21.5,
+        t: 39.5,
         label: 'Seul à savoir',
         title: 'Étape 2 : demander ce que chacun est seul à savoir',
         lines: [
@@ -194,13 +194,13 @@ export const ficheDecider: Fiche = {
         ],
       },
       {
-        t: 31,
+        t: 66.4,
         label: 'En dernier',
         title: 'Étape 3 : le responsable parle en dernier',
         lines: ['Le médecin donne son avis en dernier. Il propose de discuter des 3 points avec le patient.'],
       },
       {
-        t: 39.5,
+        t: 84,
         label: 'Le patient',
         title: 'Étape 4 : le patient garde le dernier mot',
         lines: [
@@ -209,7 +209,7 @@ export const ficheDecider: Fiche = {
         ],
       },
       {
-        t: 48.5,
+        t: 107.3,
         label: 'Après',
         title: 'Après : une sortie préparée',
         lines: [

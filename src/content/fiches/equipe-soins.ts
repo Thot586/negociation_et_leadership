@@ -99,7 +99,7 @@ const diapos: Diapo[] = [
     titre: 'Un appel en quatre phrases, pas à pas',
     media: { type: 'video', ref: 'appel-de-nuit' },
     notes:
-      'La vidéo dure moins d’une minute, sans son. À 23 h, Malo, infirmier de nuit, appelle Rose, interne de garde. Sans ordre, Rose doit poser beaucoup de questions. Malo présente la situation, les antécédents et son évaluation. Sa quatrième phrase précise sa demande et le délai. Une carte se coche à chaque phrase, et Rose note. Rose arrive en quinze minutes. La preuve est modérée, surtout pour les appels d’infirmier à médecin. En psychiatrie, c’est une extension. Cas fictif.',
+      'La vidéo dure moins de deux minutes, sans son. À 23 h, Malo, infirmier de nuit, appelle Rose, interne de garde. Sans ordre, Rose doit poser beaucoup de questions. Malo présente la situation, les antécédents et son évaluation. Sa quatrième phrase précise sa demande et le délai. Une carte se coche à chaque phrase, et Rose note. Rose arrive en quinze minutes. La preuve est modérée, surtout pour les appels d’infirmier à médecin. En psychiatrie, c’est une extension. Cas fictif.',
   },
 
   {
@@ -169,7 +169,7 @@ export const ficheEquipeSoins: Fiche = {
     // Repères recalés sur tools/art/videos/appel_saed.py (début de chaque scène, en secondes).
     steps: [
       {
-        t: 3.5,
+        t: 6,
         label: 'Avant',
         title: 'Avant : un appel sans ordre',
         lines: [
@@ -180,31 +180,31 @@ export const ficheEquipeSoins: Fiche = {
         ],
       },
       {
-        t: 12.5,
+        t: 27.5,
         label: 'Situation',
         title: 'Étape 1 : la situation',
         lines: ['Ce qui se passe maintenant.', 'Malo : « Le patient du lit 12 crie depuis 22 h. Il dit qu’il ne supporte plus son traitement. »', 'La ligne S de la carte se coche. Rose note.'],
       },
       {
-        t: 20.5,
+        t: 48,
         label: 'Antécédents',
         title: 'Étape 2 : les antécédents',
         lines: ['Ce qu’il faut savoir du patient.', 'Malo : « Il a arrêté son traitement il y a trois jours. »'],
       },
       {
-        t: 27.5,
+        t: 64.7,
         label: 'Évaluation',
         title: 'Étape 3 : l’évaluation',
         lines: ['Ce que Malo en pense.', 'Malo : « Il n’est pas violent, mais il veut partir. »'],
       },
       {
-        t: 34.5,
+        t: 80.7,
         label: 'Demande',
         title: 'Étape 4 : la demande',
         lines: ['Ce que Malo attend, et pour quand.', 'Malo : « Peux-tu venir dans les vingt minutes ? »', 'Rose : « J’arrive. Je prends son dossier. »'],
       },
       {
-        t: 43.5,
+        t: 101.1,
         label: 'Après',
         title: 'Après : Rose arrive',
         lines: [

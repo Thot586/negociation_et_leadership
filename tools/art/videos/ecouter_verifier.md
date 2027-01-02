@@ -26,7 +26,7 @@ puis une erreur d'heure se corrige quand Sacha redit le plan.
   Dernière image : les 5 étapes, la conclusion, les niveaux de preuve en clair, « Cas fictif » ;
   Sacha redit, Camille acquiesce. Les références complètes sont sur la page.
 
-## Déroulé (60,9 s)
+## Déroulé (157,1 s)
 
 | Scène | Plan | Ce qu'on voit | Sous-titres |
 | --- | --- | --- | --- |

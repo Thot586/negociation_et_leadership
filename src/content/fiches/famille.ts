@@ -135,7 +135,7 @@ const diapos: Diapo[] = [
     titre: 'Le matin tendu, pas à pas',
     media: { type: 'video', ref: 'matin-tendu' },
     notes:
-      'La vidéo dure une minute, sans son. D’abord, Alix crie le matin, et le retard recommence. Puis quatre étapes, le soir, au calme. Dire ce qu’Alix a remarqué. Demander à Mia ce qui est difficile pour elle. Chercher ensemble comment faire : la solution vient de Mia. Le lendemain, relever ce qui va bien. Cas fictif.',
+      'La vidéo dure moins de deux minutes, sans son. D’abord, Alix crie le matin, et le retard recommence. Puis quatre étapes, le soir, au calme. Dire ce qu’Alix a remarqué. Demander à Mia ce qui est difficile pour elle. Chercher ensemble comment faire : la solution vient de Mia. Le lendemain, relever ce qui va bien. Cas fictif.',
   },
   {
     id: 'faire-eviter',
@@ -198,7 +198,7 @@ export const ficheFamille: Fiche = {
     // Repères recalés sur tools/art/videos/matin_tendu.py (début de chaque scène, en secondes).
     steps: [
       {
-        t: 3.5,
+        t: 6,
         label: 'Avant',
         title: 'Avant : crier sur le moment',
         lines: [
@@ -208,31 +208,31 @@ export const ficheFamille: Fiche = {
         ],
       },
       {
-        t: 13,
+        t: 21,
         label: 'Remarquer',
         title: 'Étape 1 : dire ce que j’ai remarqué',
         lines: ['Le soir, au calme, Alix décrit les faits sans reproche. « J’ai remarqué que les matins sont tendus. »'],
       },
       {
-        t: 21,
+        t: 35.2,
         label: 'Difficile',
         title: 'Étape 2 : demander ce qui est difficile',
         lines: ['Alix : « Qu’est-ce qui est difficile pour toi, le matin ? » Mia : « Je cherche mes affaires partout. »'],
       },
       {
-        t: 30,
+        t: 51.6,
         label: 'Ensemble',
         title: 'Étape 3 : chercher ensemble comment faire',
         lines: ['Alix : « Comment s’y prendre, pour toi et pour moi ? » Mia : « Je prépare mon cartable le soir ! »'],
       },
       {
-        t: 39,
+        t: 68,
         label: 'Merci',
         title: 'Étape 4 : relever ce qui va bien',
         lines: ['Le lendemain, Mia est prête à l’heure. Alix : « Tu étais prête à l’heure. Merci. »'],
       },
       {
-        t: 47.5,
+        t: 81.2,
         label: 'Après',
         title: 'Après : des matins plus calmes',
         lines: [

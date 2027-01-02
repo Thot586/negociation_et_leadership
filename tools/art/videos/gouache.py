@@ -35,6 +35,7 @@ RACINE = os.path.dirname(os.path.dirname(ART))
 sys.path[:0] = [ART, ICI]
 
 from outils import Rond, ToileV, graine_fixe, polices, texte  # noqa: E402
+from rythme import rythme  # noqa: E402
 from feutre import PASTEL, catmull  # noqa: E402
 
 LUTINS = os.path.join(ICI, "lutins")
@@ -561,11 +562,13 @@ def vivants(st):
     return out
 
 
-def animer(mod, i, fmt_nom):
-    """L'état de l'image i, avec ce qui fait vivre les personnes : un clignement, et 3 images pour passer d'un geste au suivant."""
+def animer(mod, i, fmt_nom, montre=None):
+    """L'état de l'image i de l'histoire, avec ce qui fait vivre les personnes : un clignement, et 3 images pour passer d'un
+    geste au suivant. `montre` : le numéro de l'image dans la vidéo, pour que les yeux clignent aussi pendant une pause."""
+    montre = i if montre is None else montre
     st = mod.etat(i, fmt_nom)
     for cle, d in vivants(st).items():
-        if (i + 23 * (sum(map(ord, cle)) % 3)) % 47 < 2:
+        if (montre + 23 * (sum(map(ord, cle)) % 3)) % 47 < 2:
             d["cligne"] = True
         for k in (1, 2, 3):
             if i < k:
@@ -602,13 +605,13 @@ def rendre(tache):
 
 
 def video(mod, fmt_nom, travailleurs=3):
-    _, total = mod.debuts()
-    n, v = int(round(total * FPS)), version(mod)
+    suite_histoire, v = rythme(mod), version(mod)
+    n = len(suite_histoire)
     dossier = os.path.join(tempfile.gettempdir(), "videos-gouache", mod.NOM, fmt_nom)
     os.makedirs(dossier, exist_ok=True)
     taches, suite = {}, []
-    for i in range(n):
-        st = animer(mod, i, fmt_nom)
+    for montre, i in enumerate(suite_histoire):
+        st = animer(mod, i, fmt_nom, montre)
         png = os.path.join(dossier, hashlib.md5(f"{v}|{json.dumps(st, sort_keys=True)}".encode()).hexdigest()[:16] + ".png")
         suite.append(png)
         taches.setdefault(png, (mod.__name__, fmt_nom, st, png))
@@ -647,4 +650,4 @@ def lancer(mod):
             png = os.path.join(a.dossier, f"{mod.NOM}-{f}-{ts:05.1f}.png")
             if os.path.exists(png):
                 os.remove(png)
-            print(rendre((mod.__name__, f, animer(mod, int(round(ts * FPS)), f), png)))
+            print(rendre((mod.__name__, f, animer(mod, rythme(mod)[int(round(ts * FPS))], f, int(round(ts * FPS))), png)))

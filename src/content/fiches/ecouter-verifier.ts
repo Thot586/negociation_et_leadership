@@ -135,7 +135,7 @@ const diapos: Diapo[] = [
     titre: 'Une nuit chargée : écouter, puis vérifier',
     media: { type: 'video', ref: 'nuit-chargee' },
     notes:
-      'La vidéo dure une minute, sans son. Première version : Camille rassure sans s’arrêter, puis s’en va. Sacha se tait. Seconde version : Camille s’arrête, écoute, redit, puis demande si c’est juste. Sacha corrige : le souci est le patient de la chambre 12. Camille note sur le planning l’aide de Noa à 1 h 30. En redisant le plan, Sacha dit 2 h. Camille corrige, puis Sacha redit le bon plan. Cas fictif.',
+      'La vidéo dure environ deux minutes et demie, sans son. Première version : Camille rassure sans s’arrêter, puis s’en va. Sacha se tait. Seconde version : Camille s’arrête, écoute, redit, puis demande si c’est juste. Sacha corrige : le souci est le patient de la chambre 12. Camille note sur le planning l’aide de Noa à 1 h 30. En redisant le plan, Sacha dit 2 h. Camille corrige, puis Sacha redit le bon plan. Cas fictif.',
   },
   {
     id: 'questions',
@@ -252,7 +252,7 @@ export const ficheEcouterVerifier: Fiche = {
     // Repères recalés sur tools/art/videos/ecouter_verifier.py (début de chaque scène, en secondes).
     steps: [
       {
-        t: 2,
+        t: 6,
         label: 'Avant',
         title: 'Version 1 : rassurer tout de suite',
         lines: [
@@ -268,7 +268,7 @@ export const ficheEcouterVerifier: Fiche = {
         ],
       },
       {
-        t: 12.6,
+        t: 28.3,
         label: 'Écouter',
         title: 'Étape 1 : écouter sans couper',
         lines: [
@@ -279,7 +279,7 @@ export const ficheEcouterVerifier: Fiche = {
         ],
       },
       {
-        t: 19.4,
+        t: 40.3,
         label: 'Redire',
         title: 'Étape 2 : redire avec ses mots',
         lines: [
@@ -289,7 +289,7 @@ export const ficheEcouterVerifier: Fiche = {
         ],
       },
       {
-        t: 24.2,
+        t: 52.9,
         label: 'Demander',
         title: 'Étape 3 : demander si c’est juste',
         lines: [
@@ -299,7 +299,7 @@ export const ficheEcouterVerifier: Fiche = {
         ],
       },
       {
-        t: 28.6,
+        t: 62.7,
         label: 'Ajuster',
         title: 'Étape 4 : laisser l’autre corriger, puis ajuster',
         lines: [
@@ -314,7 +314,7 @@ export const ficheEcouterVerifier: Fiche = {
         ],
       },
       {
-        t: 39.4,
+        t: 99.2,
         label: 'Faire redire',
         title: 'Étape 5 : faire redire ce qui est convenu',
         lines: [
@@ -330,7 +330,7 @@ export const ficheEcouterVerifier: Fiche = {
         ],
       },
       {
-        t: 55.4,
+        t: 145.1,
         label: 'Résumé',
         title: 'Écouter, puis vérifier',
         lines: [

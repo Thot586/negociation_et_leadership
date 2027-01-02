@@ -19,7 +19,7 @@ Faire dire ce que chacun est seul à savoir : deux méta-analyses (Lu, Yuan et M
 - L'horloge et le jour : vendredi, 14 h ; dimanche pour le retour aux urgences ; vendredi, 16 h dans la chambre ; mardi après.
 - La chambre : le médecin et le patient en corps entiers, à la petite table ronde.
 
-## Déroulé (61 s)
+## Déroulé (130,2 s)
 
 | Scène | Ce qu'on voit | Sous-titres |
 | --- | --- | --- |
@@ -32,4 +32,4 @@ Faire dire ce que chacun est seul à savoir : deux méta-analyses (Lu, Yuan et M
 | Après | Mardi : les deux sourient | Il reste jusqu'à mardi, après la prise de sang. / Sa sœur rentre lundi soir : il ne sera plus seul. |
 | Fin | Les quatre étapes, la conclusion, les niveaux de preuve, « Cas fictif » | |
 
-Repères du site : Avant 3,5 ; Écrire 13,5 ; Seul à savoir 21,5 ; En dernier 31 ; Le patient 39,5 ; Après 48,5.
+Repères du site : Avant 6 ; Écrire 27,5 ; Seul à savoir 39,5 ; En dernier 66,4 ; Le patient 84 ; Après 107,3.

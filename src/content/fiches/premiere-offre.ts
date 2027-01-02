@@ -133,7 +133,7 @@ const diapos: Diapo[] = [
     titre: 'Face au premier chiffre, pas à pas',
     media: { type: 'video', ref: 'devis-plateforme' },
     notes:
-      'La vidéo dure une minute, sans son. Ana répond au devis par un autre chiffre. L’accord final reste proche du devis. Puis quatre étapes. Préparer ses repères : son but, et un autre devis. Noter le chiffre de l’autre, sans y répondre. Demander ce qui est compris dans le prix. Revenir à son but, et ajuster les sujets. Cas fictif.',
+      'La vidéo dure un peu plus de deux minutes, sans son. Ana répond au devis par un autre chiffre. L’accord final reste proche du devis. Puis quatre étapes. Préparer ses repères : son but, et un autre devis. Noter le chiffre de l’autre, sans y répondre. Demander ce qui est compris dans le prix. Revenir à son but, et ajuster les sujets. Cas fictif.',
   },
   {
     id: 'faire-eviter',
@@ -184,7 +184,7 @@ export const fichePremiereOffre: Fiche = {
     // Repères recalés sur tools/art/videos/devis_plateforme.py (début de chaque scène, en secondes).
     steps: [
       {
-        t: 3.5,
+        t: 6,
         label: 'Avant',
         title: 'Avant : répondre dans le cadre du devis',
         lines: [
@@ -194,19 +194,19 @@ export const fichePremiereOffre: Fiche = {
         ],
       },
       {
-        t: 13.5,
+        t: 32.2,
         label: 'Repères',
         title: 'Étape 1 : préparer ses repères',
         lines: ['Avant le rendez-vous, Ana note son but : 25 000 euros. Elle demande un autre devis, ailleurs : 30 000 euros.'],
       },
       {
-        t: 21.5,
+        t: 46,
         label: 'Je note',
         title: 'Étape 2 : noter son chiffre, sans y répondre',
         lines: ['La plateforme annonce 40 000 euros. Ana : « Je note votre chiffre. » Elle ne répond pas par un autre chiffre.'],
       },
       {
-        t: 30,
+        t: 60.5,
         label: 'Le contenu',
         title: 'Étape 3 : demander ce qui est compris',
         lines: [
@@ -215,7 +215,7 @@ export const fichePremiereOffre: Fiche = {
         ],
       },
       {
-        t: 39,
+        t: 80.1,
         label: 'Ajuster',
         title: 'Étape 4 : revenir à son but, ajuster les sujets',
         lines: [
@@ -224,7 +224,7 @@ export const fichePremiereOffre: Fiche = {
         ],
       },
       {
-        t: 48,
+        t: 104.4,
         label: 'Après',
         title: 'Après : toutes les analyses faites',
         lines: [

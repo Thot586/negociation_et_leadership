@@ -122,7 +122,7 @@ const diapos: Diapo[] = [
     titre: 'Le besoin derrière le refus, pas à pas',
     media: { type: 'video', ref: 'lit-medecine' },
     notes:
-      'La vidéo dure une minute, sans son. D’abord, le psychiatre conteste le refus de la cadre, et force l’admission. Puis quatre étapes. Chercher le besoin derrière la demande. Redire ce que j’ai compris. Répondre au besoin. Savoir qui peut dire oui. Cas fictif.',
+      'La vidéo dure moins de deux minutes, sans son. D’abord, le psychiatre conteste le refus de la cadre, et force l’admission. Puis quatre étapes. Chercher le besoin derrière la demande. Redire ce que j’ai compris. Répondre au besoin. Savoir qui peut dire oui. Cas fictif.',
   },
   {
     id: 'faire-eviter',
@@ -173,7 +173,7 @@ export const ficheLAutre: Fiche = {
     // Repères recalés sur tools/art/videos/lit_medecine.py (début de chaque scène, en secondes).
     steps: [
       {
-        t: 3.5,
+        t: 6,
         label: 'Avant',
         title: 'Avant : contester sa demande',
         lines: [
@@ -183,7 +183,7 @@ export const ficheLAutre: Fiche = {
         ],
       },
       {
-        t: 13.5,
+        t: 30.3,
         label: 'Le besoin',
         title: 'Étape 1 : chercher le besoin derrière la demande',
         lines: [
@@ -192,13 +192,13 @@ export const ficheLAutre: Fiche = {
         ],
       },
       {
-        t: 22.5,
+        t: 49,
         label: 'Redire',
         title: 'Étape 2 : redire ce que j’ai compris',
         lines: ['Le psychiatre : « Vous craignez de rester seuls, sans savoir qui appeler. C’est ça ? » La cadre : « Oui, c’est ça. »'],
       },
       {
-        t: 31,
+        t: 65.5,
         label: 'Proposer',
         title: 'Étape 3 : répondre au besoin',
         lines: [
@@ -207,7 +207,7 @@ export const ficheLAutre: Fiche = {
         ],
       },
       {
-        t: 39.5,
+        t: 82.8,
         label: 'Qui décide',
         title: 'Étape 4 : savoir qui peut dire oui',
         lines: [
@@ -216,7 +216,7 @@ export const ficheLAutre: Fiche = {
         ],
       },
       {
-        t: 48.5,
+        t: 99.1,
         label: 'Après',
         title: 'Après : un accord qui tient',
         lines: [

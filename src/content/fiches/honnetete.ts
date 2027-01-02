@@ -135,7 +135,7 @@ const diapos: Diapo[] = [
     titre: 'Une mauvaise nouvelle, dite tôt, pas à pas',
     media: { type: 'video', ref: 'retard-cache' },
     notes:
-      'La vidéo dure une minute, sans son. D’abord, Sam cache un retard, et la clinique rompt le contrat. Puis quatre étapes. Prévenir tôt, sans attendre. Donner la cause. Proposer un plan daté. Tenir sa promesse. Cas fictif.',
+      'La vidéo dure moins de deux minutes, sans son. D’abord, Sam cache un retard, et la clinique rompt le contrat. Puis quatre étapes. Prévenir tôt, sans attendre. Donner la cause. Proposer un plan daté. Tenir sa promesse. Cas fictif.',
   },
   {
     id: 'faire-eviter',
@@ -186,7 +186,7 @@ export const ficheHonnetete: Fiche = {
     // Repères recalés sur tools/art/videos/retard_cache.py (début de chaque scène, en secondes).
     steps: [
       {
-        t: 3.5,
+        t: 6,
         label: 'Avant',
         title: 'Avant : « Tout avance comme prévu »',
         lines: [
@@ -196,7 +196,7 @@ export const ficheHonnetete: Fiche = {
         ],
       },
       {
-        t: 13.5,
+        t: 25.6,
         label: 'Prévenir',
         title: 'Étape 1 : prévenir tôt, sans attendre',
         lines: [
@@ -205,7 +205,7 @@ export const ficheHonnetete: Fiche = {
         ],
       },
       {
-        t: 22,
+        t: 39.5,
         label: 'La cause',
         title: 'Étape 2 : donner la cause',
         lines: [
@@ -214,7 +214,7 @@ export const ficheHonnetete: Fiche = {
         ],
       },
       {
-        t: 30.5,
+        t: 53.5,
         label: 'Un plan',
         title: 'Étape 3 : proposer un plan daté',
         lines: [
@@ -223,13 +223,13 @@ export const ficheHonnetete: Fiche = {
         ],
       },
       {
-        t: 39,
+        t: 68.9,
         label: 'Tenir',
         title: 'Étape 4 : tenir sa promesse',
         lines: ['Sam appelle la clinique chaque vendredi, quatre fois de suite.', 'La promesse tenue renforce la confiance.'],
       },
       {
-        t: 47.5,
+        t: 80.1,
         label: 'Après',
         title: 'Après : la clinique reste',
         lines: [

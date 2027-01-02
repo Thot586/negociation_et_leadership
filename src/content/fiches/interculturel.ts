@@ -114,7 +114,7 @@ const diapos: Diapo[] = [
     titre: 'Une sortie honorable, pas à pas',
     media: { type: 'video', ref: 'refus-public' },
     notes:
-      'La vidéo dure une minute, sans son. D’abord, Sam insiste devant l’équipe, et la clinique ne répond plus. Puis quatre étapes. Accepter le non devant l’équipe. Proposer d’en reparler en privé. Chercher le vrai frein. Répondre au vrai frein. Cas fictif.',
+      'La vidéo dure moins de deux minutes, sans son. D’abord, Sam insiste devant l’équipe, et la clinique ne répond plus. Puis quatre étapes. Accepter le non devant l’équipe. Proposer d’en reparler en privé. Chercher le vrai frein. Répondre au vrai frein. Cas fictif.',
   },
   {
     id: 'faire-eviter',
@@ -160,7 +160,7 @@ export const ficheInterculturel: Fiche = {
     // Repères recalés sur tools/art/videos/refus_public.py (début de chaque scène, en secondes).
     steps: [
       {
-        t: 3.5,
+        t: 6,
         label: 'Avant',
         title: 'Avant : insister devant l’équipe',
         lines: [
@@ -170,13 +170,13 @@ export const ficheInterculturel: Fiche = {
         ],
       },
       {
-        t: 13.5,
+        t: 30.7,
         label: 'Accepter',
         title: 'Étape 1 : accepter le non devant l’équipe',
         lines: ['Le même non, devant l’équipe.', 'Sam : « Je comprends. » Il ne discute pas devant les autres.'],
       },
       {
-        t: 22,
+        t: 45,
         label: 'En privé',
         title: 'Étape 2 : proposer d’en reparler en privé',
         lines: [
@@ -185,7 +185,7 @@ export const ficheInterculturel: Fiche = {
         ],
       },
       {
-        t: 30.5,
+        t: 63.2,
         label: 'Le frein',
         title: 'Étape 3 : chercher le vrai frein',
         lines: [
@@ -194,13 +194,13 @@ export const ficheInterculturel: Fiche = {
         ],
       },
       {
-        t: 39,
+        t: 80,
         label: 'Répondre',
         title: 'Étape 4 : répondre au vrai frein',
         lines: ['Sam : « J’ajoute deux jours de formation pour votre équipe. »', 'Le directeur : « Alors, c’est possible. »'],
       },
       {
-        t: 47.5,
+        t: 94.9,
         label: 'Après',
         title: 'Après : la clinique signe',
         lines: ['Un mois plus tard, le directeur : « Voici le contrat signé. »', 'Il a gardé sa place devant son équipe.'],

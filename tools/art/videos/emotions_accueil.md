@@ -20,7 +20,7 @@ Ne pas céder à l'intensité, chercher le vrai besoin : avis de praticiens, niv
 - Étape 1 : Camille ferme les yeux et souffle ; la phrase qu'elle se dit est dans le sous-titre, pas dans une bulle.
 - Le patient passe des sourcils froncés et de la main tendue aux mains jointes, puis au sourire.
 
-## Déroulé (62 s)
+## Déroulé (112,9 s)
 
 | Scène | Ce qu'on voit | Sous-titres |
 | --- | --- | --- |
@@ -33,4 +33,4 @@ Ne pas céder à l'intensité, chercher le vrai besoin : avis de praticiens, niv
 | Après | « Il est arrivé. Le médecin vous l'écrit aujourd'hui. » « Merci. » | Le résultat est arrivé, normal. / Le patient repart rassuré. |
 | Fin | Les quatre étapes, la conclusion, les niveaux de preuve, « Cas fictif » | |
 
-Repères du site : Avant 3,5 ; Nommer 13,5 ; Son côté 22 ; Le besoin 30,5 ; La limite 40 ; Après 49,5.
+Repères du site : Avant 6 ; Nommer 27,5 ; Son côté 39,1 ; Le besoin 54,5 ; La limite 73,8 ; Après 90,6.
