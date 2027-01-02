@@ -20,7 +20,7 @@ Le détail du devis (22 000, 9 000, 9 000, puis 6 000 pour le rapport allégé) 
 - Les mains parlent avec la scène : la plateforme ouvre la main pour annoncer son chiffre ; Ana serre les poings quand elle a cédé ; elle montre ses notes quand elle dit « Je note votre chiffre » ; la plateforme montre le devis quand elle le détaille.
 - Deux gros plans sur feuille : les repères d'Ana, la veille ; le devis final, corrigé au stylo.
 
-## Déroulé (60,5 s)
+## Déroulé (128,2 s)
 
 | Scène | Ce qu'on voit | Sous-titres |
 | --- | --- | --- |
@@ -33,4 +33,4 @@ Le détail du devis (22 000, 9 000, 9 000, puis 6 000 pour le rapport allégé) 
 | Après | Gros plan : le devis corrigé, total 28 000 € | Accord à 28 000 euros. / Toutes les analyses prévues sont faites. |
 | Fin | Les quatre étapes, la conclusion, les niveaux de preuve, « Cas fictif » | |
 
-Repères du site : Avant 3,5 ; Repères 13,5 ; Je note 21,5 ; Le contenu 30 ; Ajuster 39 ; Après 48.
+Repères du site : Avant 6 ; Repères 32,2 ; Je note 46 ; Le contenu 60,5 ; Ajuster 80,1 ; Après 104,4.

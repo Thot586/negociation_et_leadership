@@ -122,7 +122,7 @@ const diapos: Diapo[] = [
     titre: 'Le client pressé, pas à pas',
     media: { type: 'video', ref: 'client-presse' },
     notes:
-      'La vidéo dure une minute, sans son. Sam signe dans l’urgence. Trois mois après, la pénalité de retard coûte cher. Annoncer une heure de réponse précise, puis relire sa préparation. Relire le contrat à 2. Répondre à l’heure promise en expliquant sa décision. Le client accepte une pénalité plafonnée. Cas fictif.',
+      'La vidéo dure moins de deux minutes, sans son. Sam signe dans l’urgence. Trois mois après, la pénalité de retard coûte cher. Annoncer une heure de réponse précise, puis relire sa préparation. Relire le contrat à 2. Répondre à l’heure promise en expliquant sa décision. Le client accepte une pénalité plafonnée. Cas fictif.',
   },
   {
     id: 'faire-eviter',
@@ -173,7 +173,7 @@ export const ficheSousPression: Fiche = {
     // Repères recalés sur tools/art/videos/client_presse.py (début de chaque scène, en secondes).
     steps: [
       {
-        t: 3.5,
+        t: 6,
         label: 'Avant',
         title: 'Avant : signer dans l’urgence',
         lines: [
@@ -183,7 +183,7 @@ export const ficheSousPression: Fiche = {
         ],
       },
       {
-        t: 13.5,
+        t: 32.2,
         label: 'Une heure',
         title: 'Étape 1 : donner une heure précise',
         lines: [
@@ -192,7 +192,7 @@ export const ficheSousPression: Fiche = {
         ],
       },
       {
-        t: 22,
+        t: 46.9,
         label: 'Sa feuille',
         title: 'Étape 2 : relire sa feuille',
         lines: [
@@ -201,7 +201,7 @@ export const ficheSousPression: Fiche = {
         ],
       },
       {
-        t: 30.5,
+        t: 61,
         label: 'À deux',
         title: 'Étape 3 : relire à deux',
         lines: [
@@ -210,7 +210,7 @@ export const ficheSousPression: Fiche = {
         ],
       },
       {
-        t: 39.5,
+        t: 78.7,
         label: 'Sa raison',
         title: 'Étape 4 : répondre, avec sa raison',
         lines: [
@@ -218,7 +218,7 @@ export const ficheSousPression: Fiche = {
         ],
       },
       {
-        t: 48.5,
+        t: 94.4,
         label: 'Après',
         title: 'Après : signé, avec un plafond',
         lines: [

@@ -107,7 +107,7 @@ const diapos: Diapo[] = [
     titre: 'Un engagement clair, pas à pas',
     media: { type: 'video', ref: 'planning-des-fetes' },
     notes:
-      'La vidéo dure moins d’une minute, sans son. Tout le groupe accepte, sans rien écrire. Le 24 au soir, il manque une personne. Relire les tâches et les dates, puis faire reformuler l’accord. Demander ce qui gêne encore. Enfin, écrire et annoncer la date d’affichage du planning. Le doute sur le 26 se règle en réunion. Le 24 au soir, Inès est là. Cas fictif.',
+      'La vidéo dure un peu plus de deux minutes, sans son. Tout le groupe accepte, sans rien écrire. Le 24 au soir, il manque une personne. Relire les tâches et les dates, puis faire reformuler l’accord. Demander ce qui gêne encore. Enfin, écrire et annoncer la date d’affichage du planning. Le doute sur le 26 se règle en réunion. Le 24 au soir, Inès est là. Cas fictif.',
   },
   {
     id: 'complet',
@@ -205,7 +205,7 @@ export const ficheEngagement: Fiche = {
     // Repères recalés sur tools/art/videos/engagement_clair.py (début de chaque scène, en secondes).
     steps: [
       {
-        t: 3.5,
+        t: 6,
         label: 'Avant',
         title: 'Avant : un oui de groupe',
         lines: [
@@ -215,13 +215,13 @@ export const ficheEngagement: Fiche = {
         ],
       },
       {
-        t: 12,
+        t: 21,
         label: 'Relire',
         title: 'Étape 1 : relire qui fait quoi, pour quand',
         lines: ['La cadre relit et écrit au tableau. « Inès, nuits du 24 et du 25. Malo, le 31 au soir. »'],
       },
       {
-        t: 20,
+        t: 41.5,
         label: 'Redire',
         title: 'Étape 2 : faire redire, point par point',
         lines: [
@@ -230,7 +230,7 @@ export const ficheEngagement: Fiche = {
         ],
       },
       {
-        t: 29,
+        t: 66.3,
         label: 'Gêne',
         title: 'Étape 3 : demander ce qui gêne encore',
         lines: [
@@ -240,13 +240,13 @@ export const ficheEngagement: Fiche = {
         ],
       },
       {
-        t: 38,
+        t: 90.2,
         label: 'Afficher',
         title: 'Étape 4 : écrire, afficher, dire quand',
         lines: ['La cadre : « Le planning sera affiché demain à 9 h. »'],
       },
       {
-        t: 46,
+        t: 103.8,
         label: 'Après',
         title: 'Après : les fêtes sans trou',
         lines: [

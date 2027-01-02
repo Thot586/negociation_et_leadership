@@ -19,7 +19,7 @@ Le seuil et le plan sans accord : avis de praticiens (Fisher, Ury et Patton), ni
 - La feuille reste sur la table, devant Yaël, pendant l'entretien.
 - Après : la case de l'accord, en vert, sous les trois lignes de la veille.
 
-## Déroulé (60,5 s)
+## Déroulé (114,1 s)
 
 | Scène | Ce qu'on voit | Sous-titres |
 | --- | --- | --- |
@@ -32,4 +32,4 @@ Le seuil et le plan sans accord : avis de praticiens (Fisher, Ury et Patton), ni
 | Après | L'entretien, les deux sourient | Elle signe, satisfaite. |
 | Fin | Les quatre étapes, la conclusion, les niveaux de preuve, « Cas fictif » | |
 
-Repères du site : Avant 3,5 ; Le but 13,5 ; Le seuil 21,5 ; Viser 30,5 ; Relire 40,5 ; Après 49.
+Repères du site : Avant 6 ; Le but 28,5 ; Le seuil 40,9 ; Viser 57,2 ; Relire 82,7 ; Après 97,1.

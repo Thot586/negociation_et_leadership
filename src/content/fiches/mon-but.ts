@@ -140,7 +140,7 @@ const diapos: Diapo[] = [
     titre: 'Le salaire de Yaël, pas à pas',
     media: { type: 'video', ref: 'salaire-yael' },
     notes:
-      'La vidéo dure une minute, sans son. D’abord, Yaël n’a rien écrit et accepte la première offre. Elle apprend ensuite qu’un collègue gagne plus. Puis quatre étapes. La veille, elle écrit son objectif ambitieux et son seuil. Elle précise aussi son plan sans accord. Pendant l’entretien, elle garde son but en tête et donne ses raisons. Après, elle relit son seuil : l’accord est au-dessus. Cas fictif.',
+      'La vidéo dure moins de deux minutes, sans son. D’abord, Yaël n’a rien écrit et accepte la première offre. Elle apprend ensuite qu’un collègue gagne plus. Puis quatre étapes. La veille, elle écrit son objectif ambitieux et son seuil. Elle précise aussi son plan sans accord. Pendant l’entretien, elle garde son but en tête et donne ses raisons. Après, elle relit son seuil : l’accord est au-dessus. Cas fictif.',
   },
   {
     id: 'faire-eviter',
@@ -198,7 +198,7 @@ export const ficheMonBut: Fiche = {
     // Repères recalés sur tools/art/videos/salaire_yael.py (début de chaque scène, en secondes).
     steps: [
       {
-        t: 3.5,
+        t: 6,
         label: 'Avant',
         title: 'Avant : arriver sans rien écrire',
         lines: [
@@ -207,19 +207,19 @@ export const ficheMonBut: Fiche = {
         ],
       },
       {
-        t: 13.5,
+        t: 28.5,
         label: 'Le but',
         title: 'Étape 1 : écrire un but ambitieux',
         lines: ['La veille, Yaël écrit son but : 48 000 euros.'],
       },
       {
-        t: 21.5,
+        t: 40.9,
         label: 'Le seuil',
         title: 'Étape 2 : écrire son seuil et son plan sans accord',
         lines: ['Son seuil : 44 000 euros, le plus bas qu’elle accepte. Sans accord, elle garde son poste, à 42 000 euros.'],
       },
       {
-        t: 30.5,
+        t: 57.2,
         label: 'Viser',
         title: 'Étape 3 : pendant, garder le but en tête',
         lines: [
@@ -228,13 +228,13 @@ export const ficheMonBut: Fiche = {
         ],
       },
       {
-        t: 40.5,
+        t: 82.7,
         label: 'Relire',
         title: 'Étape 4 : après, relire son seuil',
         lines: ['Yaël est d’abord déçue. Elle relit sa feuille. L’accord dépasse son seuil de 2 000 euros.'],
       },
       {
-        t: 49,
+        t: 97.1,
         label: 'Après',
         title: 'Après : signer, satisfaite',
         lines: [

@@ -21,7 +21,7 @@ d'infirmier à médecin ; très peu d'études en psychiatrie, donc une extension
 - Le bloc-notes de Rose : une ligne s'écrit à chaque phrase.
 - Avant : Malo hésite (sourcils inquiets, bouche ondulée), Rose fronce les sourcils, ses questions s'accumulent.
 
-## Déroulé (60 s environ)
+## Déroulé (118,8 s)
 
 | Scène | Ce qu'on voit | Sous-titres |
 | --- | --- | --- |

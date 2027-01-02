@@ -132,7 +132,7 @@ const diapos: Diapo[] = [
     titre: 'Trois offres de même valeur, pas à pas',
     media: { type: 'video', ref: 'premier-client' },
     notes:
-      'La vidéo dure une minute, sans son. Sam baisse son prix sans contrepartie. Le client demande encore plus. Puis quatre étapes. Classer ses priorités. Préparer trois offres de même valeur. Laisser choisir le client. Il privilégie le prix au délai. Demander en retour ce qui compte : une référence. Cas fictif.',
+      'La vidéo dure moins de deux minutes, sans son. Sam baisse son prix sans contrepartie. Le client demande encore plus. Puis quatre étapes. Classer ses priorités. Préparer trois offres de même valeur. Laisser choisir le client. Il privilégie le prix au délai. Demander en retour ce qui compte : une référence. Cas fictif.',
   },
   {
     id: 'faire-eviter',
@@ -183,7 +183,7 @@ export const ficheEchanger: Fiche = {
     // Repères recalés sur tools/art/videos/trois_offres.py (début de chaque scène, en secondes).
     steps: [
       {
-        t: 3.5,
+        t: 6,
         label: 'Avant',
         title: 'Avant : céder sans rien demander',
         lines: [
@@ -193,31 +193,31 @@ export const ficheEchanger: Fiche = {
         ],
       },
       {
-        t: 13.5,
+        t: 27.1,
         label: 'Priorités',
         title: 'Étape 1 : classer ses priorités',
         lines: ['Avant le rendez-vous, Sam classe ses priorités. Couvrir les coûts vient en premier, puis obtenir une référence. Le délai compte peu.'],
       },
       {
-        t: 21.5,
+        t: 41.5,
         label: 'Trois offres',
         title: 'Étape 2 : préparer trois offres de même valeur',
         lines: ['A : 12 000 euros, livré en 2 mois. B : 10 000 euros, livré en 4 mois. C : 14 000 euros, avec un an d’assistance. Toutes couvrent les coûts.'],
       },
       {
-        t: 30,
+        t: 57.8,
         label: 'Son choix',
         title: 'Étape 3 : laisser l’autre choisir',
         lines: ['Sam : « Voici trois offres. Laquelle vous convient ? » Le client choisit B : le prix compte plus que le délai.'],
       },
       {
-        t: 39,
+        t: 77.5,
         label: 'Échanger',
         title: 'Étape 4 : demander en retour ce qui compte',
         lines: ['Sam : « Avec B, est-il possible de citer votre clinique comme référence ? » Le client accepte.'],
       },
       {
-        t: 48,
+        t: 97.5,
         label: 'Après',
         title: 'Après : un contrat qui couvre les coûts',
         lines: [

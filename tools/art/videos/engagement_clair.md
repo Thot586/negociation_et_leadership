@@ -21,7 +21,7 @@ Demander ce qui gêne : une étude sur des embauches (Curhan et coll.), niveau C
 - Après : le planning imprimé, punaisé au mur du poste de soins ; l'horloge à 20 h ; Inès à son poste.
 - Pas de punaise au tableau de la réunion : le planning est affiché le lendemain, pas pendant la réunion.
 
-## Déroulé (58,5 s)
+## Déroulé (125,3 s)
 
 | Scène | Ce qu'on voit | Sous-titres |
 | --- | --- | --- |
@@ -34,4 +34,4 @@ Demander ce qui gêne : une étude sur des embauches (Curhan et coll.), niveau C
 | Après | Poste de soins, 20 h, planning punaisé, Inès sourit | Le 24 au soir, Inès est là, comme prévu. / Les fêtes se passent sans trou. |
 | Fin | Les quatre étapes, la conclusion, les niveaux de preuve, « Cas fictif » | |
 
-Repères du site : Avant 3,5 ; Relire 12 ; Redire 20 ; Gêne 29 ; Afficher 38 ; Après 46.
+Repères du site : Avant 6 ; Relire 21 ; Redire 41,5 ; Gêne 66,3 ; Afficher 90,2 ; Après 103,8.

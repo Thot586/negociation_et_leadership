@@ -21,7 +21,7 @@ En équipe, un retour guidé : niveau B. La dernière image le redit.
 - Avant : traits de tension et sourcils froncés. Après : les trois sourient, l'ordre du jour commence par les chiffres.
 - La cadre ne dit pas « mais » : l'excuse reste une excuse.
 
-## Déroulé (59,5 s)
+## Déroulé (114,7 s)
 
 | Scène | Ce qu'on voit | Sous-titres |
 | --- | --- | --- |
@@ -34,4 +34,4 @@ En équipe, un retour guidé : niveau B. La dernière image le redit.
 | Après | L'ordre du jour commence par les chiffres ; tout le monde sourit | La réunion suivante commence par les chiffres. / Elle dure moitié moins. |
 | Fin | Les quatre étapes, la conclusion, les niveaux de preuve, « Cas fictif » | |
 
-Repères du site : Avant 3,5 ; Dix minutes 12,5 ; Écouter 21,5 ; Le tort 30 ; Changer 38,5 ; Après 47.
+Repères du site : Avant 6 ; Dix minutes 23,6 ; Écouter 45 ; Le tort 61,1 ; Changer 76,9 ; Après 94,7.

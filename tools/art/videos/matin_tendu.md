@@ -20,7 +20,7 @@ La dernière image le redit.
 - Le matin d'avant : les affaires de Mia par terre. Après : le cartable prêt, fermé, posé là.
 - Avant : traits de tension autour de la tête d'Alix, Mia en larmes. Ensuite, les deux visages se détendent.
 
-## Déroulé (59,5 s)
+## Déroulé (98,7 s)
 
 | Scène | Ce qu'on voit | Sous-titres |
 | --- | --- | --- |
@@ -33,4 +33,4 @@ La dernière image le redit.
 | Après | Le matin calme, les deux sourient | En une semaine, les matins se calment. |
 | Fin | Les quatre étapes, la conclusion, les niveaux de preuve, « Cas fictif » | |
 
-Repères du site : Avant 3,5 ; Remarquer 13 ; Difficile 21 ; Ensemble 30 ; Merci 39 ; Après 47,5.
+Repères du site : Avant 6 ; Remarquer 21 ; Difficile 35,2 ; Ensemble 51,6 ; Merci 68 ; Après 81,2.

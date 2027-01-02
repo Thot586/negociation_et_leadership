@@ -21,7 +21,7 @@ Régler par écrit les parts, les rôles, le temps, l'argent et le départ : avi
   par les trois, avec leurs noms sous les lignes, est punaisée au mur à la place du tableau.
 - Avant, la dispute : Hugo et Paul sourcils froncés, Nour inquiète, traits de tension au-dessus des trois.
 
-## Déroulé (60 s)
+## Déroulé (141 s)
 
 | Scène | Ce qu'on voit | Sous-titres |
 | --- | --- | --- |
@@ -34,4 +34,4 @@ Régler par écrit les parts, les rôles, le temps, l'argent et le départ : avi
 | Après | La feuille signée au mur. « Je passe à deux jours par semaine. » « C'est prévu : tes parts s'acquièrent moins vite. » | Un an plus tard, Paul passe à deux jours. / La règle écrite s'applique. Ils restent amis. |
 | Fin | Les quatre étapes, la conclusion, les sources, « Cas fictif » | |
 
-Repères du site : Avant 3,5 ; Les parts 13,5 ; Les rôles 22 ; Temps, argent 30,5 ; Le départ 39 ; Après 47,5.
+Repères du site : Avant 6 ; Les parts 33,4 ; Les rôles 50,8 ; Temps, argent 69,5 ; Le départ 90,3 ; Après 112,9.

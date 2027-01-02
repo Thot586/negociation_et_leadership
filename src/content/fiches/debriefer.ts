@@ -132,7 +132,7 @@ const diapos: Diapo[] = [
     titre: 'Dix minutes de retour, pas à pas',
     media: { type: 'video', ref: 'reunion-tendue' },
     notes:
-      'La vidéo dure une minute, sans son. Après une réunion tendue, la cadre passe à autre chose. La tension revient. Puis quatre étapes. Dix minutes de retour, ce qui a marché et ce qui change. Laisser dire ce qui a blessé. Reconnaître le tort précis, sans « mais ». Dire ce qui change, puis le faire. La réunion suivante commence par les chiffres et dure moitié moins. Cas fictif.',
+      'La vidéo dure moins de deux minutes, sans son. Après une réunion tendue, la cadre passe à autre chose. La tension revient. Puis quatre étapes. Dix minutes de retour, ce qui a marché et ce qui change. Laisser dire ce qui a blessé. Reconnaître le tort précis, sans « mais ». Dire ce qui change, puis le faire. La réunion suivante commence par les chiffres et dure moitié moins. Cas fictif.',
   },
   {
     id: 'faire-eviter',
@@ -193,7 +193,7 @@ export const ficheDebriefer: Fiche = {
     // Repères recalés sur tools/art/videos/retour_reunion.py (début de chaque scène, en secondes).
     steps: [
       {
-        t: 3.5,
+        t: 6,
         label: 'Avant',
         title: 'Avant : passer à autre chose',
         lines: [
@@ -203,7 +203,7 @@ export const ficheDebriefer: Fiche = {
         ],
       },
       {
-        t: 12.5,
+        t: 23.6,
         label: 'Dix minutes',
         title: 'Étape 1 : prendre dix minutes de retour',
         lines: [
@@ -212,25 +212,25 @@ export const ficheDebriefer: Fiche = {
         ],
       },
       {
-        t: 21.5,
+        t: 45,
         label: 'Écouter',
         title: 'Étape 2 : laisser dire ce qui a blessé',
         lines: ['Une infirmière : « Je me suis sentie accusée quand j’ai parlé des absences. » La cadre écoute, sans se défendre.'],
       },
       {
-        t: 30,
+        t: 61.1,
         label: 'Le tort',
         title: 'Étape 3 : reconnaître le tort précis',
         lines: ['La cadre : « Vous vous êtes sentie accusée par ma faute. Je le regrette. » Pas de « mais » qui transformerait l’excuse en justification.'],
       },
       {
-        t: 38.5,
+        t: 76.9,
         label: 'Changer',
         title: 'Étape 4 : dire ce qui change, puis le faire',
         lines: ['La cadre : « La prochaine fois : les chiffres d’abord, envoyés la veille. »'],
       },
       {
-        t: 47,
+        t: 94.7,
         label: 'Après',
         title: 'Après : une réunion plus courte',
         lines: [

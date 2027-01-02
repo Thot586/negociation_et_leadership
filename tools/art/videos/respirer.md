@@ -24,7 +24,7 @@ La dernière image redit ces limites, et la consigne de la page : en cas de cris
 - L'air se voit : petits traits qui entrent par le nez, traits ondulés qui sortent par la bouche.
 - Une étape = un carton, puis le geste.
 
-## Déroulé (72 s)
+## Déroulé (93,8 s)
 
 | Scène | Plan | Ce qu'on voit | Sous-titres |
 | --- | --- | --- | --- |

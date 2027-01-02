@@ -19,7 +19,7 @@ Chercher le vrai frein par une question ouverte : avis de praticiens, niveau D.
 - Le lendemain et un mois plus tard : le bureau du directeur, Sam et le directeur à la table ronde ; le contrat signé sur la table.
 - Avant, quand Sam insiste : le directeur sourcils froncés, traits de tension ; l'équipe gênée.
 
-## Déroulé (60 s)
+## Déroulé (117,3 s)
 
 | Scène | Ce qu'on voit | Sous-titres |
 | --- | --- | --- |
@@ -32,4 +32,4 @@ Chercher le vrai frein par une question ouverte : avis de praticiens, niveau D.
 | Après | « Voici le contrat signé. » | La clinique signe un mois plus tard. / Le directeur a gardé sa place. |
 | Fin | Les quatre étapes, la conclusion, les niveaux de preuve, « Cas fictif » | |
 
-Repères du site : Avant 3,5 ; Accepter 13,5 ; En privé 22 ; Le frein 30,5 ; Répondre 39 ; Après 47,5.
+Repères du site : Avant 6 ; Accepter 30,7 ; En privé 45 ; Le frein 63,2 ; Répondre 80 ; Après 94,9.

@@ -19,7 +19,7 @@ Le poids et la dose calculée (48 kg, 80 kg) sont des choix du cas fictif. Aucun
 - Le médecin ouvre la main vers Inès quand il l'invite, puis quand il la remercie.
 - Gros plan sur la prescription : la dose calculée pour 80 kg est barrée, corrigée pour 48 kg.
 
-## Déroulé (60,5 s)
+## Déroulé (105,3 s)
 
 | Scène | Ce qu'on voit | Sous-titres |
 | --- | --- | --- |
@@ -32,4 +32,4 @@ Le poids et la dose calculée (48 kg, 80 kg) sont des choix du cas fictif. Aucun
 | Après | « J'ai un doute sur le lit 2. » « Merci de le dire. Je vérifie avec toi. » | La semaine suivante, Malo signale un doute, sans attendre. / Personne n'a eu besoin de poser la question. |
 | Fin | Les quatre étapes, la conclusion, les niveaux de preuve, « Cas fictif » | |
 
-Repères du site : Avant 3,5 ; Inviter 13,5 ; Ce que j'ignore 22 ; Merci 31 ; Vérifier 39 ; Après 47,5.
+Repères du site : Avant 6 ; Inviter 23 ; Ce que j'ignore 36,1 ; Merci 54,8 ; Vérifier 65,2 ; Après 76,5.

@@ -19,7 +19,7 @@ Aucun médicament n'est nommé : les options restent générales.
 - Un gros plan sur la feuille posée sur la table : ce qui compte pour lui, puis les trois options, numérotées.
 - L'horloge et le jour : lundi, 9 h 30 ; « Un mois plus tard » pour la chaise vide, puis pour le retour du patient.
 
-## Déroulé (60 s)
+## Déroulé (107,7 s)
 
 | Scène | Ce qu'on voit | Sous-titres |
 | --- | --- | --- |
@@ -32,4 +32,4 @@ Aucun médicament n'est nommé : les options restent générales.
 | Après | Un mois plus tard, la consultation, les deux sourient | Un mois plus tard, il revient au rendez-vous. |
 | Fin | Les quatre étapes, la conclusion, les sources, « Cas fictif » | |
 
-Repères du site : Avant 3,5 ; Ses raisons 13,5 ; Ce qui compte 22 ; Options 30,5 ; Son choix 39 ; Après 48.
+Repères du site : Avant 6 ; Ses raisons 29,2 ; Ce qui compte 44,8 ; Options 61,7 ; Son choix 74,2 ; Après 92,6.

@@ -122,7 +122,7 @@ const diapos: Diapo[] = [
     titre: 'S’entraîner en jeu de rôle, pas à pas',
     media: { type: 'video', ref: 'jeu-de-role' },
     notes:
-      'La vidéo dure une minute, sans son. D’abord, Inès annonce un refus sans préparation, et cède à la colère. Puis quatre étapes. Commencer facile. Puis la colère, puis la menace de partir. Un retour après chaque essai. Le jour venu, la vraie scène. Cas fictif.',
+      'La vidéo dure un peu plus de deux minutes, sans son. D’abord, Inès annonce un refus sans préparation, et cède à la colère. Puis quatre étapes. Commencer facile. Puis la colère, puis la menace de partir. Un retour après chaque essai. Le jour venu, la vraie scène. Cas fictif.',
   },
   {
     id: 'faire-eviter',
@@ -178,7 +178,7 @@ export const ficheProgresser: Fiche = {
     // Repères recalés sur tools/art/videos/jeu_de_role.py (début de chaque scène, en secondes).
     steps: [
       {
-        t: 3.5,
+        t: 6,
         label: 'Avant',
         title: 'Avant : sans préparation',
         lines: [
@@ -188,7 +188,7 @@ export const ficheProgresser: Fiche = {
         ],
       },
       {
-        t: 13.5,
+        t: 28.8,
         label: 'Facile',
         title: 'Étape 1 : commencer facile, un patient déçu',
         lines: [
@@ -197,13 +197,13 @@ export const ficheProgresser: Fiche = {
         ],
       },
       {
-        t: 22,
+        t: 52,
         label: 'Difficile',
         title: 'Étape 2 : puis la colère, puis la menace de partir',
         lines: ['Malo, dans le rôle : « C’est injuste ! Je pars quand même ! »', 'Inès : « Vous êtes en colère. Je vous écoute. » Elle ne cède pas.'],
       },
       {
-        t: 30.5,
+        t: 73,
         label: 'Retour',
         title: 'Étape 3 : un retour après chaque essai',
         lines: [
@@ -212,7 +212,7 @@ export const ficheProgresser: Fiche = {
         ],
       },
       {
-        t: 39,
+        t: 92.5,
         label: 'Le jour venu',
         title: 'Étape 4 : le jour venu, la vraie scène',
         lines: [
@@ -221,7 +221,7 @@ export const ficheProgresser: Fiche = {
         ],
       },
       {
-        t: 47.5,
+        t: 112.6,
         label: 'Après',
         title: 'Après : le refus tient',
         lines: ['Le patient : « D’accord. Demain, avec le médecin. »', 'Le refus tient. Le patient se sent entendu, et garde une voie.'],

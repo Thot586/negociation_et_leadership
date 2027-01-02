@@ -147,7 +147,7 @@ const diapos: Diapo[] = [
     titre: 'Comprendre avant de répondre, pas à pas',
     media: { type: 'video', ref: 'associe-hesite' },
     notes:
-      'La vidéo dure une minute, sans son. Alex répond aussitôt avec des chiffres. Sam se ferme. Puis quatre étapes. Noter son but, puis le mettre de côté. Se taire trois secondes. Poser une question avant toute proposition. Laisser finir, sans couper. Cas fictif.',
+      'La vidéo dure moins de deux minutes, sans son. Alex répond aussitôt avec des chiffres. Sam se ferme. Puis quatre étapes. Noter son but, puis le mettre de côté. Se taire trois secondes. Poser une question avant toute proposition. Laisser finir, sans couper. Cas fictif.',
   },
   {
     id: 'faire-eviter',
@@ -202,7 +202,7 @@ export const fichePostureDepart: Fiche = {
     // Repères recalés sur tools/art/videos/associe_hesite.py (début de chaque scène, en secondes).
     steps: [
       {
-        t: 3.5,
+        t: 5.6,
         label: 'Avant',
         title: 'Avant : répondre tout de suite',
         lines: [
@@ -212,25 +212,25 @@ export const fichePostureDepart: Fiche = {
         ],
       },
       {
-        t: 13.5,
+        t: 30.4,
         label: 'Mon but',
         title: 'Étape 1 : noter son but, puis le mettre de côté',
         lines: ['Avant d’en parler, Alex écrit son but : signer le contrat. Puis Alex retourne la feuille, le temps de comprendre Sam.'],
       },
       {
-        t: 21.5,
+        t: 45.7,
         label: 'Silence',
         title: 'Étape 2 : se taire trois secondes',
         lines: ['Sam : « Je ne le sens pas. » Alex ne répond pas tout de suite. Alex compte trois secondes.'],
       },
       {
-        t: 30,
+        t: 61.8,
         label: 'Question',
         title: 'Étape 3 : une question avant toute proposition',
         lines: ['Alex : « Qu’est-ce qui te retient ? » Une question ouverte : Sam peut répondre librement.'],
       },
       {
-        t: 38.5,
+        t: 74.5,
         label: 'Laisser finir',
         title: 'Étape 4 : laisser finir, sans couper',
         lines: [
@@ -239,7 +239,7 @@ export const fichePostureDepart: Fiche = {
         ],
       },
       {
-        t: 48,
+        t: 91.4,
         label: 'Après',
         title: 'Après : un contrat signé à deux',
         lines: [

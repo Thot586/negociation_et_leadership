@@ -20,7 +20,7 @@ Demander ce qui empêche, chercher ensemble : avis de praticiens. La dernière i
 - Étape 4 : l'agenda partagé sur un écran, un créneau libre surligné.
 - Avant : la cheffe fronce les sourcils, Rose a les traits de tension. Après : les deux sourient.
 
-## Déroulé (57,5 s)
+## Déroulé (95,9 s)
 
 | Scène | Ce qu'on voit | Sous-titres |
 | --- | --- | --- |

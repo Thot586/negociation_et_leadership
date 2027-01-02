@@ -97,7 +97,7 @@ const diapos: Diapo[] = [
     titre: 'Cinq réponses écrites, pas à pas',
     media: { type: 'video', ref: 'trois-tiers' },
     notes:
-      'La vidéo dure une minute, sans son. Trois amis se partagent l’entreprise sans rien écrire. La dispute brise leur amitié. Puis quatre étapes, le premier mois. Les parts. Les rôles. Le temps et l’argent. Le départ et le temps partiel. Cas fictif.',
+      'La vidéo dure environ deux minutes et demie, sans son. Trois amis se partagent l’entreprise sans rien écrire. La dispute brise leur amitié. Puis quatre étapes, le premier mois. Les parts. Les rôles. Le temps et l’argent. Le départ et le temps partiel. Cas fictif.',
   },
   {
     id: 'faire-eviter',
@@ -154,7 +154,7 @@ export const ficheJeuneEntreprise: Fiche = {
     // Repères recalés sur tools/art/videos/trois_tiers.py (début de chaque scène, en secondes).
     steps: [
       {
-        t: 3.5,
+        t: 6,
         label: 'Avant',
         title: 'Avant : « Entre amis, pas besoin d’écrit »',
         lines: [
@@ -164,7 +164,7 @@ export const ficheJeuneEntreprise: Fiche = {
         ],
       },
       {
-        t: 13.5,
+        t: 33.4,
         label: 'Les parts',
         title: 'Étape 1 : les parts, qui a combien, et quand',
         lines: [
@@ -173,7 +173,7 @@ export const ficheJeuneEntreprise: Fiche = {
         ],
       },
       {
-        t: 22,
+        t: 50.8,
         label: 'Les rôles',
         title: 'Étape 2 : les rôles, qui décide quoi',
         lines: [
@@ -182,13 +182,13 @@ export const ficheJeuneEntreprise: Fiche = {
         ],
       },
       {
-        t: 30.5,
+        t: 69.5,
         label: 'Temps, argent',
         title: 'Étape 3 : le temps et l’argent de chacun',
         lines: ['Paul : « Cinq jours par semaine, chacun ? »', 'Nour : « Oui. Et aucun salaire la première année. »'],
       },
       {
-        t: 39,
+        t: 90.3,
         label: 'Le départ',
         title: 'Étape 4 : le départ et le temps partiel',
         lines: [
@@ -197,7 +197,7 @@ export const ficheJeuneEntreprise: Fiche = {
         ],
       },
       {
-        t: 47.5,
+        t: 112.9,
         label: 'Après',
         title: 'Après : la règle s’applique',
         lines: [

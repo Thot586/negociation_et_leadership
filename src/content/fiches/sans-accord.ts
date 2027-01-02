@@ -132,7 +132,7 @@ const diapos: Diapo[] = [
     titre: 'Préparer ce que je ferai sans accord, pas à pas',
     media: { type: 'video', ref: 'seul-investisseur' },
     notes:
-      'La vidéo dure une minute, sans son. Sam n’a qu’une piste. Une clause signée lui coûte la direction. Puis quatre étapes. Lister ce que je ferai sans accord. Améliorer la meilleure option. Dire sa limite, sans menacer. Expliquer, sans brandir son plan. Cas fictif.',
+      'La vidéo dure moins de deux minutes, sans son. Sam n’a qu’une piste. Une clause signée lui coûte la direction. Puis quatre étapes. Lister ce que je ferai sans accord. Améliorer la meilleure option. Dire sa limite, sans menacer. Expliquer, sans brandir son plan. Cas fictif.',
   },
   {
     id: 'faire-eviter',
@@ -183,7 +183,7 @@ export const ficheSansAccord: Fiche = {
     // Repères recalés sur tools/art/videos/seul_investisseur.py (début de chaque scène, en secondes).
     steps: [
       {
-        t: 3.5,
+        t: 6,
         label: 'Avant',
         title: 'Avant : une seule piste',
         lines: [
@@ -193,13 +193,13 @@ export const ficheSansAccord: Fiche = {
         ],
       },
       {
-        t: 13.5,
+        t: 30,
         label: 'Lister',
         title: 'Étape 1 : lister ce que je ferai sans accord',
         lines: ['Sans accord, l’entreprise ferme dans 4 mois. Sam liste les autres pistes : un prêt d’honneur, d’autres fonds.'],
       },
       {
-        t: 22,
+        t: 46.6,
         label: 'Améliorer',
         title: 'Étape 2 : améliorer la meilleure option',
         lines: [
@@ -208,13 +208,13 @@ export const ficheSansAccord: Fiche = {
         ],
       },
       {
-        t: 31,
+        t: 61.3,
         label: 'Ma limite',
         title: 'Étape 3 : dire sa limite, sans menacer',
         lines: ['Sam : « Cette clause, je ne peux pas l’accepter. Le reste me convient. » Sam ne parle pas des autres fonds.'],
       },
       {
-        t: 39.5,
+        t: 78.2,
         label: 'Expliquer',
         title: 'Étape 4 : expliquer, sans brandir son plan',
         lines: [
@@ -223,7 +223,7 @@ export const ficheSansAccord: Fiche = {
         ],
       },
       {
-        t: 48.5,
+        t: 96.5,
         label: 'Après',
         title: 'Après : Sam garde la direction',
         lines: [

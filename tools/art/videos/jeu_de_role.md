@@ -20,7 +20,7 @@ Un retour après chaque essai : niveau C (Tannenbaum et Cerasoli, 2013). L'entra
   3. Il menace de partir ; Retour après chaque essai ». Chaque essai se coche.
 - Malo annonce son rôle : « Je joue le patient. D'abord, déçu. » Puis il sort du rôle pour le retour.
 
-## Déroulé (60 s)
+## Déroulé (135,8 s)
 
 | Scène | Ce qu'on voit | Sous-titres |
 | --- | --- | --- |
@@ -33,4 +33,4 @@ Un retour après chaque essai : niveau C (Tannenbaum et Cerasoli, 2013). L'entra
 | Après | « D'accord. Demain, avec le médecin. » | Le refus tient. Le patient se sent entendu. / Il garde une voie : revoir le médecin. |
 | Fin | Les quatre étapes, la conclusion, les niveaux de preuve, « Cas fictif » | |
 
-Repères du site : Avant 3,5 ; Facile 13,5 ; Difficile 22 ; Retour 30,5 ; Le jour venu 39 ; Après 47,5.
+Repères du site : Avant 6 ; Facile 28,8 ; Difficile 52 ; Retour 73 ; Le jour venu 92,5 ; Après 112,6.

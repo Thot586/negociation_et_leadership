@@ -131,7 +131,7 @@ const diapos: Diapo[] = [
     titre: 'Le budget refusé, pas à pas',
     media: { type: 'video', ref: 'budget-refuse' },
     notes:
-      'La vidéo dure une minute, sans son. Kim comprend la contrainte du partenaire et cède tout. Six mois après, l’outil prévu manque toujours. Puis quatre étapes. Redire ce qui a été compris, et vérifier. Dire sa limite, dans la même réponse. Demander ce qui serait possible. Construire la solution ensemble : le poste est financé à deux. Cas fictif.',
+      'La vidéo dure moins de deux minutes, sans son. Kim comprend la contrainte du partenaire et cède tout. Six mois après, l’outil prévu manque toujours. Puis quatre étapes. Redire ce qui a été compris, et vérifier. Dire sa limite, dans la même réponse. Demander ce qui serait possible. Construire la solution ensemble : le poste est financé à deux. Cas fictif.',
   },
   {
     id: 'faire-eviter',
@@ -188,7 +188,7 @@ export const ficheEmpathieAffirmation: Fiche = {
     // Repères recalés sur tools/art/videos/budget_refuse.py (début de chaque scène, en secondes).
     steps: [
       {
-        t: 3.5,
+        t: 6,
         label: 'Avant',
         title: 'Avant : comprendre, et tout céder',
         lines: [
@@ -198,31 +198,31 @@ export const ficheEmpathieAffirmation: Fiche = {
         ],
       },
       {
-        t: 13.5,
+        t: 25.8,
         label: 'Redire',
         title: 'Étape 1 : redire ce que j’ai compris',
         lines: ['Kim : « Ce poste dépasse votre budget de cette année. C’est bien ça ? » Le partenaire : « Oui, notre budget est gelé jusqu’en septembre. »'],
       },
       {
-        t: 22.5,
+        t: 45.5,
         label: 'Ma limite',
         title: 'Étape 2 : dire ma limite, dans la même réponse',
         lines: ['Kim : « Sans ingénieur, le projet ne tient pas. » Comprendre ne veut pas dire donner raison.'],
       },
       {
-        t: 30.5,
+        t: 61,
         label: 'Possible',
         title: 'Étape 3 : demander ce qui serait possible',
         lines: ['Kim : « Qu’est-ce qui serait possible pour vous ? » Le partenaire : « Un mi-temps, à partir de septembre. »'],
       },
       {
-        t: 39.5,
+        t: 75.2,
         label: 'Ensemble',
         title: 'Étape 4 : construire la solution ensemble',
         lines: ['Kim propose que son équipe finance le mi-temps jusqu’en septembre. L’université prend le relais ensuite.'],
       },
       {
-        t: 48,
+        t: 89.3,
         label: 'Après',
         title: 'Après : l’outil est prêt à l’été',
         lines: [

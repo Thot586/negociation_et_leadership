@@ -21,7 +21,7 @@ Prévenir tôt, avec la cause et un plan : avis de praticiens, niveau D.
 - Étapes 3 et 4 en gros plan : le nouveau calendrier, écrit ligne par ligne, puis les quatre points du vendredi, cochés un à un.
 - Avant : Sam inquiet dit que tout va bien ; la clinique, sourcils froncés, bouche serrée.
 
-## Déroulé (60 s)
+## Déroulé (102,6 s)
 
 | Scène | Ce qu'on voit | Sous-titres |
 | --- | --- | --- |
@@ -34,4 +34,4 @@ Prévenir tôt, avec la cause et un plan : avis de praticiens, niveau D.
 | Après | « Merci pour ces points chaque vendredi. » Les deux sourient | La clinique garde le contrat. / Elle recommande Sam à une autre clinique. |
 | Fin | Les quatre étapes, la conclusion, les niveaux de preuve, « Cas fictif » | |
 
-Repères du site : Avant 3,5 ; Prévenir 13,5 ; La cause 22 ; Un plan 30,5 ; Tenir 39 ; Après 47,5.
+Repères du site : Avant 6 ; Prévenir 25,6 ; La cause 39,5 ; Un plan 53,5 ; Tenir 68,9 ; Après 80,1.

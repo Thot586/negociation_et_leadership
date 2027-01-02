@@ -19,7 +19,7 @@ Céder ce qui compte peu, contre ce qui compte beaucoup : avis de praticiens (Fi
 - Gros plan sur la feuille de Sam : ses priorités, puis les trois offres, lettres A, B et C.
 - Avant : traits de tension autour de la tête de Sam quand le contrat ne couvre plus les coûts.
 
-## Déroulé (60 s)
+## Déroulé (114,9 s)
 
 | Scène | Ce qu'on voit | Sous-titres |
 | --- | --- | --- |
@@ -32,4 +32,4 @@ Céder ce qui compte peu, contre ce qui compte beaucoup : avis de praticiens (Fi
 | Après | Les deux sourient | Le contrat couvre les coûts. Sam a une référence. |
 | Fin | Les quatre étapes, la conclusion, les niveaux de preuve, « Cas fictif » | |
 
-Repères du site : Avant 3,5 ; Priorités 13,5 ; Trois offres 21,5 ; Son choix 30 ; Échanger 39 ; Après 48.
+Repères du site : Avant 6 ; Priorités 27,1 ; Trois offres 41,5 ; Son choix 57,8 ; Échanger 77,5 ; Après 97,5.

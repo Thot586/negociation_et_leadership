@@ -123,7 +123,7 @@ const diapos: Diapo[] = [
     titre: 'Oser dire un doute, pas à pas',
     media: { type: 'video', ref: 'dose-inquiete' },
     notes:
-      'La vidéo dure une minute, sans son. D’abord, le médecin demande « Des questions ? » en partant, et Inès garde son doute. Puis quatre étapes. Inviter nommément qui parle peu. Dire ce que j’ignore. Remercier, avant de corriger. Vérifier ensemble. Cas fictif.',
+      'La vidéo dure moins de deux minutes, sans son. D’abord, le médecin demande « Des questions ? » en partant, et Inès garde son doute. Puis quatre étapes. Inviter nommément qui parle peu. Dire ce que j’ignore. Remercier, avant de corriger. Vérifier ensemble. Cas fictif.',
   },
   {
     id: 'faire-eviter',
@@ -187,7 +187,7 @@ export const ficheSecuritePsychologique: Fiche = {
     // Repères recalés sur tools/art/videos/dose_inquiete.py (début de chaque scène, en secondes).
     steps: [
       {
-        t: 3.5,
+        t: 6,
         label: 'Avant',
         title: 'Avant : « Des questions ? » en partant',
         lines: [
@@ -197,13 +197,13 @@ export const ficheSecuritePsychologique: Fiche = {
         ],
       },
       {
-        t: 13.5,
+        t: 23,
         label: 'Inviter',
         title: 'Étape 1 : inviter nommément qui parle peu',
         lines: ['Le médecin : « Inès, tu connais bien ce patient. » Inès a une place pour parler.'],
       },
       {
-        t: 22,
+        t: 36.1,
         label: 'Ce que j’ignore',
         title: 'Étape 2 : dire ce que j’ignore',
         lines: [
@@ -212,19 +212,19 @@ export const ficheSecuritePsychologique: Fiche = {
         ],
       },
       {
-        t: 31,
+        t: 54.8,
         label: 'Merci',
         title: 'Étape 3 : remercier, avant de corriger',
         lines: ['Le médecin : « Merci de le dire. Vérifions. » Le doute devient une aide.'],
       },
       {
-        t: 39,
+        t: 65.2,
         label: 'Vérifier',
         title: 'Étape 4 : vérifier ensemble',
         lines: ['Ils relisent la prescription. La dose était calculée pour 80 kg. Le patient pèse 48 kg. La dose est corrigée.'],
       },
       {
-        t: 47.5,
+        t: 76.5,
         label: 'Après',
         title: 'Après : le doute arrive à temps',
         lines: [
