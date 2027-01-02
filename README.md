@@ -53,3 +53,7 @@ python3 tools/qa/flash.py
 ```
 
 Les captures vont dans `qa/`, ignoré par git.
+
+## Licence
+
+Textes sous [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr). Code, dessins et vidéos : tous droits réservés. Détail : [LICENCE.md](LICENCE.md).
