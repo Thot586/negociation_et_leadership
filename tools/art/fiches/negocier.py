@@ -13,7 +13,6 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 import socle  # noqa: E402
 from feutre import Toile, ellipse  # noqa: E402
 from socle import bande, boite, bulle, lignes, texte  # noqa: E402
-from personnage import Personnage, Pose  # noqa: E402
 
 socle.APERCU = "/tmp/art/negocier"
 os.makedirs(socle.APERCU, exist_ok=True)

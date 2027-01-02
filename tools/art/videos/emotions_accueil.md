@@ -14,7 +14,7 @@ Ne pas céder à l'intensité, chercher le vrai besoin : avis de praticiens, niv
 
 ## Choix
 
-- Camille garde son allure de la fiche 3 (ciel). Le patient en pêche (l'autre partie, la tension), le patient prévu en gris.
+- Camille garde son pull vert forêt de la fiche 3, debout derrière le comptoir haut. Le visiteur en pull terre cuite (l'autre partie), le patient prévu en pull bleu.
 - Camille est assise derrière le comptoir haut de l'accueil : on voit le haut de son corps ; le patient est debout devant.
 - L'horloge marque l'heure : 10 h, puis 11 h pour le patient qui attend, puis 10 h 20 à la fin.
 - Étape 1 : Camille ferme les yeux et souffle ; la phrase qu'elle se dit est dans le sous-titre, pas dans une bulle.

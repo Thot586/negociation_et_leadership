@@ -92,10 +92,10 @@ def tasse(t: Toile, cx, y_bas, R, couleur="ciel", w=None):
     r, h = 4 * u, 9 * u
     e = r * 0.32
     corps = [V(cx - r, y_bas - h), V(cx - r * 0.92, y_bas - e * 0.3), V(cx, y_bas + e * 0.2), V(cx + r * 0.92, y_bas - e * 0.3), V(cx + r, y_bas - h)]
-    anse = list(ellipse(cx + r * 1.2, y_bas - h * 0.55, r * 0.42, h * 0.26, n=14))
-    t.piece(anse, couleur, w=w * 0.9)
-    t.masque(list(ellipse(cx + r * 1.2, y_bas - h * 0.55, r * 0.2, h * 0.13, n=10)))
-    t.contour(list(ellipse(cx + r * 1.2, y_bas - h * 0.55, r * 0.2, h * 0.13, n=10)), w=w * 0.7)
+    # l'anse est un anneau ouvert derrière la tasse : on voit le fond à travers
+    dehors = list(ellipse(cx + r * 1.2, y_bas - h * 0.55, r * 0.46, h * 0.27, n=20, a0=math.pi))
+    dedans = list(ellipse(cx + r * 1.2, y_bas - h * 0.55, r * 0.25, h * 0.15, n=20, a0=math.pi))
+    t.piece(dehors + dehors[:1] + dedans[:1] + dedans[::-1], couleur, w=w * 0.8)
     t.piece(corps + list(ellipse(cx, y_bas - h, r, e, a0=math.pi, sweep=-math.pi, n=10))[::-1], couleur, w=w)
     t.piece(list(ellipse(cx, y_bas - h, r, e, n=16)), "#FFFFFF", w=w * 0.8)
     t.couches.append(("aplat", ellipse(cx, y_bas - h + e * 0.15, r * 0.78, e * 0.62, n=14), "#EFE3C4"))

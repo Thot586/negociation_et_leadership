@@ -14,8 +14,8 @@ Comprendre ne veut pas dire donner raison : avis de praticiens, niveau D.
 
 ## Choix
 
-- Kim et le partenaire en corps entiers, assis face à face à une table ronde (`a_table.py`) ; quand le partenaire n'est plus là, sa chaise reste vide.
-- Kim en ciel, le partenaire en pêche. Kim n'a pas de genre marqué.
+- Kim et le partenaire en corps entiers, assis face à face à une table ronde ; quand le partenaire n'est plus là, sa chaise reste vide.
+- Kim en pull bleu canard, le partenaire en pull brique. Kim n'a pas de genre marqué.
 - L'horloge et le mois situent l'histoire : mars, septembre pour l'outil absent, juillet pour l'outil prêt.
 - Gros plan sur la feuille du projet : le mi-temps sur l'année, l'équipe de Kim jusqu'en août, l'université ensuite.
 

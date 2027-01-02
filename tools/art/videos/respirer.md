@@ -3,7 +3,7 @@
 Cas fictif de la fiche 2, « Le stress : repérer son état, redescendre ou se relancer ».
 Camille, qui encadre une équipe soignante, a une réunion difficile à 14 h.
 Avant : souffle court, épaules hautes, traits de tension autour de la tête.
-Pendant : quatre étapes de respiration lente, montrées de face.
+Pendant : quatre étapes de respiration lente, montrées de trois quarts.
 Après : le souffle est plus lent, les épaules descendent, les traits de tension disparaissent.
 
 ## Ce que la vidéo ne dit pas
@@ -15,10 +15,10 @@ La dernière image redit ces limites, et la consigne de la page : en cas de cris
 
 ## Choix
 
-- Plan large : Camille en corps entier, assise au bout de son bureau, les mains sur le bureau. Plan rapproché, de face, pour voir la respiration : les épaules et les bras, coupés par le bureau.
-- Camille en ciel, comme dans la vidéo de la fiche 3.
-- Plan large de face, au bureau : l'horloge (13 h 55, puis 14 h), la porte de la salle de réunion.
-- Plan rapproché de face pour la respiration : le ventre se gonfle doucement, puis se vide.
+- Camille en corps entier dans tous les plans, de trois quarts, sur la même chaise. Plan large : au bout de son bureau, les mains sur les cuisses. Plan rapproché, pour la respiration : une main sur le ventre, qui sent le souffle.
+- Camille en pull vert forêt, comme dans la vidéo de la fiche 3.
+- Plan large, au bureau : l'horloge (13 h 55, puis 14 h), la porte de la salle de réunion.
+- Plan rapproché : le ventre se gonfle doucement sous la main, puis se vide ; les épaules montent à peine.
 - Une jauge d'air à côté de Camille : elle se remplit en 2 temps (inspiration, puis petite inspiration en plus),
   puis se vide lentement en 6 temps. Le compte s'affiche sous la jauge.
 - L'air se voit : petits traits qui entrent par le nez, traits ondulés qui sortent par la bouche.

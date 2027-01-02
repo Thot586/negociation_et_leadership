@@ -3,7 +3,6 @@
 python3 fiches/ecouter.py  : écrit dans src/art/ les SVG du site (classes à jetons, version large et version haute)
 et dans /tmp/art/fiche3/ des aperçus PNG en clair et en sombre.
 """
-import math
 import os
 import subprocess
 import sys
@@ -11,14 +10,7 @@ import sys
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
 from feutre import Toile  # noqa: E402
-from mains import cadre  # noqa: E402
-from objets import bulle  # noqa: E402
-from personnage import Personnage, Pose  # noqa: E402
 sys.path.insert(0, os.path.dirname(__file__))
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "videos"))
-import bd  # noqa: E402
-from a_table import pose_table, scene_table  # noqa: E402
-from socle import bulle as socle_bulle  # noqa: E402
 
 RACINE = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
 SORTIE_SITE = os.path.join(RACINE, "src", "art")
@@ -56,111 +48,7 @@ def exporter(t, nom, titre, desc):
         subprocess.run(["rsvg-convert", "-w", str(int(t.w)), chemin + ".svg", "-o", chemin + ".png"], check=True)
 
 
-# ------------------------------------------------------------------ 1. la boucle d'écoute
-
-VIGNETTES = [
-    ("1", "L'autre raconte",
-     dict(gauche=dict(regard=0.8, bouche="sourire", sourcils="hauts", inclinaison=6),
-          droite=dict(regard=0.8, bouche="parle", sourcils="inquiets")),
-     "droite", ["Les plannings", "changent tout", "le temps."]),
-    ("2", "Je redis avec mes mots",
-     dict(gauche=dict(regard=0.8, bouche="parle", sourcils="hauts", inclinaison=4),
-          droite=dict(regard=0.8, bouche="neutre", sourcils="hauts", inclinaison=-6)),
-     "gauche", ["Si je comprends bien,", "les changements", "de dernière minute", "vous épuisent ?"]),
-    ("3", "L'autre confirme ou corrige",
-     dict(gauche=dict(regard=0.8, bouche="sourire", sourcils="calmes", inclinaison=6),
-          droite=dict(regard=0.8, bouche="parle", sourcils="calmes", inclinaison=-4)),
-     "droite", ["Oui. Surtout", "le dimanche."]),
-]
-
-
-def vignette(t, x0, y0, x1, y1, num, titre, visages, qui, mots, taille, R):
-    """Deux personnes assises face à face à une table ronde, en corps entiers ;
-    la bulle de celle qui parle est posée juste au-dessus de sa tête, la pointe vers elle."""
-    larg = x1 - x0
-    place = larg - 2 * 18 - 2 * 16
-    lg = bd.couper(mots, taille, place)
-    hb = 18 + taille * 1.22 * len(lg) + 12
-    haut_titre = 12 + taille * 1.7 + 14
-    R = min(R, (y1 - y0 - haut_titre - hb - 34 - 30) / 6.1, larg / 9.5)
-    sol = y1 - 14
-    t.trait([(x0 + 14, sol), (x1 - 14, sol)], w=1.5, lisse=False, tremble=0.3)
-
-    def pose(v, parle):
-        geste = "parle" if parle else "posees"
-        visage = {k: val for k, val in v.items() if k in ("sourcils", "bouche", "yeux", "joues")}
-        return pose_table(geste, regard=abs(v.get("regard", 0.8)), **visage)
-
-    tetes = scene_table(t, (x0 + x1) / 2, sol, R,
-                        dict(couleur="ciel", pose=pose(visages["gauche"], qui == "gauche")),
-                        dict(couleur="lavande", pose=pose(visages["droite"], qui == "droite"), carrure=1.1), w=2.0)
-    hx, hy = tetes[qui]
-    bb = hy - 30
-    ba = bb - hb
-    nat = max(bd.largeur(x, taille) for x in lg) + 34
-    lb = min(max(nat, 120), larg - 36)
-    xa = min(max(hx - lb / 2, x0 + 18), x1 - 18 - lb)
-    socle_bulle(t, xa, ba, xa + lb, bb, "lavande" if qui == "droite" else "ciel", qui, r=16, w=2.1, px=hx)
-    for k, ligne in enumerate(lg):
-        texte(t, xa + 17, ba + 18 + taille * 0.9 + k * taille * 1.22, ligne, taille, 600)
-    # numéro et titre de la vignette
-    t.piece([(x0 + 14, y0 + 12), (x0 + 14 + taille * 1.7, y0 + 12), (x0 + 14 + taille * 1.7, y0 + 12 + taille * 1.7),
-             (x0 + 14, y0 + 12 + taille * 1.7)], "gris", w=2.0)
-    texte(t, x0 + 14 + taille * 0.85, y0 + 12 + taille * 1.25, num, taille, 800, "middle")
-    texte(t, x0 + 24 + taille * 1.9, y0 + 12 + taille * 1.25, titre, taille, 700)
-
-
-def fleche(t, x0, y, x1):
-    t.trait([(x0, y), ((x0 + x1) / 2, y - 3), (x1, y)], w=2.4)
-    t.trait([(x1 - 9, y - 8), (x1, y), (x1 - 9, y + 8)], w=2.4, lisse=False)
-
-
-def boucle_large():
-    W, H = 1200, 680
-    t = Toile(W, H, seed=31)
-    texte(t, 30, 48, "Écouter, redire avec ses mots, vérifier", 32, 800)
-    y0, y1 = 78, 548
-    boites = [(30, y0, 386, y1), (422, y0, 778, y1), (814, y0, 1170, y1)]
-    for (x0, a, x1, b), (num, titre, vis, qui, mots) in zip(boites, VIGNETTES):
-        vignette(t, x0, a, x1, b, num, titre, vis, qui, mots, 19, 36)
-    for b in boites:
-        cadre(t, *b, w=1.6)
-    fleche(t, 390, 330, 418)
-    fleche(t, 782, 330, 810)
-    bande(t, 30, 570, 1170, 652)
-    texte(t, 50, 604, "Redire avec ses mots, puis demander si c'est juste.", 21, 700)
-    texte(t, 50, 634, "L'autre se sent compris. Ce qu'on a mal compris se corrige tout de suite.", 19, 500)
-    texte(t, 1150, 634, "Cas fictif", 17, 500, "end")
-    return t
-
-
-def boucle_haute():
-    W, H = 600, 1890
-    t = Toile(W, H, seed=32)
-    lignes(t, 24, 50, ["Écouter, redire", "avec ses mots, vérifier"], 34, 800, "start")
-    y = 130
-    hv = 480
-    for k, (num, titre, vis, qui, mots) in enumerate(VIGNETTES):
-        b = (24, y, 576, y + hv)
-        vignette(t, *b, num, titre, vis, qui, mots, 23, 44)
-        cadre(t, *b, w=1.8)
-        if k < 2:
-            t.trait([(300, y + hv + 6), (302, y + hv + 22), (300, y + hv + 36)], w=2.6)
-            t.trait([(291, y + hv + 27), (300, y + hv + 37), (309, y + hv + 27)], w=2.6, lisse=False)
-        y += hv + 44
-    bande(t, 24, y - 4, 576, y + 168)
-    lignes(t, 44, y + 36, ["Redire avec ses mots,", "puis demander si c'est juste."], 25, 700, "start")
-    lignes(t, 44, y + 106, ["L'autre se sent compris.", "Une erreur se corrige tout de suite."], 22, 500, "start")
-    texte(t, 556, y + 160, "Cas fictif", 17, 500, "end")
-    return t
-
-
-DESC_BOUCLE = ("Trois vignettes. 1 : l'autre dit que les plannings changent tout le temps. "
-               "2 : je redis avec mes mots : si je comprends bien, les changements de dernière minute vous épuisent ? "
-               "3 : l'autre confirme et précise : oui, surtout le dimanche. "
-               "Redire avec ses mots puis vérifier : l'autre se sent compris et une erreur se corrige tout de suite. Cas fictif.")
-
-# ------------------------------------------------------------------ 2. questions et appréciation
+# ------------------------------------------------------------------ 1. questions et appréciation
 
 
 def barres_huang(t, x0, y0, larg, haut, taille):
@@ -219,7 +107,7 @@ DESC_QUESTIONS = ("Graphique. Conversations écrites entre inconnus, 398 personn
                   "5,31 pour celui qui pose 4 questions ou moins, 5,79 pour celui qui en pose 9 ou plus. "
                   "L'écart est réel mais modeste ; il passe par le sentiment d'être écouté. Huang et coll., 2017.")
 
-# ------------------------------------------------------------------ 3. teach-back, 19 études sur 20
+# ------------------------------------------------------------------ 2. teach-back, 19 études sur 20
 
 
 def document(t, cx, cy, h, couleur, coche):
@@ -278,8 +166,6 @@ DESC_TEACH = ("Vingt feuilles pour vingt études sur des patients : 19 cochées,
               "Avec un patient, c'est une méthode solide ; pour un accord entre collègues, un repère à essayer. Talevski et coll., 2020.")
 
 if __name__ == "__main__":
-    exporter(boucle_large(), "boucle-ecoute", "Écouter, redire avec ses mots, vérifier", DESC_BOUCLE)
-    exporter(boucle_haute(), "boucle-ecoute.haut", "Écouter, redire avec ses mots, vérifier", DESC_BOUCLE)
     exporter(questions_large(), "questions-appreciation", "Celui qui pose plus de questions est mieux aimé", DESC_QUESTIONS)
     exporter(questions_haute(), "questions-appreciation.haut", "Celui qui pose plus de questions est mieux aimé", DESC_QUESTIONS)
     exporter(teach_back_large(), "teach-back-20-etudes", "Faire redire avec ses mots : 19 études sur 20", DESC_TEACH)

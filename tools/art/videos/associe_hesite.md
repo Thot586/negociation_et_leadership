@@ -15,7 +15,7 @@ Noter son but, puis le mettre de côté : avis de praticiens (Fisher, Ury et Pat
 
 ## Choix
 
-- Alex en ciel, Sam en lavande, en corps entiers, assis face à face à une table ronde (`a_table.py`).
+- Alex en pull cuivre, Sam en pull bleu roi, en corps entiers, assis face à face à une table ronde.
 - La feuille du but, écrite la veille, est retournée au bord de la table pendant toute la discussion : le but reste là, mis de côté.
 - Le silence se voit : un nuage au-dessus d'Alex compte « 1… 2… 3 ».
 - Les mains : Alex pointe l'index quand il assène ses chiffres ; Sam serre les poings ; Alex ouvre la main pour poser sa question.

@@ -22,8 +22,12 @@ export const demoFiches: Fiche[] = [
     phase: 'socle',
     illustration: {
       id: 'boucle',
-      src: 'art/boucle-ecoute.svg',
-      alt: 'Trois vignettes : écouter, redire, vérifier.',
+      src: 'scenes/redire.webp',
+      alt: 'Deux collègues parlent, assis à une petite table.',
+      echange: [
+        { geste: 'Sacha raconte', mots: '« Les plannings changent tout le temps. »' },
+        { geste: 'Camille redit, puis demande', mots: '« Les changements de dernière minute vous épuisent ? »' },
+      ],
       legende: 'Écouter, redire avec ses mots, vérifier.',
       conclusion: 'L’autre se sent compris.',
     },

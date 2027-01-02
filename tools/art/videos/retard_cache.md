@@ -15,7 +15,7 @@ Prévenir tôt, avec la cause et un plan : avis de praticiens, niveau D.
 
 ## Choix
 
-- Écran partagé : Sam en ciel, à son bureau, à gauche ; la responsable de la clinique en lavande, à son bureau, à droite.
+- Écran partagé : Sam en pull bleu roi, à son bureau, à gauche ; la responsable de la clinique en pull violet, à son bureau, à droite.
   Corps entiers, assis, le téléphone à l'oreille (`appel_saed.assis_au_telephone`).
 - Sur le bureau de Sam, une tasse et le carton du prototype ; sur celui de la clinique, une tasse et un dossier.
 - Étapes 3 et 4 en gros plan : le nouveau calendrier, écrit ligne par ligne, puis les quatre points du vendredi, cochés un à un.

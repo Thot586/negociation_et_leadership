@@ -1,6 +1,6 @@
 """Vidéo pas à pas de la fiche 12 « Honnêteté, confiance et filtre éthique » : le retard caché.
 
-Scénario : tools/art/videos/retard_cache.md. Outils communs : ecouter_verifier.py, respirer.py, appel_saed.py, a_table.py.
+Scénario : tools/art/videos/retard_cache.md. Outils communs : outils.py, gouache.py, appel_saed.py.
 
 Commandes, depuis la racine du dépôt :
   python3 tools/art/videos/retard_cache.py                  # les 2 formats, puis public/videos/
@@ -8,35 +8,24 @@ Commandes, depuis la racine du dépôt :
 """
 from __future__ import annotations
 
-import argparse
-import hashlib
-import json
 import os
-import shutil
-import subprocess
 import sys
-import tempfile
-from concurrent.futures import ProcessPoolExecutor
 
 import numpy as np
 
 ICI = os.path.dirname(os.path.abspath(__file__))
 ART = os.path.dirname(ICI)
-RACINE = os.path.dirname(os.path.dirname(ART))
 sys.path.insert(0, ART)
 sys.path.insert(0, ICI)
 
 import appel_saed as base  # noqa: E402
-from ecouter_verifier import (FORMATS, PAPIER, ToileV, carton, coupe, graine_fixe, largeur, polices, rond,  # noqa: E402
+from outils import (FORMATS, PAPIER, carton, coupe, graine_fixe, largeur, rond,  # noqa: E402
                               sous_titre, texte)
 from feutre import ellipse  # noqa: E402
-from a_table import bureau_droit  # noqa: E402
-from ecouter_verifier import coche  # noqa: E402
+from gouache import FPS, ToileG, appel_peint, lancer  # noqa: E402
+from outils import coche  # noqa: E402
 from objets import CM, tasse  # noqa: E402
 
-FPS = 12
-CACHE = os.path.join(tempfile.gettempdir(), "video-retard-cache")
-SORTIE = os.path.join(RACINE, "public", "videos")
 NOM = "retard-cache"
 
 base.ETAPES = [("Avant", "Avant : « Tout avance comme prévu »"), ("Prévenir", "Prévenir tôt, sans attendre"),
@@ -91,7 +80,7 @@ def etat(i, fmt_nom):
     parle = "parle" if int(tau * 6) % 2 == 0 else "neutre"
     sam = dict(sourcils="calmes", bouche="neutre")
     cli = dict(sourcils="calmes", bouche="neutre")
-    bulles, lignes, coches, au_tel = {}, 0, 0, True
+    bulles, lignes, coches = {}, 0, 0
     if nom == "affiche":
         sam.update(bouche="sourire")
         cli.update(bouche="sourire")
@@ -171,10 +160,9 @@ def plan_feuille(t, fmt, st):
     stylo(t, x1 + 30 if fmt.nom == "large" else x1 - 190, yb - 40 if fmt.nom == "large" else yb + 60, 150, w)
 
 
-def objets_bureau(t, x0, x1, y_top, prof, R, w, qui):
+def objets_bureau(t, x0, x1, yc, R, w, qui):
     """Ce qui situe chaque bureau : chez Sam, une tasse et le carton du prototype ; à la clinique, une tasse et un dossier."""
     u = R * CM
-    yc = y_top - prof * 0.45
     if qui == "sam":
         tasse(t, x0 + 0.78 * (x1 - x0), yc, R, "sable")
         bx, by = x0 + 0.42 * (x1 - x0), yc + 1.0 * u
@@ -192,47 +180,10 @@ def objets_bureau(t, x0, x1, y_top, prof, R, w, qui):
 
 def plan_appel(t, fmt, st):
     """Écran partagé : Sam à son bureau, à gauche ; la responsable de la clinique à son bureau, à droite. Tous deux au téléphone."""
-    y0, y1 = fmt.scene
-    W = fmt.W
-    w = 3.0
-    if fmt.nom == "large":
-        mid = W / 2
-        t.trait([(mid, y0 + 10), (mid, y1 - 10)], w=2.0, lisse=False, tremble=0.4)
-        R, sol = 54, 597
-        with graine_fixe(t, 13):
-            texte(t, 30, y0 + 34, "L'entreprise de Sam", 20, 700)
-            texte(t, W - 30, y0 + 34, "La clinique", 20, 700, "end")
-        t.trait([(0, sol), (mid - 12, sol)], w=2.4, tremble=0.5)
-        t.trait([(mid + 12, sol), (W, sol)], w=2.4, tremble=0.5)
-        y_top, prof = bureau_droit(t, 262, 600, sol, R)
-        objets_bureau(t, 262, 600, y_top, prof, R, w, "sam")
-        yNs = base.assis_au_telephone(t, 262 - 1.3 * R, sol, R, "ciel", st["sam"], -1, w)
-        y_top, prof = bureau_droit(t, mid + 40, mid + 378, sol, R)
-        objets_bureau(t, mid + 40, mid + 378, y_top, prof, R, w, "cli")
-        yNc = base.assis_au_telephone(t, mid + 378 + 1.3 * R, sol, R, "lavande", st["cli"], 1, w)
-        xs, xc = 262 - 1.3 * R, mid + 378 + 1.3 * R
-        tb = 21
-        if "sam" in st["bulles"]:
-            base.bulle_auto(t, 30, mid - 30, y0 + 56, (xs, yNs - 2.0 * R), "ciel", st["bulles"]["sam"], tb, w, equilibre=True)
-        if "cli" in st["bulles"]:
-            base.bulle_auto(t, mid + 30, W - 30, y0 + 56, (xc, yNc - 2.0 * R), "lavande", st["bulles"]["cli"], tb, w, equilibre=True)
-    else:
-        mid = (y0 + y1) / 2
-        t.trait([(10, mid), (W - 10, mid)], w=2.0, lisse=False, tremble=0.4)
-        R = 42
-        for haut, (q, coul, lab, cote) in enumerate((("sam", "ciel", "L'entreprise de Sam", -1), ("cli", "lavande", "La clinique", 1))):
-            ya, yb = (y0, mid) if haut == 0 else (mid, y1)
-            sol = yb - 10
-            with graine_fixe(t, 13 + haut):
-                texte(t, 24 if cote < 0 else W - 24, ya + 34, lab, 22, 700, "start" if cote < 0 else "end")
-            t.trait([(10, sol), (W - 10, sol)], w=2.2, tremble=0.5)
-            bx0, bx1 = (150, W - 40) if cote < 0 else (40, W - 150)
-            y_top, prof = bureau_droit(t, bx0, bx1, sol, R)
-            objets_bureau(t, bx0, bx1, y_top, prof, R, w, q)
-            x = bx0 - 1.3 * R if cote < 0 else bx1 + 1.3 * R
-            yN = base.assis_au_telephone(t, x, sol, R, coul, st[q], cote, w)
-            if q in st["bulles"]:
-                base.bulle_auto(t, 24, W - 24, ya + 56, (x, yN - 2.0 * R), coul, st["bulles"][q], 22, w, equilibre=True)
+    def pose_(qui):
+        return lambda t_, x0, x1, yc, b, R: objets_bureau(t_, x0, x1, yc, R, 2.6, qui)
+    appel_peint(t, fmt, dict(qui="sam", **st["sam"]), dict(qui="responsable", **st["cli"]), ("L'entreprise de Sam", "La clinique"),
+                {dict(sam="sam", cli="responsable")[q]: b for q, b in st["bulles"].items()}, (pose_("sam"), pose_("cli")), affiche=st["affiche"])
 
 
 def affiche(t, fmt):
@@ -247,7 +198,7 @@ def affiche(t, fmt):
             texte(t, x + lw / 2, 64, "Vidéo pas à pas", 20, 700, "middle")
             texte(t, 50, 108, "Le retard d'un prototype, dans une jeune entreprise. Cas fictif.", 22, 500)
         else:
-            t.couches.append(("papier", np.array([(0, 0), (fmt.W, 0), (fmt.W, 250), (0, 250)]), PAPIER))
+            t.couches.append(("papier", np.array([(0, 0), (fmt.W, 0), (fmt.W, 228), (0, 228)]), PAPIER))
             texte(t, 36, 82, "Une mauvaise", 56, 800, titre=True)
             texte(t, 36, 144, "nouvelle", 56, 800, titre=True)
             lw = largeur("Vidéo pas à pas", 24, 700) + 40
@@ -306,7 +257,7 @@ def carte_fin(t, fmt, st):
 
 def dessiner(fmt_nom, st, graine):
     fmt = FORMATS[fmt_nom]
-    t = ToileV(fmt.W, fmt.H, seed=graine)
+    t = ToileG(fmt.W, fmt.H, seed=graine)
     plan = st["plan"]
     if plan == "appel":
         plan_appel(t, fmt, st)
@@ -341,98 +292,5 @@ def stylo(t, x, y, L, w):
     t.piece([P(-0.02 * L, -e * 1.1), P(0.22 * L, -e * 1.1), P(0.22 * L, e * 1.1), P(-0.02 * L, e * 1.1)], "gris", w=w * 0.7, lisse=False)
 
 
-# ====================================================================== rendu
-
-def _version():
-    h = hashlib.md5()
-    for f in (os.path.abspath(__file__), os.path.join(ICI, "appel_saed.py"), os.path.join(ICI, "ecouter_verifier.py"),
-              os.path.join(ICI, "respirer.py"), os.path.join(ICI, "a_table.py"), *(os.path.join(ART, n) for n in ("feutre.py", "personnage.py", "objets.py"))):
-        with open(f, "rb") as fh:
-            h.update(fh.read())
-    return h.hexdigest()[:10]
-
-
-VERSION = _version()
-
-
-def rendre(tache):
-    fmt_nom, st, graine, png = tache
-    if os.path.exists(png):
-        return png
-    t = dessiner(fmt_nom, st, graine)
-    svg = png[:-4] + ".svg"
-    with open(svg, "w") as f:
-        f.write(t.svg_image())
-    tmp = png[:-4] + ".tmp.png"
-    subprocess.run(["rsvg-convert", svg, "-o", tmp], check=True)
-    os.replace(tmp, png)
-    os.remove(svg)
-    return png
-
-
-def video(fmt_nom, travailleurs=2):
-    polices()
-    _, total = debuts()
-    n = int(round(total * FPS))
-    dossier = os.path.join(CACHE, fmt_nom)
-    os.makedirs(dossier, exist_ok=True)
-    taches, suite = {}, []
-    for i in range(n):
-        st = etat(i, fmt_nom)
-        g = base.graine_de(i)
-        cle = hashlib.md5(f"{VERSION}|{fmt_nom}|{g}|{json.dumps(st, sort_keys=True)}".encode()).hexdigest()[:16]
-        png = os.path.join(dossier, cle + ".png")
-        suite.append(png)
-        taches.setdefault(png, (fmt_nom, st, g, png))
-    a_faire = [tch for p, tch in taches.items() if not os.path.exists(p)]
-    print(f"{fmt_nom} : {n} images, {len(taches)} différentes, {len(a_faire)} à rendre", flush=True)
-    with ProcessPoolExecutor(travailleurs) as ex:
-        list(ex.map(rendre, a_faire, chunksize=4))
-    seq = os.path.join(CACHE, f"seq-{fmt_nom}")
-    shutil.rmtree(seq, ignore_errors=True)
-    os.makedirs(seq)
-    for i, png in enumerate(suite):
-        os.link(png, os.path.join(seq, f"{i:05d}.png"))
-    os.makedirs(SORTIE, exist_ok=True)
-    suffixe = "" if fmt_nom == "large" else "-portrait"
-    mp4 = os.path.join(SORTIE, f"{NOM}{suffixe}.mp4")
-    tmp = mp4[:-4] + ".tmp.mp4"
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS), "-i", os.path.join(seq, "%05d.png"),
-                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-pix_fmt", "yuv420p", "-tune", "animation",
-                    "-movflags", "+faststart", tmp], check=True)
-    os.replace(tmp, mp4)
-    jpg = os.path.join(SORTIE, f"{NOM}{suffixe}.jpg")
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", suite[0], "-q:v", "3", jpg], check=True)
-    print(f"  {mp4} ({os.path.getsize(mp4) / 1e6:.1f} Mo), {jpg}", flush=True)
-
-
-def images(fmt_nom, temps, dossier):
-    polices()
-    os.makedirs(dossier, exist_ok=True)
-    out = []
-    for ts in temps:
-        i = int(round(ts * FPS))
-        png = os.path.join(dossier, f"{fmt_nom}-{ts:05.1f}.png")
-        if os.path.exists(png):
-            os.remove(png)
-        rendre((fmt_nom, etat(i, fmt_nom), base.graine_de(i), png))
-        out.append(png)
-    return out
-
-
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--format", choices=["large", "portrait", "tous"], default="tous")
-    ap.add_argument("--images", help="secondes, séparées par des virgules : images fixes seulement")
-    ap.add_argument("--dossier", default=os.path.join(tempfile.gettempdir(), "video-retard-cache-images"))
-    a = ap.parse_args()
-    fmts = ["large", "portrait"] if a.format == "tous" else [a.format]
-    if a.images:
-        for f in fmts:
-            for p in images(f, [float(x) for x in a.images.split(",")], a.dossier):
-                print(p)
-    else:
-        debut, total = debuts()
-        print("Durée", round(total, 2), "s ; début des scènes :", {k_: round(v, 2) for k_, v in debut.items()})
-        for f in fmts:
-            video(f)
+    lancer(sys.modules[__name__])

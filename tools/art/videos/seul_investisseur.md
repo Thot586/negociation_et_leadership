@@ -14,7 +14,7 @@ Vérifier que le plan tient vraiment : avis de praticiens (Fisher, Ury et Patton
 
 ## Choix
 
-- Sam en ciel, la personne du fonds en sauge, en corps entiers, assises face à face à une table ronde (`a_table.py`), la proposition posée sur la table.
+- Sam en pull bleu roi, la personne du fonds en pull vert sapin, en corps entiers, assises face à face à une table ronde, la proposition posée sur la table.
 - Deux gros plans sur la feuille « Si le fonds dit non » : les pistes, puis les pistes améliorées.
 - Sam dit sa limite la main ouverte, sans menace, et ne parle pas des autres fonds : le plan sert de repère, il n'est pas brandi.
 

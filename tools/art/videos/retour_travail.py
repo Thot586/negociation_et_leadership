@@ -1,6 +1,6 @@
 """Vidéo pas à pas de la fiche 16 « Donner et recevoir un retour » : un retour sur le travail, avec exigence et confiance.
 
-Scénario : tools/art/videos/retour_travail.md. Outils communs : ecouter_verifier.py, respirer.py, appel_saed.py.
+Scénario : tools/art/videos/retour_travail.md. Outils communs : outils.py, gouache.py, appel_saed.py.
 
 Commandes, depuis la racine du dépôt :
   python3 tools/art/videos/retour_travail.py                  # les 2 formats, puis public/videos/
@@ -8,36 +8,23 @@ Commandes, depuis la racine du dépôt :
 """
 from __future__ import annotations
 
-import argparse
-import hashlib
-import json
 import os
-import shutil
-import subprocess
 import sys
-import tempfile
-from concurrent.futures import ProcessPoolExecutor
 
 import numpy as np
 
 ICI = os.path.dirname(os.path.abspath(__file__))
 ART = os.path.dirname(ICI)
-RACINE = os.path.dirname(os.path.dirname(ART))
 sys.path.insert(0, ART)
 sys.path.insert(0, ICI)
 
 import appel_saed as base  # noqa: E402
-from ecouter_verifier import (FORMATS, PAPIER, ToileV, carton, coupe, graine_fixe, largeur, polices, rond,  # noqa: E402
+from outils import (FORMATS, PAPIER, carton, coupe, graine_fixe, largeur, rond,  # noqa: E402
                               sous_titre, texte)
 from feutre import ellipse  # noqa: E402
-from personnage import Personnage, Pose  # noqa: E402
-from a_table import plan_table  # noqa: E402
+from gouache import FPS, ToileG, lancer, table_peinte  # noqa: E402
 from objets import CM  # noqa: E402
-from respirer import bureau  # noqa: E402
 
-FPS = 12
-CACHE = os.path.join(tempfile.gettempdir(), "video-retour-travail")
-SORTIE = os.path.join(RACINE, "public", "videos")
 NOM = "retour-travail"
 
 base.ETAPES = [("Avant", "Avant : un jugement sur la personne"), ("Un fait", "Un fait et son effet"),
@@ -191,11 +178,14 @@ def scene_bureau(t, fmt, st):
     c, r = st["cheffe"], st["rose"]
     bulles = [(cote, txt) for cote, txt in (("gauche", st["bulle_c"]), ("droite", st["bulle_r"])) if txt]
     grand = fmt.nom == "large"
+    if not grand and len(bulles) == 2 and len(st["bulle_r"]) > 30:      # sur le téléphone, la longue réponse prend la place de la question
+        bulles = bulles[1:]
     w = 3.0
     if grand:
         x0, y0b, x1, y1b = 965, 236, 1252, 452
     else:
-        x0, y0b, x1, y1b = fmt.W / 2 - 150, fmt.scene[0] + 12, fmt.W / 2 + 150, fmt.scene[0] + 162
+        haut = fmt.scene[0] + (96 if st["affiche"] else 12)      # sur l'affiche, sous la pastille du titre
+        x0, y0b, x1, y1b = fmt.W / 2 - 150, haut, fmt.W / 2 + 150, haut + 142
 
     def gros_plan(t_, cx, yc, R):
         cible = (cx, yc - 4)
@@ -214,8 +204,9 @@ def scene_bureau(t, fmt, st):
         else:
             dossiers_sur_table(t_, cx, yc, R, w_)
 
-    plan_table(t, fmt, dict(couleur="sable", **c), dict(couleur="ciel", carrure=0.95, **r), bulles,
-               sur_table=sur_table, affiche=st["affiche"], haut_bulles=None if grand else fmt.scene[0] + 178, fond=gros_plan)
+    table_peinte(t, fmt, dict(qui="cheffe", **c), dict(qui="rose", **r), bulles,
+                 sur_table=sur_table, affiche=st["affiche"], haut_bulles=fmt.scene[0] + (4 if grand else 162),
+                 pas_bulles=48 if grand else 58, fond=gros_plan)
 
 
 def affiche(t, fmt):
@@ -290,7 +281,7 @@ def carte_fin(t, fmt, st):
 
 def dessiner(fmt_nom, st, graine):
     fmt = FORMATS[fmt_nom]
-    t = ToileV(fmt.W, fmt.H, seed=graine)
+    t = ToileG(fmt.W, fmt.H, seed=graine)
     plan = st["plan"]
     if plan == "bureau":
         scene_bureau(t, fmt, st)
@@ -308,98 +299,5 @@ def dessiner(fmt_nom, st, graine):
     return t
 
 
-# ====================================================================== rendu
-
-def _version():
-    h = hashlib.md5()
-    for f in (os.path.abspath(__file__), os.path.join(ICI, "appel_saed.py"), os.path.join(ICI, "ecouter_verifier.py"),
-              os.path.join(ICI, "respirer.py"), os.path.join(ICI, "a_table.py"), *(os.path.join(ART, n) for n in ("feutre.py", "personnage.py"))):
-        with open(f, "rb") as fh:
-            h.update(fh.read())
-    return h.hexdigest()[:10]
-
-
-VERSION = _version()
-
-
-def rendre(tache):
-    fmt_nom, st, graine, png = tache
-    if os.path.exists(png):
-        return png
-    t = dessiner(fmt_nom, st, graine)
-    svg = png[:-4] + ".svg"
-    with open(svg, "w") as f:
-        f.write(t.svg_image())
-    tmp = png[:-4] + ".tmp.png"
-    subprocess.run(["rsvg-convert", svg, "-o", tmp], check=True)
-    os.replace(tmp, png)
-    os.remove(svg)
-    return png
-
-
-def video(fmt_nom, travailleurs=2):
-    polices()
-    _, total = debuts()
-    n = int(round(total * FPS))
-    dossier = os.path.join(CACHE, fmt_nom)
-    os.makedirs(dossier, exist_ok=True)
-    taches, suite = {}, []
-    for i in range(n):
-        st = etat(i, fmt_nom)
-        g = base.graine_de(i)
-        cle = hashlib.md5(f"{VERSION}|{fmt_nom}|{g}|{json.dumps(st, sort_keys=True)}".encode()).hexdigest()[:16]
-        png = os.path.join(dossier, cle + ".png")
-        suite.append(png)
-        taches.setdefault(png, (fmt_nom, st, g, png))
-    a_faire = [tch for p, tch in taches.items() if not os.path.exists(p)]
-    print(f"{fmt_nom} : {n} images, {len(taches)} différentes, {len(a_faire)} à rendre", flush=True)
-    with ProcessPoolExecutor(travailleurs) as ex:
-        list(ex.map(rendre, a_faire, chunksize=4))
-    seq = os.path.join(CACHE, f"seq-{fmt_nom}")
-    shutil.rmtree(seq, ignore_errors=True)
-    os.makedirs(seq)
-    for i, png in enumerate(suite):
-        os.link(png, os.path.join(seq, f"{i:05d}.png"))
-    os.makedirs(SORTIE, exist_ok=True)
-    suffixe = "" if fmt_nom == "large" else "-portrait"
-    mp4 = os.path.join(SORTIE, f"{NOM}{suffixe}.mp4")
-    tmp = mp4[:-4] + ".tmp.mp4"
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS), "-i", os.path.join(seq, "%05d.png"),
-                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-pix_fmt", "yuv420p", "-tune", "animation",
-                    "-movflags", "+faststart", tmp], check=True)
-    os.replace(tmp, mp4)
-    jpg = os.path.join(SORTIE, f"{NOM}{suffixe}.jpg")
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", suite[0], "-q:v", "3", jpg], check=True)
-    print(f"  {mp4} ({os.path.getsize(mp4) / 1e6:.1f} Mo), {jpg}", flush=True)
-
-
-def images(fmt_nom, temps, dossier):
-    polices()
-    os.makedirs(dossier, exist_ok=True)
-    out = []
-    for ts in temps:
-        i = int(round(ts * FPS))
-        png = os.path.join(dossier, f"{fmt_nom}-{ts:05.1f}.png")
-        if os.path.exists(png):
-            os.remove(png)
-        rendre((fmt_nom, etat(i, fmt_nom), base.graine_de(i), png))
-        out.append(png)
-    return out
-
-
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--format", choices=["large", "portrait", "tous"], default="tous")
-    ap.add_argument("--images", help="secondes, séparées par des virgules : images fixes seulement")
-    ap.add_argument("--dossier", default=os.path.join(tempfile.gettempdir(), "video-retour-travail-images"))
-    a = ap.parse_args()
-    fmts = ["large", "portrait"] if a.format == "tous" else [a.format]
-    if a.images:
-        for f in fmts:
-            for p in images(f, [float(x) for x in a.images.split(",")], a.dossier):
-                print(p)
-    else:
-        debut, total = debuts()
-        print("Durée", round(total, 2), "s ; début des scènes :", {k_: round(v, 2) for k_, v in debut.items()})
-        for f in fmts:
-            video(f)
+    lancer(sys.modules[__name__])

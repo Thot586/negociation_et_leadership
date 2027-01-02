@@ -1,6 +1,6 @@
 """Vidéo pas à pas de la fiche 21 « Dans une jeune entreprise » : trois amis, trois tiers, et cinq réponses écrites.
 
-Scénario : tools/art/videos/trois_tiers.md. Outils communs : ecouter_verifier.py, appel_saed.py, a_table.py.
+Scénario : tools/art/videos/trois_tiers.md. Outils communs : outils.py, gouache.py, appel_saed.py.
 
 Commandes, depuis la racine du dépôt :
   python3 tools/art/videos/trois_tiers.py                  # les 2 formats, puis public/videos/
@@ -8,33 +8,22 @@ Commandes, depuis la racine du dépôt :
 """
 from __future__ import annotations
 
-import argparse
-import hashlib
-import json
 import os
-import shutil
-import subprocess
 import sys
-import tempfile
-from concurrent.futures import ProcessPoolExecutor
 
 import numpy as np
 
 ICI = os.path.dirname(os.path.abspath(__file__))
 ART = os.path.dirname(ICI)
-RACINE = os.path.dirname(os.path.dirname(ART))
 sys.path.insert(0, ART)
 sys.path.insert(0, ICI)
 
 import appel_saed as base  # noqa: E402
-from ecouter_verifier import (FORMATS, PAPIER, ToileV, carton, coche, coupe, graine_fixe, largeur, polices, rond,  # noqa: E402
+from outils import (FORMATS, PAPIER, carton, coupe, graine_fixe, largeur, rond,  # noqa: E402
                               sous_titre, texte)
 from feutre import ellipse  # noqa: E402
-from a_table import scene_equipe  # noqa: E402
+from gouache import FPS, ToileG, equipe_peinte, lancer  # noqa: E402
 
-FPS = 12
-CACHE = os.path.join(tempfile.gettempdir(), "video-trois-tiers")
-SORTIE = os.path.join(RACINE, "public", "videos")
 NOM = "trois-tiers"
 
 base.ETAPES = [("Avant", "Avant : « Entre amis, pas besoin d'écrit »"), ("Les parts", "Les parts : qui a combien, et quand"),
@@ -169,9 +158,6 @@ def etat(i, fmt_nom):
 
 # ====================================================================== dessin
 
-COULEURS = {"nour": "sauge", "hugo": "ciel", "paul": "sable"}
-
-
 def signature(t, x, y, L, graine, w):
     """Une signature au feutre : quelques boucles liées, puis un trait qui souligne."""
     import math
@@ -258,19 +244,11 @@ def tableau_reponses(t, x0, y0, x1, y1, st, taille, w, support="tableau"):
 
 
 def scene_reunion(t, fmt, st):
-    """La salle de l'entreprise : Hugo et Paul assis face au tableau blanc, Nour debout à côté.
+    """La salle de l'entreprise : Hugo et Paul assis face au tableau blanc, Nour debout de l'autre côté.
     Dans l'affiche et un an plus tard, les réponses signées sont punaisées au mur à la place du tableau."""
-    support = "mur" if st["signe"] else "tableau"
-    if fmt.nom == "large":
-        if support == "mur":
-            tab = lambda t_: tableau_reponses(t_, 975, fmt.scene[0] + 105, 1245, fmt.scene[0] + 455, st, 19, 3.0, "mur")
-        else:
-            tab = lambda t_: tableau_reponses(t_, 948, fmt.scene[0] + 120, 1264, fmt.scene[0] + 430, st, 19, 3.0)
-    else:
-        dy = 120 if st["affiche"] else 0
-        tab = lambda t_: tableau_reponses(t_, fmt.W * 0.08, fmt.scene[0] + 30 + dy, fmt.W * 0.92, fmt.scene[0] + 290 + dy,
-                                          st, 23, 3.0, support)
-    scene_equipe(t, fmt, st["v"], st["bulles"], COULEURS, ("hugo", "paul", "nour"), tab)
+    v, support = st["v"], "mur" if st["signe"] else "tableau"
+    equipe_peinte(t, fmt, [dict(qui=q, **v[q]) for q in ("hugo", "paul")], dict(qui="nour", **v["nour"]), st["bulles"],
+                  lambda t_, *c: tableau_reponses(t_, *c[:4], st, c[4] if fmt.nom == "large" else 23, 3.0, support), affiche=st["affiche"], tableau_haut=True)
 
 
 def affiche(t, fmt):
@@ -343,7 +321,7 @@ def carte_fin(t, fmt, st):
 
 def dessiner(fmt_nom, st, graine):
     fmt = FORMATS[fmt_nom]
-    t = ToileV(fmt.W, fmt.H, seed=graine)
+    t = ToileG(fmt.W, fmt.H, seed=graine)
     plan = st["plan"]
     if plan == "reunion":
         scene_reunion(t, fmt, st)
@@ -361,98 +339,5 @@ def dessiner(fmt_nom, st, graine):
     return t
 
 
-# ====================================================================== rendu
-
-def _version():
-    h = hashlib.md5()
-    for f in (os.path.abspath(__file__), os.path.join(ICI, "appel_saed.py"), os.path.join(ICI, "ecouter_verifier.py"),
-              os.path.join(ICI, "respirer.py"), os.path.join(ICI, "a_table.py"), *(os.path.join(ART, n) for n in ("feutre.py", "personnage.py", "objets.py"))):
-        with open(f, "rb") as fh:
-            h.update(fh.read())
-    return h.hexdigest()[:10]
-
-
-VERSION = _version()
-
-
-def rendre(tache):
-    fmt_nom, st, graine, png = tache
-    if os.path.exists(png):
-        return png
-    t = dessiner(fmt_nom, st, graine)
-    svg = png[:-4] + ".svg"
-    with open(svg, "w") as f:
-        f.write(t.svg_image())
-    tmp = png[:-4] + ".tmp.png"
-    subprocess.run(["rsvg-convert", svg, "-o", tmp], check=True)
-    os.replace(tmp, png)
-    os.remove(svg)
-    return png
-
-
-def video(fmt_nom, travailleurs=2):
-    polices()
-    _, total = debuts()
-    n = int(round(total * FPS))
-    dossier = os.path.join(CACHE, fmt_nom)
-    os.makedirs(dossier, exist_ok=True)
-    taches, suite = {}, []
-    for i in range(n):
-        st = etat(i, fmt_nom)
-        g = base.graine_de(i)
-        cle = hashlib.md5(f"{VERSION}|{fmt_nom}|{g}|{json.dumps(st, sort_keys=True)}".encode()).hexdigest()[:16]
-        png = os.path.join(dossier, cle + ".png")
-        suite.append(png)
-        taches.setdefault(png, (fmt_nom, st, g, png))
-    a_faire = [tch for p, tch in taches.items() if not os.path.exists(p)]
-    print(f"{fmt_nom} : {n} images, {len(taches)} différentes, {len(a_faire)} à rendre", flush=True)
-    with ProcessPoolExecutor(travailleurs) as ex:
-        list(ex.map(rendre, a_faire, chunksize=4))
-    seq = os.path.join(CACHE, f"seq-{fmt_nom}")
-    shutil.rmtree(seq, ignore_errors=True)
-    os.makedirs(seq)
-    for i, png in enumerate(suite):
-        os.link(png, os.path.join(seq, f"{i:05d}.png"))
-    os.makedirs(SORTIE, exist_ok=True)
-    suffixe = "" if fmt_nom == "large" else "-portrait"
-    mp4 = os.path.join(SORTIE, f"{NOM}{suffixe}.mp4")
-    tmp = mp4[:-4] + ".tmp.mp4"
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS), "-i", os.path.join(seq, "%05d.png"),
-                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-pix_fmt", "yuv420p", "-tune", "animation",
-                    "-movflags", "+faststart", tmp], check=True)
-    os.replace(tmp, mp4)
-    jpg = os.path.join(SORTIE, f"{NOM}{suffixe}.jpg")
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", suite[0], "-q:v", "3", jpg], check=True)
-    print(f"  {mp4} ({os.path.getsize(mp4) / 1e6:.1f} Mo), {jpg}", flush=True)
-
-
-def images(fmt_nom, temps, dossier):
-    polices()
-    os.makedirs(dossier, exist_ok=True)
-    out = []
-    for ts in temps:
-        i = int(round(ts * FPS))
-        png = os.path.join(dossier, f"{fmt_nom}-{ts:05.1f}.png")
-        if os.path.exists(png):
-            os.remove(png)
-        rendre((fmt_nom, etat(i, fmt_nom), base.graine_de(i), png))
-        out.append(png)
-    return out
-
-
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--format", choices=["large", "portrait", "tous"], default="tous")
-    ap.add_argument("--images", help="secondes, séparées par des virgules : images fixes seulement")
-    ap.add_argument("--dossier", default=os.path.join(tempfile.gettempdir(), "video-trois-tiers-images"))
-    a = ap.parse_args()
-    fmts = ["large", "portrait"] if a.format == "tous" else [a.format]
-    if a.images:
-        for f in fmts:
-            for p in images(f, [float(x) for x in a.images.split(",")], a.dossier):
-                print(p)
-    else:
-        debut, total = debuts()
-        print("Durée", round(total, 2), "s ; début des scènes :", {k_: round(v, 2) for k_, v in debut.items()})
-        for f in fmts:
-            video(f)
+    lancer(sys.modules[__name__])

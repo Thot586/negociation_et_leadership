@@ -14,8 +14,8 @@ Un retour après chaque essai : niveau C (Tannenbaum et Cerasoli, 2013). L'entra
 
 ## Choix
 
-- La même table ronde, deux lieux : la veille, la salle de pause, Inès en ciel et Malo en sauge, qui joue le patient ;
-  le jour venu, le bureau du service, Inès et le patient en sable. Le lieu est écrit en haut à gauche.
+- La même table ronde, deux lieux : la veille, la salle de pause, Inès en vert profond et Malo en vert sauge, qui joue le patient ;
+  le jour venu, le bureau du service, Inès et le patient en pull bleu jean. Le lieu est écrit en haut à gauche.
 - La feuille des essais, posée sur la table, en gros plan : « 1. Un patient déçu ; 2. Un patient en colère ;
   3. Il menace de partir ; Retour après chaque essai ». Chaque essai se coche.
 - Malo annonce son rôle : « Je joue le patient. D'abord, déçu. » Puis il sort du rôle pour le retour.

@@ -14,8 +14,8 @@ Chercher le vrai frein par une question ouverte : avis de praticiens, niveau D.
 
 ## Choix
 
-- La salle de réunion de la clinique : deux membres de l'équipe, en lavande et en sauge, et le directeur, en sable,
-  plus grand et plus large, assis face au tableau ; Sam, en ciel, debout à côté du tableau où son offre est écrite.
+- La salle de réunion de la clinique : deux membres de l'équipe, en violet clair et en vert d'eau, et le directeur, en brun,
+  plus grand et plus large, assis face au tableau ; Sam, en bleu roi, debout à côté du tableau où son offre est écrite.
 - Le lendemain et un mois plus tard : le bureau du directeur, Sam et le directeur à la table ronde ; le contrat signé sur la table.
 - Avant, quand Sam insiste : le directeur sourcils froncés, traits de tension ; l'équipe gênée.
 

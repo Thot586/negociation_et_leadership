@@ -1,6 +1,6 @@
 """Vidéo pas à pas de la fiche 18 « Équipe de soins » : un appel urgent en quatre phrases (méthode SAED).
 
-Scénario : tools/art/videos/appel_saed.md. Outils communs : ecouter_verifier.py et respirer.py.
+Scénario : tools/art/videos/appel_saed.md. Outils communs : outils.py, gouache.py, appel_saed.py.
 
 Commandes, depuis la racine du dépôt :
   python3 tools/art/videos/appel_saed.py                   # les 2 formats, puis public/videos/
@@ -8,36 +8,23 @@ Commandes, depuis la racine du dépôt :
 """
 from __future__ import annotations
 
-import argparse
-import hashlib
-import json
 import os
-import shutil
-import subprocess
 import sys
-import tempfile
-from concurrent.futures import ProcessPoolExecutor
 
 import numpy as np
 
 ICI = os.path.dirname(os.path.abspath(__file__))
 ART = os.path.dirname(ICI)
-RACINE = os.path.dirname(os.path.dirname(ART))
 sys.path.insert(0, ART)
 sys.path.insert(0, ICI)
 
-import ecouter_verifier as ev  # noqa: E402
-from ecouter_verifier import (FORMATS, PAPIER, ToileV, carton, coche, coupe, graine_fixe, k, largeur,  # noqa: E402
-                              polices, rond, sous_titre, texte)
+import outils as ev  # noqa: E402
+from outils import (horloge, FORMATS, PAPIER, carton, coche, coupe, graine_fixe, largeur,  # noqa: E402
+                              rond, sous_titre, texte)
 from feutre import ellipse  # noqa: E402
-from personnage import Bras, Personnage, Pose, miroir  # noqa: E402
-from a_table import SOL_DEBOUT, bureau_droit, pose_debout, pose_table  # noqa: E402
-from objets import CM, chaise  # noqa: E402
-from respirer import bureau, horloge  # noqa: E402
+from gouache import FPS, ToileG, appel_peint, lancer, melange, meuble, tenue, une_personne  # noqa: E402
+from objets import CM  # noqa: E402
 
-FPS = 12
-CACHE = os.path.join(tempfile.gettempdir(), "video-appel-saed")
-SORTIE = os.path.join(RACINE, "public", "videos")
 NOM = "appel-saed"
 
 ETAPES = [("Avant", "Avant : un appel sans ordre"), ("Situation", "Situation : ce qui se passe maintenant"),
@@ -134,34 +121,6 @@ def etat(i, fmt_nom):
 
 # ====================================================================== dessin
 
-def pose_tel(v, cote):
-    """Buste qui tient un téléphone à l'oreille, du côté cote (-1 : à gauche de l'image)."""
-    b = Bras((cote * 1.55, 0.95), (cote * 0.98, -0.35), "aucune")
-    p = Pose(regard=0.35 * -cote, inclinaison=4 * -cote, yeux="tirets", sourcils=v["sourcils"], bouche=v["bouche"],
-             devant=("g",) if cote < 0 else ("d",))
-    if cote < 0:
-        p.bras_g = b
-    else:
-        p.bras_d = b
-    return p
-
-
-def telephone(t, x, yN, R, cote, w, couleur):
-    """Le téléphone contre l'oreille, tenu par une main en moufle (pouce visible)."""
-    hx, hy = x + cote * 0.98 * R, yN - 0.5 * R
-    pts = rond((hx - 0.16 * R, hy - 0.8 * R, hx + 0.16 * R, hy + 0.08 * R), 0.08 * R)
-    t.piece(pts, "gris", w=w * 0.8, lisse=False)
-    t.trait([(hx - 0.07 * R, hy - 0.64 * R), (hx + 0.07 * R, hy - 0.64 * R)], w=w * 0.5, lisse=False, tremble=0.05)
-    # la main : une moufle qui enveloppe le bas du téléphone, le pouce vers le haut
-    t.piece(ellipse(hx, hy - 0.05 * R, 0.24 * R, 0.2 * R, n=24), couleur, w=w * 0.8)
-    t.piece(ellipse(hx - cote * 0.17 * R, hy - 0.22 * R, 0.07 * R, 0.13 * R, rot=-cote * 0.4, n=16), couleur, w=w * 0.7)
-
-
-def personne(t, x, yN, R, couleur, v, cote, w):
-    Personnage(t, x, yN, R, couleur, pose_tel(v, cote), tour=0.25 * -cote).dessiner()
-    telephone(t, x, yN, R, cote, w, couleur)
-
-
 ECART_TETE = 34    # pointe d'une bulle : de son bas jusqu'au-dessus de la tête de qui parle, en pixels
 MARGE_TETE = 12    # une bulle reste à cette distance de toute tête dessinée
 
@@ -172,12 +131,15 @@ def bulle(t, rect, cible, couleur, lignes, taille, w):
     t.piece(rond(rect, 16), couleur, w=w * 0.8, lisse=False)
     cx = min(max(cible[0], x0 + 30), x1 - 30)
     n_avant_pointe = len(t.couches)
-    t.piece([(cx - 14, y1 - 2), (cx + 14, y1 - 2), (cible[0], cible[1])], couleur, w=w * 0.8, lisse=False)
+    # la pointe s'ouvre dans la bulle : son aplat couvre le bord du bas, puis 2 traits seulement, un de chaque côté
+    teinte = t.nom(couleur)
+    t.aplat([(cx - 14, y1 - 2), (cx - 14, y1), (cible[0], cible[1]), (cx + 14, y1), (cx + 14, y1 - 2)], teinte, lisse=False)
+    t.trait([(cx - 14, y1), (cible[0], cible[1]), (cx + 14, y1)], w=w * 0.7, lisse=False, couleur=melange(teinte, "#5B4A3F", .38))
     pointe = (n_avant_pointe, len(t.couches))
-    t.couches.append(("papier", np.array([(cx - 12, y1 - 3), (cx + 12, y1 - 3), (cx + 12, y1 - 5), (cx - 12, y1 - 5)]), PAPIER))
+    gauche = max(18, (x1 - x0 - max(largeur(l, taille, 600) for l in lignes)) / 2)      # autant de blanc des 2 côtés du texte
     with graine_fixe(t, 5):
         for i, l in enumerate(lignes):
-            texte(t, x0 + 18, y0 + taille * 1.25 + i * taille * 1.22, l, taille, 600)
+            texte(t, x0 + gauche, y0 + taille * 1.25 + i * taille * 1.22, l, taille, 600)
     _descendre(t, debut, pointe, rect, cible)
 
 
@@ -204,7 +166,8 @@ def _decaler(t, i0, i1, dy, pointe, cible, bas_avant):
 def _descendre(t, debut, pointe, rect, cible):
     """Pose les bulles juste au-dessus de la tête de qui parle.
     Les bulles dessinées l'une après l'autre forment un groupe qui descend d'un seul bloc, sans changer leur ordre,
-    jusqu'à ce que la plus basse touche presque sa tête, sans jamais recouvrir une tête dessinée."""
+    jusqu'à ce que la plus basse touche presque sa tête, sans jamais recouvrir une tête dessinée.
+    Toute la place se calcule avant de bouger quoi que ce soit : une bulle qui passerait un instant sous sa tête perdrait sa pointe."""
     fin = len(t.couches)
     groupe = getattr(t, "groupe_bulles", None)
     if not groupe or groupe["fin"] != debut:
@@ -216,26 +179,22 @@ def _descendre(t, debut, pointe, rect, cible):
     for _, _, _, (a0, b0, a1, b1), _ in groupe["bulles"]:
         if x1 > a0 and x0 < a1:
             propre = max(propre, b1 + 12 - y0)
-    if propre > 0:
-        _decaler(t, debut, fin, propre + groupe["dy"], pointe, cible, y1)
-        rect = (x0, y0 + propre, x1, y1 + propre)
-    elif groupe["dy"]:
-        _decaler(t, debut, fin, groupe["dy"], pointe, cible, y1)
-    groupe["bulles"].append((debut, fin, pointe, rect, cible))
+    avant = groupe["bulles"]
+    groupe["bulles"] = [*avant, (debut, fin, pointe, (x0, y0 + propre, x1, y1 + propre), cible)]
     groupe["fin"] = fin
-    tetes = getattr(t, "tetes_dessinees", [])
     dy = float("inf")
-    for _, _, _, (x0, y0, x1, y1), (cxb, cyb) in groupe["bulles"]:
-        dy = min(dy, cyb - ECART_TETE - y1)
-        for hx, hy, hr in tetes:
+    for _, _, _, (x0, _, x1, bas), (_, cyb) in groupe["bulles"]:
+        dy = min(dy, cyb - ECART_TETE - bas)
+        for hx, hy, hr in getattr(t, "tetes_dessinees", []):
             if x1 > hx - hr - MARGE_TETE and x0 < hx + hr + MARGE_TETE:
-                dy = min(dy, hy - hr - MARGE_TETE - y1)
+                dy = min(dy, hy - hr - MARGE_TETE - bas)
     dy = max(0.0, dy)
-    delta = dy - groupe["dy"]
-    if abs(delta) > 0.01:
-        for i0, i1, pt, (_, _, _, y1b), cib in groupe["bulles"]:
-            _decaler(t, i0, i1, delta, pt, cib, y1b + groupe["dy"])
-        groupe["dy"] = dy
+    for i0, i1, pt, (_, _, _, bas), cib in avant:
+        if abs(dy - groupe["dy"]) > 0.01:
+            _decaler(t, i0, i1, dy - groupe["dy"], pt, cib, bas + groupe["dy"])
+    if propre + dy > 0.01:
+        _decaler(t, debut, fin, propre + dy, pointe, cible, y1)
+    groupe["dy"] = dy
 
 
 def bulle_auto(t, x0, x1, y0, cible, couleur, s, taille, w, equilibre=False):
@@ -283,92 +242,38 @@ def bloc_notes(t, x0, y0, x1, y1, notes, taille, w):
                 texte(t, x0 + 10, y, NOTES[i], taille, 500, couleur="#1f3f8f")
 
 
-def assis_au_telephone(t, x, sol, R, couleur, v, cote, w, geste="posees"):
-    """Assis au bout de son bureau, corps entier, le téléphone à l'oreille du côté du spectateur.
-    cote -1 : à gauche de l'image, tourné vers la droite ; +1 : à droite, tourné vers la gauche."""
-    p = pose_table(geste, regard=0.6, sourcils=v["sourcils"], bouche=v["bouche"])
-    p.bras_g = Bras((-1.55, 0.95), (-0.98, -0.35), "aucune")
-    p.inclinaison = 4
-    if cote > 0:
-        p = miroir(p)
-    yN = sol - 4.2 * R
-    chaise(t, x - cote * 0.1 * R, sol, R, -cote)
-    Personnage(t, x, yN, R, couleur, p, tour=-0.55 * cote).dessiner()
-    telephone(t, x - 0.06 * R * cote, yN, R, cote, w, couleur)
-    return yN
+def bloc_sur_table(t, x0, x1, yc, b, R, part=.5):
+    """Le bloc-notes posé sur le bureau. Rend son milieu : l'encadré y mène."""
+    x, u = x0 + part * (x1 - x0), R * CM
+    t.piece([(x - 10 * u, yc - 2 * u), (x + 10 * u, yc - 2.4 * u), (x + 10 * u, yc + 1 * u), (x - 10 * u, yc + 1.2 * u)], "sable", w=1.5, lisse=False)
+    return x, yc
 
 
 def scene_appel(t, fmt, st):
     """Écran partagé : Malo au poste de soins, la carte affichée au mur au-dessus de son bureau ;
     Rose dans la chambre de garde, qui note sur un bloc posé sur son bureau (gros plan dans un encadré)."""
-    y0, y1 = fmt.scene
-    W = fmt.W
-    w = 3.0
-    if fmt.nom == "large":
-        mid = W / 2
-        t.trait([(mid, y0 + 10), (mid, y1 - 10)], w=2.0, lisse=False, tremble=0.4)
-        R, sol = 54, 597
-        with graine_fixe(t, 13):
-            texte(t, 30, y0 + 34, "Poste de soins, 23 h", 20, 700)
-            texte(t, W - 30, y0 + 34, "Chambre de garde", 20, 700, "end")
-        t.trait([(0, sol), (mid - 12, sol)], w=2.4, tremble=0.5)
-        t.trait([(mid + 12, sol), (W, sol)], w=2.4, tremble=0.5)
-        # gauche : Malo
-        bx0, bx1 = 262, 600
-        carte_saed(t, 318, 236, 588, 392, st["coches"], 20, w)
-        y_top, prof = bureau_droit(t, bx0, bx1, sol, R)
-        yNm = assis_au_telephone(t, bx0 - 1.3 * R, sol, R, "sauge", st["malo"], -1, w)
-        # droite : Rose, le bloc-notes sur son bureau, lisible dans l'encadré
-        cx0, cx1 = mid + 40, mid + 378
-        u = R * CM
-        bloc = (cx0 + 0.45 * (cx1 - cx0), y_top - prof * 0.45)
-        t.trait([((cx0 + cx1) / 2 - 20, 388), bloc], w=1.4, lisse=False, tremble=0.2)
-        t.piece(rond((mid + 52, 236, mid + 370, 388), 16), "#FFFFFF", w=w * 0.7)
-        bloc_notes(t, mid + 70, 250, mid + 352, 374, st["notes"], 15, w)
-        bureau_droit(t, cx0, cx1, sol, R)
-        t.piece([(bloc[0] - 10 * u, bloc[1] - 2 * u), (bloc[0] + 10 * u, bloc[1] - 2.4 * u), (bloc[0] + 10 * u, bloc[1] + 1 * u),
-                 (bloc[0] - 10 * u, bloc[1] + 1.2 * u)], "sable", w=w * 0.5, lisse=False)
-        yNr = assis_au_telephone(t, cx1 + 1.3 * R, sol, R, "lavande", st["rose"], 1, w)
-        xm, xr = bx0 - 1.3 * R, cx1 + 1.3 * R
-        tb = 21
-        if st["bulle_m"]:
-            bulle_auto(t, 30, mid - 30, y0 + 56, (xm, yNm - 2.0 * R), "sauge", st["bulle_m"], tb, w, equilibre=True)
-        if st["bulle_r"]:
-            bulle_auto(t, mid + 30, W - 30, y0 + 56, (xr, yNr - 2.0 * R), "lavande", st["bulle_r"], tb, w, equilibre=True)
-    else:
-        mid = (y0 + y1) / 2
-        t.trait([(10, mid), (W - 10, mid)], w=2.0, lisse=False, tremble=0.4)
-        R = 42
-        for haut, (qui, coul, v, lab, cote) in enumerate((("malo", "sauge", st["malo"], "Poste de soins, 23 h", -1),
-                                                          ("rose", "lavande", st["rose"], "Chambre de garde", 1))):
-            ya, yb = (y0, mid) if haut == 0 else (mid, y1)
-            sol = yb - 10
-            with graine_fixe(t, 13 + haut):
-                texte(t, 24 if cote < 0 else W - 24, ya + 34, lab, 22, 700, "start" if cote < 0 else "end")
-            t.trait([(10, sol), (W - 10, sol)], w=2.2, tremble=0.5)
-            if cote < 0:
-                bx0, bx1 = 150, W - 40
-                carte_saed(t, W * 0.42, sol - 2.96 * R - 135, W - 44, sol - 2.96 * R - 31, st["coches"], 17, w)
-                bureau_droit(t, bx0, bx1, sol, R)
-                x = bx0 - 1.3 * R
-                yN = assis_au_telephone(t, x, sol, R, coul, v, cote, w)
-                if st["bulle_m"]:
-                    bulle_auto(t, 24, W - 24, ya + 50, (x, yN - 2.0 * R), "sauge", st["bulle_m"], 22, w, equilibre=True)
-            else:
-                bx0, bx1 = 40, W - 150
-                y_top = sol - 2.96 * R
-                u = R * CM
-                bloc = (bx0 + 0.6 * (bx1 - bx0), y_top - 70 * u * 0.22 * 0.45)
-                t.trait([(W * 0.3, sol - 2.96 * R - 32), bloc], w=1.4, lisse=False, tremble=0.2)
-                t.piece(rond((30, sol - 2.96 * R - 156, W * 0.6, sol - 2.96 * R - 32), 16), "#FFFFFF", w=w * 0.7)
-                bloc_notes(t, 46, sol - 2.96 * R - 146, W * 0.6 - 16, sol - 2.96 * R - 42, st["notes"], 15, w)
-                bureau_droit(t, bx0, bx1, sol, R)
-                t.piece([(bloc[0] - 10 * u, bloc[1] - 2 * u), (bloc[0] + 10 * u, bloc[1] - 2.4 * u), (bloc[0] + 10 * u, bloc[1] + 1 * u),
-                         (bloc[0] - 10 * u, bloc[1] + 1.2 * u)], "sable", w=w * 0.5, lisse=False)
-                x = bx1 + 1.3 * R
-                yN = assis_au_telephone(t, x, sol, R, coul, v, cote, w)
-                if st["bulle_r"]:
-                    bulle_auto(t, 24, W - 24, ya + 50, (x, yN - 2.0 * R), "lavande", st["bulle_r"], 22, w, equilibre=True)
+    w, grand = 3.0, fmt.nom == "large"
+    encadre = []
+
+    def carte(t_, x0, x1, y):
+        if grand:
+            carte_saed(t_, x0 + 70, y - 148, x1, y - 6, st["coches"], 20, w)
+        else:                                                # au bout du bureau : la bulle prend tout le haut
+            with graine_fixe(t_, 13):
+                texte(t_, fmt.W - 26, y - 38, "Poste de soins, 23 h", 21, 700, "end")
+            carte_saed(t_, 458, y - 22, fmt.W - 26, y + 130, st["coches"], 20, w)
+
+    def gros_plan(t_, x0, x1, y):
+        xb = x0 + .424 * (x1 - x0)                           # le bloc-notes, peint après sur le bureau
+        x0, x1 = (x0, x1 - 70) if grand else (36, x1 - 96)
+        encadre.extend((x0, y - (146 if grand else 136), x1, y - (6 if grand else 14)))
+        t_.trait([(xb - 6, y - 14), (xb, y + (46 if grand else 36))], w=1.4, lisse=False)
+        t_.piece(rond(encadre, 16), "#FFFFFF", w=w * 0.7)
+        bloc_notes(t_, x0 + 16, encadre[1] + 12, x1 - 16, encadre[3] - 10, st["notes"], 15 if grand else 16, w)
+
+    bulles = {q: b for q, b in (("malo", st["bulle_m"]), ("rose", st["bulle_r"])) if b}
+    appel_peint(t, fmt, dict(qui="malo", **st["malo"]), dict(qui="rose", **st["rose"]), ("Poste de soins, 23 h" if grand else "", "Chambre de garde"), bulles,
+                (None, lambda t_, x0, x1, yc, b, R: bloc_sur_table(t_, x0, x1, yc, b, R, .44)), (carte, gros_plan), affiche=st["affiche"], marge=60)
 
 
 def porte_poste(t, x0, x1, y0, y1, w):
@@ -382,39 +287,26 @@ def porte_poste(t, x0, x1, y0, y1, w):
 def scene_arrivee(t, fmt, st):
     """23 h 15 : Rose arrive au poste de soins ; Malo l'accueille, debout. Le bloc-notes de Rose,
     rempli pendant l'appel, est posé sur le bureau ; l'encadré le rend lisible."""
-    y0, y1 = fmt.scene
-    W = fmt.W
-    w = 3.0
+    y0, W, w = fmt.scene[0], fmt.W, 3.0
     if fmt.nom == "large":
-        R, sol = 56, 597
-        horloge(t, 130, y0 + 110, 50, st["heure"], w)
-        with graine_fixe(t, 17):
-            texte(t, 130, y0 + 190, "23 h 15", 22, 700, "middle")
-        xm, xr = 420, 860
-        porte_poste(t, 960, 1160, y0 + 70, sol, w)
-        bx0, bx1 = 500, 780
-        enc = (528, y0 + 150, 752, y0 + 290)
+        e, sol, xm, xr, xh, ts = .280, 583, 350, 930, 130, 22
+        porte_poste(t, 1010, 1196, y0 + 62, sol - 8, w)
+        enc, yh = (516, y0 + 140, 764, y0 + 290), y0 + 110
     else:
-        R, sol = 58, 922
-        horloge(t, 110, y0 + 120, 54, st["heure"], w)
-        with graine_fixe(t, 17):
-            texte(t, 110, y0 + 204, "23 h 15", 24, 700, "middle")
-        xm, xr = W * 0.17, W * 0.83
-        porte_poste(t, W * 0.6, W * 0.92, y0 + 150, sol, w)
-        bx0, bx1 = W * 0.3, W * 0.7
-        enc = (W * 0.22, y0 + 280, W * 0.78, y0 + 420)
-    t.trait([(0, sol), (W, sol)], w=2.4, tremble=0.5)
-    y_top, prof = bureau_droit(t, bx0, bx1, sol, R)
-    u = R * CM
-    bloc = ((bx0 + bx1) / 2, y_top - prof * 0.45)
-    t.trait([((enc[0] + enc[2]) / 2, enc[3]), bloc], w=1.4, lisse=False, tremble=0.2)
+        e, sol, xm, xr, xh, ts = .255, 896, W * .15, W * .86, 110, 24
+        porte_poste(t, W * .62, W * .92, y0 + 150, sol - 8, w)
+        enc, yh = (W * .235, y0 + 220, W * .795, y0 + 366), y0 + 110
+    horloge(t, xh, yh, 50, st["heure"], w)
+    with graine_fixe(t, 17):
+        texte(t, xh, yh + 82, "23 h 15", ts, 700, "middle")
+    x0, x1, yc, b = meuble(t, "bureau", (xm + xr) / 2, sol, e)
+    bloc = (x0 + (x1 - x0) * .5, yc)
+    t.trait([((enc[0] + enc[2]) / 2, enc[3]), bloc], w=1.4, lisse=False)
     t.piece(rond(enc, 16), "#FFFFFF", w=w * 0.7)
     bloc_notes(t, enc[0] + 14, enc[1] + 12, enc[2] - 14, enc[3] - 12, 4, 15 if fmt.nom == "large" else 16, w)
-    t.piece([(bloc[0] - 10 * u, bloc[1] - 2 * u), (bloc[0] + 10 * u, bloc[1] - 2.4 * u), (bloc[0] + 10 * u, bloc[1] + 1 * u),
-             (bloc[0] - 10 * u, bloc[1] + 1.2 * u)], "sable", w=w * 0.5, lisse=False)
-    yN = sol - SOL_DEBOUT * R
-    Personnage(t, xm, yN, R, "sauge", pose_debout(regard=0.7, sourcils="calmes", bouche="sourire"), tour=0.35).dessiner()
-    Personnage(t, xr, yN, R, "lavande", miroir(pose_debout(regard=0.7, sourcils="hauts", bouche="neutre")), tour=-0.35, carrure=0.95).dessiner()
+    bloc_sur_table(t, x0, x1, yc, b, e * 880 / (100 * CM))
+    une_personne(t, tenue(dict(qui="malo", sourcils="calmes", bouche="sourire"), "debout"), xm, sol, e, 1)
+    une_personne(t, tenue(dict(qui="rose", sourcils="hauts", bouche="neutre"), "debout"), xr, sol, e, -1)
 
 
 def barre(t, fmt, etape):
@@ -477,7 +369,7 @@ def affiche(t, fmt):
             texte(t, x + lw / 2, 64, "Vidéo pas à pas", 20, 700, "middle")
             texte(t, 50, 108, "La méthode SAED, de nuit, dans un service. Cas fictif.", 22, 500)
         else:
-            t.couches.append(("papier", np.array([(0, 0), (fmt.W, 0), (fmt.W, 250), (0, 250)]), PAPIER))
+            t.couches.append(("papier", np.array([(0, 0), (fmt.W, 0), (fmt.W, 228), (0, 228)]), PAPIER))
             texte(t, 36, 82, "Un appel en", 56, 800, titre=True)
             texte(t, 36, 146, "quatre phrases", 56, 800, titre=True)
             lw = largeur("Vidéo pas à pas", 24, 700) + 40
@@ -538,7 +430,7 @@ def carte_fin(t, fmt, st):
 
 def dessiner(fmt_nom, st, graine):
     fmt = FORMATS[fmt_nom]
-    t = ToileV(fmt.W, fmt.H, seed=graine)
+    t = ToileG(fmt.W, fmt.H, seed=graine)
     plan = st["plan"]
     if plan == "appel":
         scene_appel(t, fmt, st)
@@ -558,105 +450,5 @@ def dessiner(fmt_nom, st, graine):
     return t
 
 
-# ====================================================================== rendu
-
-def _version():
-    h = hashlib.md5()
-    for f in (os.path.abspath(__file__), os.path.join(ICI, "ecouter_verifier.py"), os.path.join(ICI, "respirer.py"),
-              os.path.join(ICI, "a_table.py"), *(os.path.join(ART, n) for n in ("feutre.py", "personnage.py"))):
-        with open(f, "rb") as fh:
-            h.update(fh.read())
-    return h.hexdigest()[:10]
-
-
-VERSION = _version()
-
-
-def cle(fmt_nom, st, graine):
-    return hashlib.md5(f"{VERSION}|{fmt_nom}|{graine}|{json.dumps(st, sort_keys=True)}".encode()).hexdigest()[:16]
-
-
-def rendre(tache):
-    fmt_nom, st, graine, png = tache
-    if os.path.exists(png):
-        return png
-    t = dessiner(fmt_nom, st, graine)
-    svg = png[:-4] + ".svg"
-    with open(svg, "w") as f:
-        f.write(t.svg_image())
-    tmp = png[:-4] + ".tmp.png"
-    subprocess.run(["rsvg-convert", svg, "-o", tmp], check=True)
-    os.replace(tmp, png)
-    os.remove(svg)
-    return png
-
-
-def graine_de(i):
-    return 100 + (i // 2) % 3
-
-
-def video(fmt_nom, travailleurs=2):
-    polices()
-    _, total = debuts()
-    n = int(round(total * FPS))
-    dossier = os.path.join(CACHE, fmt_nom)
-    os.makedirs(dossier, exist_ok=True)
-    taches, suite = {}, []
-    for i in range(n):
-        st = etat(i, fmt_nom)
-        g = graine_de(i)
-        png = os.path.join(dossier, cle(fmt_nom, st, g) + ".png")
-        suite.append(png)
-        taches.setdefault(png, (fmt_nom, st, g, png))
-    a_faire = [tch for p, tch in taches.items() if not os.path.exists(p)]
-    print(f"{fmt_nom} : {n} images, {len(taches)} différentes, {len(a_faire)} à rendre", flush=True)
-    with ProcessPoolExecutor(travailleurs) as ex:
-        list(ex.map(rendre, a_faire, chunksize=4))
-    seq = os.path.join(CACHE, f"seq-{fmt_nom}")
-    shutil.rmtree(seq, ignore_errors=True)
-    os.makedirs(seq)
-    for i, png in enumerate(suite):
-        os.link(png, os.path.join(seq, f"{i:05d}.png"))
-    os.makedirs(SORTIE, exist_ok=True)
-    suffixe = "" if fmt_nom == "large" else "-portrait"
-    mp4 = os.path.join(SORTIE, f"{NOM}{suffixe}.mp4")
-    tmp = mp4[:-4] + ".tmp.mp4"
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS), "-i", os.path.join(seq, "%05d.png"),
-                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-pix_fmt", "yuv420p", "-tune", "animation",
-                    "-movflags", "+faststart", tmp], check=True)
-    os.replace(tmp, mp4)
-    jpg = os.path.join(SORTIE, f"{NOM}{suffixe}.jpg")
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", suite[0], "-q:v", "3", jpg], check=True)
-    print(f"  {mp4} ({os.path.getsize(mp4) / 1e6:.1f} Mo), {jpg}", flush=True)
-
-
-def images(fmt_nom, temps, dossier):
-    polices()
-    os.makedirs(dossier, exist_ok=True)
-    out = []
-    for ts in temps:
-        i = int(round(ts * FPS))
-        png = os.path.join(dossier, f"{fmt_nom}-{ts:05.1f}.png")
-        if os.path.exists(png):
-            os.remove(png)
-        rendre((fmt_nom, etat(i, fmt_nom), graine_de(i), png))
-        out.append(png)
-    return out
-
-
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--format", choices=["large", "portrait", "tous"], default="tous")
-    ap.add_argument("--images", help="secondes, séparées par des virgules : images fixes seulement")
-    ap.add_argument("--dossier", default=os.path.join(tempfile.gettempdir(), "video-appel-saed-images"))
-    a = ap.parse_args()
-    fmts = ["large", "portrait"] if a.format == "tous" else [a.format]
-    if a.images:
-        for f in fmts:
-            for p in images(f, [float(x) for x in a.images.split(",")], a.dossier):
-                print(p)
-    else:
-        debut, total = debuts()
-        print("Durée", round(total, 2), "s ; début des scènes :", {k_: round(v, 2) for k_, v in debut.items()})
-        for f in fmts:
-            video(f)
+    lancer(sys.modules[__name__])

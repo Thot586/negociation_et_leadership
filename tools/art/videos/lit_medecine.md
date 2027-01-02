@@ -13,7 +13,7 @@ Chercher le besoin derrière la demande, savoir qui décide : avis de praticiens
 
 ## Choix
 
-- Le psychiatre en ciel, la cadre de médecine en sable, en corps entiers, assis face à face à la table ronde de son bureau (`a_table.py`).
+- Le psychiatre de liaison en pull indigo, la cadre de médecine en pull brun doré, en corps entiers, assis face à face à la table ronde de son bureau.
 - Le numéro direct, sur une feuille posée sur la table, à partir de l'étape 3.
 - Le chef de service n'apparaît pas : un téléphone posé à plat, sur haut-parleur, et une bulle grise « Le chef de service, au téléphone ».
 - Avant : le psychiatre pointe l'index, la cadre lève la main pour refuser ; les deux se crispent.
