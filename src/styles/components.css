@@ -766,28 +766,6 @@ h2.home__h2 {
     padding: 0.9rem 0.9rem 3.4rem 1rem;
   }
 }
-/* Fenêtre basse d'ordinateur : les écarts se serrent, les situations restent sur le premier écran. */
-@media (min-width: 60em) and (max-height: 42em) {
-  .home__head {
-    padding-top: 0;
-  }
-  .home__sub {
-    margin-top: 0.5rem;
-  }
-  .home .portes {
-    margin-top: 1.25rem;
-  }
-  .portes .home__h2 {
-    margin-bottom: 0.6rem;
-  }
-  .porte {
-    padding-top: 0.8rem;
-  }
-  .situations {
-    margin-top: 0.75rem;
-  }
-}
-
 /* Téléphone : le titre et les 4 entrées tiennent sur le premier écran. Le secondaire se serre, chaque entrée est une
    rangée. Les textes restent à 17 px au moins. */
 @media (max-width: 36em) {
@@ -857,6 +835,192 @@ h2.home__h2 {
     overflow: hidden;
     clip-path: inset(50%);
     white-space: nowrap;
+  }
+}
+
+/* Titre, 4 entrées et 5 situations sur le premier écran. useEcran essaie ces présentations dans l'ordre et pose
+   data-serre : 0, la présentation ample du dessus ; 1, les écarts se serrent ; 2, la phrase du titre passe sous les
+   choix et chaque entrée prend sa phrase courte ; 3, les mentions restent pour le lecteur d'écran seul ; 4, les
+   phrases courtes aussi, par exemple quand le bouton « Reprendre » prend une ligne de plus. */
+/* Le lavis du titre est positionné : sans ceci, il se peindrait par-dessus les situations, remontées sous lui. */
+.portes {
+  position: relative;
+}
+
+.porte__c,
+.home__sub--bas {
+  display: none;
+}
+
+.porte__c {
+  color: var(--ink-2);
+}
+
+@media screen {
+  .home:is([data-serre='1'], [data-serre='2'], [data-serre='3'], [data-serre='4']) {
+    padding-top: 0.5rem;
+
+    .home__head {
+      padding-top: 0;
+    }
+    .home__sub {
+      margin-top: 0.4rem;
+      line-height: 1.35;
+    }
+    .portes {
+      margin-top: 0.75rem;
+    }
+    .portes .home__h2 {
+      margin-bottom: 0.4rem;
+    }
+    .portes .home__h2::after {
+      content: none;
+    }
+    .porte {
+      gap: 0.15rem;
+      padding-top: 0.6rem;
+      padding-bottom: 0.7rem;
+      line-height: 1.3;
+    }
+    .situations {
+      margin-top: 0.75rem;
+    }
+  }
+
+  /* 4 colonnes : la flèche monte à côté de la mention, au lieu de prendre une ligne sous le texte. */
+  @media (min-width: 60em) {
+    .home:is([data-serre='1'], [data-serre='2'], [data-serre='3'], [data-serre='4']) {
+      .porte {
+        padding: 0.6rem 0.9rem 0.8rem 1rem;
+      }
+      .porte__k {
+        padding-right: 2.25rem;
+      }
+      .porte__go {
+        top: 0.5rem;
+        right: 0.6rem;
+        bottom: auto;
+        width: 1.75rem;
+        height: 1.75rem;
+      }
+    }
+  }
+
+  .home:is([data-serre='2'], [data-serre='3'], [data-serre='4']) {
+    .home__head .home__sub {
+      display: none;
+    }
+    .home__sub--bas {
+      display: block;
+      margin-top: 1.25rem;
+    }
+    .porte__x {
+      display: none;
+    }
+    .porte__c {
+      display: block;
+    }
+  }
+
+  /* Une colonne étroite : les situations en 2 colonnes égales, moins hautes qu'une file de largeurs inégales. */
+  @media (max-width: 36em) {
+    .home:is([data-serre='2'], [data-serre='3'], [data-serre='4']) {
+      .porte {
+        padding-top: 0.25rem;
+        padding-bottom: 0.35rem;
+        gap: 0;
+      }
+      .porte__c {
+        font-size: 0.9375rem;
+      }
+      .portes__list {
+        gap: 0.4rem;
+      }
+      .situations {
+        gap: 0.35rem;
+      }
+      .situations__list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        width: 100%;
+        gap: 0.35rem 0.5rem;
+      }
+      .situations__list > li {
+        display: grid;
+      }
+    }
+  }
+
+  /* Le nom d'une situation reste à 15 px, sur 2 lignes au plus, dans une cible de 44 px. Le socle règle ses
+     touches avec un identifiant : la règle doit peser autant. */
+  @media (max-width: 36em) {
+    :is(#lx, .luxe) .home:is([data-serre='3'], [data-serre='4']) .home__head .resume {
+      margin-top: 0.25rem;
+      min-height: 2.75rem;
+      padding-block: 0.25rem;
+      font-size: 1rem;
+      line-height: 1.2;
+    }
+    :is(#lx, .luxe) .home:is([data-serre='2'], [data-serre='3'], [data-serre='4']) .situations .chip {
+      min-height: 2.75rem;
+      padding: 0.15rem 0.4rem;
+      font-size: 0.9375rem;
+      line-height: 1.15;
+      text-align: center;
+    }
+  }
+
+  .home:is([data-serre='3'], [data-serre='4']) {
+    h1.home__title {
+      font-size: clamp(1.4rem, 6.6vw, 2rem);
+    }
+    .portes .home__h2,
+    .porte__k {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    .porte__go {
+      top: auto;
+      bottom: calc(50% - 0.875rem);
+    }
+  }
+}
+
+/* Petit téléphone, dernières présentations : les derniers blancs cèdent, pas les noms ni les cibles. */
+@media screen and (max-width: 36em) {
+  .home:is([data-serre='3'], [data-serre='4']) {
+    padding-top: 0.25rem;
+
+    .portes,
+    .situations {
+      margin-top: 0.5rem;
+    }
+    .portes__list {
+      gap: 0.3rem;
+    }
+    .porte {
+      padding-block: 0.15rem 0.2rem;
+      line-height: 1.25;
+    }
+  }
+}
+
+@media screen {
+  .home[data-serre='4'] .porte__c {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .home[data-serre='4'] .porte {
+    justify-content: center;
+    min-height: 2.75rem;
   }
 }
 
